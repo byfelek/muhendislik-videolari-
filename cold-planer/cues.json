@@ -1,0 +1,81 @@
+[
+ {
+  "t": 0.0,
+  "type": "diesel",
+  "dur": 18.5,
+  "gain_db": -13,
+  "ambience": "field"
+ },
+ {
+  "t": 2.7,
+  "type": "whoosh",
+  "dur": 1.0,
+  "gain_db": -13
+ },
+ {
+  "t": 3.9,
+  "type": "whoosh",
+  "dur": 1.3,
+  "gain_db": -11
+ },
+ {
+  "t": 4.95,
+  "type": "grind",
+  "dur": 4.7,
+  "gain_db": -9
+ },
+ {
+  "t": 9.5,
+  "type": "spray",
+  "dur": 2.8,
+  "gain_db": -9
+ },
+ {
+  "t": 9.55,
+  "type": "grind",
+  "dur": 8.9,
+  "gain_db": -15
+ },
+ {
+  "t": 10.2,
+  "type": "whoosh",
+  "dur": 1.0,
+  "gain_db": -14
+ },
+ {
+  "t": 11.85,
+  "type": "whoosh",
+  "dur": 1.5,
+  "gain_db": -11
+ },
+ {
+  "t": 12.25,
+  "type": "conveyor",
+  "dur": 6.2,
+  "gain_db": -14
+ },
+ {
+  "t": 12.3,
+  "type": "spray",
+  "dur": 6.1,
+  "gain_db": -21
+ },
+ {
+  "t": 14.6,
+  "type": "pour",
+  "dur": 3.8,
+  "gain_db": -8
+ },
+ {
+  "t": 15.85,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 16.05,
+  "type": "impact",
+  "dur": 1.6,
+  "gain_db": -7
+ }
+]

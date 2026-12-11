@@ -1,0 +1,8 @@
+All sound effects in this video are synthesized in Python by tools/sfx_synth.py
+(seeded, deterministic). No third-party recordings are used.
+
+Cue list (seconds -> sound): see cues.json
+  diesel engine bed, carbide-pick grinding, pressurised water spray hiss,
+  conveyor rattle, asphalt pour into the truck bed, camera whooshes, title impact,
+  field ambience (wind / distant site).
+Voice: Microsoft Edge TTS (edge-tts) en-US-AndrewNeural.
