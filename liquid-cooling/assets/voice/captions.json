@@ -1,0 +1,413 @@
+[
+ {
+  "text": "AI chips run hotter",
+  "start": 0.35,
+  "end": 1.515,
+  "words": [
+   {
+    "text": "AI",
+    "start": 0.35,
+    "end": 0.525
+   },
+   {
+    "text": "chips",
+    "start": 0.525,
+    "end": 0.874
+   },
+   {
+    "text": "run",
+    "start": 0.874,
+    "end": 1.107
+   },
+   {
+    "text": "hotter",
+    "start": 1.107,
+    "end": 1.515
+   }
+  ]
+ },
+ {
+  "text": "than ever.",
+  "start": 1.555,
+  "end": 2.123,
+  "words": [
+   {
+    "text": "than",
+    "start": 1.555,
+    "end": 1.813
+   },
+   {
+    "text": "ever.",
+    "start": 1.813,
+    "end": 2.123
+   }
+  ]
+ },
+ {
+  "text": "A single rack can pull",
+  "start": 2.323,
+  "end": 3.368,
+  "words": [
+   {
+    "text": "A",
+    "start": 2.323,
+    "end": 2.414
+   },
+   {
+    "text": "single",
+    "start": 2.414,
+    "end": 2.732
+   },
+   {
+    "text": "rack",
+    "start": 2.732,
+    "end": 2.959
+   },
+   {
+    "text": "can",
+    "start": 2.959,
+    "end": 3.141
+   },
+   {
+    "text": "pull",
+    "start": 3.141,
+    "end": 3.368
+   }
+  ]
+ },
+ {
+  "text": "over one hundred kilowatts.",
+  "start": 3.408,
+  "end": 4.811,
+  "words": [
+   {
+    "text": "over",
+    "start": 3.408,
+    "end": 3.658
+   },
+   {
+    "text": "one",
+    "start": 3.658,
+    "end": 3.859
+   },
+   {
+    "text": "hundred",
+    "start": 3.859,
+    "end": 4.26
+   },
+   {
+    "text": "kilowatts.",
+    "start": 4.26,
+    "end": 4.811
+   }
+  ]
+ },
+ {
+  "text": "Air alone",
+  "start": 5.011,
+  "end": 5.593,
+  "words": [
+   {
+    "text": "Air",
+    "start": 5.011,
+    "end": 5.243
+   },
+   {
+    "text": "alone",
+    "start": 5.243,
+    "end": 5.593
+   }
+  ]
+ },
+ {
+  "text": "can't keep up.",
+  "start": 5.617,
+  "end": 6.325,
+  "words": [
+   {
+    "text": "can't",
+    "start": 5.617,
+    "end": 5.9
+   },
+   {
+    "text": "keep",
+    "start": 5.9,
+    "end": 6.136
+   },
+   {
+    "text": "up.",
+    "start": 6.136,
+    "end": 6.325
+   }
+  ]
+ },
+ {
+  "text": "So we bring liquid",
+  "start": 6.525,
+  "end": 7.408,
+  "words": [
+   {
+    "text": "So",
+    "start": 6.525,
+    "end": 6.665
+   },
+   {
+    "text": "we",
+    "start": 6.665,
+    "end": 6.804
+   },
+   {
+    "text": "bring",
+    "start": 6.804,
+    "end": 7.083
+   },
+   {
+    "text": "liquid",
+    "start": 7.083,
+    "end": 7.408
+   }
+  ]
+ },
+ {
+  "text": "straight to the chip.",
+  "start": 7.448,
+  "end": 8.345,
+  "words": [
+   {
+    "text": "straight",
+    "start": 7.448,
+    "end": 7.815
+   },
+   {
+    "text": "to",
+    "start": 7.815,
+    "end": 7.938
+   },
+   {
+    "text": "the",
+    "start": 7.938,
+    "end": 8.101
+   },
+   {
+    "text": "chip.",
+    "start": 8.101,
+    "end": 8.345
+   }
+  ]
+ },
+ {
+  "text": "Cold coolant flows",
+  "start": 8.545,
+  "end": 9.622,
+  "words": [
+   {
+    "text": "Cold",
+    "start": 8.545,
+    "end": 8.829
+   },
+   {
+    "text": "coolant",
+    "start": 8.829,
+    "end": 9.282
+   },
+   {
+    "text": "flows",
+    "start": 9.282,
+    "end": 9.622
+   }
+  ]
+ },
+ {
+  "text": "through copper plates,",
+  "start": 9.662,
+  "end": 10.617,
+  "words": [
+   {
+    "text": "through",
+    "start": 9.662,
+    "end": 9.994
+   },
+   {
+    "text": "copper",
+    "start": 9.994,
+    "end": 10.285
+   },
+   {
+    "text": "plates,",
+    "start": 10.285,
+    "end": 10.617
+   }
+  ]
+ },
+ {
+  "text": "absorbs the heat,",
+  "start": 10.713,
+  "end": 11.583,
+  "words": [
+   {
+    "text": "absorbs",
+    "start": 10.713,
+    "end": 11.1
+   },
+   {
+    "text": "the",
+    "start": 11.1,
+    "end": 11.293
+   },
+   {
+    "text": "heat,",
+    "start": 11.293,
+    "end": 11.583
+   }
+  ]
+ },
+ {
+  "text": "and carries it out",
+  "start": 11.679,
+  "end": 12.419,
+  "words": [
+   {
+    "text": "and",
+    "start": 11.679,
+    "end": 11.835
+   },
+   {
+    "text": "carries",
+    "start": 11.835,
+    "end": 12.146
+   },
+   {
+    "text": "it",
+    "start": 12.146,
+    "end": 12.263
+   },
+   {
+    "text": "out",
+    "start": 12.263,
+    "end": 12.419
+   }
+  ]
+ },
+ {
+  "text": "to the heat exchanger.",
+  "start": 12.459,
+  "end": 13.538,
+  "words": [
+   {
+    "text": "to",
+    "start": 12.459,
+    "end": 12.6
+   },
+   {
+    "text": "the",
+    "start": 12.6,
+    "end": 12.787
+   },
+   {
+    "text": "heat",
+    "start": 12.787,
+    "end": 13.022
+   },
+   {
+    "text": "exchanger.",
+    "start": 13.022,
+    "end": 13.538
+   }
+  ]
+ },
+ {
+  "text": "Then it cools down",
+  "start": 13.738,
+  "end": 14.62,
+  "words": [
+   {
+    "text": "Then",
+    "start": 13.738,
+    "end": 13.97
+   },
+   {
+    "text": "it",
+    "start": 13.97,
+    "end": 14.109
+   },
+   {
+    "text": "cools",
+    "start": 14.109,
+    "end": 14.388
+   },
+   {
+    "text": "down",
+    "start": 14.388,
+    "end": 14.62
+   }
+  ]
+ },
+ {
+  "text": "and returns.",
+  "start": 14.66,
+  "end": 15.377,
+  "words": [
+   {
+    "text": "and",
+    "start": 14.66,
+    "end": 14.88
+   },
+   {
+    "text": "returns.",
+    "start": 14.88,
+    "end": 15.377
+   }
+  ]
+ },
+ {
+  "text": "Liquid cooling:",
+  "start": 15.617,
+  "end": 16.436,
+  "words": [
+   {
+    "text": "Liquid",
+    "start": 15.617,
+    "end": 15.975
+   },
+   {
+    "text": "cooling:",
+    "start": 15.975,
+    "end": 16.436
+   }
+  ]
+ },
+ {
+  "text": "more compute,",
+  "start": 16.596,
+  "end": 17.337,
+  "words": [
+   {
+    "text": "more",
+    "start": 16.596,
+    "end": 16.861
+   },
+   {
+    "text": "compute,",
+    "start": 16.861,
+    "end": 17.337
+   }
+  ]
+ },
+ {
+  "text": "less energy.",
+  "start": 17.433,
+  "end": 18.144,
+  "words": [
+   {
+    "text": "less",
+    "start": 17.433,
+    "end": 17.706
+   },
+   {
+    "text": "energy.",
+    "start": 17.706,
+    "end": 18.144
+   }
+  ]
+ }
+]

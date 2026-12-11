@@ -1,0 +1,1 @@
+AI chips run hotter than ever. A single rack can pull over one hundred kilowatts. Air alone can't keep up. So we bring liquid straight to the chip. Cold coolant flows through copper plates, absorbs the heat, and carries it out to the heat exchanger. Then it cools down and returns. Liquid cooling: more compute, less energy.
