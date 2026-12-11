@@ -1,0 +1,462 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(110% 70% at 50% 42%, #0c1830 0%, #060b18 55%, #02040a 100%);
+      font-family: "JetBrains Mono", monospace;
+    }
+    #stage-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #co-svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .co {
+      position: absolute; left: 0; top: 0; opacity: 0; white-space: nowrap;
+      padding: 10px 16px 11px; background: rgba(6, 14, 30, 0.84); border: 2px solid #38bdf8; border-radius: 6px;
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.35), inset 0 0 12px rgba(56, 189, 248, 0.12);
+    }
+    .co::before, .co::after { content: ""; position: absolute; width: 12px; height: 12px; border: 3px solid #e0f6ff; }
+    .co::before { left: -5px; top: -5px; border-right: none; border-bottom: none; }
+    .co::after { right: -5px; bottom: -5px; border-left: none; border-top: none; }
+    .co b { display: block; font-size: 30px; font-weight: 700; letter-spacing: 0.05em; color: #ffffff; }
+    .co i { display: block; font-style: normal; font-size: 26px; letter-spacing: 0.06em; color: #8fd8ff; margin-top: 3px; }
+    .co.red { border-color: #ff4d4d; box-shadow: 0 0 22px rgba(255, 77, 77, 0.45); }
+    .co.red i { color: #ffb3b3; }
+    .co.gold { border-color: #ffc35a; box-shadow: 0 0 18px rgba(255, 195, 90, 0.35); }
+    .co.gold i { color: #ffe3a8; }
+  </style>
+  <div id="root" data-composition-id="stage" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+    <canvas id="stage-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <svg id="co-svg" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="co-chip" class="co"><b>QUBIT CHIP</b><i>Al on Si · 9 transmons</i></div>
+    <div id="co-qubit" class="co"><b>TRANSMON QUBIT</b><i>|0⟩ + |1⟩ superposition</i></div>
+    <div id="co-deco" class="co red"><b>⚠ DECOHERENCE</b><i>vibration · heat · noise</i></div>
+    <div id="co-pt" class="co"><b>PULSE TUBE</b><i>pre-cools to 4 K</i></div>
+    <div id="co-plate" class="co gold"><b>GOLD-PLATED Cu</b><i>thermal stages</i></div>
+    <div id="co-coax" class="co"><b>COAX LINES</b><i>microwave control</i></div>
+    <div id="co-mxc" class="co"><b>MIXING CHAMBER</b><i>³He dissolves into ⁴He</i></div>
+    <div id="co-hx" class="co"><b>HEAT EXCHANGER</b><i>counter-flow ³He</i></div>
+    <div id="co-t0" class="co gold"><b>50 K</b><i>stage 1</i></div>
+    <div id="co-t1" class="co gold"><b>4 K</b><i>stage 2</i></div>
+    <div id="co-t2" class="co"><b>800 mK</b><i>still</i></div>
+    <div id="co-t3" class="co"><b>100 mK</b><i>cold plate</i></div>
+    <div id="co-t4" class="co"><b>10 mK</b><i>mixing chamber</i></div>
+  </div>
+  <script>
+    (function () {
+      const W = 1080, H = 1920;
+      const canvas = document.getElementById("stage-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 1.15;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 200);
+
+      // ---------- helpers ----------
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const smooth = (a, b, t) => ease(clamp01((t - a) / (b - a)));
+      const win = (t, a, b, f = 0.3) => smooth(a, a + f, t) * (1 - smooth(b - f, b, t));
+      function mulberry32(a) {
+        return function () {
+          a |= 0; a = (a + 0x6d2b79f5) | 0;
+          let t = Math.imul(a ^ (a >>> 15), 1 | a);
+          t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+          return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+        };
+      }
+      const rnd = mulberry32(270273);
+      const V = (x, y, z) => new THREE.Vector3(x, y, z);
+
+      // ---------- environment (for metal reflections) ----------
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      const envScene = new THREE.Scene();
+      const room = new THREE.Mesh(new THREE.BoxGeometry(30, 30, 30), new THREE.MeshBasicMaterial({ color: 0x3a3226, side: THREE.BackSide }));
+      envScene.add(room);
+      const panel = (w, h, c, x, y, z, ry) => {
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: c, side: THREE.DoubleSide }));
+        m.position.set(x, y, z); m.rotation.y = ry; envScene.add(m);
+      };
+      panel(24, 24, 0xfff1d6, 0, 14, 0, 0); envScene.children[envScene.children.length - 1].rotation.x = Math.PI / 2;
+      panel(10, 4, 0xfff1d6, 0, 10, 8, 0);
+      panel(6, 16, 0x9fd8ff, -13, 2, 0, Math.PI / 2);
+      panel(6, 16, 0xffd9a0, 13, 0, -2, -Math.PI / 2);
+      panel(20, 2, 0x38bdf8, 0, -8, -12, 0);
+      scene.environment = pmrem.fromScene(envScene, 0.03).texture;
+
+      // ---------- lights ----------
+      const hemi = new THREE.HemisphereLight(0x9cc8ff, 0x05070d, 0.5); scene.add(hemi);
+      const key = new THREE.DirectionalLight(0xffe2b0, 2.0); key.position.set(6, 10, 8); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x38bdf8, 2.2); rim.position.set(-8, 3, -6); scene.add(rim);
+      const chipLight = new THREE.PointLight(0x7fd6ff, 3, 4); chipLight.position.set(0.3, -1.4, 1.2); scene.add(chipLight);
+      const mxcLight = new THREE.PointLight(0x38bdf8, 0, 3); mxcLight.position.set(0.3, -0.5, 1.0); scene.add(mxcLight);
+
+      // ---------- textures ----------
+      const gc = document.createElement("canvas"); gc.width = gc.height = 128;
+      const g2 = gc.getContext("2d");
+      const grad = g2.createRadialGradient(64, 64, 0, 64, 64, 64);
+      grad.addColorStop(0, "rgba(255,255,255,1)"); grad.addColorStop(0.3, "rgba(255,255,255,0.45)"); grad.addColorStop(1, "rgba(255,255,255,0)");
+      g2.fillStyle = grad; g2.fillRect(0, 0, 128, 128);
+      const glowTex = new THREE.CanvasTexture(gc);
+      const hc = document.createElement("canvas"); hc.width = hc.height = 64;
+      const h2 = hc.getContext("2d");
+      h2.fillStyle = "#ffb35c"; h2.fillRect(0, 0, 64, 64);
+      h2.strokeStyle = "rgba(90,40,0,0.55)"; h2.lineWidth = 5;
+      for (let k = -64; k < 128; k += 16) { h2.beginPath(); h2.moveTo(k, 64); h2.lineTo(k + 64, 0); h2.stroke(); }
+      const hatchTex = new THREE.CanvasTexture(hc); hatchTex.wrapS = hatchTex.wrapT = THREE.RepeatWrapping; hatchTex.colorSpace = THREE.SRGBColorSpace;
+
+      // ---------- materials ----------
+      const gold = new THREE.MeshStandardMaterial({ color: 0xffc35a, metalness: 0.9, roughness: 0.3, envMapIntensity: 1.6, emissive: 0x000000 });
+      const goldDark = new THREE.MeshStandardMaterial({ color: 0xd99a3a, metalness: 1, roughness: 0.35, envMapIntensity: 1.1 });
+      const copper = new THREE.MeshStandardMaterial({ color: 0xe08a52, metalness: 1, roughness: 0.3, envMapIntensity: 1.2 });
+      const steel = new THREE.MeshStandardMaterial({ color: 0xc9d3de, metalness: 1, roughness: 0.25, envMapIntensity: 1.0 });
+      const coaxMat = new THREE.MeshStandardMaterial({ color: 0xb8c6d4, metalness: 0.9, roughness: 0.3 });
+      const coaxGlow = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0 });
+
+      const CUT_C = 0.6; // camera-facing azimuth where the wedge is removed
+      const T0 = CUT_C + Math.PI / 4, TL = Math.PI * 1.5;
+      const cutMats = [];
+      function cutDisk(r, h, y, mat, parent, rIn = 0) {
+        const g = new THREE.Group(); g.position.y = y;
+        const outer = new THREE.Mesh(new THREE.CylinderGeometry(r, r, h, 96, 1, false, T0, TL), mat); g.add(outer);
+        const cm = new THREE.MeshStandardMaterial({ map: hatchTex, color: 0xffffff, metalness: 0.2, roughness: 0.6, emissive: 0x5a2a00, emissiveIntensity: 0.25, side: THREE.DoubleSide });
+        cutMats.push(cm);
+        for (const th of [T0, T0 + TL]) {
+          const p = new THREE.Mesh(new THREE.PlaneGeometry(r - rIn, h), cm);
+          const m = (r + rIn) / 2;
+          p.position.set(m * Math.sin(th), 0, m * Math.cos(th));
+          p.rotation.y = th - Math.PI / 2;
+          g.add(p);
+        }
+        parent.add(g); return { g, outer, cm };
+      }
+
+      const fridge = new THREE.Group(); scene.add(fridge);
+      // stages: [y, r, thickness]
+      const ST = [[6.0, 2.25, 0.2], [4.3, 2.0, 0.18], [2.7, 1.72, 0.16], [1.35, 1.48, 0.14], [0.0, 1.28, 0.14]];
+      const plates = ST.map(([y, r, h]) => {
+        const m = gold.clone();
+        const d = cutDisk(r, h, y, m, fridge);
+        // edge ring for a machined look
+        const ring = new THREE.Mesh(new THREE.TorusGeometry(r, 0.035, 8, 96, TL), goldDark);
+        ring.rotation.x = Math.PI / 2; ring.rotation.z = -(T0 - Math.PI / 2); ring.position.y = y + h / 2;
+        // TorusGeometry arcs in XY from +X; after rotation it lies in XZ. Align arc with the cut.
+        ring.rotation.set(Math.PI / 2, 0, 0);
+        ring.rotation.z = Math.PI / 2 - T0 - TL; // start angle so the arc avoids the open wedge
+        fridge.add(ring);
+        return Object.assign(d, { y, r, h, mat: m });
+      });
+      // support posts between stages (only those not in the open wedge)
+      const inWedge = (a) => {
+        let d = ((a - CUT_C) % (2 * Math.PI) + 3 * Math.PI) % (2 * Math.PI) - Math.PI;
+        return Math.abs(d) < Math.PI / 4 + 0.12;
+      };
+      for (let s = 0; s < ST.length - 1; s++) {
+        const [y0, , h0] = ST[s], [y1, r1, h1] = ST[s + 1];
+        const len = y0 - y1 - (h0 + h1) / 2;
+        for (let k = 0; k < 6; k++) {
+          const a = (k / 6) * Math.PI * 2 + 0.3;
+          if (inWedge(a)) continue;
+          const rr = r1 * 0.86;
+          const post = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, len, 12), s < 2 ? steel : goldDark);
+          post.position.set(rr * Math.sin(a), (y0 + y1) / 2, rr * Math.cos(a)); fridge.add(post);
+        }
+      }
+      // top flange + pulse tube
+      const top = cutDisk(2.5, 0.28, 7.0, steel, fridge);
+      const ptMat = steel;
+      const pt1 = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.28, 2.6, 24), ptMat); pt1.position.set(-0.9, 5.75, -0.7); fridge.add(pt1);
+      const pt2 = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.18, 1.6, 20), ptMat); pt2.position.set(-0.9, 3.65, -0.7); fridge.add(pt2);
+      const ptHead = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.7, 24), steel); ptHead.position.set(-0.9, 7.5, -0.7); fridge.add(ptHead);
+      // coax lines with attenuators
+      const coaxAnch = [];
+      for (let k = 0; k < 7; k++) {
+        const a = -1.2 + k * 0.42 + Math.PI; // back half, visible through the cut
+        const rr = 0.55 + (k % 2) * 0.22;
+        const x = rr * Math.sin(a), z = rr * Math.cos(a);
+        const line = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 7.2, 8), coaxMat); line.position.set(x, 3.6, z); fridge.add(line);
+        const glow = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 7.2, 8), coaxGlow); glow.position.set(x, 3.6, z); fridge.add(glow);
+        for (const [y] of ST) { const att = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.22, 0.1), goldDark); att.position.set(x, y - 0.22, z); fridge.add(att); }
+        if (k === 3) coaxAnch.push(V(x, 3.4, z));
+      }
+      // heat exchanger helix between still and MXC
+      class Helix extends THREE.Curve {
+        getPoint(u, o = new THREE.Vector3()) { const a = u * Math.PI * 2 * 7; return o.set(0.42 * Math.sin(a), 0.2 + u * 2.3, 0.42 * Math.cos(a)); }
+      }
+      const hx = new THREE.Mesh(new THREE.TubeGeometry(new Helix(), 400, 0.045, 8, false), copper); fridge.add(hx);
+      const hxCore = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 2.5, 16), steel); hxCore.position.y = 1.3; fridge.add(hxCore);
+      // still pot under still plate
+      const still = cutDisk(0.7, 0.45, 2.35, copper, fridge);
+
+      // mixing chamber (cut away) with two liquid phases
+      const mxc = new THREE.Group(); mxc.position.y = -0.62; fridge.add(mxc);
+      const mxcWall = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 1.1, 64, 1, true, T0, TL),
+        new THREE.MeshStandardMaterial({ color: 0xffc35a, metalness: 1, roughness: 0.3, side: THREE.DoubleSide }));
+      mxc.add(mxcWall);
+      const mxcBot = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.08, 64, 1, false, T0, TL), gold); mxcBot.position.y = -0.55; mxc.add(mxcBot);
+      const phaseTopMat = new THREE.MeshStandardMaterial({ color: 0x7fe0ff, emissive: 0x38bdf8, emissiveIntensity: 0.25, transparent: true, opacity: 0.32, roughness: 0.1, metalness: 0, side: THREE.DoubleSide, depthWrite: false });
+      const phaseBotMat = new THREE.MeshStandardMaterial({ color: 0x2b5bff, emissive: 0x1d3fd0, emissiveIntensity: 0.35, transparent: true, opacity: 0.38, roughness: 0.1, metalness: 0, side: THREE.DoubleSide, depthWrite: false });
+      const phTop = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.38, 64, 1, false, T0, TL), phaseTopMat); phTop.position.y = 0.2; mxc.add(phTop);
+      const phBot = new THREE.Mesh(new THREE.CylinderGeometry(0.58, 0.58, 0.6, 64, 1, false, T0, TL), phaseBotMat); phBot.position.y = -0.2; mxc.add(phBot);
+      const boundary = new THREE.Mesh(new THREE.CircleGeometry(0.58, 64, T0 - Math.PI / 2, TL),
+        new THREE.MeshBasicMaterial({ color: 0x9ff0ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+      boundary.rotation.x = -Math.PI / 2; boundary.position.y = 0.01; mxc.add(boundary);
+      // ³He / ⁴He atoms
+      const NA = 140;
+      const atoms = new THREE.InstancedMesh(new THREE.SphereGeometry(0.022, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }), NA);
+      atoms.frustumCulled = false; mxc.add(atoms);
+      const atomSeed = Array.from({ length: NA }, (_, i) => ({ he3: i < 60, a: T0 + rnd() * TL, r: 0.1 + rnd() * 0.42, y: rnd(), ph: rnd() * 6.28, sp: 0.3 + rnd() * 0.6 }));
+      const HE3 = new THREE.Color(0x38bdf8), HE4 = new THREE.Color(0xd9e6ff), FLASH = new THREE.Color(0xffffff), tmpC = new THREE.Color();
+
+      // cold finger + chip bracket + qubit chip
+      const finger = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.55, 16), copper); finger.position.set(0, -1.44, 0); fridge.add(finger);
+      const chipG = new THREE.Group(); chipG.position.set(0, -2.15, 0); fridge.add(chipG);
+      const bracket = new THREE.Mesh(new THREE.BoxGeometry(1.15, 1.2, 0.1), copper); chipG.add(bracket);
+      const pcb = new THREE.Mesh(new THREE.BoxGeometry(1.02, 1.02, 0.02), new THREE.MeshStandardMaterial({ color: 0x0e3b2e, roughness: 0.6, metalness: 0.2 })); pcb.position.z = 0.06; chipG.add(pcb);
+      const die = new THREE.Mesh(new THREE.BoxGeometry(0.72, 0.72, 0.03), new THREE.MeshStandardMaterial({ color: 0x1a2236, metalness: 0.6, roughness: 0.25, envMapIntensity: 1.4 })); die.position.z = 0.085; chipG.add(die);
+      const traceMat = new THREE.MeshStandardMaterial({ color: 0xffd27a, metalness: 1, roughness: 0.25, emissive: 0x332000 });
+      const QS = [];
+      const qMats = [];
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+        const x = -0.22 + j * 0.22, y = -0.22 + i * 0.22;
+        const qm = new THREE.MeshBasicMaterial({ color: 0x38bdf8 }); qMats.push(qm);
+        const a = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.022, 0.012), qm); a.position.set(x, y, 0.104); chipG.add(a);
+        const b = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.11, 0.012), qm); b.position.set(x, y, 0.104); chipG.add(b);
+        const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x38bdf8, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+        halo.position.set(x, y, 0.13); halo.scale.set(0.22, 0.22, 1); chipG.add(halo);
+        QS.push({ qm, halo, x, y, seed: rnd() });
+        if (j < 2) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.008, 0.008), traceMat); c.position.set(x + 0.11, y, 0.102); chipG.add(c); }
+        if (i < 2) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.1, 0.008), traceMat); c.position.set(x, y + 0.11, 0.102); chipG.add(c); }
+      }
+      // meander resonators + bond pads
+      for (let s = 0; s < 4; s++) {
+        const g = new THREE.Group(); g.rotation.z = (s * Math.PI) / 2; chipG.add(g);
+        for (let k = 0; k < 9; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.06, 0.008), traceMat); m.position.set(-0.2 + k * 0.05, 0.31, 0.102); g.add(m); }
+        for (let k = 0; k < 8; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.008, 0.008), traceMat); m.position.set(-0.175 + k * 0.05, 0.31 + (k % 2 ? 0.03 : -0.03), 0.102); g.add(m); }
+        for (let k = 0; k < 6; k++) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.035, 0.01), traceMat); p.position.set(-0.25 + k * 0.1, 0.43, 0.075); g.add(p); }
+      }
+      // vibration ripples
+      const ripples = [0, 1, 2].map(() => {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(1, 0.008, 6, 96), new THREE.MeshBasicMaterial({ color: 0xff5a5a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+        m.position.set(0, 0, 0.11); chipG.add(m); return m;
+      });
+
+      // ghost outer shields (technical wireframe rings)
+      const shieldMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, depthWrite: false });
+      const shieldSurf = new THREE.MeshStandardMaterial({ color: 0x1b3550, metalness: 0.6, roughness: 0.5, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false });
+      const shield = new THREE.Mesh(new THREE.CylinderGeometry(2.75, 2.75, 10.2, 96, 1, true, T0, TL), shieldSurf); shield.position.y = 2.1; fridge.add(shield);
+      for (let k = 0; k <= 10; k++) {
+        const r = new THREE.Mesh(new THREE.TorusGeometry(2.75, 0.012, 4, 128, TL), shieldMat);
+        r.rotation.set(Math.PI / 2, 0, Math.PI / 2 - T0 - TL); r.position.y = -3.0 + k * 1.02; fridge.add(r);
+      }
+
+      // stars
+      const NS = 900;
+      const sg = new THREE.BufferGeometry(); const sp = new Float32Array(NS * 3);
+      for (let i = 0; i < NS; i++) {
+        const u = rnd() * 2 - 1, th = rnd() * Math.PI * 2, R = 60 + rnd() * 30, s = Math.sqrt(1 - u * u);
+        sp[i * 3] = R * s * Math.cos(th); sp[i * 3 + 1] = R * u; sp[i * 3 + 2] = R * s * Math.sin(th);
+      }
+      sg.setAttribute("position", new THREE.BufferAttribute(sp, 3));
+      const starMat = new THREE.PointsMaterial({ color: 0xcfe8ff, size: 0.35, map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.2 });
+      scene.add(new THREE.Points(sg, starMat));
+
+      // heat flow particles (chip -> mixing chamber)
+      const NH = 40;
+      const heat = new THREE.InstancedMesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true }), NH);
+      heat.frustumCulled = false; fridge.add(heat);
+      const heatSeed = Array.from({ length: NH }, () => [rnd() * 0.16 - 0.08, rnd(), rnd() * 0.16 - 0.08]);
+      const HOT = new THREE.Color(0xff6a2a), COLD = new THREE.Color(0x38bdf8);
+      const dummy = new THREE.Object3D();
+
+      // frost glow sprites on stages
+      const frost = plates.map((p) => {
+        const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x38bdf8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }));
+        s.position.set(0, p.y, 0); s.scale.set(p.r * 3.2, p.r * 1.0, 1); fridge.add(s); return s;
+      });
+
+      // ---------- camera (cylindrical keys: t, azimuth, radius, height, lookY) ----------
+      const keys = [
+        [0.0, 0.28, 2.9, -1.75, -2.1],
+        [1.7, 0.2, 2.35, -1.95, -2.15],
+        [4.2, 0.14, 2.2, -2.0, -2.15],
+        [5.9, 0.42, 17.5, 2.6, 1.7],
+        [7.3, 0.48, 18.0, 3.0, 1.8],
+        [8.9, 0.55, 17.0, 3.4, 1.9],
+        [10.6, 0.66, 15.5, 2.5, 1.5],
+        [11.5, 0.6, 3.5, -0.1, -0.7],
+        [13.25, 0.48, 3.0, -0.35, -0.75],
+        [14.4, 0.55, 16.5, 3.2, 1.9],
+        [15.9, 0.62, 17.0, 3.5, 1.9],
+        [20.0, 0.98, 19.0, 4.6, 2.0],
+      ];
+      function cameraAt(t) {
+        let k = 0; while (k < keys.length - 2 && t > keys[k + 1][0]) k++;
+        const a = keys[k], b = keys[k + 1];
+        const u = ease(clamp01((t - a[0]) / (b[0] - a[0])));
+        // interpolate radius in log space so long dollies feel even
+        const az = lerp(a[1], b[1], u), R = Math.exp(lerp(Math.log(a[2]), Math.log(b[2]), u));
+        const h = lerp(a[3], b[3], u), ly = lerp(a[4], b[4], u);
+        camera.position.set(R * Math.sin(az), h, R * Math.cos(az));
+        camera.lookAt(0, ly, 0);
+      }
+
+      // ---------- callouts ----------
+      const svg = document.getElementById("co-svg");
+      const NSVG = "http://www.w3.org/2000/svg";
+      const mk = (tag, attrs) => { const e = document.createElementNS(NSVG, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+      const COL = { "": "#38bdf8", red: "#ff4d4d", gold: "#ffc35a" };
+      const plateEdge = (i, side) => { const p = plates[i]; const a = side === "R" ? T0 + TL - 0.05 : T0 + 0.05; return V(p.r * Math.sin(a), p.y, p.r * Math.cos(a)); };
+      const CO = [
+        ["co-chip", "", () => V(0.33, -1.92, 0.1), "R", 0.35, 4.15],
+        ["co-qubit", "", () => V(-0.22, -2.15, 0.11), "L", 0.8, 2.55],
+        ["co-deco", "red", () => V(-0.22, -2.37, 0.11), "L", 2.6, 4.2],
+        ["co-pt", "", () => V(-0.9, 7.5, -0.7), "R", 9.0, 10.65],
+        ["co-plate", "gold", () => plateEdge(1, "L"), "L", 9.25, 10.65],
+        ["co-coax", "", () => coaxAnch[0], "R", 9.55, 10.65],
+        ["co-mxc", "", () => V(-0.35, -0.75, 0.3), "L", 10.75, 13.25],
+        ["co-hx", "", () => V(0.3, 1.9, 0.3), "R", 11.1, 13.25],
+        ["co-t0", "gold", () => plateEdge(0, "R"), "R", 13.9, 15.9],
+        ["co-t1", "gold", () => plateEdge(1, "L"), "L", 14.15, 15.9],
+        ["co-t2", "", () => plateEdge(2, "R"), "R", 14.4, 15.9],
+        ["co-t3", "", () => plateEdge(3, "L"), "L", 14.65, 15.9],
+        ["co-t4", "", () => plateEdge(4, "R"), "R", 14.9, 15.9],
+      ].map(([id, cls, anchor, side, t0, t1]) => {
+        const el = document.getElementById(id);
+        const c = COL[cls];
+        const line = mk("polyline", { fill: "none", stroke: c, "stroke-width": 3, opacity: 0 });
+        const ring = mk("circle", { r: 13, fill: "none", stroke: c, "stroke-width": 2.5, opacity: 0 });
+        const dot = mk("circle", { r: 6, fill: "#ffffff", opacity: 0 });
+        return { el, line, ring, dot, anchor, side, t0, t1, w: 0, h: 0 };
+      });
+      const pv = new THREE.Vector3();
+      const proj = (v) => { pv.copy(v); fridge.localToWorld(pv); pv.project(camera); return [(pv.x + 1) * 0.5 * W, (1 - pv.y) * 0.5 * H]; };
+      function placeCallouts(t) {
+        const used = { L: [], R: [] };
+        for (const c of CO) {
+          const a = win(t, c.t0, c.t1, 0.25);
+          if (a <= 0.001) { c.el.style.opacity = 0; c.line.setAttribute("opacity", 0); c.ring.setAttribute("opacity", 0); c.dot.setAttribute("opacity", 0); continue; }
+          if (!c.w) { c.w = c.el.offsetWidth; c.h = c.el.offsetHeight; }
+          const [ax, ay] = proj(c.anchor());
+          let by = ay - c.h / 2 - 40;
+          by = Math.min(Math.max(by, 600), 1010 - c.h + 40);
+          for (const u of used[c.side]) if (Math.abs(by - u) < c.h + 14) by = u + c.h + 14;
+          used[c.side].push(by);
+          const bx = c.side === "L" ? 120 : 888 - c.w;
+          const slide = (1 - smooth(c.t0, c.t0 + 0.3, t)) * (c.side === "L" ? -30 : 30);
+          c.el.style.transform = `translate(${bx + slide}px, ${by}px)`;
+          c.el.style.opacity = a;
+          const ex = c.side === "L" ? bx + c.w + slide : bx + slide, ey = by + c.h / 2;
+          const kx = ex + (c.side === "L" ? 40 : -40);
+          const grow = smooth(c.t0, c.t0 + 0.35, t);
+          const mx = lerp(ax, kx, grow), my = lerp(ay, ey, grow);
+          c.line.setAttribute("points", `${ax},${ay} ${mx},${my} ${lerp(ax, ex, grow)},${my}`);
+          c.line.setAttribute("opacity", a);
+          c.dot.setAttribute("cx", ax); c.dot.setAttribute("cy", ay); c.dot.setAttribute("opacity", a);
+          c.ring.setAttribute("cx", ax); c.ring.setAttribute("cy", ay); c.ring.setAttribute("opacity", a * 0.9);
+          c.ring.setAttribute("r", 10 + 5 * Math.sin(t * 6));
+        }
+      }
+
+      // ---------- frame ----------
+      function renderAt(t) {
+        cameraAt(t);
+
+        // global lighting mood: dim in "deep space", full at the reveal
+        const space = win(t, 4.4, 8.2, 0.9);
+        renderer.toneMappingExposure = 1.15 - 0.55 * space;
+        starMat.opacity = 0.18 + 0.8 * space;
+        key.intensity = 2.0 * (1 - 0.6 * space);
+        rim.intensity = 2.2 + 1.5 * smooth(7.4, 8.8, t);
+        const reveal = smooth(8.6, 9.6, t);
+        shieldMat.opacity = 0.35 * reveal; shieldSurf.opacity = 0.1 * reveal;
+
+        // chip: fragile qubits, vibration, decoherence
+        const shakeA = win(t, 2.35, 4.25, 0.25);
+        chipG.position.x = shakeA * 0.018 * Math.sin(t * 83);
+        chipG.position.y = -2.15 + shakeA * 0.014 * Math.sin(t * 61 + 1.3);
+        chipG.rotation.z = shakeA * 0.012 * Math.sin(t * 47);
+        const deco = smooth(2.9, 3.8, t) * (1 - smooth(7.6, 9.0, t));
+        QS.forEach((q, i) => {
+          const pulse = 0.75 + 0.25 * Math.sin(t * 4 + i);
+          const flick = deco > 0 ? (Math.sin(t * (30 + q.seed * 40) + q.seed * 9) > 0.2 - deco * 0.9 ? 1 : 0.15) : 1;
+          tmpC.copy(HE3).lerp(new THREE.Color(0xff3b3b), deco);
+          q.qm.color.copy(tmpC).multiplyScalar(lerp(1, flick, deco));
+          q.halo.material.color.copy(tmpC);
+          q.halo.material.opacity = (0.5 + 0.5 * pulse) * lerp(1, flick * 0.7, deco);
+          const s = 0.2 + 0.08 * pulse; q.halo.scale.set(s, s, 1);
+        });
+        ripples.forEach((r, i) => {
+          const ph = ((t - 2.4) * 1.3 + i / 3) % 1;
+          const on = t > 2.4 ? shakeA : 0;
+          const s = 0.1 + ph * 0.9; r.scale.set(s, s, 1);
+          r.material.opacity = on * (1 - ph) * 0.9;
+        });
+        chipLight.intensity = 3 * (1 - smooth(4.4, 6, t)) + 1.2;
+
+        // mixing chamber: phases + atoms crossing the boundary
+        const mix = smooth(10.6, 11.4, t);
+        mxcLight.intensity = 4 * mix * (1 - smooth(13.4, 14.4, t));
+        boundary.material.opacity = 0.18 + 0.5 * mix * (0.6 + 0.4 * Math.sin(t * 5));
+        phaseTopMat.emissiveIntensity = 0.25 + 0.6 * mix;
+        for (let i = 0; i < NA; i++) {
+          const s = atomSeed[i];
+          let y, r = s.r, a = s.a + Math.sin(t * s.sp + s.ph) * 0.15;
+          if (s.he3) {
+            // ³He: starts in the concentrated (top) phase, sinks through the boundary after t≈11.9
+            const cross = clamp01((t - 11.6 - s.y * 1.6) / 0.9);
+            const fall = ease(cross);
+            y = lerp(0.06 + s.y * 0.3, -0.08 - s.y * 0.38, fall);
+            const nearB = Math.max(0, 1 - Math.abs(y) / 0.08);
+            tmpC.copy(HE3).lerp(FLASH, nearB * mix);
+          } else {
+            y = -0.45 + s.y * 0.38 + Math.sin(t * 2 * s.sp + s.ph) * 0.02;
+            tmpC.copy(HE4);
+          }
+          dummy.position.set(r * Math.sin(a), y, r * Math.cos(a));
+          dummy.scale.setScalar(s.he3 ? 1.2 : 0.85); dummy.updateMatrix();
+          atoms.setMatrixAt(i, dummy.matrix); atoms.setColorAt(i, tmpC);
+        }
+        atoms.instanceMatrix.needsUpdate = true; atoms.instanceColor.needsUpdate = true;
+        coaxGlow.opacity = 0.5 * win(t, 9.5, 10.8, 0.3);
+
+        // heat sucked from the chip up into the mixing chamber
+        const heatA = win(t, 12.2, 13.8, 0.3);
+        for (let i = 0; i < NH; i++) {
+          const [x, ph, z] = heatSeed[i];
+          const u = (ph + t * 0.9) % 1;
+          dummy.position.set(x, -1.75 + u * 1.15, z + 0.12);
+          dummy.scale.setScalar(heatA > 0.01 ? 1 - u * 0.5 : 0.0001); dummy.updateMatrix();
+          heat.setMatrixAt(i, dummy.matrix);
+          tmpC.copy(HOT).lerp(COLD, u); heat.setColorAt(i, tmpC);
+        }
+        heat.material.opacity = heatA;
+        heat.instanceMatrix.needsUpdate = true; heat.instanceColor.needsUpdate = true;
+
+        // frost wave: stages cool from top to bottom
+        plates.forEach((p, i) => {
+          const tw = 13.6 + i * 0.32;
+          const hit = win(t, tw, tw + 1.3, 0.35);
+          const settled = smooth(tw, tw + 0.8, t);
+          p.mat.emissive.setHex(0x38bdf8);
+          p.mat.emissiveIntensity = 0.3 * hit + 0.015 * settled;
+          frost[i].material.opacity = 0.5 * hit + 0.06 * settled * (1 - smooth(18.5, 20, t) * 0.5);
+          p.cm.emissive.setHex(settled > 0.5 ? 0x0a3550 : 0x5a2a00);
+        });
+
+        renderer.render(scene, camera);
+        placeCallouts(t);
+      }
+
+      window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+      renderAt(0);
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 20, duration: 20, ease: "none" }, 0);
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>
