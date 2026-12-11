@@ -1,0 +1,99 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Inter", sans-serif; color: #fff; }
+    .lb { position: absolute; left: 48px; width: 840px; text-align: center; }
+    .in { display: block; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.85), 0 0 2px rgba(0, 0, 0, 0.9); }
+    .kicker { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: 0.22em; color: #6fd8ff; }
+    .big { font-family: "League Gothic", sans-serif; font-size: 168px; line-height: 0.92; letter-spacing: 0.01em; text-transform: uppercase; }
+    .hot { color: #ff6a3a; }
+    .cold { color: #4cc4ff; }
+    .tag {
+      display: inline-block; padding: 14px 26px; border-radius: 14px; font-family: "JetBrains Mono", monospace;
+      font-size: 34px; font-weight: 700; letter-spacing: 0.06em; background: rgba(6, 14, 24, 0.72);
+      border: 2px solid rgba(111, 216, 255, 0.55);
+    }
+    .tag.red { border-color: rgba(255, 106, 58, 0.7); }
+    .strike { position: absolute; left: -6%; top: 50%; width: 112%; height: 8px; background: #ff3b3b; border-radius: 4px; transform-origin: left center; }
+  </style>
+  <div id="root" data-composition-id="labels" data-start="0" data-duration="20" data-width="1080" data-height="1920">
+    <!-- 0: hook title -->
+    <div id="lb-hook" class="lb clip" data-start="0" data-duration="2.3" data-track-index="1" style="top: 320px">
+      <span id="lb-hook-k" class="in kicker">AI DATA CENTER<br />3D CROSS-SECTION</span>
+      <span id="lb-hook-t" class="in big" style="margin-top: 18px">Liquid<br /><span class="cold">Cooling</span></span>
+    </div>
+    <!-- 2.3: rack power -->
+    <div id="lb-kw" class="lb clip" data-start="2.3" data-duration="2.6" data-track-index="1" style="top: 330px">
+      <span id="lb-kw-n" class="in big hot" style="font-size: 220px; text-transform: none">0 kW</span>
+      <span id="lb-kw-s" class="in kicker" style="color: #ffb08f">PER AI RACK</span>
+    </div>
+    <!-- 5.0: air fails -->
+    <div id="lb-air" class="lb clip" data-start="4.95" data-duration="1.55" data-track-index="1" style="top: 380px">
+      <span id="lb-air-in" class="in" style="display: inline-block; position: relative">
+        <span class="tag red">AIR COOLING</span>
+        <span id="lb-air-x" class="strike"></span>
+      </span>
+    </div>
+    <!-- 8.5: cold plate -->
+    <div id="lb-plate" class="lb clip" data-start="8.5" data-duration="2.1" data-track-index="1" style="top: 360px">
+      <span id="lb-plate-in" class="in"><span class="tag" style="border-color: rgba(200, 120, 63, 0.9); color: #ffc79a">COPPER COLD PLATE</span></span>
+    </div>
+    <!-- 10.7: supply / return -->
+    <div id="lb-temp" class="lb clip" data-start="10.65" data-duration="2.95" data-track-index="1" style="top: 340px">
+      <span id="lb-temp-a" class="in"><span class="tag cold">SUPPLY ▸ 25 °C</span></span>
+      <span id="lb-temp-b" class="in" style="margin-top: 22px"><span class="tag red hot">RETURN ▸ 45 °C</span></span>
+    </div>
+    <!-- 13.7: CDU -->
+    <div id="lb-cdu" class="lb clip" data-start="13.65" data-duration="1.9" data-track-index="1" style="top: 360px">
+      <span id="lb-cdu-in" class="in"><span class="tag" style="border-color: rgba(85, 255, 176, 0.7); color: #9dffd2">HEAT EXCHANGER · CDU</span></span>
+    </div>
+    <!-- 15.6: payoff -->
+    <div id="lb-end" class="lb clip" data-start="15.55" data-duration="4.45" data-track-index="1" style="top: 360px">
+      <span id="lb-end-t" class="in big">Liquid <span class="cold">Cooling</span></span>
+      <span id="lb-end-s" class="in kicker" style="margin-top: 20px; color: #fff">MORE COMPUTE · LESS ENERGY</span>
+      <span id="lb-end-f" class="in kicker" style="margin-top: 26px; font-size: 28px; letter-spacing: 0.08em; color: #9fd8ff">WATER HOLDS ~3,500×<br />MORE HEAT THAN AIR</span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, at, y = 40) =>
+        tl.fromTo(sel, { opacity: 0, y, filter: "blur(10px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "power3.out" }, at);
+      const out = (sel, at) => tl.to(sel, { opacity: 0, y: -24, duration: 0.25, ease: "power2.in" }, at);
+
+      // hook: visible on frame 0 (thumbnail), subtle drift
+      tl.fromTo("#lb-hook-k", { opacity: 1, y: 0 }, { y: 6, duration: 2, ease: "power2.out" }, 0);
+      tl.fromTo("#lb-hook-t", { opacity: 1, scale: 1.06 }, { scale: 1, duration: 2.1, ease: "power2.out" }, 0);
+      out(["#lb-hook-k", "#lb-hook-t"], 2.0);
+
+      // kW counter
+      const kw = { v: 0 };
+      const kwEl = document.getElementById("lb-kw-n");
+      pop("#lb-kw-n", 2.3, 60);
+      pop("#lb-kw-s", 2.45);
+      tl.fromTo(kw, { v: 0 }, { v: 100, duration: 1.6, ease: "power3.out", onUpdate: () => (kwEl.textContent = Math.round(kw.v) + (kw.v > 99.5 ? "+ kW" : " kW")) }, 2.4);
+      tl.fromTo("#lb-kw-n", { scale: 1 }, { scale: 1.08, duration: 0.18, yoyo: true, repeat: 1, ease: "power1.inOut" }, 4.0);
+      out(["#lb-kw-n", "#lb-kw-s"], 4.6);
+
+      // air ✕
+      pop("#lb-air-in", 4.95);
+      tl.fromTo("#lb-air-x", { scaleX: 0 }, { scaleX: 1, duration: 0.3, ease: "power4.out" }, 5.65);
+      out("#lb-air-in", 6.2);
+
+      pop("#lb-plate-in", 8.55);
+      out("#lb-plate-in", 10.3);
+
+      pop("#lb-temp-a", 10.7);
+      pop("#lb-temp-b", 11.75);
+      out(["#lb-temp-a", "#lb-temp-b"], 13.3);
+
+      pop("#lb-cdu-in", 13.7);
+      out("#lb-cdu-in", 15.25);
+
+      tl.fromTo("#lb-end-t", { opacity: 0, scale: 1.25, filter: "blur(14px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.6, ease: "expo.out" }, 15.6);
+      pop("#lb-end-s", 16.6, 30);
+      pop("#lb-end-f", 17.6, 30);
+      tl.set({}, {}, 20);
+      window.__timelines["labels"] = tl;
+    })();
+  </script>
+</template>
