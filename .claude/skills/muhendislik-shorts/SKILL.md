@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), the 3D cross-section look with a topic-based background (dark studio for chips/quantum/space, realistic site/sky/skyline for construction and field machines), the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), the 3D cross-section look with a topic-based background (dark studio for chips/quantum/space, realistic site/sky/skyline for construction and field machines), the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -107,34 +107,185 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
   fails with `CERTIFICATE_VERIFY_FAILED`; point certifi at the proxy CA bundle instead of
   disabling verification.
 
-## 5. Output rule — always a finished .mp4
+## 5. Scene-specific Foley SFX and cinematic mix
 
-Every run ends with ONE downloadable `.mp4` that already contains **animation + voice + captions**
-(captions burned in). Never stop at an HTML preview, separate audio file or SRT.
+### 5a. Foley rules
+
+- Every **physical action on screen gets its own sound, synced to the frame**: hydraulic piston
+  pressure/stroke, metal friction/grinding, rock or concrete breaking, jet/turbine roar, liquid
+  flow, gears, impacts, electrical arcs, etc. Plus a light **whoosh on transitions / big camera
+  moves** and a continuous **background ambience** that matches the background type from 2a
+  (studio → low room tone/hum; field → wind, distant site, city).
+- **Timing is millisecond-exact.** Build a cue list from the animation timeline (GSAP label /
+  tween start times), never by ear: `{"t": <seconds, 3 decimals>, "type": ..., "dur": ..., "gain_db": ...}`.
+  Put `t` on the frame where the action **starts or makes contact** (at 60 fps one frame = 16.7 ms).
+  Impacts/cracks/clunks need a near-zero attack; sustained sounds (jet, flow, whoosh) may fade in,
+  so start their cue ~50 ms before the visual if they must be fully audible on the frame.
+- Sources, in this order:
+  1. **Python physical synthesis** (default, deterministic, license-free) — `tools/sfx_synth.py` below.
+  2. **CC0 / public-domain libraries** when a realistic recorded sound is clearly better
+     (e.g. Freesound filtered to *Creative Commons 0*, Sonniss GDC free bundles, BBC/other
+     archives only where the licence allows commercial YouTube use). Record each file's source
+     URL and licence in `assets/sfx/CREDITS.txt`. Never use copyrighted or "royalty-free but
+     attribution/non-commercial" sounds without meeting their terms.
+  3. If a library host is blocked or a download fails, report the error and fall back to synthesis —
+     do not invent a source.
+- The same seed must give the same sound on every render (no unseeded randomness).
+
+### 5b. Synthesis + sample-accurate placement script
+
+Save as `tools/sfx_synth.py` (needs only `numpy`). It renders `assets/sfx/sfx.wav` (all cues
+placed at exact sample positions, 48 kHz) and `assets/sfx/amb.wav` (ambience bed).
+
+```python
+# tools/sfx_synth.py — deterministic physical-ish Foley synthesis + sample-accurate placement
+# usage: python tools/sfx_synth.py cues.json duration_s assets/sfx
+#   cues.json: [{"t": 2.350, "type": "hydraulic", "dur": 1.2, "gain_db": -6, "ambience": "field"}, ...]
+#   types: hydraulic, metal_scrape, crack, jet, liquid, whoosh  |  ambience (first cue): studio / field
+import json, sys, wave, pathlib
+import numpy as np
+
+SR = 48000
+rng = np.random.default_rng(7)                       # fixed seed -> identical result every render
+
+def env(n, a=0.005, r=0.3):                          # attack/release envelope (seconds)
+    e = np.ones(n); na = max(1, int(a*SR)); nr = max(1, min(n-na, int(r*SR)))
+    e[:na] = np.linspace(0, 1, na); e[-nr:] *= np.linspace(1, 0, nr) ** 2
+    return e
+
+def lp(x, fc):                                       # one-pole low-pass
+    a = np.exp(-2*np.pi*fc/SR); y = np.empty_like(x); s = 0.0
+    for i, v in enumerate(x): s = (1-a)*v + a*s; y[i] = s
+    return y
+
+def bp(x, lo, hi): return lp(x, hi) - lp(x, lo)
+
+def t_(n): return np.arange(n) / SR
+
+def hydraulic(d):    # piston: pressurised hiss + pump hum + end-of-stroke clunk
+    n = int(d*SR); t = t_(n)
+    hiss = bp(rng.standard_normal(n), 900, 6000) * 0.35 * np.linspace(0.6, 1, n)
+    hum = 0.35*np.sin(2*np.pi*(55+25*t/d)*t) + 0.12*np.sin(2*np.pi*110*t)
+    x = (hiss + hum) * env(n, 0.04, 0.15)
+    k = int(0.12*SR); x[-k:] += np.sin(2*np.pi*70*t_(k)) * np.exp(-t_(k)*35) * 0.9
+    return x
+
+def metal_scrape(d): # friction: noise-modulated inharmonic resonances
+    n = int(d*SR); t = t_(n); base = rng.standard_normal(n)
+    x = sum(np.sin(2*np.pi*f*t + 3*lp(base, 8)) for f in (1210, 1870, 2630, 3390)) / 4
+    x = x * (0.5 + 0.5*np.abs(lp(base, 30))*4) + bp(base, 2000, 8000)*0.2
+    return x * env(n, 0.02, 0.2) * 0.6
+
+def crack(d):        # rock/concrete break: transient + low thump + debris grains
+    n = int(d*SR); t = t_(n); x = np.zeros(n)
+    x += rng.standard_normal(n) * np.exp(-t*18) * 0.8
+    x += np.sin(2*np.pi*45*t) * np.exp(-t*9) * 0.9
+    for _ in range(int(25*d)):
+        s = rng.integers(int(0.05*SR), n-2000); g = rng.uniform(0.05, 0.3)
+        x[s:s+1500] += rng.standard_normal(1500) * np.exp(-t_(1500)*60) * g
+    return lp(x, 7000) * env(n, 0.001, 0.4)
+
+def jet(d):          # turbine: brown-noise roar + rising whine
+    n = int(d*SR); t = t_(n)
+    roar = np.cumsum(rng.standard_normal(n)); roar = lp(roar - lp(roar, 20), 900)
+    roar /= np.max(np.abs(roar)) + 1e-9
+    whine = np.sin(2*np.pi*np.cumsum(2000 + 1500*t/d)/SR) * 0.12
+    return (roar*0.8 + whine) * env(n, 0.6, 0.6)
+
+def liquid(d):       # flow: band-limited rush + bubble chirps
+    n = int(d*SR); x = bp(rng.standard_normal(n), 200, 2500) * 0.3
+    for _ in range(int(30*d)):
+        s = rng.integers(0, n-3000); f0 = rng.uniform(300, 900); k = t_(3000)
+        x[s:s+3000] += np.sin(2*np.pi*f0*(1+2*k)*k) * np.exp(-k*40) * 0.25
+    return x * env(n, 0.15, 0.3)
+
+def whoosh(d):       # transition
+    n = int(d*SR); c = np.sin(np.pi*t_(n)/d) ** 2
+    return bp(rng.standard_normal(n), 300, 4000) * c * 0.5
+
+def ambience(d, kind="studio"):  # studio: low room tone; field: wind/distant site
+    n = int(d*SR); base = rng.standard_normal(n)
+    x = lp(base, 180)*2.0 if kind == "studio" else bp(base, 80, 1200)*(0.6 + 0.4*np.sin(2*np.pi*0.13*t_(n)))
+    return x * env(n, 1.0, 1.0)
+
+GEN = dict(hydraulic=hydraulic, metal_scrape=metal_scrape, crack=crack, jet=jet, liquid=liquid, whoosh=whoosh)
+
+def norm(x, peak_db): return x / (np.max(np.abs(x)) + 1e-9) * 10**(peak_db/20)
+
+def write(path, x):
+    pcm = (np.clip(x, -1, 1) * 32767).astype("<i2")
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(pcm.tobytes())
+
+def main(cues_path, duration, out_dir):
+    cues = json.loads(pathlib.Path(cues_path).read_text(encoding="utf-8"))
+    out = pathlib.Path(out_dir); out.mkdir(parents=True, exist_ok=True)
+    N = int(float(duration)*SR); sfx = np.zeros(N)
+    for c in cues:
+        x = norm(GEN[c["type"]](c.get("dur", 1.0)), c.get("gain_db", -6))
+        s = int(round(c["t"]*SR)); e = min(N, s+len(x)); sfx[s:e] += x[:e-s]   # sample-accurate
+    write(out / "sfx.wav", sfx)
+    kind = cues[0].get("ambience", "studio") if cues else "studio"
+    write(out / "amb.wav", norm(ambience(float(duration), kind), -24))
+    print("sfx.wav + amb.wav", round(N/SR, 3), "s,", len(cues), "cues")
+
+if __name__ == "__main__":
+    main(*sys.argv[1:4])
+```
+
+Add new synth types for other actions (gears, arcs, impacts) in the same style when the topic
+needs them. A CC0 recording can be placed the same way: load it, `norm()` it, add at `int(t*SR)`.
+
+### 5c. Cinematic mix — the voice always wins
+
+Levels (peaks before the final loudness pass): voice ≈ −3 dBFS; Foley hits −4…−10 dBFS
+(impacts loudest, textures quietest); transition whooshes ≈ −10 dBFS; ambience ≈ −24 dBFS.
+The voice is **sidechain-ducked over** the whole effects/ambience bed, so effects swell in the
+gaps and step back while AndrewNeural speaks. Final loudness **−14 LUFS integrated,
+true peak ≤ −1.5 dBTP** (YouTube). Mix command:
+
+```bash
+ffmpeg -y -i assets/voice/vo.mp3 -i assets/sfx/sfx.wav -i assets/sfx/amb.wav -filter_complex "\
+[0:a]aresample=48000,aformat=channel_layouts=mono,highpass=f=80,acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2,asplit=2[vo][key];\
+[1:a][2:a]amix=inputs=2:normalize=0[bed];\
+[bed][key]sidechaincompress=threshold=0.02:ratio=8:attack=15:release=350[duck];\
+[vo][duck]amix=inputs=2:normalize=0:duration=longest,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[mix]" \
+-map "[mix]" -c:a pcm_s16le assets/audio/mix.wav
+```
+
+Listen-check (or measure with `ebur128`) at least one spot where a loud effect overlaps speech:
+every word must stay clearly intelligible. If not, lower that cue's `gain_db` and re-run.
+
+## 6. Output rule — always a finished .mp4
+
+Every run ends with ONE downloadable `.mp4` that already contains **animation + voice + Foley/
+ambience mix + captions** (captions burned in). Never stop at an HTML preview, separate audio file or SRT.
 
 Preferred pipeline (this repository already uses HyperFrames — read the `/hyperframes` skill first):
 
 1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 composition.
 2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`; add vo.mp3 as an `<audio>` clip.
 3. Build the cross-section stage, label boxes and caption composition per sections 2–3.
-4. `npx hyperframes check`, then `npx hyperframes snapshot --at ...` and look at the frames.
-5. Render at 60 fps (Playwright-driven headless Chromium capture + FFmpeg encode).
-6. Final pass with FFmpeg to guarantee the spec:
+4. Foley: write `cues.json` from the timeline's action times → `tools/sfx_synth.py` →
+   mix with the 5c command into `assets/audio/mix.wav` (section 5).
+5. `npx hyperframes check`, then `npx hyperframes snapshot --at ...` and look at the frames.
+6. Render at 60 fps (Playwright-driven headless Chromium capture + FFmpeg encode).
+7. Final pass with FFmpeg to guarantee the spec, using the finished mix as the only audio:
 
 ```bash
-ffmpeg -y -i render.mp4 -i assets/voice/vo.mp3 -map 0:v -map 1:a \
+ffmpeg -y -i render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
   -vf "scale=1080:1920:flags=lanczos,fps=60,format=yuv420p" \
   -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -ar 48000 \
   -shortest -movflags +faststart out/<topic>.mp4
 ```
 
-(If the render already carries the voice track, skip the second input and use `-c:a copy`.)
+(Always replace any audio the render carries with `mix.wav`, so voice and effects are never doubled.)
 
 Fallback without HyperFrames: render the HTML page frame-by-frame with Playwright
 (`page.screenshot` per frame at 60 fps after seeking the GSAP timeline), pipe the PNGs to FFmpeg
-(`-framerate 60 -i frame_%05d.png`), and mux the edge-tts audio with the command above.
+(`-framerate 60 -i frame_%05d.png`), and mux `mix.wav` with the command above.
 
-7. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
+8. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
    duration < 60 s. Then save to `out/<topic>.mp4` and give the user that file.
 
 ## Checklist before delivering
@@ -144,4 +295,7 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 - [ ] 3D cross-section, smooth zooms, label boxes
 - [ ] Bold white captions, middle-lower, active word `#38BDF8`, dark strip behind, readable on light backgrounds
 - [ ] Voice is edge-tts `en-US-AndrewNeural`, captions in sync with it
+- [ ] Every on-screen physical action has a Foley cue at its exact frame; transitions have whooshes; ambience matches the background
+- [ ] SFX are synthesized (seeded) or CC0 with sources in `assets/sfx/CREDITS.txt`
+- [ ] Mix: voice ducks the bed, every word intelligible, −14 LUFS / ≤ −1.5 dBTP
 - [ ] Single finished `.mp4` in `out/`, verified with ffprobe
