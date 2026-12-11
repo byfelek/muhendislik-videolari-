@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), the dark 3D cross-section look, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), the 3D cross-section look with a topic-based background (dark studio for chips/quantum/space, realistic site/sky/skyline for construction and field machines), the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -16,10 +16,28 @@ error to the user; do not silently swap in another voice, size or style.
 - Video codec H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`.
 
-## 2. Visual style
+## 2. Visual style and topic-based background
 
-- **Background:** dark navy / near-black, atmospheric. Base `#050B18` → `#0B1628` radial/linear
-  gradient, subtle vignette, faint blueprint grid or soft volumetric glow. Never flat white or bright.
+### 2a. Pick the background from the topic (do this first, automatically)
+
+Classify the topic before building anything and state the choice in one line in your plan.
+
+| Topic type | Examples | Background |
+|---|---|---|
+| **Studio** (micro / abstract / space) | microchip, transistor, CPU/GPU, quantum computer, laser, battery cell, satellite, rocket engine, space telescope | Dark navy / near-black atmospheric studio: `#050B18` → `#0B1628` gradient, subtle vignette, faint blueprint grid or soft volumetric glow, rim light on the model. |
+| **Field / construction** (real-world site) | excavator bucket piston, hydraulic cylinder, crane, dam, bridge, tunnel, wind turbine, oil rig, road works | Realistic environment: terrain/soil, sky with depth and haze, construction site (scaffolding, barriers, machines) or a city skyline — matching the subject (dam → valley + reservoir, bridge → river + city, crane → site + skyline, excavator → dirt site). |
+
+Rules for both:
+- Mixed or unclear topic: choose by **where the object really works** (a chip inside a crane's
+  controller → studio; a crane's hydraulic system → field).
+- Field backgrounds are built in code (layered SVG/CSS/Three.js: gradient sky, distant
+  silhouettes, mid-ground terrain, foreground props, light haze for depth) or from free licensed
+  stock images; keep them **slightly darkened / desaturated and softly blurred behind the model**
+  (parallax is welcome) so the cross-section and labels stay the focus.
+- Never a flat white or flat single-colour background.
+
+### 2b. Main visual (same for every topic)
+
 - **Main visual:** a **3D technical cross-section** (cut-away) of the subject — show the inside:
   layers, channels, moving parts, flows (arrows/particles for fluid, heat, current, force).
   Build it in HTML/CSS/SVG/Three.js with deterministic, seekable animation (GSAP timeline).
@@ -32,16 +50,19 @@ error to the user; do not silently swap in another voice, size or style.
 - Keep all important content inside the Shorts safe zone: avoid the top ~220 px and the bottom
   ~380 px for labels (the YouTube UI covers them), and the right ~140 px (action buttons).
 
-## 3. Captions (subtitles)
+## 3. Captions (subtitles) — fixed, identical on every background
 
+- The caption style below **never changes** with the topic or background.
 - Position: **middle-lower part of the screen** (caption block centred around y ≈ 1300–1450 px,
   above the bottom UI zone).
 - Font: **bold white sans-serif** (e.g. Inter / Montserrat / Arial Black, weight 800–900),
   ~64–76 px, 2–4 words per caption group, max 2 lines.
 - **Active word highlight:** the word currently being spoken turns **bright light blue `#38BDF8`**
   (optionally a slight scale 1.0 → 1.08); other words stay white.
-- Behind the text: a **soft dark strip** — `rgba(0,0,0,0.45–0.55)`, rounded corners, padding
-  ~12 px 24 px. No heavy outlines.
+- Behind the text: a **soft dark readability strip** — `rgba(0,0,0,0.55)` (raise to `0.65–0.7`
+  on bright field backgrounds such as sky or sunlit terrain), rounded corners, padding
+  ~12 px 24 px, plus a subtle text shadow `0 2px 8px rgba(0,0,0,0.6)`. No heavy outlines.
+  Captions must stay clearly readable on light backgrounds — check this in the snapshots.
 - Word timings come from edge-tts `WordBoundary` events (section 4) — captions must be in sync
   with the voice, not estimated.
 
@@ -119,7 +140,8 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 ## Checklist before delivering
 
 - [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
-- [ ] Dark navy/black atmospheric background, 3D cross-section, smooth zooms, label boxes
-- [ ] Bold white captions, middle-lower, active word `#38BDF8`, dark strip behind
+- [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
+- [ ] 3D cross-section, smooth zooms, label boxes
+- [ ] Bold white captions, middle-lower, active word `#38BDF8`, dark strip behind, readable on light backgrounds
 - [ ] Voice is edge-tts `en-US-AndrewNeural`, captions in sync with it
 - [ ] Single finished `.mp4` in `out/`, verified with ffprobe
