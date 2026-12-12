@@ -263,7 +263,8 @@ ambience mix + captions** (captions burned in). Never stop at an HTML preview, s
 
 Preferred pipeline (this repository already uses HyperFrames — read the `/hyperframes` skill first):
 
-1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 composition.
+1. Create the project folder `kanal-1-muhendislik/<topic>/` (e.g. `kanal-1-muhendislik/heat-pump/`), 1080x1920 composition.
+   Older productions (`liquid-cooling/`, `out/`) stay where they are; never write new videos there.
 2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`; add vo.mp3 as an `<audio>` clip.
 3. Build the cross-section stage, label boxes and caption composition per sections 2–3.
 4. Foley: write `cues.json` from the timeline's action times → `tools/sfx_synth.py` →
@@ -276,7 +277,7 @@ Preferred pipeline (this repository already uses HyperFrames — read the `/hype
 ffmpeg -y -i render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
   -vf "scale=1080:1920:flags=lanczos,fps=60,format=yuv420p" \
   -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -ar 48000 \
-  -shortest -movflags +faststart out/<topic>.mp4
+  -shortest -movflags +faststart kanal-1-muhendislik/<topic>/<topic>.mp4
 ```
 
 (Always replace any audio the render carries with `mix.wav`, so voice and effects are never doubled.)
@@ -286,7 +287,8 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 (`-framerate 60 -i frame_%05d.png`), and mux `mix.wav` with the command above.
 
 8. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
-   duration < 60 s. Then save to `out/<topic>.mp4` and give the user that file.
+   duration < 60 s. Then save to `kanal-1-muhendislik/<topic>/<topic>.mp4` (commit it; intermediate
+   renders in `kanal-1-muhendislik/<topic>/renders/` are git-ignored) and give the user that file.
 
 ## Checklist before delivering
 
@@ -298,4 +300,4 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 - [ ] Every on-screen physical action has a Foley cue at its exact frame; transitions have whooshes; ambience matches the background
 - [ ] SFX are synthesized (seeded) or CC0 with sources in `assets/sfx/CREDITS.txt`
 - [ ] Mix: voice ducks the bed, every word intelligible, −14 LUFS / ≤ −1.5 dBTP
-- [ ] Single finished `.mp4` in `out/`, verified with ffprobe
+- [ ] Single finished `.mp4` at `kanal-1-muhendislik/<topic>/<topic>.mp4`, verified with ffprobe
