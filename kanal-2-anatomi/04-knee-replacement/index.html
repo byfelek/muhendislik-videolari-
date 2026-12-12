@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>How Surgeons Replace a Worn-Out Knee</title>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/voice/captions.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #03121A; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 45%, #0A3240 0%, #06222E 45%, #03121A 100%); font-family: Inter, sans-serif; }
+  #grid { position: absolute; inset: 0; opacity: .22; }
+  #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(45,212,191,.16), rgba(45,212,191,0)); }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+  #title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: #fff;
+    font: 900 50px/1.12 Inter, sans-serif; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+  #title small { display: block; margin-top: 12px; font: 600 26px JetBrains Mono, monospace; color: #2DD4BF; letter-spacing: 3px; }
+  svg#lines { position: absolute; inset: 0; }
+  .lbl { position: absolute; padding: 16px 22px 14px; border: 2px solid #2DD4BF; border-radius: 6px;
+    background: rgba(3,18,26,.80); color: #fff; box-shadow: 0 0 24px rgba(45,212,191,.18); }
+  .lbl b { display: block; font: 800 34px/1.1 Inter, sans-serif; letter-spacing: 1px; }
+  .lbl i { display: block; margin-top: 8px; font: 500 21px/1.2 JetBrains Mono, monospace; font-style: normal; color: #9FE7DC; letter-spacing: 1px; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #cap .strip { display: inline-block; max-width: 940px; padding: 12px 26px; border-radius: 18px; background: rgba(0,0,0,.58);
+    font: 800 72px/1.16 Inter, sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #cap .w { display: inline-block; margin: 0 .12em; }
+  #cap .w.on { color: #38BDF8; transform: scale(1.08); }
+  #disc { position: absolute; left: 0; right: 0; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #disc span { display: inline-block; padding: 14px 26px; border: 2px solid rgba(255,255,255,.6); border-radius: 10px;
+    background: rgba(3,18,26,.82); color: #E6F6F4; font: 600 32px Inter, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root">
+  <svg id="grid" width="1080" height="1920"><defs>
+    <pattern id="hex" width="60" height="104" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 17 L60 52 L30 69 L0 52 L0 17 Z M30 69 L30 104" fill="none" stroke="#2DD4BF" stroke-width="1" opacity=".35"/>
+    </pattern></defs><rect width="1080" height="1920" fill="url(#hex)"/></svg>
+  <div id="glow"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="title">HOW A WORN-OUT KNEE<br>GETS REPLACED<small>TOTAL KNEE ARTHROPLASTY</small></div>
+  <svg id="lines" width="1080" height="1920"></svg>
+  <div id="labels"></div>
+  <div id="cap"></div>
+  <div id="disc"><span>Educational content — not medical advice.</span></div>
+</div>
+<script>
+// ---------- deterministic helpers ----------
+const DUR = 51.0;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const e2io = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const e3io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const e2o = k => 1 - (1 - k) * (1 - k);
+const e3o = k => 1 - Math.pow(1 - k, 3);
+const seg = (t, a, b, ease = e2io) => ease(clamp((t - a) / (b - a)));
+function track(t, keys, ease = e3io) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 0; i < keys.length - 1; i++) { const A = keys[i], B = keys[i + 1];
+    if (t <= B[0]) { const k = ease((t - A[0]) / (B[0] - A[0])); return A.slice(1).map((v, j) => lerp(v, B[j + 1], k)); } }
+  return keys[keys.length - 1].slice(1);
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx; }
+
+// ---------- timeline (seconds; shared with tools/make_cues.py) ----------
+const T = {
+  scalpel: [0.25, 1.25], open: [1.35, 2.6],
+  grind: [2.9, 17.3],
+  guideIn: [19.6, 20.37], pins: [20.37, 20.6],
+  sawF: [22.8, 24.4], slabF: [24.45, 25.3], guideDown: [24.55, 25.0], sawT: [25.05, 26.15], slabT: [26.2, 27.0], toolsOut: [26.3, 27.0],
+  femComp: [28.2, 29.6], tray: [31.4, 32.3], stem: [32.0, 32.6], spacer: [34.4, 35.7],
+  xray: [38.6, 42.3], layersOut: [41.8, 42.9],
+  flex1: [43.9, 45.0], ext1: [45.0, 46.4], flex2: [46.4, 47.7], ext2: [47.7, 49.1],
+};
+const CUT_F = 0.26, CUT_T = -0.33, PIV = 0.52;
+
+// ---------- renderer / scene ----------
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.setClearColor(0x000000, 0);
+renderer.localClippingEnabled = true;
+if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.1, 200);
+// studio environment for metal reflections (procedural, deterministic)
+{ const env = canvasTex(1024, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f2f3f4'); gr.addColorStop(.42, '#8d9399'); gr.addColorStop(.52, '#2a2e32'); gr.addColorStop(1, '#0c0e10');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(w * .18, h * .12, w * .12, h * .2); g.fillRect(w * .62, h * .08, w * .2, h * .1);
+    g.fillStyle = 'rgba(255,255,255,.7)'; g.fillRect(w * .4, h * .3, w * .05, h * .14); });
+  env.mapping = THREE.EquirectangularReflectionMapping;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(env).texture; }
+scene.add(new THREE.AmbientLight(0xffffff, 0.35));
+const key = new THREE.DirectionalLight(0xfff1e6, 1.6); key.position.set(4, 6, 9); scene.add(key);
+const rim = new THREE.DirectionalLight(0x2dd4bf, 1.2); rim.position.set(-6, 3, -5); scene.add(rim);
+const fillL = new THREE.DirectionalLight(0x7aa7ff, 0.5); fillL.position.set(-5, -4, 6); scene.add(fillL);
+const inner = new THREE.PointLight(0xfff4e0, 1.1, 7); inner.position.set(0, .4, 2.2); scene.add(inner);
+
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55, metalness: 0, side: THREE.DoubleSide, envMapIntensity: .5 }, o));
+
+// clipping planes (local planes transformed to world every frame)
+const clips = [];
+function clipPlane(nx, ny, nz, c, obj) { const p = new THREE.Plane(new THREE.Vector3(nx, ny, nz), c); const l = p.clone(); clips.push({ p, l, obj }); return p; }
+
+// ---------- bones ----------
+const leg = new THREE.Group(); scene.add(leg);
+const femurPivot = new THREE.Group(); femurPivot.position.y = PIV; leg.add(femurPivot);
+const femur = new THREE.Group(); femur.position.y = -PIV; femurPivot.add(femur);
+const tibiaPivot = new THREE.Group(); tibiaPivot.position.y = PIV; leg.add(tibiaPivot);
+const tibia = new THREE.Group(); tibia.position.y = -PIV; tibiaPivot.add(tibia);
+
+const fClip = clipPlane(0, 1, 0, 100, femur);          // keeps y >= CUT_F once the cut is done
+const tClip = clipPlane(0, -1, 0, 100, tibia);         // keeps y <= CUT_T
+const boneMat = (clip) => mat(0xEADFC8, { roughness: .62, clippingPlanes: [clip], transparent: true, emissive: 0x2a2010, emissiveIntensity: .25 });
+const fBone = boneMat(fClip), tBone = boneMat(tClip);
+const CX = 0.44, CR = 0.5, CZ = 1.2;
+// femur shaft + flare + condyles
+femur.add(new THREE.Mesh(new THREE.CylinderGeometry(.36, .42, 7, 40), fBone).translateY(4.6));
+{ const pts = [[.40, 1.7], [.47, 1.3], [.66, 1.0], [.84, .8], [.9, .62], [.6, .55], [.001, .55]].map(([x, y]) => new THREE.Vector2(x, y));
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), fBone); m.scale.z = .9; femur.add(m); }
+const condyleGeo = new THREE.SphereGeometry(CR, 56, 40);
+const condyles = [-1, 1].map(s => { const m = new THREE.Mesh(condyleGeo, fBone); m.position.set(s * CX, PIV, 0); m.scale.z = CZ; femur.add(m); return m; });
+// worn cartilage textures (holes = exposed bone)
+const holesTex = (spots) => canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#fff'; g.fillRect(0, 0, w, h); const r = mulberry32(3);
+  g.fillStyle = '#000'; for (const [cx, cy, sp, n] of spots) for (let i = 0; i < n; i++) { g.beginPath();
+    g.ellipse((cx + (r() - .5) * sp) * w, (cy + (r() - .5) * sp) * h, (8 + 26 * r()), (6 + 18 * r()), r() * 3, 0, 7); g.fill(); } });
+const cartMat = (alpha, clip) => mat(0xE4EEEA, { roughness: .45, envMapIntensity: .15, alphaMap: alpha, alphaTest: .5, clippingPlanes: [clip], emissive: 0x16303a, emissiveIntensity: .3, transparent: true });
+const fCartMat = cartMat(holesTex([[.5, .9, .6, 90], [.5, .72, .7, 40]]), fClip);
+const fCart = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(CR + .022, 56, 40, 0, Math.PI * 2, Math.PI * .45, Math.PI * .55), fCartMat);
+  m.position.set(s * CX, PIV, 0); m.scale.z = CZ; femur.add(m); return m; });
+// tibia plateau + shaft + fibula
+const plateau = new THREE.Mesh(new THREE.CylinderGeometry(1.0, .98, .4, 56), tBone); plateau.position.y = -.28; plateau.scale.z = .72; tibia.add(plateau);
+{ const pts = [[.97, -.48], [.82, -.8], [.6, -1.2], [.44, -1.9], [.38, -3], [.36, -8.5]].map(([x, y]) => new THREE.Vector2(x, y));
+  const m = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), tBone); m.scale.z = .78; tibia.add(m); }
+const fib = new THREE.Mesh(new THREE.CylinderGeometry(.15, .13, 7.6, 20), tBone); fib.position.set(.86, -4.5, -.28); tibia.add(fib);
+const fibHead = new THREE.Mesh(new THREE.SphereGeometry(.22, 20, 16), tBone); fibHead.position.set(.86, -.72, -.28); tibia.add(fibHead);
+const tCartMat = cartMat(holesTex([[.28, .5, .3, 45], [.72, .5, .3, 45]]), tClip);
+const tCart = new THREE.Mesh(new THREE.CylinderGeometry(.96, .96, .06, 56), tCartMat); tCart.position.y = -.05; tCart.scale.z = .72; tibia.add(tCart);
+
+// cancellous cut surfaces (caps) + kerf lines
+const spongy = canvasTex(512, 512, (g, w, h) => { g.fillStyle = '#E6CFA4'; g.fillRect(0, 0, w, h); const r = mulberry32(8);
+  for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(150,105,60,${.25 + .4 * r()})`; g.beginPath(); g.arc(r() * w, r() * h, 2 + 6 * r(), 0, 7); g.fill(); } });
+const capMat = mat(0xffffff, { map: spongy, roughness: .9, emissive: 0x2dd4bf, emissiveIntensity: 0 });
+const capR = Math.sqrt(CR * CR - (PIV - CUT_F) ** 2);
+const fCaps = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.CircleGeometry(capR, 48), capMat); m.rotation.x = -Math.PI / 2; m.position.set(s * CX, CUT_F + .001, 0); m.scale.y = CZ; femur.add(m); return m; });
+const tCap = new THREE.Mesh(new THREE.CircleGeometry(.995, 56), capMat); tCap.rotation.x = Math.PI / 2; tCap.position.y = CUT_T - .001; tCap.scale.y = .72; tibia.add(tCap);
+const kerfPlane = clipPlane(0, 0, 1, 100, leg);
+const kerfMat = new THREE.MeshBasicMaterial({ color: 0xFF9A5C, clippingPlanes: [kerfPlane] });
+const fKerf = [-1, 1].map(s => { const m = new THREE.Mesh(new THREE.TorusGeometry(capR + .004, .012, 8, 64), kerfMat); m.rotation.x = Math.PI / 2; m.position.set(s * CX, CUT_F, 0); m.scale.y = CZ; femur.add(m); return m; });
+const tKerf = new THREE.Mesh(new THREE.TorusGeometry(1.0, .012, 8, 72), kerfMat); tKerf.rotation.x = Math.PI / 2; tKerf.position.y = CUT_T; tKerf.scale.y = .72; tibia.add(tKerf);
+// removed bone slabs
+const fSlab = new THREE.Group(); femur.add(fSlab);
+const fSlabClip = clipPlane(0, -1, 0, CUT_F, fSlab);
+const slabMat = mat(0xEADFC8, { roughness: .62, clippingPlanes: [fSlabClip], transparent: true });
+const slabCart = cartMat(fCartMat.alphaMap, fSlabClip);
+[-1, 1].forEach(s => { const a = new THREE.Mesh(condyleGeo, slabMat); a.position.set(s * CX, PIV, 0); a.scale.z = CZ; fSlab.add(a);
+  const b = new THREE.Mesh(fCart[0].geometry, slabCart); b.position.copy(a.position); b.scale.z = CZ; fSlab.add(b);
+  const c = new THREE.Mesh(new THREE.CircleGeometry(capR, 48), mat(0xffffff, { map: spongy, transparent: true })); c.rotation.x = Math.PI / 2; c.position.set(s * CX, CUT_F, 0); c.scale.y = CZ; fSlab.add(c); });
+const tSlab = new THREE.Group(); tibia.add(tSlab);
+const tSlabClip = clipPlane(0, 1, 0, -CUT_T, tSlab);
+const tSlabMat = mat(0xEADFC8, { roughness: .62, clippingPlanes: [tSlabClip], transparent: true });
+{ const a = new THREE.Mesh(plateau.geometry, tSlabMat); a.position.y = -.28; a.scale.z = .72; tSlab.add(a);
+  const b = new THREE.Mesh(tCart.geometry, cartMat(tCartMat.alphaMap, tSlabClip)); b.position.y = -.05; b.scale.z = .72; tSlab.add(b);
+  const c = new THREE.Mesh(new THREE.CircleGeometry(.995, 56), mat(0xffffff, { map: spongy, transparent: true })); c.rotation.x = -Math.PI / 2; c.position.y = CUT_T; c.scale.y = .72; tSlab.add(c); }
+
+// bone-on-bone friction glow
+const glowTex = canvasTex(128, 128, (g, w) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, 'rgba(255,150,90,1)'); gr.addColorStop(.35, 'rgba(240,60,40,.55)'); gr.addColorStop(1, 'rgba(255,40,40,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+const glows = [-1, 1].map(s => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false }));
+  sp.position.set(s * CX, .0, .25); sp.scale.set(.7, .4, 1); leg.add(sp); return sp; });
+
+// ---------- implants ----------
+const cocr = mat(0xE9EEF3, { metalness: 1, roughness: .12, envMapIntensity: 1.4 });
+const titan = mat(0xB9C2CC, { metalness: 1, roughness: .3, envMapIntensity: 1.1 });
+const femComp = new THREE.Group(); femur.add(femComp);
+[-1, 1].forEach(s => { const m = new THREE.Mesh(new THREE.SphereGeometry(CR + .022, 64, 40, 0, Math.PI * 2, Math.PI * .3, Math.PI * .7), cocr);
+  m.position.set(s * CX, PIV, 0); m.scale.z = CZ; femComp.add(m); });
+{ const fl = new THREE.Mesh(new THREE.BoxGeometry(.9, .55, .05), cocr); fl.position.set(0, .72, .55); fl.rotation.x = -.15; femComp.add(fl); }
+const tray = new THREE.Group(); tibia.add(tray);
+{ const p = new THREE.Mesh(new THREE.CylinderGeometry(.97, .97, .07, 56), titan); p.position.y = CUT_T + .035; p.scale.z = .72; tray.add(p); }
+const stem = new THREE.Mesh(new THREE.CylinderGeometry(.13, .06, 1.3, 24), titan); stem.position.y = CUT_T - .65; tray.add(stem);
+const fins = new THREE.Mesh(new THREE.BoxGeometry(.9, .5, .04), titan); fins.position.y = CUT_T - .25; tray.add(fins);
+const SP_H = -0.005 - (CUT_T + .07);
+const spacer = new THREE.Mesh(new THREE.CylinderGeometry(.9, .92, SP_H, 56), mat(0xF4F6F8, { roughness: .45, emissive: 0x223038, emissiveIntensity: .25 }));
+spacer.position.y = CUT_T + .07 + SP_H / 2; spacer.scale.z = .68; tibia.add(spacer);
+
+// ---------- surgical tools ----------
+const steel = mat(0xD7DEE6, { metalness: 1, roughness: .2, envMapIntensity: 1.2 });
+const scalpel = new THREE.Group(); scene.add(scalpel); scalpel.scale.setScalar(1.7);
+{ const h = new THREE.Mesh(new THREE.BoxGeometry(.12, 1.5, .05), steel); h.position.y = .95; scalpel.add(h);
+  const sh = new THREE.Shape(); sh.moveTo(-.06, .2); sh.lineTo(.06, .2); sh.quadraticCurveTo(.07, -.05, -.02, -.22); sh.lineTo(-.06, .0); sh.closePath();
+  const b = new THREE.Mesh(new THREE.ExtrudeGeometry(sh, { depth: .01, bevelEnabled: false }), mat(0xF2F6FA, { metalness: 1, roughness: .08, envMapIntensity: 1.6 })); scalpel.add(b); }
+const guide = new THREE.Group(); scene.add(guide);
+{ const gm = mat(0x5B6B78, { metalness: .8, roughness: .35, envMapIntensity: 1 });
+  [.11, -.11].forEach(dy => { const j = new THREE.Mesh(new THREE.BoxGeometry(1.15, .17, .32), gm); j.position.y = dy; guide.add(j); });
+  [-1, 1].forEach(s => { const e = new THREE.Mesh(new THREE.BoxGeometry(.1, .4, .32), gm); e.position.x = s * .62; guide.add(e); });
+  const edge = new THREE.Mesh(new THREE.BoxGeometry(1.15, .015, .33), new THREE.MeshBasicMaterial({ color: 0x2dd4bf })); edge.position.y = .2; guide.add(edge); }
+const pins = [-1, 1].map(s => { const p = new THREE.Mesh(new THREE.CylinderGeometry(.025, .025, .9, 10), steel); p.rotation.x = Math.PI / 2; p.position.set(s * .35, .1, 0); guide.add(p); return p; });
+const saw = new THREE.Group(); scene.add(saw);
+{ const blade = new THREE.Mesh(new THREE.BoxGeometry(1.4, .012, 1.7), mat(0xE4EAF0, { metalness: 1, roughness: .18, envMapIntensity: 1.4 })); blade.position.z = .85; saw.add(blade);
+  for (let i = 0; i < 18; i++) { const tth = new THREE.Mesh(new THREE.ConeGeometry(.035, .07, 3), steel); tth.rotation.x = -Math.PI / 2; tth.position.set(-.68 + i * .08, 0, -.02); saw.add(tth); }
+  const hp = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, 1.1, 24), mat(0x3A4752, { metalness: .6, roughness: .35 })); hp.rotation.x = Math.PI / 2; hp.position.z = 2.2; saw.add(hp); }
+
+// ---------- skin / soft-tissue sleeves with an opening incision ----------
+const NU = 96, NV = 140, YH = 9, OPEN_H = 1.9;
+const legR = y => 1.55 + .2 * clamp(y / 4) - .14 * clamp(-y / 4);
+function makeSleeve(off, color, ord) {
+  const g = new THREE.BufferGeometry(); const pos = new Float32Array((NU + 1) * (NV + 1) * 3); const idx = [];
+  for (let v = 0; v < NV; v++) for (let u = 0; u < NU; u++) { const a = v * (NU + 1) + u, b = a + 1, c = a + NU + 1, d = c + 1; idx.push(a, c, b, b, c, d); }
+  g.setIndex(idx); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const m = new THREE.Mesh(g, mat(color, { roughness: .6, transparent: true })); m.renderOrder = ord; m.userData = { off, last: -1 }; leg.add(m); return m;
+}
+function updateSleeve(m, delta) {
+  if (Math.abs(delta - m.userData.last) < 1e-5) return; m.userData.last = delta;
+  const pos = m.geometry.attributes.position.array; let o = 0;
+  for (let v = 0; v <= NV; v++) { const y = lerp(-YH, YH, v / NV); const r = legR(y) - m.userData.off;
+    const d = Math.abs(y) < OPEN_H ? delta * Math.pow(1 - (y / OPEN_H) ** 2, .6) : 0;
+    for (let u = 0; u <= NU; u++) { const ph = d + (u / NU) * (Math.PI * 2 - 2 * d); pos[o++] = r * Math.sin(ph); pos[o++] = y; pos[o++] = r * Math.cos(ph); } }
+  m.geometry.attributes.position.needsUpdate = true; m.geometry.computeVertexNormals(); m.geometry.computeBoundingSphere();
+}
+const skin = makeSleeve(0, 0xE3AE93, 3), fat = makeSleeve(.09, 0xF1D27E, 2), capsule = makeSleeve(.18, 0xC4505F, 1);
+skin.material.emissive = new THREE.Color(0x3a1a10); skin.material.emissiveIntensity = .3;
+const incisionLine = new THREE.Mesh(new THREE.PlaneGeometry(.025, 1), new THREE.MeshBasicMaterial({ color: 0xFFE4DA, transparent: true }));
+leg.add(incisionLine);
+
+// floating particles
+{ const r = mulberry32(9); const n = 260, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = (r() - .5) * 18; pos[i * 3 + 1] = (r() - .5) * 30; pos[i * 3 + 2] = -4 - r() * 10; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x5EEAD4, size: .05, transparent: true, opacity: .45, depthWrite: false }));
+  scene.add(pts); scene.userData.parts = pts; }
+
+// ---------- labels ----------
+const LABELS = [
+  { t: [0.73, 5.9], x: 60, y: 560, w: 450, title: 'SURGICAL INCISION', sub: 'front of the knee · layers parted', side: 'r', anchor: [leg, [0, .7, 1.56]] },
+  { t: [6.49, 17.3], x: 560, y: 330, w: 380, title: 'WORN CARTILAGE', sub: 'osteoarthritis · bone on bone', side: 'l', anchor: [tibia, [.5, -.03, .25]] },
+  { t: [22.8, 27.0], x: 60, y: 300, w: 450, title: 'BONE RESURFACING', sub: 'guided saw cuts · mm precision', side: 'r', anchor: [femur, [-.75, CUT_F, .3]] },
+  { t: [28.57, 37.0], x: 60, y: 300, w: 470, title: 'COBALT-CHROME IMPLANT', sub: 'femoral component · metal tray below', side: 'r', anchor: [femComp, [-.55, .25, .5]] },
+  { t: [35.23, 42.3], x: 540, y: 560, w: 400, title: 'POLYETHYLENE SPACER', sub: 'UHMWPE insert · low friction', side: 'l', anchor: [spacer, [.45, 0, .55]] },
+  { t: [43.92, 49.4], x: 60, y: 300, w: 450, title: 'SMOOTH JOINT MOTION', sub: 'bends and straightens again', side: 'r', anchor: [femur, [0, PIV, 0]] },
+];
+const labelsEl = document.getElementById('labels'), linesEl = document.getElementById('lines');
+const NS = 'http://www.w3.org/2000/svg';
+for (const L of LABELS) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.style.left = L.x + 'px'; d.style.top = L.y + 'px'; d.style.width = L.w + 'px';
+  d.innerHTML = `<b>${L.title}</b><i>${L.sub}</i>`; labelsEl.appendChild(d); L.el = d;
+  L.ln = document.createElementNS(NS, 'line'); L.ln.setAttribute('stroke', '#2DD4BF'); L.ln.setAttribute('stroke-width', '2.5'); linesEl.appendChild(L.ln);
+  L.dot = document.createElementNS(NS, 'circle'); L.dot.setAttribute('r', '8'); L.dot.setAttribute('fill', '#2DD4BF'); linesEl.appendChild(L.dot);
+  L.halo = document.createElementNS(NS, 'circle'); L.halo.setAttribute('fill', 'none'); L.halo.setAttribute('stroke', '#2DD4BF'); L.halo.setAttribute('stroke-width', '2'); linesEl.appendChild(L.halo);
+}
+const _v = new THREE.Vector3();
+function project([obj, p]) { _v.set(...p); obj.localToWorld(_v); _v.project(camera); return [(_v.x + 1) / 2 * 1080, (1 - _v.y) / 2 * 1920]; }
+function drawLabel(L, t) {
+  const [a, b] = L.t; const show = t >= a && t < b + .35;
+  for (const e of [L.ln, L.dot, L.halo]) e.setAttribute('opacity', 0);
+  if (!show) { L.el.style.opacity = 0; return; }
+  const out = 1 - seg(t, b, b + .35, e2o), kLine = seg(t, a, a + .35, e2o), kBox = seg(t, a + .15, a + .55, e2o);
+  const [ax, ay] = project(L.anchor); const h = L.el.offsetHeight;
+  const bx = L.side === 'r' ? L.x + L.w : L.x, by = L.y + h / 2;
+  L.ln.setAttribute('x1', ax); L.ln.setAttribute('y1', ay); L.ln.setAttribute('x2', lerp(ax, bx, kLine)); L.ln.setAttribute('y2', lerp(ay, by, kLine));
+  L.ln.setAttribute('opacity', out * (kLine > 0 ? .95 : 0)); L.dot.setAttribute('cx', ax); L.dot.setAttribute('cy', ay); L.dot.setAttribute('opacity', out * clamp(kLine * 3));
+  const ph = ((t - a) % 1.2) / 1.2; L.halo.setAttribute('cx', ax); L.halo.setAttribute('cy', ay); L.halo.setAttribute('r', 10 + 22 * ph); L.halo.setAttribute('opacity', out * (1 - ph) * .8);
+  L.el.style.opacity = out * kBox; L.el.style.transform = `translateX(${(L.side === 'r' ? -1 : 1) * 30 * (1 - kBox)}px)`;
+}
+
+// ---------- captions ----------
+const capEl = document.getElementById('cap'); let capIdx = -2;
+function drawCaptions(t) {
+  const G = window.CAPS; let gi = -1;
+  for (let i = 0; i < G.length; i++) { const s = G[i][0].s - .08, e = i + 1 < G.length ? Math.min(G[i + 1][0].s - .08, G[i][G[i].length - 1].e + .5) : G[i][G[i].length - 1].e + .5; if (t >= s && t < e) { gi = i; break; } }
+  if (gi !== capIdx) { capIdx = gi; capEl.innerHTML = gi < 0 ? '' : '<span class="strip">' + G[gi].map((w, j) => `<span class="w" id="w${j}">${w.t}</span>`).join(' ') + '</span>'; }
+  if (gi < 0) return; const g = G[gi];
+  g.forEach((w, j) => { const nx = j + 1 < g.length ? g[j + 1].s : w.e + .3; document.getElementById('w' + j).className = 'w' + (t >= w.s && t < Math.max(nx, w.e) ? ' on' : ''); });
+  const k = seg(t, g[0].s - .08, g[0].s + .06, e2o); const st = capEl.firstChild; st.style.transform = `scale(${.92 + .08 * k})`; st.style.opacity = k;
+}
+
+// ---------- camera (target y, distance, azimuth, elevation) ----------
+const CAM = [
+  [0, .4, 15, .18, .12], [1.4, .3, 14, .12, .12], [3.2, .25, 8.6, .22, .16], [6.4, .1, 7.8, -.22, .12],
+  [11.0, .02, 6.4, .12, .06], [13.6, .02, 6.4, .14, .06], [17.2, .2, 8.0, -.3, .18],
+  [18.6, .35, 8.6, .38, .22], [22.0, .3, 8.0, .42, .24], [24.6, .3, 7.8, .42, .24], [25.1, -.25, 7.8, .4, .26], [26.6, -.25, 7.8, .38, .26],
+  [27.4, .1, 9.0, .2, .14], [30.0, .2, 8.4, -.25, .12], [31.3, -.25, 8.6, .2, .2], [33.2, -.25, 8.6, .15, .2],
+  [34.3, -.1, 8.0, .38, .16], [37.0, 0, 8.6, -.15, .12], [42.2, 0, 9.6, .22, .1],
+  [43.8, -.7, 12.5, 1.42, .08], [49.2, -.7, 13.8, 1.3, .14], [DUR, -.7, 14.0, 1.28, .15],
+];
+
+// ---------- frame ----------
+const flexAngle = t => {
+  const A = 1.65; // ~95 degrees
+  if (t < T.flex1[0]) return 0;
+  if (t < T.flex1[1]) return A * seg(t, ...T.flex1, e2io);
+  if (t < T.ext1[1]) return A * (1 - seg(t, ...T.ext1, e2io));
+  if (t < T.flex2[1]) return A * seg(t, ...T.flex2, e2io);
+  return A * (1 - seg(t, ...T.ext2, e2io));
+};
+window.renderAt = function (t) {
+  const [ty, d, az, el] = track(t, CAM);
+  camera.position.set(d * Math.sin(az) * Math.cos(el), ty + d * Math.sin(el), d * Math.cos(az) * Math.cos(el)); camera.lookAt(0, ty, 0);
+  inner.position.set(2.2 * Math.sin(az), .4, 2.2 * Math.cos(az));
+
+  // soft tissue: incision + layers part, later fade away for the motion shot
+  const open = (a, s, e) => a * seg(t, s, e, e2io);
+  updateSleeve(skin, open(1.45, T.open[0], T.open[1] - .25)); updateSleeve(fat, open(1.33, T.open[0] + .12, T.open[1] - .12)); updateSleeve(capsule, open(1.2, T.open[0] + .25, T.open[1]));
+  const tissueA = 1 - seg(t, ...T.layersOut); [skin, fat, capsule].forEach(m => { m.material.opacity = tissueA; m.visible = tissueA > .01; m.material.depthWrite = tissueA > .99; });
+  const kS = seg(t, ...T.scalpel, e2io);
+  const yTop = 1.65, yS = lerp(yTop, -1.6, kS);
+  scalpel.visible = t > .05 && t < T.scalpel[1] + .45;
+  scalpel.position.set(0, yS, legR(yS) + .02 + .5 * seg(t, T.scalpel[1], T.scalpel[1] + .4) + .4 * (1 - seg(t, .05, T.scalpel[0])));
+  scalpel.rotation.set(-.55, .15, -.35);
+  incisionLine.visible = kS > 0 && t < T.open[0] + .3; incisionLine.material.opacity = 1 - seg(t, T.open[0], T.open[0] + .3);
+  incisionLine.scale.y = Math.max(.001, yTop - yS); incisionLine.position.set(0, (yTop + yS) / 2, legR(0) + .012);
+
+  // grinding: femur rocks on worn tibia
+  const gk = seg(t, T.grind[0], T.grind[0] + .4) * (1 - seg(t, T.grind[1] - .5, T.grind[1]));
+  femurPivot.rotation.x = .07 * gk * Math.sin((t - T.grind[0]) * Math.PI * 2 * 1.25);
+  const rub = gk * (.55 + .45 * Math.abs(Math.sin((t - T.grind[0]) * Math.PI * 2 * 1.25)));
+  glows.forEach((g, i) => { g.material.opacity = rub * (.75 + .25 * Math.sin(t * 7 + i)); g.visible = rub > .01; });
+
+  // cutting guide + saw
+  const gIn = seg(t, ...T.guideIn, e3o), gOut = seg(t, ...T.toolsOut, e2io), gDown = seg(t, ...T.guideDown, e2io);
+  const gy = lerp(CUT_F, CUT_T, gDown);
+  guide.visible = t > T.guideIn[0] - .05 && t < T.toolsOut[1];
+  guide.position.set(0, gy, lerp(3.2, 1.0, gIn) + 2.5 * gOut); guide.rotation.set(0, 0, 0);
+  pins.forEach(p => p.position.z = -.3 * seg(t, ...T.pins, e2o) + .1);
+  const sawPhase = (t >= T.sawF[0] - .4 && t < T.sawF[1] + .4) ? 'F' : (t >= T.sawT[0] - .35 && t < T.sawT[1] + .4) ? 'T' : null;
+  saw.visible = !!sawPhase;
+  let kerfK = 0;
+  if (sawPhase) {
+    const [s0, s1] = sawPhase === 'F' ? T.sawF : T.sawT; const k = seg(t, s0, s1, x => x);
+    const inK = seg(t, s0 - .4, s0, e2o), outK = seg(t, s1, s1 + .4, e2io);
+    const tip = lerp(lerp(3.2, .85, inK), -.85, k) + 2.6 * outK;
+    saw.position.set(0, (sawPhase === 'F' ? CUT_F : CUT_T), tip);
+    saw.rotation.y = (t >= s0 && t < s1) ? .07 * Math.sin(t * 2 * Math.PI * 23) : 0;
+    kerfK = k;
+  }
+  const kerfFrontZ = 1.0, kerfZ = kerfFrontZ - 2.0 * kerfK;
+  kerfPlane.constant = sawPhase ? -kerfZ : 100;
+  fKerf.forEach(m => m.visible = sawPhase === 'F' && t < T.sawF[1] + .05); tKerf.visible = sawPhase === 'T' && t < T.sawT[1] + .05;
+
+  // femur cut: clip + slab leaves
+  const fCut = t >= T.sawF[1]; fClip.constant = fCut ? -CUT_F : 100;
+  fCaps.forEach(m => m.visible = fCut); fSlab.visible = fCut && t < T.slabF[1];
+  const sk = seg(t, ...T.slabF, e2io); fSlab.position.set(0, -.5 * sk, 1.6 * sk); fSlab.traverse(o => { if (o.material) o.material.opacity = 1 - sk; });
+  fCart.forEach(m => m.visible = !fCut);
+  const tCut = t >= T.sawT[1]; tClip.constant = tCut ? CUT_T : 100;
+  tCap.visible = tCut; tSlab.visible = tCut && t < T.slabT[1]; tCart.visible = !tCut;
+  const tk = seg(t, ...T.slabT, e2io); tSlab.position.set(0, .35 * tk, 1.7 * tk); tSlab.traverse(o => { if (o.material) o.material.opacity = 1 - tk; });
+
+  // implants
+  const fc = seg(t, ...T.femComp, e3o); femComp.visible = t > T.femComp[0];
+  femComp.position.set(0, lerp(-1.4, 0, fc), lerp(2.2, 0, fc));
+  const tr = seg(t, T.tray[0], T.tray[1], e3o); tray.visible = t > T.tray[0];
+  tray.position.set(0, 0, lerp(2.6, 0, tr)); stem.scale.y = Math.max(.001, seg(t, ...T.stem, e2o)); stem.position.y = CUT_T - .65 * stem.scale.y;
+  fins.visible = t > T.stem[0];
+  const sp = seg(t, ...T.spacer, e3o); spacer.visible = t > T.spacer[0];
+  spacer.position.z = lerp(2.6, 0, sp);
+
+  // x-ray reveal while the stem anchors and during the cement/coating line
+  const xr = Math.max(seg(t, T.tray[0], T.tray[0] + .4) * (1 - seg(t, T.stem[1] + .4, T.stem[1] + .9)), seg(t, T.xray[0], T.xray[0] + .5) * (1 - seg(t, T.xray[1] - .4, T.xray[1])));
+  fBone.opacity = 1 - .72 * xr * (t > T.xray[0] - .1 ? 1 : 0); tBone.opacity = 1 - .72 * xr;
+  fBone.depthWrite = fBone.opacity > .99; tBone.depthWrite = tBone.opacity > .99;
+  capMat.emissiveIntensity = seg(t, T.xray[0], T.xray[0] + .5) * (1 - seg(t, T.xray[1] - .4, T.xray[1])) * (.5 + .3 * Math.sin(t * 6));
+
+  // motion
+  tibiaPivot.rotation.x = flexAngle(t);
+  scene.updateMatrixWorld(true);
+  // transform local clip planes into world space
+  for (const c of clips) {
+    if (c.obj === leg) continue;
+    const local = new THREE.Plane(c.l.normal.clone(), c.p === fClip ? (fCut ? -CUT_F : 100) : c.p === tClip ? (tCut ? CUT_T : 100) : c.l.constant);
+    c.p.copy(local.applyMatrix4(c.obj.matrixWorld));
+  }
+  scene.userData.parts.position.y = (t * .12) % 2;
+  renderer.render(scene, camera);
+
+  // 2D layers
+  const title = document.getElementById('title'); title.style.opacity = seg(t, .15, .6) * (1 - seg(t, 3.4, 4.0));
+  title.style.transform = `translateY(${18 * (1 - seg(t, .15, .7, e2o))}px)`;
+  LABELS.forEach(L => drawLabel(L, t));
+  drawCaptions(t);
+  document.getElementById('disc').style.opacity = seg(t, 49.55, 49.95);
+};
+window.DUR = DUR;
+renderAt(+(new URLSearchParams(location.search).get('t') || 0));
+window.ready = true;
+</script>
+</body>
+</html>

@@ -1,0 +1,772 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.255
+ },
+ {
+  "text": "scalpel",
+  "start": 0.267,
+  "end": 0.719
+ },
+ {
+  "text": "opens",
+  "start": 0.731,
+  "end": 1.005
+ },
+ {
+  "text": "the",
+  "start": 1.017,
+  "end": 1.088
+ },
+ {
+  "text": "knee",
+  "start": 1.1,
+  "end": 1.362
+ },
+ {
+  "text": "and",
+  "start": 1.612,
+  "end": 1.719
+ },
+ {
+  "text": "inside",
+  "start": 1.731,
+  "end": 2.255
+ },
+ {
+  "text": "bone",
+  "start": 2.6,
+  "end": 2.85
+ },
+ {
+  "text": "is",
+  "start": 2.862,
+  "end": 2.969
+ },
+ {
+  "text": "grinding",
+  "start": 2.981,
+  "end": 3.374
+ },
+ {
+  "text": "against",
+  "start": 3.386,
+  "end": 3.695
+ },
+ {
+  "text": "bone",
+  "start": 3.707,
+  "end": 4.017
+ },
+ {
+  "text": "This",
+  "start": 4.36,
+  "end": 4.586
+ },
+ {
+  "text": "is",
+  "start": 4.598,
+  "end": 4.693
+ },
+ {
+  "text": "what",
+  "start": 4.705,
+  "end": 4.871
+ },
+ {
+  "text": "decades",
+  "start": 4.883,
+  "end": 5.324
+ },
+ {
+  "text": "of",
+  "start": 5.336,
+  "end": 5.407
+ },
+ {
+  "text": "wear",
+  "start": 5.419,
+  "end": 5.586
+ },
+ {
+  "text": "can",
+  "start": 5.598,
+  "end": 5.717
+ },
+ {
+  "text": "do",
+  "start": 5.729,
+  "end": 5.979
+ },
+ {
+  "text": "The",
+  "start": 6.324,
+  "end": 6.479
+ },
+ {
+  "text": "cartilage",
+  "start": 6.49,
+  "end": 7.002
+ },
+ {
+  "text": "the",
+  "start": 7.098,
+  "end": 7.193
+ },
+ {
+  "text": "smooth",
+  "start": 7.205,
+  "end": 7.538
+ },
+ {
+  "text": "cushion",
+  "start": 7.55,
+  "end": 7.871
+ },
+ {
+  "text": "that",
+  "start": 7.883,
+  "end": 8.002
+ },
+ {
+  "text": "lets",
+  "start": 8.014,
+  "end": 8.205
+ },
+ {
+  "text": "the",
+  "start": 8.217,
+  "end": 8.3
+ },
+ {
+  "text": "joint",
+  "start": 8.312,
+  "end": 8.61
+ },
+ {
+  "text": "glide",
+  "start": 8.621,
+  "end": 9.038
+ },
+ {
+  "text": "has",
+  "start": 9.312,
+  "end": 9.431
+ },
+ {
+  "text": "worn",
+  "start": 9.443,
+  "end": 9.657
+ },
+ {
+  "text": "away",
+  "start": 9.669,
+  "end": 9.967
+ },
+ {
+  "text": "Now",
+  "start": 10.312,
+  "end": 10.61
+ },
+ {
+  "text": "every",
+  "start": 10.633,
+  "end": 10.824
+ },
+ {
+  "text": "step",
+  "start": 10.836,
+  "end": 11.121
+ },
+ {
+  "text": "is",
+  "start": 11.145,
+  "end": 11.276
+ },
+ {
+  "text": "raw",
+  "start": 11.288,
+  "end": 11.526
+ },
+ {
+  "text": "bone",
+  "start": 11.538,
+  "end": 11.776
+ },
+ {
+  "text": "on",
+  "start": 11.788,
+  "end": 11.907
+ },
+ {
+  "text": "bone",
+  "start": 11.919,
+  "end": 12.252
+ },
+ {
+  "text": "and",
+  "start": 12.562,
+  "end": 12.621
+ },
+ {
+  "text": "constant",
+  "start": 12.633,
+  "end": 13.014
+ },
+ {
+  "text": "pain",
+  "start": 13.026,
+  "end": 13.336
+ },
+ {
+  "text": "For",
+  "start": 13.681,
+  "end": 13.871
+ },
+ {
+  "text": "many",
+  "start": 13.883,
+  "end": 14.157
+ },
+ {
+  "text": "patients",
+  "start": 14.169,
+  "end": 14.764
+ },
+ {
+  "text": "pills",
+  "start": 14.955,
+  "end": 15.288
+ },
+ {
+  "text": "and",
+  "start": 15.3,
+  "end": 15.407
+ },
+ {
+  "text": "injections",
+  "start": 15.419,
+  "end": 15.943
+ },
+ {
+  "text": "eventually",
+  "start": 15.979,
+  "end": 16.443
+ },
+ {
+  "text": "stop",
+  "start": 16.455,
+  "end": 16.74
+ },
+ {
+  "text": "helping",
+  "start": 16.752,
+  "end": 17.098
+ },
+ {
+  "text": "So",
+  "start": 17.443,
+  "end": 17.681
+ },
+ {
+  "text": "surgeons",
+  "start": 17.693,
+  "end": 18.193
+ },
+ {
+  "text": "rebuild",
+  "start": 18.205,
+  "end": 18.586
+ },
+ {
+  "text": "the",
+  "start": 18.598,
+  "end": 18.657
+ },
+ {
+  "text": "joint",
+  "start": 18.669,
+  "end": 19.062
+ },
+ {
+  "text": "A",
+  "start": 19.407,
+  "end": 19.538
+ },
+ {
+  "text": "metal",
+  "start": 19.55,
+  "end": 19.812
+ },
+ {
+  "text": "cutting",
+  "start": 19.824,
+  "end": 20.074
+ },
+ {
+  "text": "guide",
+  "start": 20.086,
+  "end": 20.359
+ },
+ {
+  "text": "locks",
+  "start": 20.371,
+  "end": 20.717
+ },
+ {
+  "text": "onto",
+  "start": 20.729,
+  "end": 20.955
+ },
+ {
+  "text": "the",
+  "start": 20.967,
+  "end": 21.05
+ },
+ {
+  "text": "bone",
+  "start": 21.062,
+  "end": 21.407
+ },
+ {
+  "text": "and",
+  "start": 21.752,
+  "end": 21.824
+ },
+ {
+  "text": "a",
+  "start": 21.836,
+  "end": 21.883
+ },
+ {
+  "text": "fine",
+  "start": 21.895,
+  "end": 22.229
+ },
+ {
+  "text": "oscillating",
+  "start": 22.24,
+  "end": 22.788
+ },
+ {
+  "text": "saw",
+  "start": 22.8,
+  "end": 23.157
+ },
+ {
+  "text": "shaves",
+  "start": 23.217,
+  "end": 23.562
+ },
+ {
+  "text": "the",
+  "start": 23.574,
+  "end": 23.657
+ },
+ {
+  "text": "damaged",
+  "start": 23.669,
+  "end": 24.074
+ },
+ {
+  "text": "ends",
+  "start": 24.086,
+  "end": 24.288
+ },
+ {
+  "text": "flat",
+  "start": 24.3,
+  "end": 24.693
+ },
+ {
+  "text": "with",
+  "start": 25.038,
+  "end": 25.157
+ },
+ {
+  "text": "millimetre",
+  "start": 25.169,
+  "end": 25.693
+ },
+ {
+  "text": "precision",
+  "start": 25.705,
+  "end": 26.181
+ },
+ {
+  "text": "Then",
+  "start": 26.526,
+  "end": 26.717
+ },
+ {
+  "text": "the",
+  "start": 26.729,
+  "end": 26.788
+ },
+ {
+  "text": "new",
+  "start": 26.8,
+  "end": 26.955
+ },
+ {
+  "text": "parts",
+  "start": 26.967,
+  "end": 27.252
+ },
+ {
+  "text": "go",
+  "start": 27.264,
+  "end": 27.443
+ },
+ {
+  "text": "in",
+  "start": 27.455,
+  "end": 27.657
+ },
+ {
+  "text": "A",
+  "start": 28.002,
+  "end": 28.169
+ },
+ {
+  "text": "polished",
+  "start": 28.181,
+  "end": 28.562
+ },
+ {
+  "text": "cobalt-chrome",
+  "start": 28.574,
+  "end": 29.252
+ },
+ {
+  "text": "cap",
+  "start": 29.264,
+  "end": 29.562
+ },
+ {
+  "text": "covers",
+  "start": 29.574,
+  "end": 29.895
+ },
+ {
+  "text": "the",
+  "start": 29.907,
+  "end": 29.99
+ },
+ {
+  "text": "end",
+  "start": 30.002,
+  "end": 30.169
+ },
+ {
+  "text": "of",
+  "start": 30.181,
+  "end": 30.229
+ },
+ {
+  "text": "the",
+  "start": 30.24,
+  "end": 30.312
+ },
+ {
+  "text": "thigh",
+  "start": 30.324,
+  "end": 30.55
+ },
+ {
+  "text": "bone",
+  "start": 30.562,
+  "end": 30.871
+ },
+ {
+  "text": "A",
+  "start": 31.217,
+  "end": 31.348
+ },
+ {
+  "text": "metal",
+  "start": 31.36,
+  "end": 31.598
+ },
+ {
+  "text": "tray",
+  "start": 31.61,
+  "end": 31.883
+ },
+ {
+  "text": "anchors",
+  "start": 31.895,
+  "end": 32.276
+ },
+ {
+  "text": "into",
+  "start": 32.288,
+  "end": 32.431
+ },
+ {
+  "text": "the",
+  "start": 32.443,
+  "end": 32.502
+ },
+ {
+  "text": "shin",
+  "start": 32.514,
+  "end": 32.776
+ },
+ {
+  "text": "bone",
+  "start": 32.788,
+  "end": 33.086
+ },
+ {
+  "text": "And",
+  "start": 33.431,
+  "end": 33.61
+ },
+ {
+  "text": "between",
+  "start": 33.621,
+  "end": 33.99
+ },
+ {
+  "text": "them",
+  "start": 34.002,
+  "end": 34.24
+ },
+ {
+  "text": "a",
+  "start": 34.479,
+  "end": 34.514
+ },
+ {
+  "text": "tough",
+  "start": 34.526,
+  "end": 34.788
+ },
+ {
+  "text": "plastic",
+  "start": 34.8,
+  "end": 35.217
+ },
+ {
+  "text": "spacer",
+  "start": 35.229,
+  "end": 35.645
+ },
+ {
+  "text": "clicks",
+  "start": 35.657,
+  "end": 35.931
+ },
+ {
+  "text": "into",
+  "start": 35.943,
+  "end": 36.086
+ },
+ {
+  "text": "place",
+  "start": 36.098,
+  "end": 36.538
+ },
+ {
+  "text": "so",
+  "start": 36.824,
+  "end": 36.919
+ },
+ {
+  "text": "metal",
+  "start": 36.931,
+  "end": 37.24
+ },
+ {
+  "text": "never",
+  "start": 37.252,
+  "end": 37.479
+ },
+ {
+  "text": "grinds",
+  "start": 37.49,
+  "end": 37.788
+ },
+ {
+  "text": "on",
+  "start": 37.8,
+  "end": 37.907
+ },
+ {
+  "text": "metal",
+  "start": 37.919,
+  "end": 38.229
+ },
+ {
+  "text": "Bone",
+  "start": 38.574,
+  "end": 38.848
+ },
+ {
+  "text": "cement",
+  "start": 38.86,
+  "end": 39.205
+ },
+ {
+  "text": "or",
+  "start": 39.371,
+  "end": 39.49
+ },
+ {
+  "text": "a",
+  "start": 39.502,
+  "end": 39.562
+ },
+ {
+  "text": "porous",
+  "start": 39.574,
+  "end": 39.955
+ },
+ {
+  "text": "coating",
+  "start": 39.967,
+  "end": 40.264
+ },
+ {
+  "text": "holds",
+  "start": 40.276,
+  "end": 40.681
+ },
+ {
+  "text": "every",
+  "start": 40.705,
+  "end": 40.919
+ },
+ {
+  "text": "part",
+  "start": 40.931,
+  "end": 41.252
+ },
+ {
+  "text": "firmly",
+  "start": 41.264,
+  "end": 41.693
+ },
+ {
+  "text": "in",
+  "start": 41.705,
+  "end": 41.8
+ },
+ {
+  "text": "place",
+  "start": 41.812,
+  "end": 42.312
+ },
+ {
+  "text": "The",
+  "start": 42.657,
+  "end": 42.836
+ },
+ {
+  "text": "result",
+  "start": 42.848,
+  "end": 43.229
+ },
+ {
+  "text": "The",
+  "start": 43.574,
+  "end": 43.729
+ },
+ {
+  "text": "knee",
+  "start": 43.74,
+  "end": 43.907
+ },
+ {
+  "text": "bends",
+  "start": 43.919,
+  "end": 44.24
+ },
+ {
+  "text": "and",
+  "start": 44.252,
+  "end": 44.348
+ },
+ {
+  "text": "straightens",
+  "start": 44.36,
+  "end": 44.788
+ },
+ {
+  "text": "smoothly",
+  "start": 44.8,
+  "end": 45.217
+ },
+ {
+  "text": "again",
+  "start": 45.229,
+  "end": 45.61
+ },
+ {
+  "text": "And",
+  "start": 45.955,
+  "end": 46.121
+ },
+ {
+  "text": "more",
+  "start": 46.133,
+  "end": 46.288
+ },
+ {
+  "text": "than",
+  "start": 46.3,
+  "end": 46.419
+ },
+ {
+  "text": "ninety",
+  "start": 46.431,
+  "end": 46.705
+ },
+ {
+  "text": "percent",
+  "start": 46.717,
+  "end": 47.062
+ },
+ {
+  "text": "of",
+  "start": 47.074,
+  "end": 47.121
+ },
+ {
+  "text": "these",
+  "start": 47.133,
+  "end": 47.288
+ },
+ {
+  "text": "implants",
+  "start": 47.3,
+  "end": 47.752
+ },
+ {
+  "text": "still",
+  "start": 47.764,
+  "end": 48.05
+ },
+ {
+  "text": "work",
+  "start": 48.062,
+  "end": 48.276
+ },
+ {
+  "text": "fifteen",
+  "start": 48.288,
+  "end": 48.717
+ },
+ {
+  "text": "years",
+  "start": 48.729,
+  "end": 48.931
+ },
+ {
+  "text": "later",
+  "start": 48.943,
+  "end": 49.288
+ }
+]
