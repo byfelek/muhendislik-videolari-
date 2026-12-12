@@ -116,6 +116,12 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
 - Facts must match standard references (Gray's Anatomy, OpenStax Anatomy & Physiology, Terminologia
   Anatomica for Latin names). Use round, well-established numbers and say "about" / "roughly".
   If unsure of a fact, leave it out rather than guess.
+- **Correct inaccurate wording in the request automatically.** If a label, number or claim in the
+  user's brief is wrong or misleading (e.g. "TITANIUM MESH STENT" — coronary stents are usually
+  cobalt-chromium / platinum-chromium), use the accurate version in labels and voiceover without
+  asking first. Keep it close to the user's wording and length (e.g. "COBALT-CHROMIUM MESH STENT").
+  In the final message, list each correction in one line: what was requested → what was used → why.
+  Record the same in `SOURCES.md`.
 - Educational only: no diagnosis, treatment or dosage advice. For disease/injury topics add a
   small last-second card: `Educational content — not medical advice.`
 - Stylised visuals only (see 2b) so the video stays within YouTube's graphic-content rules;

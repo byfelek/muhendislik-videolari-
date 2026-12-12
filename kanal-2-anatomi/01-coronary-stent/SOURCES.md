@@ -16,7 +16,8 @@ Educational content, not medical advice (card shown in the last seconds of the v
 The on-screen label "TITANIUM MESH STENT" was requested by the producer. Modern coronary stents are
 usually **cobalt-chromium, platinum-chromium or stainless steel** (mostly drug-eluting); titanium is
 not a standard coronary-stent alloy. The voiceover therefore just says "metal mesh stent".
-Suggested fix: relabel to "METAL MESH STENT" or "COBALT-CHROMIUM STENT".
+Decision: kept as requested for this video. From the next video on, the anatomi-shorts skill
+corrects such wording automatically (see SKILL.md §5).
 
 ## Production notes
 - Voice: edge-tts `en-US-AndrewNeural` (+5 %) — producer's choice for this video (channel default is ChristopherNeural).
