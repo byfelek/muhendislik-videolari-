@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>How a Heart Stent Opens a Blocked Artery</title>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/voice/captions.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #03121A; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 45%, #0A3240 0%, #06222E 45%, #03121A 100%); font-family: Inter, sans-serif; }
+  #grid { position: absolute; inset: 0; opacity: .22; }
+  #glow { position: absolute; left: 140px; top: 300px; width: 800px; height: 1300px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(229,72,77,.22), rgba(229,72,77,0)); }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+  #heart { position: absolute; inset: 0; }
+  #title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: #fff;
+    font: 900 50px/1.12 Inter, sans-serif; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+  #title small { display: block; margin-top: 12px; font: 600 26px JetBrains Mono, monospace; color: #2DD4BF; letter-spacing: 3px; }
+  svg#lines { position: absolute; inset: 0; }
+  .lbl { position: absolute; padding: 16px 22px 14px; border: 2px solid #2DD4BF; border-radius: 6px;
+    background: rgba(3,18,26,.80); color: #fff; box-shadow: 0 0 24px rgba(45,212,191,.18); }
+  .lbl b { display: block; font: 800 34px/1.1 Inter, sans-serif; letter-spacing: 1px; }
+  .lbl i { display: block; margin-top: 8px; font: 500 21px/1.2 JetBrains Mono, monospace; font-style: normal; color: #9FE7DC; letter-spacing: 1px; }
+  .lbl.big b { font-size: 64px; color: #FDE047; }
+  .chip { position: absolute; padding: 8px 16px; border: 2px solid #FDE047; border-radius: 30px; background: rgba(3,18,26,.8);
+    color: #FDE047; font: 700 28px JetBrains Mono, monospace; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #cap .strip { display: inline-block; max-width: 940px; padding: 12px 26px; border-radius: 18px; background: rgba(0,0,0,.58);
+    font: 800 72px/1.16 Inter, sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #cap .w { display: inline-block; margin: 0 .12em; }
+  #cap .w.on { color: #38BDF8; transform: scale(1.08); }
+  #disc { position: absolute; left: 0; right: 0; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #disc span { display: inline-block; padding: 14px 26px; border: 2px solid rgba(255,255,255,.6); border-radius: 10px;
+    background: rgba(3,18,26,.82); color: #E6F6F4; font: 600 32px Inter, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root">
+  <svg id="grid" width="1080" height="1920"><defs>
+    <pattern id="hex" width="60" height="104" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 17 L60 52 L30 69 L0 52 L0 17 Z M30 69 L30 104" fill="none" stroke="#2DD4BF" stroke-width="1" opacity=".35"/>
+    </pattern></defs><rect width="1080" height="1920" fill="url(#hex)"/></svg>
+  <div id="glow"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <svg id="heart" width="1080" height="1920" viewBox="0 0 1080 1920">
+    <defs>
+      <radialGradient id="hg" cx="45%" cy="40%" r="70%"><stop offset="0" stop-color="#E86A6F"/><stop offset=".6" stop-color="#A3283A"/><stop offset="1" stop-color="#5B1222"/></radialGradient>
+      <filter id="bl"><feGaussianBlur stdDeviation="10"/></filter>
+    </defs>
+    <g id="heartG">
+      <path d="M540 1330 C 380 1210 250 1080 255 900 C 260 770 360 690 465 705 C 505 712 530 735 540 760 C 552 728 590 700 640 698 C 760 695 835 800 825 930 C 812 1090 690 1210 540 1330 Z"
+        fill="url(#hg)" opacity=".92"/>
+      <path d="M600 690 C 600 640 640 600 700 590 M560 700 C 540 640 520 610 470 600" stroke="#C9475A" stroke-width="34" fill="none" stroke-linecap="round" opacity=".9"/>
+      <!-- coronary arteries -->
+      <path d="M548 760 C 560 860 575 960 560 1060 C 552 1130 548 1200 545 1290" stroke="#FF7A7F" stroke-width="13" fill="none" stroke-linecap="round"/>
+      <path d="M560 900 C 620 930 680 990 720 1060" stroke="#FF7A7F" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <path d="M520 770 C 420 800 330 870 310 960 C 300 1010 320 1060 360 1110" stroke="#FF7A7F" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <circle cx="568" cy="985" r="44" fill="#FDE047" filter="url(#bl)" id="dotGlow"/>
+      <circle cx="568" cy="985" r="15" fill="#FDE047"/>
+    </g>
+  </svg>
+  <div id="vignette"></div>
+  <div id="title">HOW A STENT OPENS<br>A BLOCKED ARTERY<small>CORONARY ANGIOPLASTY</small></div>
+  <svg id="lines" width="1080" height="1920"></svg>
+  <div id="labels"></div>
+  <div id="cap"></div>
+  <div id="disc"><span>Educational content — not medical advice.</span></div>
+</div>
+<script>
+// ---------- deterministic helpers ----------
+const DUR = 47.6, FPS = 60;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const e2io = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const e3io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const e2o = k => 1 - (1 - k) * (1 - k);
+const seg = (t, a, b, ease = e2io) => ease(clamp((t - a) / (b - a)));
+function track(t, keys, ease = e3io) { // keys: [[t, v0, v1, ...], ...]
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 0; i < keys.length - 1; i++) {
+    const A = keys[i], B = keys[i + 1];
+    if (t <= B[0]) { const k = ease((t - A[0]) / (B[0] - A[0])); return A.slice(1).map((v, j) => lerp(v, B[j + 1], k)); }
+  }
+  return keys[keys.length - 1].slice(1);
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+// ---------- timeline constants (seconds; shared with tools/cues.json) ----------
+const T = {
+  beat0: 0.35, beatGap: 0.92,
+  wireIn: [21.40, 23.40], cathIn: [23.80, 27.00],
+  inflate: [28.65, 30.30], deflate: [34.95, 35.70], retract: [35.60, 37.10],
+  restore: [40.40, 41.20],
+};
+
+// ---------- three.js scene ----------
+const RL = 0.78, RO = 1.0, LEN = 24;
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.setClearColor(0x000000, 0);
+if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.1, 200);
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+const key = new THREE.DirectionalLight(0xfff1e6, 1.5); key.position.set(4, 6, 9); scene.add(key);
+const rim = new THREE.DirectionalLight(0x2dd4bf, 1.1); rim.position.set(-6, 3, -5); scene.add(rim);
+const fill = new THREE.DirectionalLight(0x7aa7ff, 0.5); fill.position.set(-5, -4, 6); scene.add(fill);
+const lumenLight = new THREE.PointLight(0xffd6d6, 0.8, 6); lumenLight.position.set(0, 0, 0.6); scene.add(lumenLight);
+
+const tilt = new THREE.Group(); tilt.rotation.z = -0.14; scene.add(tilt);
+const vessel = new THREE.Group(); tilt.add(vessel);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .55, metalness: 0, side: THREE.DoubleSide }, o));
+const BACK = [Math.PI / 2, Math.PI], FRONT = [-Math.PI / 2, Math.PI];
+const line = (r, y0, y1, n = 2) => Array.from({ length: n }, (_, i) => new THREE.Vector2(r, lerp(y0, y1, i / (n - 1))));
+// wall: inner (intima) + outer surface, back half; ghost front half
+vessel.add(new THREE.Mesh(new THREE.LatheGeometry(line(RL, -LEN / 2, LEN / 2), 64, ...BACK), mat(0xE8A3A8, { roughness: .35, emissive: 0x3a0d12, emissiveIntensity: .35 })));
+vessel.add(new THREE.Mesh(new THREE.LatheGeometry(line(RO, -LEN / 2, LEN / 2), 64, ...BACK), mat(0xC4545F)));
+const ghost = new THREE.Mesh(new THREE.LatheGeometry(line(RO, -LEN / 2, LEN / 2), 64, ...FRONT),
+  mat(0xF08A93, { transparent: true, opacity: .10, depthWrite: false, roughness: .2 }));
+ghost.renderOrder = 10; vessel.add(ghost);
+// layered cut faces (tunica intima / media / adventitia) in the z=0 plane
+[[RL, .80, 0xF6CFCB], [.80, .93, 0xB33A4B], [.93, RO, 0xE09A85]].forEach(([a, b, c]) => {
+  for (const s of [1, -1]) {
+    const g = new THREE.PlaneGeometry(b - a, LEN); const m = new THREE.Mesh(g, mat(c, { roughness: .7 }));
+    m.position.set(s * (a + b) / 2, 0, 0.001); vessel.add(m);
+  }
+});
+// plaque — inner radius profile, crushed by the balloon
+const PL = 1.9, NY = 90;
+const bump = y => 1 / (1 + Math.pow(Math.abs(y) / 0.95, 6));
+const plaqueMat = mat(0xE9C24A, { roughness: .8, emissive: 0x3a2a00, emissiveIntensity: .4 });
+const plaqueCutMat = mat(0xF6DA7A, { roughness: .9 });
+let plaqueSurf, plaqueGhost, plaqueCut = [];
+function plaqueInner(y, crush) {
+  const r0 = RL - (RL - 0.25) * bump(y) - 0.035 * Math.sin(y * 6.3 + 1.1) * bump(y);
+  const crushR = Math.min(crush * balloonProfile(y, 0), RL - 0.06);
+  return Math.max(r0, crushR);
+}
+function buildPlaque(crush) {
+  const pts = []; for (let i = 0; i <= NY; i++) { const y = lerp(-PL, PL, i / NY); pts.push(new THREE.Vector2(plaqueInner(y, crush), y)); }
+  for (const m of [plaqueSurf, plaqueGhost, ...plaqueCut]) if (m) { vessel.remove(m); m.geometry.dispose(); }
+  plaqueSurf = new THREE.Mesh(new THREE.LatheGeometry(pts, 64, ...BACK), plaqueMat); vessel.add(plaqueSurf);
+  plaqueGhost = new THREE.Mesh(new THREE.LatheGeometry(pts, 64, ...FRONT), mat(0xF3D46A, { transparent: true, opacity: .16, depthWrite: false }));
+  plaqueGhost.renderOrder = 9; vessel.add(plaqueGhost);
+  plaqueCut = [1, -1].map(s => {
+    const sh = new THREE.Shape(); pts.forEach((p, i) => i ? sh.lineTo(s * p.x, p.y) : sh.moveTo(s * p.x, p.y));
+    sh.lineTo(s * (RL + .01), PL); sh.lineTo(s * (RL + .01), -PL); sh.closePath();
+    const m = new THREE.Mesh(new THREE.ShapeGeometry(sh), plaqueCutMat); m.position.z = 0.002; vessel.add(m); return m;
+  });
+}
+// lipid-core speckles on the cut faces
+{ const r = mulberry32(5); const g = new THREE.Group();
+  for (let i = 0; i < 46; i++) { const y = lerp(-1.2, 1.2, r()); const m = new THREE.Mesh(new THREE.CircleGeometry(.018 + .02 * r(), 10), mat(0xFFF2B0));
+    m.userData = { y, f: r(), s: r() < .5 ? 1 : -1 }; g.add(m); }
+  vessel.add(g); vessel.userData.specks = g; }
+
+// guidewire, catheter, balloon, stent
+const metal = mat(0xF2F6FA, { metalness: .4, roughness: .3, emissive: 0x334455, emissiveIntensity: .6 });
+const wire = new THREE.Mesh(new THREE.CylinderGeometry(.022, .022, 1, 10), metal); vessel.add(wire);
+const wireTip = new THREE.Mesh(new THREE.SphereGeometry(.034, 12, 10), metal); vessel.add(wireTip);
+const cath = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1, 16), mat(0xEAF1F7, { roughness: .3 })); vessel.add(cath);
+const cathTip = new THREE.Mesh(new THREE.CylinderGeometry(.02, .05, .3, 16), mat(0xEAF1F7, { roughness: .3 })); vessel.add(cathTip);
+const markers = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.056, .056, .06, 16), mat(0xFFC54D, { metalness: .8, roughness: .3 })); vessel.add(m); return m; });
+const BL = 3.2;
+function balloonProfile(y, cy) { // 0..1 shape factor along the balloon, y relative to vessel
+  const u = Math.abs(y - cy) / (BL / 2); if (u >= 1) return 0; return u < .78 ? 1 : Math.cos((u - .78) / .22 * Math.PI / 2);
+}
+const balloonMat = mat(0xA8D4FF, { transparent: true, opacity: .55, roughness: .12, metalness: .1, emissive: 0x16364f, emissiveIntensity: .5, depthWrite: false });
+let balloon;
+function buildBalloon(r, cy) {
+  if (balloon) { vessel.remove(balloon); balloon.geometry.dispose(); }
+  const pts = []; for (let i = 0; i <= 60; i++) { const y = lerp(-BL / 2, BL / 2, i / 60); pts.push(new THREE.Vector2(Math.max(.052, r * balloonProfile(y, 0)), y)); }
+  balloon = new THREE.Mesh(new THREE.LatheGeometry(pts, 48), balloonMat); balloon.position.y = cy; balloon.renderOrder = 8; vessel.add(balloon);
+}
+// stent: zig-zag rings + connectors, rebuilt at the current radius so struts keep their thickness
+const SL = 2.8, RINGS = 9, CROWNS = 10, AMP = .12, SR = .016;
+const stentSegs = [];
+{ const pitch = SL / RINGS;
+  for (let k = 0; k < RINGS; k++) {
+    const yc = -SL / 2 + pitch * (k + .5);
+    const P = j => [j / (2 * CROWNS) * Math.PI * 2, yc + (j % 2 ? AMP : -AMP)];
+    for (let j = 0; j < 2 * CROWNS; j++) stentSegs.push([P(j), P(j + 1)]);
+    if (k < RINGS - 1) for (let j = 0; j < 2 * CROWNS; j += 4) { const a = (j + 1) / (2 * CROWNS) * Math.PI * 2; stentSegs.push([[a, yc + AMP], [a, yc + pitch - AMP]]); }
+  } }
+const SUB = 3, SIDES = 6, triPerSeg = SIDES * 2;
+const stentPos = new Float32Array(stentSegs.length * SUB * triPerSeg * 9);
+const stentGeo = new THREE.BufferGeometry(); stentGeo.setAttribute('position', new THREE.BufferAttribute(stentPos, 3));
+const stent = new THREE.Mesh(stentGeo, new THREE.MeshStandardMaterial({ color: 0xE8EEF5, metalness: .55, roughness: .28, emissive: 0x2a3440, emissiveIntensity: .6, flatShading: true, side: THREE.DoubleSide }));
+vessel.add(stent);
+const _a = new THREE.Vector3(), _b = new THREE.Vector3(), _d = new THREE.Vector3(), _u = new THREE.Vector3(), _v = new THREE.Vector3();
+function buildStent(R) {
+  let o = 0;
+  const pt = (th, y, out) => out.set(R * Math.sin(th), y, R * Math.cos(th));
+  for (const [[t0, y0], [t1, y1]] of stentSegs) for (let s = 0; s < SUB; s++) {
+    pt(lerp(t0, t1, s / SUB), lerp(y0, y1, s / SUB), _a); pt(lerp(t0, t1, (s + 1) / SUB), lerp(y0, y1, (s + 1) / SUB), _b);
+    _d.subVectors(_b, _a).normalize(); _u.set(_a.x, 0, _a.z).normalize(); if (_u.lengthSq() < .5) _u.set(1, 0, 0);
+    _v.crossVectors(_d, _u).normalize(); _u.crossVectors(_v, _d).normalize();
+    const ring = c => { const r = []; for (let i = 0; i < SIDES; i++) { const a = i / SIDES * Math.PI * 2;
+      r.push([c.x + SR * (Math.cos(a) * _u.x + Math.sin(a) * _v.x), c.y + SR * (Math.cos(a) * _u.y + Math.sin(a) * _v.y), c.z + SR * (Math.cos(a) * _u.z + Math.sin(a) * _v.z)]); } return r; };
+    const A = ring(_a), B = ring(_b);
+    for (let i = 0; i < SIDES; i++) { const n = (i + 1) % SIDES;
+      for (const p of [A[i], B[i], B[n], A[i], B[n], A[n]]) { stentPos[o++] = p[0]; stentPos[o++] = p[1]; stentPos[o++] = p[2]; } }
+  }
+  stentGeo.attributes.position.needsUpdate = true; stentGeo.computeVertexNormals(); stentGeo.computeBoundingSphere();
+}
+
+// red blood cells (instanced biconcave discs)
+const rbcProfile = []; for (let i = 0; i <= 16; i++) { const a = i / 16 * Math.PI; const x = Math.sin(a) * .1;
+  const th = .022 + .03 * Math.pow(Math.sin(a), 6) * (1 - Math.cos(a) * 0); rbcProfile.push(new THREE.Vector2(Math.max(.001, x), Math.cos(a) * (.02 + .028 * Math.pow(x / .1, 4)))); }
+const rbcGeo = new THREE.LatheGeometry(rbcProfile, 24);
+const NC = 320;
+const rbc = new THREE.InstancedMesh(rbcGeo, new THREE.MeshStandardMaterial({ color: 0xE5484D, roughness: .4, emissive: 0x5a0a10, emissiveIntensity: .5 }), NC);
+vessel.add(rbc);
+const cells = []; { const r = mulberry32(42);
+  for (let i = 0; i < NC; i++) cells.push({ y0: r(), ang: r() * Math.PI * 2, rr: Math.sqrt(r()) * .86, rx: r() * 6, ry: r() * 6, spin: (r() - .5) * 2, wob: r() * 6, small: r() < .22 }); }
+const _m4 = new THREE.Matrix4(), _q = new THREE.Quaternion(), _e = new THREE.Euler(), _p = new THREE.Vector3(), _s = new THREE.Vector3();
+const wrap = (x, a, b) => a + ((((x - a) % (b - a)) + (b - a)) % (b - a));
+const vSlow = .32, vFast = 3.4;
+const flowDist = t => { // integral of flow speed
+  const [a, b] = T.restore; if (t <= a) return vSlow * t;
+  if (t <= b) { const k = (t - a) / (b - a); return vSlow * a + (b - a) * (vSlow * k + (vFast - vSlow) * (k * k * k - k * k * k * k / 2) ) ; }
+  const at_b = vSlow * a + (b - a) * (vSlow + (vFast - vSlow) * .5); return at_b + vFast * (t - b);
+};
+function placeCells(t, lumen, balR, balY) {
+  const D = flowDist(t), Dr = flowDist(T.restore[0]);
+  for (let i = 0; i < NC; i++) {
+    const c = cells[i]; let y;
+    const jammed = !c.small;
+    const yPre = jammed ? (() => { const u = wrap(c.y0 + D / 10.6, 0, 1); return lerp(-11.6, -1.05, 1 - Math.pow(1 - u, 2.4)); })()
+                        : wrap(-12 + c.y0 * 24 + D, -12, 12);
+    if (t < T.restore[0]) y = yPre;
+    else { const u = wrap(c.y0 + Dr / 10.6, 0, 1); const yj = jammed ? lerp(-11.6, -1.05, 1 - Math.pow(1 - u, 2.4)) : wrap(-12 + c.y0 * 24 + Dr, -12, 12);
+      y = wrap(yj + (D - Dr), -12, 12); }
+    const L = lumen(y) - .09; let r = c.rr * Math.max(.04, L); let sc = 1;
+    if (jammed && t < T.restore[0] && lumen(y) < .5) sc = 0;
+    if (balR > .03 && Math.abs(y - balY) < BL / 2) { const br = balR * balloonProfile(y, balY) + .1; if (r < br) r = br; if (r > L) sc = Math.min(sc, clamp(1 - (r - L) / .12)); }
+    _p.set(r * Math.sin(c.ang), y, r * Math.cos(c.ang));
+    _e.set(c.rx + t * c.spin, c.ry + t * c.spin * .7, 0); _q.setFromEuler(_e);
+    const s = sc * (c.small ? .8 : 1) * (y < -11 || y > 11 ? clamp((12 - Math.abs(y))) : 1); _s.set(s, s, s);
+    _m4.compose(_p, _q, _s); rbc.setMatrixAt(i, _m4);
+  }
+  rbc.instanceMatrix.needsUpdate = true;
+}
+// floating particles (background depth)
+{ const r = mulberry32(9); const n = 260, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = (r() - .5) * 18; pos[i * 3 + 1] = (r() - .5) * 30; pos[i * 3 + 2] = -3 - r() * 10; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x5EEAD4, size: .05, transparent: true, opacity: .45, depthWrite: false }));
+  scene.add(pts); scene.userData.parts = pts; }
+
+// ---------- labels ----------
+const LABELS = [
+  { id: 'plaque', t: [4.64, 17.9], x: 60, y: 300, w: 470, title: 'ATHEROSCLEROTIC PLAQUE', sub: 'cholesterol · tunica intima', side: 'r', anchor: () => [-.5, .35, .01] },
+  { id: 'block', t: [10.82, 17.9], x: 600, y: 560, w: 330, big: true, title: '90%', sub: 'BLOCKAGE · lumen narrowed', side: 'l', anchor: () => [.26, -.05, .01] },
+  { id: 'cath', t: [24.55, 34.3], x: 60, y: 300, w: 440, title: 'BALLOON CATHETER', sub: 'rides a 0.014-inch guidewire', side: 'r', anchor: () => [-.06, cathY(state.t) + 1.0, .05] },
+  { id: 'stent', t: [33.25, 40.25], x: 520, y: 330, w: 420, title: 'TITANIUM MESH STENT', sub: 'balloon-expanded · permanent', side: 'l', anchor: () => [.52, .8, .5] },
+  { id: 'flow', t: [40.68, 45.7], x: 60, y: 300, w: 470, title: 'RESTORED BLOOD FLOW', sub: 'arteria coronaria · reopened', side: 'r', anchor: () => [-.1, 2.0, .35] },
+];
+const labelsEl = document.getElementById('labels'), linesEl = document.getElementById('lines');
+for (const L of LABELS) {
+  const d = document.createElement('div'); d.className = 'lbl' + (L.big ? ' big' : ''); d.style.left = L.x + 'px'; d.style.top = L.y + 'px'; d.style.width = L.w + 'px';
+  d.innerHTML = `<b>${L.title}</b><i>${L.sub}</i>`; labelsEl.appendChild(d); L.el = d;
+  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); ln.setAttribute('stroke', '#2DD4BF'); ln.setAttribute('stroke-width', '2.5'); linesEl.appendChild(ln); L.ln = ln;
+  const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('r', '8'); dot.setAttribute('fill', '#2DD4BF'); linesEl.appendChild(dot); L.dot = dot;
+  const halo = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); halo.setAttribute('fill', 'none'); halo.setAttribute('stroke', '#2DD4BF'); halo.setAttribute('stroke-width', '2'); linesEl.appendChild(halo); L.halo = halo;
+}
+const chip = document.createElement('div'); chip.className = 'chip'; chip.textContent = 'HIGH PRESSURE ≈ 12 atm'; chip.style.left = '520px'; chip.style.top = '1090px'; labelsEl.appendChild(chip);
+const _proj = new THREE.Vector3();
+function project(p) { _proj.set(...p).applyMatrix4(vessel.matrixWorld).project(camera); return [(_proj.x + 1) / 2 * 1080, (1 - _proj.y) / 2 * 1920]; }
+function drawLabel(L, t) {
+  const [a, b] = L.t; const show = t >= a && t < b + .35;
+  if (!show) { L.el.style.opacity = 0; L.ln.setAttribute('opacity', 0); L.dot.setAttribute('opacity', 0); L.halo.setAttribute('opacity', 0); return; }
+  const out = 1 - seg(t, b, b + .35, e2o);
+  const kLine = seg(t, a, a + .35, e2o), kBox = seg(t, a + .15, a + .55, e2o);
+  const [ax, ay] = project(L.anchor());
+  const r = L.el.getBoundingClientRect(); const bx = L.side === 'r' ? L.x + L.w : L.x, by = L.y + r.height / 2;
+  L.ln.setAttribute('x1', ax); L.ln.setAttribute('y1', ay); L.ln.setAttribute('x2', lerp(ax, bx, kLine)); L.ln.setAttribute('y2', lerp(ay, by, kLine));
+  L.ln.setAttribute('opacity', out * (kLine > 0 ? .95 : 0)); L.dot.setAttribute('cx', ax); L.dot.setAttribute('cy', ay); L.dot.setAttribute('opacity', out * clamp(kLine * 3));
+  const ph = ((t - a) % 1.2) / 1.2; L.halo.setAttribute('cx', ax); L.halo.setAttribute('cy', ay); L.halo.setAttribute('r', 10 + 22 * ph); L.halo.setAttribute('opacity', out * (1 - ph) * .8);
+  L.el.style.opacity = out * kBox; L.el.style.transform = `translateX(${(L.side === 'r' ? -1 : 1) * 30 * (1 - kBox)}px)`;
+}
+
+// ---------- captions ----------
+const capEl = document.getElementById('cap');
+let capIdx = -2;
+function drawCaptions(t) {
+  const G = window.CAPS; let gi = -1;
+  for (let i = 0; i < G.length; i++) { const s = G[i][0].s - .08, e = i + 1 < G.length ? Math.min(G[i + 1][0].s - .08, G[i][G[i].length - 1].e + .5) : G[i][G[i].length - 1].e + .5; if (t >= s && t < e) { gi = i; break; } }
+  if (gi !== capIdx) { capIdx = gi; capEl.innerHTML = gi < 0 ? '' : '<span class="strip">' + G[gi].map((w, j) => `<span class="w" id="w${j}">${w.t}</span>`).join(' ') + '</span>'; }
+  if (gi < 0) return;
+  const g = G[gi];
+  g.forEach((w, j) => { const nx = j + 1 < g.length ? g[j + 1].s : w.e + .3; document.getElementById('w' + j).className = 'w' + (t >= w.s && t < Math.max(nx, w.e) ? ' on' : ''); });
+  const k = seg(t, g[0].s - .08, g[0].s + .06, e2o); const st = capEl.firstChild; st.style.transform = `scale(${.92 + .08 * k})`; st.style.opacity = k;
+}
+
+// ---------- state over time ----------
+const state = { t: 0 };
+const wireTipY = t => t < T.retract[0] ? lerp(-14, 4.6, seg(t, ...T.wireIn, e2io)) : lerp(4.6, -14, seg(t, T.retract[0], T.retract[1] + .2, e2io));
+const cathY = t => t < T.retract[0] ? lerp(-13, 0, seg(t, ...T.cathIn, e3io)) : lerp(0, -15, seg(t, ...T.retract, e2io));
+const balloonR = t => t < T.deflate[0] ? lerp(.06, .715, seg(t, ...T.inflate, e2o)) : lerp(.715, .075, seg(t, ...T.deflate, e2io));
+const maxBalloon = t => lerp(.06, .715, seg(Math.min(t, T.deflate[0]), ...T.inflate, e2o));
+const pulse = t => { if (t < T.beat0) return 0; const ph = ((t - T.beat0) % T.beatGap); return Math.exp(-ph / .09) + .55 * Math.exp(-Math.max(0, ph - .28) / .08) * (ph > .28 ? 1 : 0); };
+const CAM = [
+  [0, 0, 26, 0, .05], [2.2, 0, 26, 0, .05], [4.2, 0, 11, .05, .08], [9.8, .2, 9.5, .28, .1], [10.4, .2, 9.5, .28, .1],
+  [11.6, 0, 6.0, .12, .06], [12.2, 0, 6.0, .12, .06], [13.4, -1.6, 7.2, -.18, .08], [17.9, -1.4, 7.6, -.24, .08],
+  [19.4, -6.5, 10, -.1, .12], [21.4, -6.5, 10, -.05, .12], [23.3, -.6, 8.5, .12, .08], [23.9, -1.2, 8.8, .12, .08],
+  [24.9, -3.6, 9.4, .1, .1], [27.0, 0, 6.8, .2, .06], [27.7, 0, 6.2, .25, .06], [30.4, 0, 5.6, .05, .05],
+  [33.0, .1, 6.4, -.2, .08], [34.4, .1, 6.4, -.2, .08], [36.6, -1.5, 8.5, -.05, .1], [37.2, -1, 8.5, 0, .1],
+  [39.6, .3, 6.2, .22, .08], [40.3, .3, 6.2, .22, .08], [42.0, 1.2, 8.2, .05, .08], [DUR, .5, 13.5, -.3, .18],
+];
+let lastCrush = -1;
+window.renderAt = function (t) {
+  state.t = t;
+  // camera
+  const [ty, d, az, el] = track(t, CAM);
+  const D2 = d * 1.32, A2 = az + .32, E2 = el + .16;
+  camera.position.set(D2 * Math.sin(A2) * Math.cos(E2), ty + D2 * Math.sin(E2), D2 * Math.cos(A2) * Math.cos(E2));
+  camera.lookAt(0, ty, 0);
+  // heartbeat pulse on the vessel
+  const p = pulse(t); vessel.scale.set(1 + .018 * p, 1, 1 + .018 * p);
+  // plaque crush (rebuild only when it changes)
+  const crush = maxBalloon(t); if (Math.abs(crush - lastCrush) > 1e-5) { buildPlaque(crush); lastCrush = crush; }
+  vessel.userData.specks.children.forEach(m => { const u = m.userData; const ri = plaqueInner(u.y, crush); const x = lerp(ri + .03, RL - .03, u.f);
+    m.position.set(u.s * x, u.y, .004); m.visible = RL - ri > .08; });
+  // devices
+  const wt = wireTipY(t); wire.visible = wireTip.visible = wt > -13.5;
+  wire.scale.y = wt + 14; wire.position.y = (wt - 14) / 2; wireTip.position.y = wt;
+  const cy = cathY(t); const br = balloonR(t); const onCath = t < T.cathIn[1] + .01;
+  const cVis = cy > -13.4; cath.visible = cathTip.visible = balloon ? true : true; cath.visible = cathTip.visible = cVis;
+  const cBase = cy - BL / 2; cath.scale.y = cBase + 15; cath.position.y = (cBase - 15) / 2; cathTip.position.y = cy + BL / 2 + .15;
+  markers[0].position.y = cy - BL * .39; markers[1].position.y = cy + BL * .39; markers.forEach(m => m.visible = cVis);
+  buildBalloon(br, cy); balloon.visible = cVis;
+  const sR = onCath ? .075 : Math.max(.075, Math.min(.728, maxBalloon(t) + .013));
+  buildStent(sR); stent.position.y = onCath ? cy : 0; stent.visible = cy > -13 || !onCath;
+  placeCells(t, y => plaqueInner(y, crush), cVis ? br : 0, cy);
+  // particles drift
+  scene.userData.parts.position.y = (t * .12) % 2;
+  lumenLight.position.y = camera.position.y * .2;
+  renderer.render(scene, camera);
+  // 2D layers
+  const intro = seg(t, 2.0, 3.3, e2io);
+  const hb = 1 + .035 * pulse(t);
+  document.getElementById('heartG').setAttribute('transform', `translate(568 985) scale(${hb * (1 + 6 * intro * intro)}) translate(-568 -985)`);
+  document.getElementById('heart').style.opacity = 1 - seg(t, 2.6, 3.3);
+  document.getElementById('dotGlow').setAttribute('opacity', .5 + .5 * Math.sin(t * 9));
+  canvas.style.opacity = seg(t, 2.4, 3.5);
+  const title = document.getElementById('title'); title.style.opacity = seg(t, .15, .6) * (1 - seg(t, 3.6, 4.2));
+  title.style.transform = `translateY(${18 * (1 - seg(t, .15, .7, e2o))}px)`;
+  LABELS.forEach(L => drawLabel(L, t));
+  chip.style.opacity = seg(t, 29.2, 29.6) * (1 - seg(t, 34.9, 35.3));
+  drawCaptions(t);
+  document.getElementById('disc').style.opacity = seg(t, 45.95, 46.35);
+  document.getElementById('glow').style.opacity = .7 + .3 * p;
+};
+window.DUR = DUR; window.FPS = FPS;
+renderAt(+(new URLSearchParams(location.search).get('t') || 0));
+window.ready = true;
+</script>
+</body>
+</html>
