@@ -12,7 +12,7 @@ error to the user; do not silently swap in another voice, size or style.
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.
-- YouTube Shorts: keep the video **under 60 seconds** (aim for 20–45 s).
+- YouTube Shorts: keep the video **30–36 seconds** (see §2d — fast, payoff-first).
 - Video codec H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`.
 
@@ -69,6 +69,21 @@ Rules for both:
    scheduler: each label's effective end = min(its own end, next label's start). Small info chips without
    leader lines (e.g. a timer) may coexist only if they don't overlap any box.
 
+### 2d. Mandatory fast pace, payoff-first edit (ZORUNLU HIZLI TEMPO VE SONUÇ-ÖNCELİKLİ KURGU)
+
+1. **Total length 30–36 s** (this overrides any longer target). No slow intro, no long problem set-up,
+   no recap / "so in summary" sentences. Script ≈ 75–90 words at rate `+5%`…`+10%`.
+2. **0–4 s — Payoff hook:** the main action the title promises (the cutter splitting the rock, the press forming the part, the weld fusing) is shown in the
+   very first frames, performed by the robotic arm / tool making contact (§2c). No logo, title card or slow
+   establishing shot before it; the first spoken sentence lands on that action.
+3. **4–9 s — Short "why":** the problem is told in **one short sentence** over a quick cut-away /
+   cross-section; it never takes more than 5 s. Then go straight into the steps.
+4. **Something changes every 3–4 s:** camera angle, push-in / zoom, or an active tool move. No shot holds
+   still longer than 4 s (check the timeline constants; plan beats at ≤ 3.5 s spacing).
+5. **Close on one clear result sentence.** No long warning or goodbye is read aloud; any short legal/safety
+   note appears only as small on-screen text in the last 2 seconds, never as voiceover.
+
+
 ## 3. Captions (subtitles) — fixed, identical on every background
 
 - The caption style below **never changes** with the topic or background.
@@ -89,7 +104,7 @@ Rules for both:
 
 - Always use the free **`edge-tts`** Python library with voice **`en-US-AndrewNeural`**
   (deep, authoritative male). No other TTS engine or voice.
-- Script language: English. Short, punchy sentences. Rate default or `+5%`…`+10%`.
+- Script language: English. Payoff-first (§2d), short, punchy sentences, end on one result sentence. Rate default or `+5%`…`+10%`.
 - Install: `pip install edge-tts`. Needs internet access to `speech.platform.bing.com`.
 - Generate the audio AND word timings with this script (save as `tools/vo_edge.py` in the project):
 
@@ -306,12 +321,12 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 (`-framerate 60 -i frame_%05d.png`), and mux `mix.wav` with the command above.
 
 8. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
-   duration < 60 s. Then save to `kanal-1-muhendislik/<topic>/<topic>.mp4` (commit it; intermediate
+   duration 30–36 s. Then save to `kanal-1-muhendislik/<topic>/<topic>.mp4` (commit it; intermediate
    renders in `kanal-1-muhendislik/<topic>/renders/` are git-ignored) and give the user that file.
 
 ## Checklist before delivering
 
-- [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
+- [ ] 1080x1920, 60 fps, 30–36 s, H.264 + AAC
 - [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
 - [ ] 3D cross-section, smooth zooms, label boxes
 - [ ] Bold white captions, middle-lower, active word `#38BDF8`, dark strip behind, readable on light backgrounds
@@ -322,3 +337,5 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 - [ ] Single finished `.mp4` at `kanal-1-muhendislik/<topic>/<topic>.mp4`, verified with ffprobe
 - [ ] Every critical step done by a real tool (robot arm, hydraulic holder, press, welding head…); no part floats into place
 - [ ] Contact micro-effects: coolant mist, swarf/sparks, pressure ring, tool retraction; only one leader-line label on screen at a time
+- [ ] 30–36 s total; payoff action in 0–4 s; one-sentence "why" by 9 s; a camera/zoom/tool change every ≤ 4 s
+- [ ] Ends on one result sentence; any legal/safety note only as small text in the last 2 s (not spoken)

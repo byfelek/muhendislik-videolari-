@@ -25,7 +25,7 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.
-- YouTube Shorts: **under 60 seconds** (aim for 20–45 s).
+- YouTube Shorts: **30–36 seconds** (see §2d — fast, payoff-first).
 - Video H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`. Keep the file under ~100 MB (GitHub limit); raise `-crf` to 20–22 if needed.
 
@@ -81,6 +81,22 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
    scheduler: each label's effective end = min(its own end, next label's start). Small info chips without
    leader lines (e.g. a timer) may coexist only if they don't overlap any box.
 
+### 2d. Mandatory fast pace, payoff-first edit (ZORUNLU HIZLI TEMPO VE SONUÇ-ÖNCELİKLİ KURGU)
+
+1. **Total length 30–36 s** (this overrides any longer target). No slow intro, no long problem set-up,
+   no recap / "so in summary" sentences. Script ≈ 75–90 words at rate `+5%`…`+10%`.
+2. **0–4 s — Payoff hook:** the main action the title promises (stent opening, laser cracking the stone, implant seating, the saw resurfacing bone) is shown in the
+   very first frames, performed by the gloved hand + instrument making contact (§2c). No logo, title card or slow
+   establishing shot before it; the first spoken sentence lands on that action.
+3. **4–9 s — Short "why":** the problem is told in **one short sentence** over a quick cut-away /
+   cross-section; it never takes more than 5 s. Then go straight into the steps.
+4. **Something changes every 3–4 s:** camera angle, push-in / zoom, or an active tool move. No shot holds
+   still longer than 4 s (check the timeline constants; plan beats at ≤ 3.5 s spacing).
+5. **Close on one clear result sentence.** No long warning or goodbye is read aloud; the short legal note
+   (`Educational content — not medical advice.`) appears only as small on-screen text in the last
+   2 seconds, never as voiceover.
+
+
 ## 3. Captions — fixed on every video
 
 - Position: middle-lower, caption block centred around y ≈ 1300–1450 px.
@@ -95,8 +111,8 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
 
 - Always the free **`edge-tts`** library with voice **`en-US-ChristopherNeural`** (calm,
   clear, documentary male). No other engine or voice unless the user changes this skill.
-- Script language: English. Hook in the first sentence (a surprising fact or question),
-  short sentences, one idea per sentence, end with a one-line takeaway. Rate `+5%`.
+- Script language: English. First sentence = the payoff action (§2d), one-sentence "why",
+  short sentences, one idea per sentence, end with one result sentence. Rate `+5%`…`+10%`.
 - Install: `pip install edge-tts`; needs `speech.platform.bing.com`.
 - In a sandbox whose HTTPS proxy uses its own CA, edge-tts (which trusts only `certifi`) fails
   with `CERTIFICATE_VERIFY_FAILED`: point certifi at the proxy CA bundle
@@ -144,8 +160,8 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
   asking first. Keep it close to the user's wording and length (e.g. "COBALT-CHROMIUM MESH STENT").
   In the final message, list each correction in one line: what was requested → what was used → why.
   Record the same in `SOURCES.md`.
-- Educational only: no diagnosis, treatment or dosage advice. For disease/injury topics add a
-  small last-second card: `Educational content — not medical advice.`
+- Educational only: no diagnosis, treatment or dosage advice. For disease/injury topics add
+  `Educational content — not medical advice.` as small on-screen text in the last 2 s only (not spoken).
 - Stylised visuals only (see 2b) so the video stays within YouTube's graphic-content rules;
   no shock thumbnails, no real surgical footage.
 - Put the fact sources in `kanal-2-anatomi/<video-adi>/SOURCES.md`.
@@ -298,14 +314,14 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 ```
 
 8. Verify: `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration "$V.mp4"`
-   → h264 1080x1920 60/1, aac, duration < 60 s.
+   → h264 1080x1920 60/1, aac, duration 30–36 s.
 9. Commit the project and `kanal-2-anatomi/$V/$V.mp4` (renders/ stays ignored), push, and give the
    user the path `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` (send the file with SendUserFile when available).
 
 ## Checklist before delivering
 
 - [ ] Saved as `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` — nothing written to `out/` or `kanal-1-muhendislik/`
-- [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC, faststart, < 100 MB
+- [ ] 1080x1920, 60 fps, 30–36 s, H.264 + AAC, faststart, < 100 MB
 - [ ] Dark clinical background, stylised 3D anatomical cut-away, layer reveals, smooth camera
 - [ ] Labels: English name + Latin term, appear when named in the voice, inside the safe zone
 - [ ] Bold white captions, middle-lower, active word `#2DD4BF`, dark strip, in sync
@@ -314,3 +330,5 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 - [ ] SFX seeded-synth or CC0 (credited), frame-synced; voice ducks the bed; −14 LUFS / ≤ −1.5 dBTP
 - [ ] Every critical step done by a gloved (nitrile) hand + real instrument; no part floats into place
 - [ ] Contact micro-effects: irrigation mist, micro-chips, pressure ring, tool retraction; only one leader-line label on screen at a time
+- [ ] 30–36 s total; payoff action in 0–4 s; one-sentence "why" by 9 s; a camera/zoom/tool change every ≤ 4 s
+- [ ] Ends on one result sentence; legal note only as small text in the last 2 s (not spoken)
