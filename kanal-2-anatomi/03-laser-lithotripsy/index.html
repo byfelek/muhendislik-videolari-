@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>How a Laser Turns a Kidney Stone Into Dust</title>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/voice/captions.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #03121A; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 45%, #0A3240 0%, #06222E 45%, #03121A 100%); font-family: Inter, sans-serif; }
+  #grid { position: absolute; inset: 0; opacity: .22; }
+  #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(45,212,191,.16), rgba(45,212,191,0)); }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+  #title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: #fff;
+    font: 900 50px/1.12 Inter, sans-serif; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+  #title small { display: block; margin-top: 12px; font: 600 26px JetBrains Mono, monospace; color: #2DD4BF; letter-spacing: 3px; }
+  svg#lines { position: absolute; inset: 0; }
+  .lbl { position: absolute; padding: 16px 22px 14px; border: 2px solid #2DD4BF; border-radius: 6px;
+    background: rgba(3,18,26,.80); color: #fff; box-shadow: 0 0 24px rgba(45,212,191,.18); }
+  .lbl b { display: block; font: 800 34px/1.1 Inter, sans-serif; letter-spacing: 1px; }
+  .lbl i { display: block; margin-top: 8px; font: 500 21px/1.2 JetBrains Mono, monospace; font-style: normal; color: #9FE7DC; letter-spacing: 1px; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #cap .strip { display: inline-block; max-width: 940px; padding: 12px 26px; border-radius: 18px; background: rgba(0,0,0,.58);
+    font: 800 72px/1.16 Inter, sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #cap .w { display: inline-block; margin: 0 .12em; }
+  #cap .w.on { color: #38BDF8; transform: scale(1.08); }
+  #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #E8FBFF, #7FDBFF 60%, #0A3240); opacity: 0; }
+  #disc { position: absolute; left: 0; right: 0; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #disc span { display: inline-block; padding: 14px 26px; border: 2px solid rgba(255,255,255,.6); border-radius: 10px;
+    background: rgba(3,18,26,.82); color: #E6F6F4; font: 600 32px Inter, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root">
+  <svg id="grid" width="1080" height="1920"><defs>
+    <pattern id="hex" width="60" height="104" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 17 L60 52 L30 69 L0 52 L0 17 Z M30 69 L30 104" fill="none" stroke="#2DD4BF" stroke-width="1" opacity=".35"/>
+    </pattern></defs><rect width="1080" height="1920" fill="url(#hex)"/></svg>
+  <div id="glow"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="title">HOW A LASER TURNS<br>A KIDNEY STONE TO DUST<small>LASER LITHOTRIPSY</small></div>
+  <div id="flash"></div>
+  <svg id="lines" width="1080" height="1920"></svg>
+  <div id="labels"></div>
+  <div id="cap"></div>
+  <div id="disc"><span>Educational content — not medical advice.</span></div>
+</div>
+<script>
+// ---------- deterministic helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const e2io = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const e3io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const e2o = k => 1 - (1 - k) * (1 - k);
+const e3o = k => 1 - Math.pow(1 - k, 3);
+const seg = (t, a, b, ease = e2io) => ease(clamp((t - a) / (b - a)));
+function track(t, keys, ease = e3io) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 0; i < keys.length - 1; i++) { const A = keys[i], B = keys[i + 1];
+    if (t <= B[0]) { const k = ease((t - A[0]) / (B[0] - A[0])); return A.slice(1).map((v, j) => lerp(v, B[j + 1], k)); } }
+  return keys[keys.length - 1].slice(1);
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx; }
+
+// ---------- timeline (seconds; shared with tools/make_cues.py) ----------
+const DUR = 48.8;
+const T = {
+  flash: [2.95, 3.35], swap: 3.15,
+  pain: [10.9, 12.5],
+  scopeIn: [14.7, 20.9], fiberOut: [21.8, 23.0],
+  dust: [28.18, 31.0], irrig: [31.4, 34.0], wash: [34.0, 35.9],
+  back: [37.5, 38.2], bExt: [38.3, 39.1], bOpen: [39.1, 39.6], bClose: [40.1, 40.42], pull: [40.8, 42.2],
+  flow: 42.0,
+};
+// laser pulse times (hook, single pulses, then rapid 10 Hz dusting)
+const PULSES = [0.30, 0.95, 1.55, 2.15, 2.6, 26.47, 26.9, 27.3, 27.7];
+for (let t = T.dust[0]; t < T.dust[1] - 1e-6; t += 0.1) PULSES.push(+t.toFixed(3));
+const pulseAt = t => { let p = 0; for (const tp of PULSES) if (t >= tp && t < tp + .35) p = Math.max(p, Math.exp(-(t - tp) / .08)); return p; };
+
+// ---------- renderer / scene ----------
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.setClearColor(0x000000, 0);
+if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.localClippingEnabled = true;
+const backHalf = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);   // keep z <= 0 (cut-away)
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.05, 200);
+{ const env = canvasTex(1024, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f2f3f4'); gr.addColorStop(.42, '#8d9399'); gr.addColorStop(.52, '#2a2e32'); gr.addColorStop(1, '#0c0e10');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(w * .18, h * .12, w * .12, h * .2); g.fillRect(w * .62, h * .08, w * .2, h * .1); });
+  env.mapping = THREE.EquirectangularReflectionMapping;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(env).texture; }
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+const key = new THREE.DirectionalLight(0xfff1e6, 1.4); key.position.set(4, 6, 9); scene.add(key);
+const rim = new THREE.DirectionalLight(0x2dd4bf, 1.1); rim.position.set(-6, 3, -5); scene.add(rim);
+const fillL = new THREE.DirectionalLight(0x7aa7ff, 0.5); fillL.position.set(-5, -4, 6); scene.add(fillL);
+const tipLight = new THREE.PointLight(0xe8fbff, 0, 2.2); scene.add(tipLight);
+const laserLight = new THREE.PointLight(0x5ad8ff, 0, 2.5); scene.add(laserLight);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: 0, side: THREE.DoubleSide, envMapIntensity: .4 }, o));
+
+// ---------- kidney cut-away ----------
+const kidney = new THREE.Group(); scene.add(kidney);
+const bean = (th, s = 1) => new THREE.Vector2(s * (1.9 * Math.cos(th) - .95 * Math.exp(-Math.pow((((th + Math.PI) % (2 * Math.PI)) - Math.PI) / .5, 2))), s * 3.0 * Math.sin(th));
+const beanShape = (s = 1, n = 160) => { const sh = new THREE.Shape(); for (let i = 0; i <= n; i++) { const p = bean(i / n * Math.PI * 2, s); i ? sh.lineTo(p.x, p.y) : sh.moveTo(p.x, p.y); } return sh; };
+// 3D body behind the cut face (renal capsule)
+{ const g = new THREE.ExtrudeGeometry(beanShape(.97), { depth: .9, bevelEnabled: true, bevelThickness: .55, bevelSize: .2, bevelSegments: 10, curveSegments: 160 });
+  const m = new THREE.Mesh(g, mat(0x9A3448, { roughness: .45, emissive: 0x2a0810, emissiveIntensity: .4 })); m.position.z = -1.47; kidney.add(m); }
+const layer = (shape, color, z, o = {}) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(shape, 24), mat(color, Object.assign({ roughness: .7 }, o))); m.position.z = z; kidney.add(m); return m; };
+layer(beanShape(1.0), 0x7E2537, -.002);                  // capsule edge
+layer(beanShape(.965), 0xC2506A, .0);                    // cortex
+const SINUS = new THREE.Vector2(.62, 0);
+const apices = [];
+{ const pyrTex = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#8A2E46'; g.fillRect(0, 0, w, h); g.strokeStyle = 'rgba(190,90,110,.55)'; g.lineWidth = 2;
+    for (let i = 0; i < 40; i++) { g.beginPath(); g.moveTo(w / 2, h); g.lineTo(i / 40 * w, 0); g.stroke(); } });
+  const pm = mat(0xffffff, { map: pyrTex, roughness: .75 });
+  const N = 7;
+  for (let i = 0; i < N; i++) {
+    const th = .95 + i / (N - 1) * (2 * Math.PI - 1.9);
+    const b0 = bean(th - .2, .78), b1 = bean(th + .2, .78), mid = bean(th, .8);
+    const apex = mid.clone().lerp(SINUS, .5); apices.push(apex);
+    const sh = new THREE.Shape(); sh.moveTo(b0.x, b0.y); sh.quadraticCurveTo(mid.x, mid.y, b1.x, b1.y); sh.lineTo(apex.x, apex.y); sh.closePath();
+    const g = new THREE.ShapeGeometry(sh, 16); // map uv so stripes converge to the apex
+    const pos = g.attributes.position, uv = g.attributes.uv;
+    for (let k = 0; k < pos.count; k++) { const p = new THREE.Vector2(pos.getX(k), pos.getY(k)); const d = p.distanceTo(apex) / mid.distanceTo(apex);
+      const ang = Math.atan2(p.y - apex.y, p.x - apex.x) - Math.atan2(mid.y - apex.y, mid.x - apex.x); uv.setXY(k, .5 + ang * 1.2, 1 - d); }
+    const m = new THREE.Mesh(g, pm); m.position.z = .002; kidney.add(m);
+  } }
+{ const sh = new THREE.Shape(); sh.absellipse(.78, 0, .62, 1.55, 0, Math.PI * 2); layer(sh, 0xE6C774, .003, { roughness: .8 }); }   // sinus fat
+// renal artery / vein at the hilum
+const vessel = (pts, r, c, z) => { const cu = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, z)));
+  const m = new THREE.Mesh(new THREE.TubeGeometry(cu, 60, r, 16), mat(c, { roughness: .4, emissive: c, emissiveIntensity: .15, clippingPlanes: [backHalf] })); kidney.add(m); };
+vessel([[.7, .55], [1.2, .6], [2.0, .75], [3.2, .9], [4.5, 1.0]], .14, 0xC93A48, -.12);
+vessel([[.75, .2], [1.3, .15], [2.1, .2], [3.3, .3], [4.6, .35]], .17, 0x4C6FFF, -.25);
+// collecting system: lumen strips (wall + lumen) + 3D ureter tube behind
+const C2 = pts => new THREE.SplineCurve(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+const URETER = [[1.12, -1.25], [1.28, -2.1], [1.36, -3.3], [1.05, -5.4], [1.22, -7.8], [1.1, -11.5]];
+const branches = [
+  { c: C2([[.55, .15], [.8, -.5], [1.12, -1.25]]), r0: .44, r1: .28 },        // renal pelvis -> UPJ
+  { c: C2([[.55, .15], [.35, .8], [.25, 1.45]]), r0: .26, r1: .17 },          // upper major calyx
+  { c: C2([[.55, .15], [.38, -.6], [.3, -1.4]]), r0: .26, r1: .17 },          // lower major calyx
+  { c: C2(URETER), r0: .2, r1: .17 },                                          // ureter
+];
+apices.forEach(a => { const from = a.y > .2 ? [.25, 1.45] : a.y < -.2 ? [.3, -1.4] : [.55, .15];
+  branches.push({ c: C2([from, [lerp(from[0], a.x, .5), lerp(from[1], a.y, .5)], [a.x, a.y]]), r0: .13, r1: .12, cup: a }); });
+function strip(curve, r0, r1, extra, color, z) {
+  const n = 80, pos = []; const P = curve.getSpacedPoints(n);
+  for (let i = 0; i <= n; i++) { const tg = curve.getTangentAt(Math.min(i / n, .999)); const nx = -tg.y, ny = tg.x; const r = lerp(r0, r1, i / n) + extra;
+    pos.push([P[i].x + nx * r, P[i].y + ny * r], [P[i].x - nx * r, P[i].y - ny * r]); }
+  const arr = []; for (let i = 0; i < n; i++) { const [a, b] = [pos[2 * i], pos[2 * i + 1]], [c, d] = [pos[2 * i + 2], pos[2 * i + 3]];
+    arr.push(...a, z, ...b, z, ...c, z, ...b, z, ...d, z, ...c, z); }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals();
+  const m = new THREE.Mesh(g, mat(color, { roughness: .5 })); kidney.add(m);
+  for (const [p, r] of [[P[0], r0 + extra], [P[n], r1 + extra]]) { const cm = new THREE.Mesh(new THREE.CircleGeometry(r, 24), m.material); cm.position.set(p.x, p.y, z); kidney.add(cm); }
+}
+const urothel = canvasTex(256, 256, (g, w, h) => { g.fillStyle = '#F3CDD3'; g.fillRect(0, 0, w, h); });
+for (const b of branches) { strip(b.c, b.r0, b.r1, .07, 0xD9798A, .004); }
+for (const b of branches) { strip(b.c, b.r0, b.r1, 0, 0xF6D3D8, .006);
+  if (b.cup) { const cm = new THREE.Mesh(new THREE.CircleGeometry(.2, 24), mat(0xF6D3D8)); cm.position.set(b.cup.x, b.cup.y, .006); kidney.add(cm); } }
+{ const cu = new THREE.CatmullRomCurve3(URETER.map(([x, y]) => new THREE.Vector3(x, y, -.04)));
+  kidney.add(new THREE.Mesh(new THREE.TubeGeometry(cu, 120, .27, 20), mat(0xC9677A, { roughness: .45, emissive: 0x2a0810, emissiveIntensity: .3, clippingPlanes: [backHalf] }))); }
+// pain glow (behind kidney)
+const glowTex = (c0, c1) => canvasTex(128, 128, (g, w) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, c0); gr.addColorStop(.4, c1); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+const pain = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(255,80,70,.9)', 'rgba(255,40,40,.35)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+pain.position.set(1.1, -1.3, -.6); pain.scale.set(3.4, 3.4, 1); scene.add(pain);
+
+// ---------- stone ----------
+const STONE = new THREE.Vector3(1.12, -1.28, .16);
+const stone = new THREE.Group(); stone.position.copy(STONE); scene.add(stone);
+{ const g = new THREE.IcosahedronGeometry(.4, 3); const p = g.attributes.position; const r = mulberry32(17); const spikes = Array.from({ length: 14 }, () => new THREE.Vector3(r() - .5, r() - .5, r() - .5).normalize());
+  const col = []; const v = new THREE.Vector3();
+  for (let i = 0; i < p.count; i++) { v.fromBufferAttribute(p, i); const n = v.clone().normalize();
+    let f = 1 + .12 * Math.sin(n.x * 7.1 + 1) * Math.sin(n.y * 6.3 + 2) + .08 * Math.sin(n.z * 11 + n.x * 5);
+    for (const s of spikes) f += .32 * Math.pow(Math.max(0, n.dot(s)), 18);
+    v.copy(n).multiplyScalar(.4 * f); p.setXYZ(i, v.x, v.y, v.z);
+    const sh = .75 + .25 * Math.sin(n.x * 13 + n.y * 9); col.push(.85 * sh, .66 * sh, .36 * sh); }
+  g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.computeVertexNormals();
+  stone.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: .92, flatShading: true, emissive: 0x1a1000, emissiveIntensity: .3 }))); }
+// crack: jagged emissive tube across the face toward the scope
+const crack = (() => { const r = mulberry32(23); const pts = []; const rc = new THREE.Raycaster(); const mesh = stone.children[0]; mesh.matrixWorld.copy(mesh.matrix);
+  const C = new THREE.Vector3(), D = new THREE.Vector3();
+  for (let i = 0; i <= 16; i++) { const a = lerp(-.9, .9, i / 16); const el = .02 + (r() - .5) * .12 + .04 * Math.sin(i * 1.3);
+    D.set(Math.sin(a) * Math.cos(el), Math.sin(el), Math.cos(a) * Math.cos(el)).normalize();
+    rc.set(D.clone().multiplyScalar(2), D.clone().negate()); const h = rc.intersectObject(mesh)[0];
+    pts.push(h ? h.point.clone().addScaledVector(D, .008) : D.clone().multiplyScalar(.4)); }
+  const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 160, .022, 6);
+  const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x9BE7FF })); stone.add(m); return m; })();
+const crackCount = crack.geometry.index.count;
+
+// ---------- ureteroscope, fiber, laser, basket ----------
+const SCOPE_PATH = [[1.1, -11.5], [1.22, -7.8], [1.05, -5.4], [1.36, -3.3], [1.3, -2.4], [1.18, -2.06]];
+const scopeCurve = new THREE.CatmullRomCurve3(SCOPE_PATH.map(([x, y]) => new THREE.Vector3(x, y, .14)));
+const SEG = 420, RAD = 16;
+const scope = new THREE.Mesh(new THREE.TubeGeometry(scopeCurve, SEG, .1, RAD), mat(0x2C3640, { metalness: .5, roughness: .3, envMapIntensity: 1 }));
+scene.add(scope);
+const scopeTip = new THREE.Mesh(new THREE.SphereGeometry(.1, 20, 14), mat(0x3B4955, { metalness: .6, roughness: .25, emissive: 0xBFF4FF, emissiveIntensity: .0 })); scene.add(scopeTip);
+const lens = new THREE.Mesh(new THREE.CircleGeometry(.055, 20), new THREE.MeshBasicMaterial({ color: 0xE8FBFF })); scene.add(lens);
+const fiber = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, 1, 10), mat(0xE8F4FF, { emissive: 0x3FA9FF, emissiveIntensity: .5 })); scene.add(fiber);
+const beam = new THREE.Mesh(new THREE.CylinderGeometry(.035, .02, 1, 12), new THREE.MeshBasicMaterial({ color: 0x7FDBFF, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); scene.add(beam);
+const flash = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(220,250,255,1)', 'rgba(60,180,255,.55)'), blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, depthTest: false })); scene.add(flash);
+const wires = [0, 1, 2, 3].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), mat(0xE2E8EE, { metalness: 1, roughness: .2, envMapIntensity: 1.3 })); scene.add(m); return m; });
+function scopeU(t) {
+  if (t < T.swap) return 1;                                   // hook: already at the stone
+  if (t < T.scopeIn[0]) return 0;
+  if (t < T.back[0]) return seg(t, ...T.scopeIn, e3io);
+  if (t < T.pull[0]) return 1 - .035 * seg(t, ...T.back, e2io);
+  return (1 - .035) - .5 * seg(t, ...T.pull, e2io);
+}
+
+// ---------- particles: dust, irrigation, urine ----------
+const ND = 1100;
+const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(ND * 3), 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ color: 0xD8B25E, size: .045, transparent: true, opacity: .95, depthWrite: false })); scene.add(dust);
+const dp = []; { const r = mulberry32(31); for (let i = 0; i < ND; i++) {
+  const hook = i < 140; const tb = hook ? PULSES[Math.floor(r() * 5)] : lerp(26.47, T.dust[1], Math.pow(r(), .8));
+  const d = new THREE.Vector3(r() - .5, r() - .5, r() - .2).normalize(); dp.push({ tb, d, sp: .25 + 1.1 * r(), sw: r() * 6, hook, dn: r() }); } }
+const NI = 260;
+const irrGeo = new THREE.BufferGeometry(); irrGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NI * 3), 3));
+const irr = new THREE.Points(irrGeo, new THREE.PointsMaterial({ color: 0xBFEAFF, size: .03, transparent: true, opacity: .7, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(irr);
+const ip = []; { const r = mulberry32(37); for (let i = 0; i < NI; i++) ip.push({ ph: r(), a: r() * 6.28, s: r() }); }
+const murk = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex('rgba(210,185,120,.9)', 'rgba(190,160,100,.5)'), transparent: true, depthWrite: false })); murk.position.copy(STONE); murk.position.z += .25; murk.scale.set(1.9, 1.9, 1); scene.add(murk);
+// urine: flows from calyces through the pelvis into the ureter
+const urinePaths = [];
+apices.forEach(a => { const via = a.y > .2 ? [[.25, 1.45], [.55, .15]] : a.y < -.2 ? [[.3, -1.4], [.55, .15]] : [[.55, .15]];
+  urinePaths.push(new THREE.CatmullRomCurve3([[a.x, a.y], ...via, [.8, -.5], [1.12, -1.25], ...URETER.slice(1)].map(([x, y]) => new THREE.Vector3(x, y, .1)))); });
+const urineLen = urinePaths.map(c => c.getLength());
+const NU = 420;
+const urGeo = new THREE.BufferGeometry(); urGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NU * 3), 3));
+const urine = new THREE.Points(urGeo, new THREE.PointsMaterial({ color: 0xF2C230, size: .065, transparent: true, opacity: .9, depthWrite: false })); scene.add(urine);
+const up = []; { const r = mulberry32(41); for (let i = 0; i < NU; i++) up.push({ k: i % urinePaths.length, ph: r(), j: r() * 6.28, o: (r() - .5) * .14 }); }
+const upjFrac = urinePaths.map((c, k) => { let best = 0, bd = 9; for (let i = 0; i <= 200; i++) { const p = c.getPointAt(i / 200); const d = Math.hypot(p.x - 1.12, p.y + 1.25); if (d < bd) { bd = d; best = i / 200; } } return best; });
+const _v3 = new THREE.Vector3(), _t3 = new THREE.Vector3(), _q = new THREE.Quaternion(), _up = new THREE.Vector3(0, 1, 0);
+
+// ---------- labels ----------
+const fiberMid = new THREE.Object3D(); scene.add(fiberMid);
+const basketMid = new THREE.Object3D(); scene.add(basketMid);
+const scopeMark = new THREE.Object3D(); scene.add(scopeMark);
+const LABELS = [
+  { t: [0.6, 2.9], x: 60, y: 560, w: 440, title: 'LASER PULSE', sub: 'infrared · invisible to the eye', side: 'r', anchor: [stone, [0, -.3, .3]] },
+  { t: [14.86, 21.3], x: 60, y: 330, w: 470, title: 'FLEXIBLE URETEROSCOPE', sub: 'no incision · natural route', side: 'r', anchor: [scopeMark, [0, 0, 0]] },
+  { t: [22.2, 28.0], x: 540, y: 330, w: 400, title: 'HOLMIUM LASER FIBER', sub: 'Ho:YAG · ~0.2 mm core', side: 'l', anchor: [fiberMid, [0, 0, 0]] },
+  { t: [30.4, 36.2], x: 60, y: 330, w: 440, title: 'STONE DUSTING', sub: 'fragments → fine dust', side: 'r', anchor: [stone, [0, 0, .2]] },
+  { t: [39.12, 42.4], x: 540, y: 330, w: 400, title: 'RETRIEVAL BASKET', sub: 'nitinol wire · grips fragment', side: 'l', anchor: [basketMid, [0, 0, 0]] },
+  { t: [43.42, 47.3], x: 60, y: 330, w: 420, title: 'CLEAR FLOW', sub: 'urine drains freely', side: 'r', anchor: [scene, [1.2, -1.9, .1]] },
+];
+
+// floating particles
+{ const r = mulberry32(9); const n = 260, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = (r() - .5) * 18; pos[i * 3 + 1] = (r() - .5) * 30; pos[i * 3 + 2] = -4 - r() * 10; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x5EEAD4, size: .05, transparent: true, opacity: .45, depthWrite: false }));
+  scene.add(pts); scene.userData.parts = pts; }
+
+
+const labelsEl = document.getElementById('labels'), linesEl = document.getElementById('lines');
+const NS = 'http://www.w3.org/2000/svg';
+for (const L of LABELS) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.style.left = L.x + 'px'; d.style.top = L.y + 'px'; d.style.width = L.w + 'px';
+  d.innerHTML = `<b>${L.title}</b><i>${L.sub}</i>`; labelsEl.appendChild(d); L.el = d;
+  L.ln = document.createElementNS(NS, 'line'); L.ln.setAttribute('stroke', '#2DD4BF'); L.ln.setAttribute('stroke-width', '2.5'); linesEl.appendChild(L.ln);
+  L.dot = document.createElementNS(NS, 'circle'); L.dot.setAttribute('r', '8'); L.dot.setAttribute('fill', '#2DD4BF'); linesEl.appendChild(L.dot);
+  L.halo = document.createElementNS(NS, 'circle'); L.halo.setAttribute('fill', 'none'); L.halo.setAttribute('stroke', '#2DD4BF'); L.halo.setAttribute('stroke-width', '2'); linesEl.appendChild(L.halo);
+}
+const _v = new THREE.Vector3();
+function project([obj, p]) { _v.set(...p); obj.localToWorld(_v); _v.project(camera); return [(_v.x + 1) / 2 * 1080, (1 - _v.y) / 2 * 1920]; }
+function drawLabel(L, t) {
+  const [a, b] = L.t; const show = t >= a && t < b + .35;
+  for (const e of [L.ln, L.dot, L.halo]) e.setAttribute('opacity', 0);
+  if (!show) { L.el.style.opacity = 0; return; }
+  const out = 1 - seg(t, b, b + .35, e2o), kLine = seg(t, a, a + .35, e2o), kBox = seg(t, a + .15, a + .55, e2o);
+  const [ax, ay] = project(L.anchor); const h = L.el.offsetHeight;
+  const bx = L.side === 'r' ? L.x + L.w : L.x, by = L.y + h / 2;
+  L.ln.setAttribute('x1', ax); L.ln.setAttribute('y1', ay); L.ln.setAttribute('x2', lerp(ax, bx, kLine)); L.ln.setAttribute('y2', lerp(ay, by, kLine));
+  L.ln.setAttribute('opacity', out * (kLine > 0 ? .95 : 0)); L.dot.setAttribute('cx', ax); L.dot.setAttribute('cy', ay); L.dot.setAttribute('opacity', out * clamp(kLine * 3));
+  const ph = ((t - a) % 1.2) / 1.2; L.halo.setAttribute('cx', ax); L.halo.setAttribute('cy', ay); L.halo.setAttribute('r', 10 + 22 * ph); L.halo.setAttribute('opacity', out * (1 - ph) * .8);
+  L.el.style.opacity = out * kBox; L.el.style.transform = `translateX(${(L.side === 'r' ? -1 : 1) * 30 * (1 - kBox)}px)`;
+}
+
+// ---------- captions ----------
+const capEl = document.getElementById('cap'); let capIdx = -2;
+function drawCaptions(t) {
+  const G = window.CAPS; let gi = -1;
+  for (let i = 0; i < G.length; i++) { const s = G[i][0].s - .08, e = i + 1 < G.length ? Math.min(G[i + 1][0].s - .08, G[i][G[i].length - 1].e + .5) : G[i][G[i].length - 1].e + .5; if (t >= s && t < e) { gi = i; break; } }
+  if (gi !== capIdx) { capIdx = gi; capEl.innerHTML = gi < 0 ? '' : '<span class="strip">' + G[gi].map((w, j) => `<span class="w" id="w${j}">${w.t}</span>`).join(' ') + '</span>'; }
+  if (gi < 0) return; const g = G[gi];
+  g.forEach((w, j) => { const nx = j + 1 < g.length ? g[j + 1].s : w.e + .3; document.getElementById('w' + j).className = 'w' + (t >= w.s && t < Math.max(nx, w.e) ? ' on' : ''); });
+  const k = seg(t, g[0].s - .08, g[0].s + .06, e2o); const st = capEl.firstChild; st.style.transform = `scale(${.92 + .08 * k})`; st.style.opacity = k;
+}
+
+
+// ---------- camera: [t, target x, target y, distance, azimuth, elevation] ----------
+const CAM = [
+  [0, 1.15, -2.0, 4.6, .38, .14], [2.9, 1.15, -1.95, 4.0, .22, .12],
+  [3.15, .7, -1.1, 15.5, .12, .05], [4.6, .7, -1.1, 15, .1, .05], [6.4, 1.05, -1.2, 9.92, .22, .08], [9.5, .85, -.8, 8.6, -.14, .06],
+  [12.2, .6, -.9, 12.5, .05, .05], [13.6, 1.2, -5.2, 9.5, .16, .1], [14.6, 1.2, -5.2, 9.5, .16, .1],
+  [20.9, 1.2, -1.8, 8.64, .26, .1], [21.8, 1.15, -1.55, 5.44, .3, .12], [25.0, 1.15, -1.5, 4.96, .1, .1], [28.2, 1.15, -1.45, 5.44, -.16, .1],
+  [31.4, 1.15, -1.5, 6.24, .1, .1], [34.0, 1.15, -1.9, 8.64, .2, .08], [36.3, 1.15, -1.5, 5.28, .26, .12], [40.6, 1.15, -1.6, 5.76, -.1, .1],
+  [42.0, 1.2, -3.2, 7.5, .05, .08], [43.2, .65, -1.4, 13, .14, .06], [DUR, .55, -1.2, 15.2, -.1, .06],
+];
+const tipPos = new THREE.Vector3(), tipDir = new THREE.Vector3(), aimDir = new THREE.Vector3(), basePos = new THREE.Vector3();
+function wireGeo(m, B, dir, L, rb, phi) {
+  const p1 = new THREE.Vector3(1, 0, 0).cross(dir).normalize(); if (p1.lengthSq() < .5) p1.set(0, 0, 1); const p2 = dir.clone().cross(p1).normalize();
+  const pts = []; for (let i = 0; i <= 24; i++) { const s = i / 24; const r = rb * Math.sin(Math.PI * s);
+    pts.push(B.clone().addScaledVector(dir, L * s).addScaledVector(p1, r * Math.cos(phi)).addScaledVector(p2, r * Math.sin(phi))); }
+  m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .011, 6);
+}
+window.renderAt = function (t) {
+  // scope
+  const u = Math.max(.001, scopeU(t)); const vis = t < T.swap || t >= T.scopeIn[0];
+  scope.visible = scopeTip.visible = lens.visible = vis && u > .01;
+  scope.geometry.setDrawRange(0, Math.floor(u * SEG) * RAD * 6);
+  scopeCurve.getPointAt(u, tipPos); scopeCurve.getTangentAt(u, tipDir);
+  scopeTip.position.copy(tipPos); lens.position.copy(tipPos).addScaledVector(tipDir, .1); lens.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), tipDir);
+  scopeCurve.getPointAt(Math.max(0, u - .06), scopeMark.position);
+  tipLight.position.copy(tipPos).addScaledVector(tipDir, .3); tipLight.intensity = vis ? 1.4 : 0;
+  // fiber (out in the hook, retracted after the swap until it slides out)
+  const fl = t < T.swap ? .13 : seg(t, ...T.fiberOut, e2o) * .13 * (1 - seg(t, T.back[0] - .4, T.back[0]));
+  fiber.visible = vis && fl > .005; fiber.scale.y = Math.max(.001, fl);
+  fiber.position.copy(tipPos).addScaledVector(tipDir, .1 + fl / 2); fiber.quaternion.setFromUnitVectors(_up, tipDir);
+  fiberMid.position.copy(fiber.position);
+  const fTip = tipPos.clone().addScaledVector(tipDir, .1 + fl);
+  // stone size / position
+  let ss = 1;
+  if (t >= T.swap) { ss = 1 - .06 * seg(t, 26.47, 27.9) - .64 * seg(t, ...T.dust, x => x); }
+  const s0 = ss; stone.scale.setScalar(s0); stone.rotation.set(.3, t * .05, .1);
+  aimDir.copy(STONE).sub(tipPos).normalize();
+  // laser pulses
+  const p = (fl > .06) ? pulseAt(t) : 0;
+  const hit = STONE.clone().addScaledVector(aimDir, -.36 * s0);
+  beam.visible = p > .03; beam.material.opacity = p;
+  { const len = Math.max(.01, fTip.distanceTo(hit)); beam.scale.set(1 + p, len, 1 + p); beam.position.copy(fTip).lerp(hit, .5); beam.quaternion.setFromUnitVectors(_up, hit.clone().sub(fTip).normalize()); }
+  flash.position.copy(hit); flash.scale.setScalar(.35 + 1.1 * p); flash.material.opacity = p; flash.visible = p > .02;
+  laserLight.position.copy(hit); laserLight.intensity = 6 * p;
+  fiber.material.emissiveIntensity = .5 + 2.5 * p;
+  // crack
+  const ck = t < T.swap ? seg(t, .3, .55, e2o) : seg(t, 26.47, 26.8, e2o) * (1 - seg(t, 28.4, 29.4));
+  crack.visible = ck > .01; crack.geometry.setDrawRange(0, Math.floor(ck * crackCount / 6) * 6);
+  crack.material.color.setRGB(.45 + .55 * p, .85 + .15 * p, 1);
+  // basket
+  const bL = seg(t, ...T.bExt, e2o), bo = seg(t, ...T.bOpen, e2o), bc = seg(t, ...T.bClose, e3o);
+  const basketOn = t >= T.bExt[0] && t < T.pull[1] + .1;
+  const dist0 = 1.0;
+  const pk = seg(t, ...T.pull, e2io);
+  const bdir = aimDir.clone().lerp(tipDir, pk).normalize();
+  basePos.copy(tipPos).addScaledVector(tipDir, .1);
+  const L = (dist0 + .25) * bL - .6 * pk, rb = lerp(.05, .38, bo) - .2 * bc;
+  wires.forEach((w, i) => { w.visible = basketOn && bL > .01; if (w.visible) wireGeo(w, basePos, bdir, Math.max(.05, L), Math.max(.03, rb), i * Math.PI / 2 + .4); });
+  basketMid.position.copy(basePos).addScaledVector(bdir, Math.max(.05, L) * .5);
+  if (t >= T.bClose[1]) { const fp = basePos.clone().addScaledVector(bdir, Math.max(.05, L) * .72); stone.position.copy(fp); }
+  else stone.position.copy(STONE);
+  stone.visible = t < T.pull[1] + .2 && stone.position.y > -6;
+  // dust
+  { const a = dustGeo.attributes.position.array; const R = .36;
+    for (let i = 0; i < ND; i++) { const q = dp[i]; const age = t - q.tb; let alive = age >= 0;
+      if (q.hook) alive = alive && t < T.swap; else alive = alive && t >= T.swap && t < T.wash[1];
+      if (!alive) { a[i * 3 + 1] = -999; continue; }
+      const out = R * (q.hook ? 1 : ss) + q.sp * (1 - Math.exp(-age * 2.2)) * .38;
+      let x = STONE.x + q.d.x * out + .05 * Math.sin(t * .8 + q.sw), y = STONE.y + q.d.y * out + .05 * Math.cos(t * .7 + q.sw), z = STONE.z + q.d.z * out;
+      const w = Math.max(0, t - T.irrig[0]); y -= w * w * (.25 + .35 * q.dn) + (t > T.wash[0] ? (t - T.wash[0]) * 1.6 : 0); x += w * .06 * q.dn;
+      a[i * 3] = x; a[i * 3 + 1] = y; a[i * 3 + 2] = z; }
+    dustGeo.attributes.position.needsUpdate = true; }
+  murk.material.opacity = .55 * seg(t, 26.6, 31) * (1 - seg(t, T.irrig[0] + .2, T.irrig[1])); murk.visible = murk.material.opacity > .01;
+  // irrigation stream
+  { const a = irrGeo.attributes.position.array; const on = t >= T.irrig[0] && t < T.irrig[1] + .3; irr.material.opacity = .75 * seg(t, T.irrig[0], T.irrig[0] + .3) * (1 - seg(t, T.irrig[1] - .3, T.irrig[1] + .3));
+    const p1 = new THREE.Vector3(0, 0, 1).cross(aimDir).normalize(), p2 = aimDir.clone().cross(p1);
+    for (let i = 0; i < NI; i++) { const q = ip[i]; const f = (t * 1.4 + q.ph) % 1; const rr = .03 + f * (.15 + .25 * q.s);
+      const P = fTip.clone().addScaledVector(aimDir, f * .75).addScaledVector(p1, rr * Math.cos(q.a + t)).addScaledVector(p2, rr * Math.sin(q.a + t));
+      a[i * 3] = P.x; a[i * 3 + 1] = on ? P.y : -999; a[i * 3 + 2] = P.z; }
+    irrGeo.attributes.position.needsUpdate = true; }
+  // urine
+  { const a = urGeo.attributes.position.array; const flowing = t >= T.flow;
+    urine.material.opacity = t < T.scopeIn[0] ? .9 : flowing ? .3 + .65 * seg(t, T.flow, T.flow + 1) : .3;
+    for (let i = 0; i < NU; i++) { const q = up[i]; const c = urinePaths[q.k], Lc = urineLen[q.k];
+      let f = upjFrac[q.k] * (.06 + .9 * q.ph) + .006 * Math.sin(t * 2 + q.j);
+      if (flowing) f = (f + (t - T.flow) * 1.5 / Lc) % 1;
+      c.getPointAt(Math.min(.999, Math.max(0, f)), _v3);
+      a[i * 3] = _v3.x + q.o * Math.cos(q.j); a[i * 3 + 1] = _v3.y + q.o * Math.sin(q.j); a[i * 3 + 2] = _v3.z; }
+    urGeo.attributes.position.needsUpdate = true; }
+  pain.material.opacity = seg(t, T.pain[0], T.pain[0] + .4) * (1 - seg(t, T.pain[1] - .3, T.pain[1])) * (.6 + .4 * Math.sin(t * 9));
+  pain.visible = pain.material.opacity > .01;
+  // camera
+  let [tx, ty, d, az, el] = track(t, CAM);
+  const fw = seg(t, 14.9, 15.8) * (1 - seg(t, 20.2, 21.6));
+  if (fw > 0) { tx = lerp(tx, tipPos.x, fw); ty = lerp(ty, tipPos.y + 1.0, fw); }
+  camera.position.set(tx + d * Math.sin(az) * Math.cos(el), ty + d * Math.sin(el), d * Math.cos(az) * Math.cos(el)); camera.lookAt(tx, ty, 0);
+  scene.userData.parts.position.y = (t * .12) % 2;
+  renderer.render(scene, camera);
+  // 2D layers
+  const title = document.getElementById('title'); title.style.opacity = seg(t, .15, .6) * (1 - seg(t, 2.6, 3.0));
+  title.style.transform = `translateY(${18 * (1 - seg(t, .15, .7, e2o))}px)`;
+  document.getElementById('flash').style.opacity = seg(t, T.flash[0], T.swap) * (1 - seg(t, T.swap, T.flash[1]));
+  LABELS.forEach(L => drawLabel(L, t));
+  drawCaptions(t);
+  document.getElementById('disc').style.opacity = seg(t, 47.3, 47.7);
+};
+window.DUR = DUR;
+renderAt(+(new URLSearchParams(location.search).get('t') || 0));
+window.ready = true;
+</script>
+</body>
+</html>
