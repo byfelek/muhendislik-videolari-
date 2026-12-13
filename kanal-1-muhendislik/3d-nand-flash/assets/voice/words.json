@@ -1,0 +1,712 @@
+[
+ {
+  "text": "When",
+  "start": 0.1,
+  "end": 0.267
+ },
+ {
+  "text": "the",
+  "start": 0.279,
+  "end": 0.35
+ },
+ {
+  "text": "power",
+  "start": 0.362,
+  "end": 0.66
+ },
+ {
+  "text": "dies",
+  "start": 0.671,
+  "end": 1.005
+ },
+ {
+  "text": "how",
+  "start": 1.16,
+  "end": 1.231
+ },
+ {
+  "text": "does",
+  "start": 1.243,
+  "end": 1.386
+ },
+ {
+  "text": "your",
+  "start": 1.398,
+  "end": 1.517
+ },
+ {
+  "text": "SSD",
+  "start": 1.529,
+  "end": 2.052
+ },
+ {
+  "text": "keep",
+  "start": 2.064,
+  "end": 2.267
+ },
+ {
+  "text": "electrons",
+  "start": 2.279,
+  "end": 2.814
+ },
+ {
+  "text": "trapped",
+  "start": 2.826,
+  "end": 3.112
+ },
+ {
+  "text": "behind",
+  "start": 3.124,
+  "end": 3.505
+ },
+ {
+  "text": "solid",
+  "start": 3.517,
+  "end": 3.898
+ },
+ {
+  "text": "walls",
+  "start": 3.91,
+  "end": 4.267
+ },
+ {
+  "text": "for",
+  "start": 4.302,
+  "end": 4.469
+ },
+ {
+  "text": "years",
+  "start": 4.481,
+  "end": 4.862
+ },
+ {
+  "text": "It",
+  "start": 5.205,
+  "end": 5.371
+ },
+ {
+  "text": "starts",
+  "start": 5.383,
+  "end": 5.717
+ },
+ {
+  "text": "with",
+  "start": 5.729,
+  "end": 5.836
+ },
+ {
+  "text": "a",
+  "start": 5.848,
+  "end": 5.895
+ },
+ {
+  "text": "violent",
+  "start": 5.907,
+  "end": 6.252
+ },
+ {
+  "text": "jolt",
+  "start": 6.264,
+  "end": 6.586
+ },
+ {
+  "text": "A",
+  "start": 6.931,
+  "end": 7.074
+ },
+ {
+  "text": "high-voltage",
+  "start": 7.086,
+  "end": 7.633
+ },
+ {
+  "text": "pulse",
+  "start": 7.645,
+  "end": 7.895
+ },
+ {
+  "text": "forces",
+  "start": 7.907,
+  "end": 8.312
+ },
+ {
+  "text": "electrons",
+  "start": 8.324,
+  "end": 8.895
+ },
+ {
+  "text": "to",
+  "start": 8.931,
+  "end": 9.014
+ },
+ {
+  "text": "quantum",
+  "start": 9.026,
+  "end": 9.395
+ },
+ {
+  "text": "tunnel",
+  "start": 9.407,
+  "end": 9.717
+ },
+ {
+  "text": "straight",
+  "start": 9.729,
+  "end": 10.062
+ },
+ {
+  "text": "through",
+  "start": 10.074,
+  "end": 10.205
+ },
+ {
+  "text": "a",
+  "start": 10.217,
+  "end": 10.288
+ },
+ {
+  "text": "thin",
+  "start": 10.3,
+  "end": 10.61
+ },
+ {
+  "text": "insulating",
+  "start": 10.621,
+  "end": 11.121
+ },
+ {
+  "text": "barrier",
+  "start": 11.133,
+  "end": 11.586
+ },
+ {
+  "text": "into",
+  "start": 11.848,
+  "end": 12.074
+ },
+ {
+  "text": "a",
+  "start": 12.086,
+  "end": 12.145
+ },
+ {
+  "text": "charge",
+  "start": 12.157,
+  "end": 12.502
+ },
+ {
+  "text": "trap",
+  "start": 12.514,
+  "end": 12.824
+ },
+ {
+  "text": "layer",
+  "start": 12.836,
+  "end": 13.145
+ },
+ {
+  "text": "Once",
+  "start": 13.49,
+  "end": 13.764
+ },
+ {
+  "text": "inside",
+  "start": 13.776,
+  "end": 14.229
+ },
+ {
+  "text": "they're",
+  "start": 14.538,
+  "end": 14.633
+ },
+ {
+  "text": "locked",
+  "start": 14.645,
+  "end": 14.871
+ },
+ {
+  "text": "in",
+  "start": 14.883,
+  "end": 15.05
+ },
+ {
+  "text": "Now",
+  "start": 15.395,
+  "end": 15.633
+ },
+ {
+  "text": "pull",
+  "start": 15.645,
+  "end": 15.824
+ },
+ {
+  "text": "back",
+  "start": 15.836,
+  "end": 16.193
+ },
+ {
+  "text": "Modern",
+  "start": 16.538,
+  "end": 16.955
+ },
+ {
+  "text": "3D",
+  "start": 16.967,
+  "end": 17.479
+ },
+ {
+  "text": "NAND",
+  "start": 17.49,
+  "end": 17.812
+ },
+ {
+  "text": "doesn't",
+  "start": 17.824,
+  "end": 18.086
+ },
+ {
+  "text": "lay",
+  "start": 18.098,
+  "end": 18.3
+ },
+ {
+  "text": "cells",
+  "start": 18.312,
+  "end": 18.669
+ },
+ {
+  "text": "out",
+  "start": 18.681,
+  "end": 18.812
+ },
+ {
+  "text": "flat",
+  "start": 18.824,
+  "end": 19.24
+ },
+ {
+  "text": "It",
+  "start": 19.586,
+  "end": 19.752
+ },
+ {
+  "text": "stacks",
+  "start": 19.764,
+  "end": 20.086
+ },
+ {
+  "text": "them",
+  "start": 20.098,
+  "end": 20.229
+ },
+ {
+  "text": "like",
+  "start": 20.24,
+  "end": 20.383
+ },
+ {
+  "text": "a",
+  "start": 20.395,
+  "end": 20.431
+ },
+ {
+  "text": "skyscraper",
+  "start": 20.443,
+  "end": 21.181
+ },
+ {
+  "text": "more",
+  "start": 21.49,
+  "end": 21.633
+ },
+ {
+  "text": "than",
+  "start": 21.645,
+  "end": 21.788
+ },
+ {
+  "text": "two",
+  "start": 21.8,
+  "end": 22.026
+ },
+ {
+  "text": "hundred",
+  "start": 22.038,
+  "end": 22.359
+ },
+ {
+  "text": "memory",
+  "start": 22.371,
+  "end": 22.705
+ },
+ {
+  "text": "layers",
+  "start": 22.717,
+  "end": 23.133
+ },
+ {
+  "text": "pierced",
+  "start": 23.36,
+  "end": 23.633
+ },
+ {
+  "text": "by",
+  "start": 23.645,
+  "end": 23.788
+ },
+ {
+  "text": "vertical",
+  "start": 23.8,
+  "end": 24.264
+ },
+ {
+  "text": "silicon",
+  "start": 24.276,
+  "end": 24.681
+ },
+ {
+  "text": "channels",
+  "start": 24.693,
+  "end": 25.145
+ },
+ {
+  "text": "that",
+  "start": 25.157,
+  "end": 25.3
+ },
+ {
+  "text": "thread",
+  "start": 25.312,
+  "end": 25.657
+ },
+ {
+  "text": "through",
+  "start": 25.669,
+  "end": 25.836
+ },
+ {
+  "text": "every",
+  "start": 25.848,
+  "end": 26.062
+ },
+ {
+  "text": "floor",
+  "start": 26.074,
+  "end": 26.49
+ },
+ {
+  "text": "In",
+  "start": 26.836,
+  "end": 27.014
+ },
+ {
+  "text": "each",
+  "start": 27.026,
+  "end": 27.217
+ },
+ {
+  "text": "cell",
+  "start": 27.229,
+  "end": 27.61
+ },
+ {
+  "text": "the",
+  "start": 27.717,
+  "end": 27.8
+ },
+ {
+  "text": "number",
+  "start": 27.812,
+  "end": 28.062
+ },
+ {
+  "text": "of",
+  "start": 28.074,
+  "end": 28.157
+ },
+ {
+  "text": "trapped",
+  "start": 28.169,
+  "end": 28.514
+ },
+ {
+  "text": "electrons",
+  "start": 28.526,
+  "end": 29.098
+ },
+ {
+  "text": "shifts",
+  "start": 29.11,
+  "end": 29.419
+ },
+ {
+  "text": "its",
+  "start": 29.431,
+  "end": 29.574
+ },
+ {
+  "text": "threshold",
+  "start": 29.586,
+  "end": 29.99
+ },
+ {
+  "text": "voltage",
+  "start": 30.002,
+  "end": 30.502
+ },
+ {
+  "text": "Read",
+  "start": 30.848,
+  "end": 31.133
+ },
+ {
+  "text": "several",
+  "start": 31.145,
+  "end": 31.491
+ },
+ {
+  "text": "voltage",
+  "start": 31.502,
+  "end": 31.871
+ },
+ {
+  "text": "levels",
+  "start": 31.883,
+  "end": 32.336
+ },
+ {
+  "text": "and",
+  "start": 32.538,
+  "end": 32.681
+ },
+ {
+  "text": "one",
+  "start": 32.693,
+  "end": 32.871
+ },
+ {
+  "text": "cell",
+  "start": 32.883,
+  "end": 33.133
+ },
+ {
+  "text": "stores",
+  "start": 33.145,
+  "end": 33.455
+ },
+ {
+  "text": "multiple",
+  "start": 33.467,
+  "end": 33.919
+ },
+ {
+  "text": "bits",
+  "start": 33.931,
+  "end": 34.252
+ },
+ {
+  "text": "zero",
+  "start": 34.514,
+  "end": 34.836
+ },
+ {
+  "text": "zero",
+  "start": 34.848,
+  "end": 35.205
+ },
+ {
+  "text": "zero",
+  "start": 35.55,
+  "end": 35.883
+ },
+ {
+  "text": "one",
+  "start": 35.895,
+  "end": 36.11
+ },
+ {
+  "text": "one",
+  "start": 36.455,
+  "end": 36.645
+ },
+ {
+  "text": "zero",
+  "start": 36.657,
+  "end": 37.026
+ },
+ {
+  "text": "one",
+  "start": 37.336,
+  "end": 37.514
+ },
+ {
+  "text": "one",
+  "start": 37.526,
+  "end": 37.74
+ },
+ {
+  "text": "And",
+  "start": 38.086,
+  "end": 38.288
+ },
+ {
+  "text": "when",
+  "start": 38.3,
+  "end": 38.407
+ },
+ {
+  "text": "the",
+  "start": 38.419,
+  "end": 38.49
+ },
+ {
+  "text": "power",
+  "start": 38.502,
+  "end": 38.859
+ },
+ {
+  "text": "is",
+  "start": 38.871,
+  "end": 38.99
+ },
+ {
+  "text": "cut",
+  "start": 39.002,
+  "end": 39.205
+ },
+ {
+  "text": "completely",
+  "start": 39.217,
+  "end": 39.8
+ },
+ {
+  "text": "nothing",
+  "start": 40.252,
+  "end": 40.514
+ },
+ {
+  "text": "moves",
+  "start": 40.526,
+  "end": 40.943
+ },
+ {
+  "text": "The",
+  "start": 41.288,
+  "end": 41.455
+ },
+ {
+  "text": "insulator",
+  "start": 41.467,
+  "end": 41.883
+ },
+ {
+  "text": "holds",
+  "start": 41.895,
+  "end": 42.24
+ },
+ {
+  "text": "every",
+  "start": 42.276,
+  "end": 42.49
+ },
+ {
+  "text": "electron",
+  "start": 42.502,
+  "end": 42.943
+ },
+ {
+  "text": "in",
+  "start": 42.955,
+  "end": 43.05
+ },
+ {
+  "text": "place",
+  "start": 43.062,
+  "end": 43.526
+ },
+ {
+  "text": "keeping",
+  "start": 43.776,
+  "end": 44.062
+ },
+ {
+  "text": "your",
+  "start": 44.074,
+  "end": 44.169
+ },
+ {
+  "text": "data",
+  "start": 44.181,
+  "end": 44.443
+ },
+ {
+  "text": "safe",
+  "start": 44.455,
+  "end": 44.729
+ },
+ {
+  "text": "for",
+  "start": 44.74,
+  "end": 44.871
+ },
+ {
+  "text": "years",
+  "start": 44.883,
+  "end": 45.264
+ },
+ {
+  "text": "Billions",
+  "start": 45.61,
+  "end": 46.062
+ },
+ {
+  "text": "of",
+  "start": 46.074,
+  "end": 46.133
+ },
+ {
+  "text": "microscopic",
+  "start": 46.145,
+  "end": 46.836
+ },
+ {
+  "text": "prisons",
+  "start": 46.848,
+  "end": 47.312
+ },
+ {
+  "text": "stacked",
+  "start": 47.538,
+  "end": 47.836
+ },
+ {
+  "text": "inside",
+  "start": 47.848,
+  "end": 48.229
+ },
+ {
+  "text": "the",
+  "start": 48.24,
+  "end": 48.312
+ },
+ {
+  "text": "drive",
+  "start": 48.324,
+  "end": 48.669
+ },
+ {
+  "text": "in",
+  "start": 48.681,
+  "end": 48.752
+ },
+ {
+  "text": "your",
+  "start": 48.764,
+  "end": 48.871
+ },
+ {
+  "text": "pocket",
+  "start": 48.883,
+  "end": 49.3
+ }
+]
