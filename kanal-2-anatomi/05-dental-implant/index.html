@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>How a Titanium Implant Fuses With Your Jawbone</title>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/voice/captions.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #03121A; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 45%, #0A3240 0%, #06222E 45%, #03121A 100%); font-family: Inter, sans-serif; }
+  #grid { position: absolute; inset: 0; opacity: .22; }
+  #glow { position: absolute; left: 140px; top: 360px; width: 800px; height: 1200px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(45,212,191,.16), rgba(45,212,191,0)); }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 75% 62% at 50% 48%, rgba(0,0,0,0) 55%, rgba(0,0,0,.72) 100%); }
+  #title { position: absolute; left: 0; right: 0; top: 250px; text-align: center; color: #fff;
+    font: 900 50px/1.12 Inter, sans-serif; letter-spacing: .5px; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+  #title small { display: block; margin-top: 12px; font: 600 26px JetBrains Mono, monospace; color: #2DD4BF; letter-spacing: 3px; }
+  svg#lines { position: absolute; inset: 0; }
+  .lbl { position: absolute; padding: 16px 22px 14px; border: 2px solid #2DD4BF; border-radius: 6px;
+    background: rgba(3,18,26,.80); color: #fff; box-shadow: 0 0 24px rgba(45,212,191,.18); }
+  .lbl b { display: block; font: 800 34px/1.1 Inter, sans-serif; letter-spacing: 1px; }
+  .lbl i { display: block; margin-top: 8px; font: 500 21px/1.2 JetBrains Mono, monospace; font-style: normal; color: #9FE7DC; letter-spacing: 1px; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #cap .strip { display: inline-block; max-width: 940px; padding: 12px 26px; border-radius: 18px; background: rgba(0,0,0,.58);
+    font: 800 72px/1.16 Inter, sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #cap .w { display: inline-block; margin: 0 .12em; }
+  #cap .w.on { color: #38BDF8; transform: scale(1.08); }
+  #flash { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #E8FBFF, #7FDBFF 60%, #0A3240); opacity: 0; }
+  #disc { position: absolute; left: 0; right: 0; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #disc span { display: inline-block; padding: 14px 26px; border: 2px solid rgba(255,255,255,.6); border-radius: 10px;
+    background: rgba(3,18,26,.82); color: #E6F6F4; font: 600 32px Inter, sans-serif; }
+</style>
+</head>
+<body>
+<div id="root">
+  <svg id="grid" width="1080" height="1920"><defs>
+    <pattern id="hex" width="60" height="104" patternUnits="userSpaceOnUse">
+      <path d="M30 0 L60 17 L60 52 L30 69 L0 52 L0 17 Z M30 69 L30 104" fill="none" stroke="#2DD4BF" stroke-width="1" opacity=".35"/>
+    </pattern></defs><rect width="1080" height="1920" fill="url(#hex)"/></svg>
+  <div id="glow"></div>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="title">HOW A TITANIUM SCREW<br>FUSES WITH YOUR JAW<small>DENTAL IMPLANT · OSSEOINTEGRATION</small></div>
+  <svg id="lines" width="1080" height="1920"></svg>
+  <div id="labels"></div>
+  <div id="cap"></div>
+  <div id="disc"><span>Educational content — not medical advice.</span></div>
+</div>
+<script>
+// ---------- deterministic helpers ----------
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const e2io = k => k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+const e3io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const e2o = k => 1 - (1 - k) * (1 - k);
+const e3o = k => 1 - Math.pow(1 - k, 3);
+const seg = (t, a, b, ease = e2io) => ease(clamp((t - a) / (b - a)));
+function track(t, keys, ease = e3io) {
+  if (t <= keys[0][0]) return keys[0].slice(1);
+  for (let i = 0; i < keys.length - 1; i++) { const A = keys[i], B = keys[i + 1];
+    if (t <= B[0]) { const k = ease((t - A[0]) / (B[0] - A[0])); return A.slice(1).map((v, j) => lerp(v, B[j + 1], k)); } }
+  return keys[keys.length - 1].slice(1);
+}
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function canvasTex(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const tx = new THREE.CanvasTexture(c); tx.anisotropy = 4; return tx; }
+
+// ---------- timeline (seconds; shared with tools/make_cues.py) ----------
+const DUR = 48.0;
+const T = {
+  insert: [0.2, 2.7], lock: 2.7, threadGlow: [5.8, 7.2], lockPulse: 7.17,
+  cort: [10.7, 12.4], trab: [12.0, 15.0], rough: [15.3, 17.9],
+  heal: [18.4, 22.8], cells: [19.3, 22.6], net: [20.2, 26.2],
+  gumClose: [26.8, 28.2], abut: [28.7, 30.3], crown: [31.4, 32.9],
+  bite1: [33.9, 34.35, 34.9, 35.3], wave1: [34.35, 36.1], bite2: [38.15, 38.55, 39.3, 39.7], wave2: [38.55, 40.2],
+};
+const PITCH = .2, IMP_L = 2.3, IMP_TOP = .02;
+
+// ---------- renderer / scene ----------
+const canvas = document.getElementById('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1); renderer.setSize(1080, 1920, false); renderer.setClearColor(0x000000, 0);
+if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace; else renderer.outputEncoding = THREE.sRGBEncoding;
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+renderer.localClippingEnabled = true;
+const backHalf = new THREE.Plane(new THREE.Vector3(0, 0, -1), 0);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(35, 1080 / 1920, 0.05, 200);
+{ const env = canvasTex(1024, 512, (g, w, h) => {
+    const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#f2f3f4'); gr.addColorStop(.42, '#8d9399'); gr.addColorStop(.52, '#2a2e32'); gr.addColorStop(1, '#0c0e10');
+    g.fillStyle = gr; g.fillRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.95)'; g.fillRect(w * .18, h * .12, w * .12, h * .2); g.fillRect(w * .62, h * .08, w * .2, h * .1); });
+  env.mapping = THREE.EquirectangularReflectionMapping;
+  const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromEquirectangular(env).texture; }
+scene.add(new THREE.AmbientLight(0xffffff, 0.45));
+const key = new THREE.DirectionalLight(0xfff1e6, 1.5); key.position.set(4, 7, 9); scene.add(key);
+const rim = new THREE.DirectionalLight(0x2dd4bf, 1.1); rim.position.set(-6, 3, -5); scene.add(rim);
+const fillL = new THREE.DirectionalLight(0x7aa7ff, 0.5); fillL.position.set(-5, -4, 6); scene.add(fillL);
+const mat = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color: c, roughness: .6, metalness: 0, side: THREE.DoubleSide, envMapIntensity: .4 }, o));
+
+// ---------- jaw bone block (cut face at z = 0) ----------
+const BX = 3.4, BY = -3.4, BZ = 1.6;
+const jaw = new THREE.Group(); scene.add(jaw);
+{ const sh = new THREE.Shape(); const r = .35; sh.moveTo(-BX, 0); sh.lineTo(BX, 0); sh.lineTo(BX, BY + r); sh.quadraticCurveTo(BX, BY, BX - r, BY); sh.lineTo(-BX + r, BY); sh.quadraticCurveTo(-BX, BY, -BX, BY + r); sh.closePath();
+  const g = new THREE.ExtrudeGeometry(sh, { depth: BZ - .1, bevelEnabled: true, bevelThickness: .1, bevelSize: .06, bevelSegments: 4 });
+  const m = new THREE.Mesh(g, mat(0xE6D8BA, { roughness: .7, emissive: 0x2a2010, emissiveIntensity: .2 })); m.position.z = -BZ; jaw.add(m);
+  const face = new THREE.Mesh(new THREE.ShapeGeometry(sh, 12), mat(0xF2E8D2, { roughness: .8 })); face.position.z = .001; jaw.add(face); }
+// trabecular honeycomb texture
+const spongeTex = canvasTex(1024, 512, (g, w, h) => { g.fillStyle = '#E4CFA2'; g.fillRect(0, 0, w, h); const r = mulberry32(12);
+  for (let i = 0; i < 520; i++) { const x = r() * w, y = r() * h, rr = 6 + 16 * r(); g.fillStyle = `rgba(150,96,62,${.35 + .4 * r()})`;
+    g.beginPath(); g.ellipse(x, y, rr, rr * (.6 + .5 * r()), r() * 3, 0, 7); g.fill(); g.strokeStyle = 'rgba(255,248,230,.55)'; g.lineWidth = 2; g.stroke(); } });
+spongeTex.wrapS = spongeTex.wrapT = THREE.RepeatWrapping; spongeTex.repeat.set(1, 1);
+const trabMat = mat(0xffffff, { map: spongeTex, roughness: .85, emissive: 0x2dd4bf, emissiveIntensity: 0 });
+const trab = new THREE.Mesh(new THREE.PlaneGeometry(2 * BX - .3, -BY - .62), trabMat); trab.position.set(0, (BY + .22 + -.4) / 2 + .05, .003); jaw.add(trab);
+const cortMat = mat(0xF7F0E0, { roughness: .45, emissive: 0x2dd4bf, emissiveIntensity: 0 });
+const cortTop = new THREE.Mesh(new THREE.PlaneGeometry(2 * BX, .22), cortMat); cortTop.position.set(0, -.11, .004); jaw.add(cortTop);
+const cortBot = new THREE.Mesh(new THREE.PlaneGeometry(2 * BX - .2, .38), cortMat); cortBot.position.set(0, BY + .19 + .02, .004); jaw.add(cortBot);
+[-1, 1].forEach(s => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.18, -BY - .3), cortMat); m.position.set(s * (BX - .09), BY / 2 + .05, .004); jaw.add(m); });
+// pilot hole (cut face + crest top)
+const holeMat = mat(0x3A2418, { roughness: .9 });
+{ const m = new THREE.Mesh(new THREE.PlaneGeometry(.68, IMP_L + .05), holeMat); m.position.set(0, -IMP_L / 2 - .01, .005); jaw.add(m);
+  const c = new THREE.Mesh(new THREE.CircleGeometry(.34, 32, Math.PI, Math.PI), holeMat); c.rotation.x = -Math.PI / 2; c.position.y = .003; jaw.add(c); }
+// new bone around the implant on the cut face (osseointegration)
+const newBoneMat = mat(0xFFF8EA, { map: spongeTex, roughness: .6, emissive: 0x2dd4bf, emissiveIntensity: .0, transparent: true, opacity: 0 });
+const newBone = new THREE.Mesh(new THREE.PlaneGeometry(.98, IMP_L - .05), newBoneMat); newBone.position.set(0, -IMP_L / 2 - .02, .006); jaw.add(newBone);
+
+// ---------- gum (gingiva) with an opening at the implant site ----------
+const gumMat = mat(0xE07F8E, { roughness: .45, emissive: 0x3a1018, emissiveIntensity: .25 });
+const gumCutMat = mat(0xF0A6B1, { roughness: .6 });
+const gumParts = [];
+function buildGum(gap) {
+  gumParts.forEach(m => { jaw.remove(m); m.geometry.dispose(); }); gumParts.length = 0;
+  [-1, 1].forEach(s => { const sh = new THREE.Shape(); const x0 = s * gap, x1 = s * BX;
+    sh.moveTo(x0, 0); sh.lineTo(x1, 0); sh.lineTo(x1, .4); sh.lineTo(x0 + s * .18, .42); sh.quadraticCurveTo(x0, .42, x0, .25); sh.closePath();
+    const g = new THREE.ExtrudeGeometry(sh, { depth: BZ - .1, bevelEnabled: true, bevelThickness: .06, bevelSize: .05, bevelSegments: 4 });
+    const m = new THREE.Mesh(g, gumMat); m.position.z = -BZ + .02; jaw.add(m); gumParts.push(m);
+    const f = new THREE.Mesh(new THREE.ShapeGeometry(sh), gumCutMat); f.position.z = .007; jaw.add(f); gumParts.push(f); });
+}
+let lastGap = -1;
+
+// ---------- natural neighbour teeth (cut-away) ----------
+const molarProfile = (() => { const p = [];
+  const add = (r, y) => p.push(new THREE.Vector2(r, y));
+  add(.001, -2.25); add(.12, -2.2); add(.22, -1.6); add(.32, -.8); add(.42, .0); add(.5, .45); add(.62, .7); add(.68, 1.0); add(.66, 1.3); add(.55, 1.5); add(.3, 1.55); add(.12, 1.45); add(.001, 1.42);
+  return p; })();
+function toothCap(prof, color, inset) { const sh = new THREE.Shape(); const pts = prof.map(v => [Math.max(0, v.x - inset), v.y]);
+  pts.forEach(([x, y], i) => i ? sh.lineTo(x, y) : sh.moveTo(x, y)); for (let i = pts.length - 1; i >= 0; i--) sh.lineTo(-pts[i][0], pts[i][1]); sh.closePath();
+  return new THREE.Mesh(new THREE.ShapeGeometry(sh, 8), mat(color, { roughness: .45 })); }
+[-1, 1].forEach(s => { const g = new THREE.Group(); g.position.set(s * 2.3, 0, 0); jaw.add(g);
+  g.add(new THREE.Mesh(new THREE.LatheGeometry(molarProfile, 48), mat(0xF1EADB, { roughness: .3, clippingPlanes: [backHalf] })));
+  const enamel = toothCap(molarProfile.filter(v => v.y > .4), 0xFBF8F0, 0); enamel.position.z = .008; g.add(enamel);
+  const dentin = toothCap(molarProfile, 0xEFD9A8, .1); dentin.position.z = .009; g.add(dentin);
+  const pulpP = [[.001, -2.0], [.05, -1.9], [.07, -.6], [.16, .5], [.2, .85], [.001, .9]].map(([x, y]) => new THREE.Vector2(x, y));
+  const pulp = toothCap(pulpP, 0xE27D86, 0); pulp.position.z = .01; g.add(pulp); });
+
+// ---------- implant (true helical threads) ----------
+const implant = new THREE.Group(); scene.add(implant);
+const roughTex = canvasTex(512, 512, (g, w, h) => { const r = mulberry32(51); const d = g.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) { const v = 110 + r() * 145; d.data[i * 4] = d.data[i * 4 + 1] = d.data[i * 4 + 2] = v; d.data[i * 4 + 3] = 255; } g.putImageData(d, 0, 0); });
+roughTex.wrapS = roughTex.wrapT = THREE.RepeatWrapping; roughTex.repeat.set(6, 8);
+function threadGeo(scale) {
+  const NT = 96, NY = 260; const pos = [], uv = [], idx = [];
+  const prof = f => f < .3 ? f / .3 : f < .4 ? 1 : f < .7 ? 1 - (f - .4) / .3 : 0;
+  for (let j = 0; j <= NY; j++) { const y = -IMP_L + IMP_L * j / NY; const depth = -y;     // 0 at top, IMP_L at apex
+    const apex = clamp((IMP_L - depth) / .35); const collar = clamp((depth - .05) / .3);
+    const core = (.33 - .07 * clamp((depth - 1.2) / 1.1)) * (.35 + .65 * Math.sqrt(apex));
+    for (let i = 0; i <= NT; i++) { const th = i / NT * Math.PI * 2; const f = ((((y + IMP_L) / PITCH - th / (2 * Math.PI)) % 1) + 1) % 1;
+      const r = (core + .11 * prof(f) * collar * apex) * scale; pos.push(r * Math.sin(th), y, r * Math.cos(th)); uv.push(i / NT, j / NY); } }
+  for (let j = 0; j < NY; j++) for (let i = 0; i < NT; i++) { const a = j * (NT + 1) + i, b = a + 1, c = a + NT + 1, d = c + 1; idx.push(a, b, c, b, d, c); }
+  const g = new THREE.BufferGeometry(); g.setIndex(idx); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals(); return g;
+}
+const tiMat = mat(0xB9C1CA, { metalness: .95, roughness: .38, envMapIntensity: 1.2, bumpMap: roughTex, bumpScale: .6, side: THREE.FrontSide, emissive: 0x2dd4bf, emissiveIntensity: 0 });
+const implantMesh = new THREE.Mesh(threadGeo(1), tiMat); implant.add(implantMesh);
+{ const top = new THREE.Mesh(new THREE.CylinderGeometry(.33, .33, .03, 48), tiMat); top.position.y = -.015; implant.add(top);
+  const hex = new THREE.Mesh(new THREE.CircleGeometry(.14, 6), mat(0x22282e, { metalness: .5, roughness: .4 })); hex.rotation.x = -Math.PI / 2; hex.position.y = .001; implant.add(hex); }
+// bone network growing over the implant surface
+const netTex = canvasTex(1024, 1024, (g, w, h) => { g.fillStyle = '#000'; g.fillRect(0, 0, w, h); const r = mulberry32(77); const P = [];
+  for (let i = 0; i < 260; i++) P.push([r() * w, r() * h]);
+  g.lineCap = 'round';
+  for (const [x, y] of P) { const nn = P.map(q => [Math.hypot(q[0] - x, q[1] - y), q]).sort((a, b) => a[0] - b[0]).slice(1, 4);
+    for (const [, q] of nn) { const order = 1 - (1 - (y + q[1]) / (2 * h)) * .7 - r() * .3; const v = Math.round(255 * clamp(.06 + .92 * (1 - order)));
+      g.strokeStyle = `rgb(${v},${v},${v})`; g.lineWidth = 5 + 5 * r(); g.beginPath(); g.moveTo(x, y); g.lineTo(q[0], q[1]); g.stroke(); }
+    const v = Math.round(255 * clamp(.06 + .92 * (y / h) * .7 + r() * .2)); g.fillStyle = `rgb(${v},${v},${v})`; g.beginPath(); g.arc(x, y, 7 + 6 * r(), 0, 7); g.fill(); } });
+const netMat = new THREE.MeshStandardMaterial({ color: 0xF6E8C6, roughness: .6, alphaMap: netTex, alphaTest: 1, transparent: false, emissive: 0x2dd4bf, emissiveIntensity: .25, side: THREE.FrontSide });
+const net = new THREE.Mesh(threadGeo(1.02), netMat); implant.add(net);
+// driver (hook) — hex driver shaft that turns the implant in
+const driver = new THREE.Mesh(new THREE.CylinderGeometry(.12, .12, 3, 6), mat(0x8F99A3, { metalness: .9, roughness: .3, envMapIntensity: 1 })); driver.position.y = 1.5; implant.add(driver);
+// thread highlight ring (sweeps down the threads)
+const sweep = new THREE.Mesh(new THREE.TorusGeometry(.47, .03, 8, 64), new THREE.MeshBasicMaterial({ color: 0x7FF5E0, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+sweep.rotation.x = Math.PI / 2; scene.add(sweep);
+
+// ---------- abutment, crown, opposing tooth ----------
+const abut = new THREE.Group(); scene.add(abut);
+{ const prof = [[.001, -.62], [.09, -.62], [.09, -.05], [.3, 0], [.36, .18], [.34, .3], [.27, .32], [.21, .85], [.001, .86]].map(([x, y]) => new THREE.Vector2(x, y));
+  abut.add(new THREE.Mesh(new THREE.LatheGeometry(prof, 6 * 8), mat(0xD3D9E0, { metalness: .95, roughness: .22, envMapIntensity: 1.3, side: THREE.FrontSide })));
+  const flats = new THREE.Mesh(new THREE.CylinderGeometry(.22, .27, .5, 6), mat(0xC8CFD7, { metalness: .95, roughness: .25, envMapIntensity: 1.2 })); flats.position.y = .58; abut.add(flats); }
+const crownProf = molarProfile.filter(v => v.y >= .42).map(v => new THREE.Vector2(v.x, v.y));
+crownProf.unshift(new THREE.Vector2(.001, .42));
+const crown = new THREE.Mesh(new THREE.LatheGeometry(crownProf, 64), mat(0xF4F0E6, { roughness: .22, envMapIntensity: .8, emissive: 0x2a2418, emissiveIntensity: .2, side: THREE.FrontSide }));
+scene.add(crown);
+const upper = new THREE.Group(); scene.add(upper);
+{ const m = new THREE.Mesh(new THREE.LatheGeometry(molarProfile, 48), mat(0xEFE6D2, { roughness: .35, side: THREE.FrontSide })); m.rotation.z = Math.PI; upper.add(m); }
+// force wave + bone stress glow
+const wave = new THREE.Mesh(new THREE.TorusGeometry(1, .035, 8, 64), new THREE.MeshBasicMaterial({ color: 0x5EEAD4, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+wave.rotation.x = Math.PI / 2; scene.add(wave);
+const glowTex = (c0, c1) => canvasTex(128, 128, (g, w) => { const gr = g.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, c0); gr.addColorStop(.45, c1); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(0, 0, w, w); });
+const stress = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: glowTex('rgba(94,234,212,.7)', 'rgba(45,212,191,.22)'), transparent: true, blending: THREE.AdditiveBlending, depthWrite: false }));
+stress.position.set(0, -1.6, .02); scene.add(stress);
+
+// ---------- particles: bone chips (hook), osteoblasts ----------
+const NCH = 160;
+const chipGeo = new THREE.BufferGeometry(); chipGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NCH * 3), 3));
+const chips = new THREE.Points(chipGeo, new THREE.PointsMaterial({ color: 0xFFF6E0, size: .035, transparent: true, depthWrite: false })); scene.add(chips);
+const chp = []; { const r = mulberry32(61); for (let i = 0; i < NCH; i++) chp.push({ tb: lerp(T.insert[0] + .3, T.insert[1], r()), a: r() * 6.28, v: .4 + .8 * r(), up: .6 + .9 * r() }); }
+const NO = 260;
+const obGeo = new THREE.BufferGeometry(); obGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(NO * 3), 3));
+const obs = new THREE.Points(obGeo, new THREE.PointsMaterial({ color: 0x7FF5E0, size: .06, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); scene.add(obs);
+const obp = []; { const r = mulberry32(67); for (let i = 0; i < NO; i++) { const a = (r() - .5) * Math.PI * 1.1; obp.push({ y: -.15 - r() * 2.1, a, r0: .9 + .8 * r(), tb: lerp(T.cells[0], T.cells[1] - .9, r()), w: r() * 6 }); } }
+
+// ---------- labels ----------
+const LABELS = [
+  { t: [0.35, 7.9], x: 580, y: 560, w: 360, title: 'TITANIUM IMPLANT', sub: 'self-tapping threads', side: 'l', anchor: [implant, [.4, -.9, .2]] },
+  { t: [10.75, 14.9], x: 60, y: 560, w: 380, title: 'CORTICAL BONE', sub: 'dense outer shell', side: 'r', anchor: [jaw, [-1.3, -.11, .01]] },
+  { t: [13.87, 17.9], x: 60, y: 760, w: 400, title: 'TRABECULAR BONE', sub: 'spongy honeycomb core', side: 'r', anchor: [jaw, [-1.4, -1.7, .01]] },
+  { t: [23.57, 30.0], x: 560, y: 330, w: 400, title: 'OSSEOINTEGRATION', sub: 'bone bonds to titanium', side: 'l', anchor: [implant, [.42, -1.25, .25]] },
+  { t: [28.76, 33.0], x: 60, y: 330, w: 450, title: 'ABUTMENT CONNECTOR', sub: 'screwed into the implant', side: 'r', anchor: [abut, [-.3, .35, .15]] },
+  { t: [32.06, 40.0], x: 580, y: 330, w: 360, title: 'CERAMIC CROWN', sub: 'zirconia / porcelain', side: 'l', anchor: [crown, [.55, 1.1, .3]] },
+];
+
+// floating particles
+{ const r = mulberry32(9); const n = 260, pos = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) { pos[i * 3] = (r() - .5) * 18; pos[i * 3 + 1] = (r() - .5) * 30; pos[i * 3 + 2] = -4 - r() * 10; }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x5EEAD4, size: .05, transparent: true, opacity: .45, depthWrite: false }));
+  scene.add(pts); scene.userData.parts = pts; }
+
+
+
+const labelsEl = document.getElementById('labels'), linesEl = document.getElementById('lines');
+const NS = 'http://www.w3.org/2000/svg';
+for (const L of LABELS) {
+  const d = document.createElement('div'); d.className = 'lbl'; d.style.left = L.x + 'px'; d.style.top = L.y + 'px'; d.style.width = L.w + 'px';
+  d.innerHTML = `<b>${L.title}</b><i>${L.sub}</i>`; labelsEl.appendChild(d); L.el = d;
+  L.ln = document.createElementNS(NS, 'line'); L.ln.setAttribute('stroke', '#2DD4BF'); L.ln.setAttribute('stroke-width', '2.5'); linesEl.appendChild(L.ln);
+  L.dot = document.createElementNS(NS, 'circle'); L.dot.setAttribute('r', '8'); L.dot.setAttribute('fill', '#2DD4BF'); linesEl.appendChild(L.dot);
+  L.halo = document.createElementNS(NS, 'circle'); L.halo.setAttribute('fill', 'none'); L.halo.setAttribute('stroke', '#2DD4BF'); L.halo.setAttribute('stroke-width', '2'); linesEl.appendChild(L.halo);
+}
+const _v = new THREE.Vector3();
+function project([obj, p]) { _v.set(...p); obj.localToWorld(_v); _v.project(camera); return [(_v.x + 1) / 2 * 1080, (1 - _v.y) / 2 * 1920]; }
+function drawLabel(L, t) {
+  const [a, b] = L.t; const show = t >= a && t < b + .35;
+  for (const e of [L.ln, L.dot, L.halo]) e.setAttribute('opacity', 0);
+  if (!show) { L.el.style.opacity = 0; return; }
+  const out = 1 - seg(t, b, b + .35, e2o), kLine = seg(t, a, a + .35, e2o), kBox = seg(t, a + .15, a + .55, e2o);
+  const [ax, ay] = project(L.anchor); const h = L.el.offsetHeight;
+  const bx = L.side === 'r' ? L.x + L.w : L.x, by = L.y + h / 2;
+  L.ln.setAttribute('x1', ax); L.ln.setAttribute('y1', ay); L.ln.setAttribute('x2', lerp(ax, bx, kLine)); L.ln.setAttribute('y2', lerp(ay, by, kLine));
+  L.ln.setAttribute('opacity', out * (kLine > 0 ? .95 : 0)); L.dot.setAttribute('cx', ax); L.dot.setAttribute('cy', ay); L.dot.setAttribute('opacity', out * clamp(kLine * 3));
+  const ph = ((t - a) % 1.2) / 1.2; L.halo.setAttribute('cx', ax); L.halo.setAttribute('cy', ay); L.halo.setAttribute('r', 10 + 22 * ph); L.halo.setAttribute('opacity', out * (1 - ph) * .8);
+  L.el.style.opacity = out * kBox; L.el.style.transform = `translateX(${(L.side === 'r' ? -1 : 1) * 30 * (1 - kBox)}px)`;
+}
+
+// ---------- captions ----------
+const capEl = document.getElementById('cap'); let capIdx = -2;
+function drawCaptions(t) {
+  const G = window.CAPS; let gi = -1;
+  for (let i = 0; i < G.length; i++) { const s = G[i][0].s - .08, e = i + 1 < G.length ? Math.min(G[i + 1][0].s - .08, G[i][G[i].length - 1].e + .5) : G[i][G[i].length - 1].e + .5; if (t >= s && t < e) { gi = i; break; } }
+  if (gi !== capIdx) { capIdx = gi; capEl.innerHTML = gi < 0 ? '' : '<span class="strip">' + G[gi].map((w, j) => `<span class="w" id="w${j}">${w.t}</span>`).join(' ') + '</span>'; }
+  if (gi < 0) return; const g = G[gi];
+  g.forEach((w, j) => { const nx = j + 1 < g.length ? g[j + 1].s : w.e + .3; document.getElementById('w' + j).className = 'w' + (t >= w.s && t < Math.max(nx, w.e) ? ' on' : ''); });
+  const k = seg(t, g[0].s - .08, g[0].s + .06, e2o); const st = capEl.firstChild; st.style.transform = `scale(${.92 + .08 * k})`; st.style.opacity = k;
+}
+
+
+
+// ---------- healing-time chip ----------
+const heal = document.createElement('div');
+heal.style.cssText = 'position:absolute;left:60px;top:330px;width:440px;padding:14px 20px;border:2px solid #FDE047;border-radius:10px;background:rgba(3,18,26,.82);color:#FDE047;font:700 26px JetBrains Mono,monospace;opacity:0';
+heal.innerHTML = '<div id="healTxt">HEALING · MONTH 0</div><div style="margin-top:10px;height:10px;border-radius:5px;background:rgba(253,224,71,.2)"><div id="healBar" style="height:10px;border-radius:5px;background:#FDE047;width:0"></div></div>';
+document.getElementById('labels').appendChild(heal);
+
+// ---------- camera: [t, target x, target y, distance, azimuth, elevation] ----------
+const CAM = [
+  [0, 0, .35, 5.4, .35, .26], [2.9, 0, .1, 4.8, .2, .2], [3.7, 0, -.9, 11.5, .25, .18], [7.8, 0, -1.0, 12.5, -.2, .15],
+  [10.4, -.6, -.6, 10.5, -.25, .12], [12.2, -.6, -1.6, 10, .1, .1], [15.0, 0, -1.0, 6.8, .3, .1], [17.8, .1, -1.0, 4.8, .45, .08],
+  [19.3, 0, -1.1, 8.8, .25, .1], [23.0, 0, -1.0, 7.8, -.2, .1], [26.6, 0, -.6, 9.5, .15, .2], [28.6, 0, .4, 7.8, .2, .25],
+  [30.6, 0, .6, 8.2, -.15, .22], [32.9, 0, .6, 8.8, .1, .15], [33.9, 0, .2, 12.5, .25, .1], [37.3, 0, -1.0, 13, -.1, .1],
+  [40.0, 0, -.8, 16.5, .2, .2], [46.3, 0, -.4, 19.5, -.25, .22], [DUR, 0, -.4, 19.8, -.27, .22],
+];
+const biteY = (t, [a, b, c, d]) => t < a ? 1 : t < b ? 1 - seg(t, a, b, e2o) : t < c ? 0 : 1 - (1 - seg(t, c, d, e2io));
+window.renderAt = function (t) {
+  // implant insertion: descends one pitch per turn
+  const ins = seg(t, ...T.insert, x => 1 - Math.pow(1 - x, 1.6));
+  const depthLeft = (1 - ins) * 1.7;
+  implant.position.y = IMP_TOP + depthLeft;
+  implant.rotation.y = -(depthLeft / PITCH) * Math.PI * 2;
+  driver.visible = t < T.lock + .5; driver.position.y = 1.5 + 3 * seg(t, T.lock + .05, T.lock + .5, e2io);
+  // thread sweep + lock pulse
+  const sw = seg(t, ...T.threadGlow, x => x); sweep.visible = t >= T.threadGlow[0] && t < T.threadGlow[1];
+  sweep.position.y = IMP_TOP - .1 - sw * (IMP_L - .3); sweep.material.opacity = Math.sin(Math.PI * sw);
+  const lp = Math.max(t >= T.lock ? Math.exp(-(t - T.lock) / .25) : 0, t >= T.lockPulse ? Math.exp(-(t - T.lockPulse) / .3) : 0);
+  tiMat.emissiveIntensity = .35 * lp;
+  // bone layers highlight
+  cortMat.emissiveIntensity = .35 * seg(t, T.cort[0], T.cort[0] + .4) * (1 - seg(t, T.cort[1] - .3, T.cort[1] + .3)) * (.7 + .3 * Math.sin(t * 6));
+  trabMat.emissiveIntensity = .25 * seg(t, T.trab[0] + .9, T.trab[0] + 1.3) * (1 - seg(t, T.trab[1] - .4, T.trab[1])) * (.7 + .3 * Math.sin(t * 6));
+  // osseointegration: cells crawl in, network grows, new bone fills the gap
+  { const a = obGeo.attributes.position.array; const fade = 1 - seg(t, 23.0, 24.5);
+    for (let i = 0; i < NO; i++) { const q = obp[i]; const k = seg(t, q.tb, q.tb + .9, e2io); const alive = t >= q.tb - .3 && t < 24.5;
+      const r = lerp(q.r0, .48, k); a[i * 3] = r * Math.sin(q.a) + .02 * Math.sin(t * 3 + q.w); a[i * 3 + 1] = alive ? q.y + .03 * Math.cos(t * 2.5 + q.w) : -999; a[i * 3 + 2] = Math.abs(r * Math.cos(q.a)) * .9 + .05; }
+    obGeo.attributes.position.needsUpdate = true; obs.material.opacity = .95 * seg(t, T.cells[0], T.cells[0] + .5) * fade; }
+  const ng = seg(t, ...T.net, x => x); netMat.alphaTest = lerp(.999, .03, ng); net.visible = ng > .001;
+  netMat.emissiveIntensity = .5 * (1 - seg(t, 26.2, 27.5)) + .05;
+  newBoneMat.opacity = .92 * seg(t, T.net[0] + 1, T.net[1]); newBoneMat.emissiveIntensity = .3 * (1 - seg(t, 26.2, 27.5));
+  newBone.visible = newBoneMat.opacity > .01;
+  const hk = seg(t, ...T.heal, x => x); heal.style.opacity = seg(t, T.heal[0] - .3, T.heal[0]) * (1 - seg(t, T.heal[1] + .3, T.heal[1] + .7));
+  document.getElementById('healTxt').textContent = `HEALING · MONTH ${Math.min(6, Math.floor(hk * 6.999))}`; document.getElementById('healBar').style.width = (100 * hk) + '%';
+  // gum heals around the abutment
+  const gap = lerp(.62, .38, seg(t, ...T.gumClose, e2io)); if (Math.abs(gap - lastGap) > 1e-4) { buildGum(gap); lastGap = gap; }
+  // abutment screws in (3 turns), crown seats
+  const ab = seg(t, ...T.abut, x => 1 - Math.pow(1 - x, 1.6)); abut.visible = t >= T.abut[0] - .5;
+  abut.position.y = IMP_TOP + (1 - ab) * 1.6 + 2.5 * (1 - seg(t, T.abut[0] - .5, T.abut[0], e2o)); abut.rotation.y = -(1 - ab) * Math.PI * 2 * 3;
+  const cr = seg(t, ...T.crown, e3io); crown.visible = t >= T.crown[0] - .4;
+  crown.position.y = IMP_TOP + (1 - cr) * 2.2 + 3 * (1 - seg(t, T.crown[0] - .4, T.crown[0], e2o));
+  // bite: opposing tooth closes onto the crown
+  const by = Math.min(biteY(t, T.bite1), biteY(t, T.bite2));
+  upper.visible = t > T.bite1[0] - 1.5 && t < 41.5; upper.position.set(0, 1.58 + 1.42 + by * 1.4 + 3 * (1 - seg(t, T.bite1[0] - 1.5, T.bite1[0] - .2, e2o)) + 3 * seg(t, 40.2, 41.5, e2io), 0);
+  // force wave: crown -> abutment -> implant -> bone
+  const w1 = seg(t, ...T.wave1, x => x), w2 = seg(t, ...T.wave2, x => x);
+  const wk = (t >= T.wave1[0] && t < T.wave1[1]) ? w1 : (t >= T.wave2[0] && t < T.wave2[1]) ? w2 : -1;
+  wave.visible = wk >= 0;
+  if (wk >= 0) { const y = lerp(1.5, -IMP_L + .1, wk); const r = y > .45 ? .7 : y > .02 ? .38 : .5; wave.position.y = y; wave.scale.set(r, r, 1); wave.material.opacity = Math.sin(Math.PI * Math.min(1, wk * 1.2)); }
+  const st = Math.max(seg(t, T.wave1[0] + 1.0, T.wave1[1] + .3) * (1 - seg(t, T.wave1[1] + .8, T.wave1[1] + 1.8)), seg(t, T.wave2[0] + 1.0, T.wave2[1] + .3) * (1 - seg(t, T.wave2[1] + .8, T.wave2[1] + 1.8)));
+  stress.visible = st > .01; stress.material.opacity = .8 * st; stress.scale.set(1.6 + 2.6 * st, 1.4 + 2.2 * st, 1);
+  // bone chips at the hook
+  { const a = chipGeo.attributes.position.array;
+    for (let i = 0; i < NCH; i++) { const q = chp[i]; const age = t - q.tb; if (age < 0 || age > 1.2 || t > T.lock + .8) { a[i * 3 + 1] = -999; continue; }
+      const rr = .36 + q.v * age * .6; a[i * 3] = rr * Math.sin(q.a); a[i * 3 + 2] = Math.abs(rr * Math.cos(q.a)) * .6; a[i * 3 + 1] = .05 + q.up * age - 1.6 * age * age; }
+    chipGeo.attributes.position.needsUpdate = true; }
+  // camera
+  const [tx, ty, d, az, el] = track(t, CAM);
+  camera.position.set(tx + d * Math.sin(az) * Math.cos(el), ty + d * Math.sin(el), d * Math.cos(az) * Math.cos(el)); camera.lookAt(tx, ty, 0);
+  scene.userData.parts.position.y = (t * .12) % 2;
+  renderer.render(scene, camera);
+  // 2D layers
+  const title = document.getElementById('title'); title.style.opacity = seg(t, .15, .6) * (1 - seg(t, 2.8, 3.3));
+  title.style.transform = `translateY(${18 * (1 - seg(t, .15, .7, e2o))}px)`;
+  LABELS.forEach(L => drawLabel(L, t));
+  drawCaptions(t);
+  document.getElementById('disc').style.opacity = seg(t, 46.6, 47.0);
+};
+window.DUR = DUR;
+renderAt(+(new URLSearchParams(location.search).get('t') || 0));
+window.ready = true;
+</script>
+</body>
+</html>

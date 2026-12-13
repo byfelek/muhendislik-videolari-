@@ -1,0 +1,727 @@
+[
+ {
+  "text": "This",
+  "start": 0.1,
+  "end": 0.338
+ },
+ {
+  "text": "titanium",
+  "start": 0.35,
+  "end": 0.945
+ },
+ {
+  "text": "screw",
+  "start": 0.957,
+  "end": 1.302
+ },
+ {
+  "text": "is",
+  "start": 1.314,
+  "end": 1.445
+ },
+ {
+  "text": "about",
+  "start": 1.457,
+  "end": 1.695
+ },
+ {
+  "text": "to",
+  "start": 1.707,
+  "end": 1.779
+ },
+ {
+  "text": "become",
+  "start": 1.79,
+  "end": 2.136
+ },
+ {
+  "text": "one",
+  "start": 2.148,
+  "end": 2.279
+ },
+ {
+  "text": "with",
+  "start": 2.29,
+  "end": 2.409
+ },
+ {
+  "text": "a",
+  "start": 2.421,
+  "end": 2.457
+ },
+ {
+  "text": "living",
+  "start": 2.469,
+  "end": 2.707
+ },
+ {
+  "text": "jawbone",
+  "start": 2.719,
+  "end": 3.219
+ },
+ {
+  "text": "It",
+  "start": 3.562,
+  "end": 3.74
+ },
+ {
+  "text": "goes",
+  "start": 3.752,
+  "end": 3.967
+ },
+ {
+  "text": "into",
+  "start": 3.979,
+  "end": 4.181
+ },
+ {
+  "text": "a",
+  "start": 4.193,
+  "end": 4.276
+ },
+ {
+  "text": "precise",
+  "start": 4.288,
+  "end": 4.729
+ },
+ {
+  "text": "pilot",
+  "start": 4.74,
+  "end": 5.074
+ },
+ {
+  "text": "hole",
+  "start": 5.086,
+  "end": 5.395
+ },
+ {
+  "text": "and",
+  "start": 5.645,
+  "end": 5.705
+ },
+ {
+  "text": "its",
+  "start": 5.717,
+  "end": 5.848
+ },
+ {
+  "text": "threads",
+  "start": 5.86,
+  "end": 6.157
+ },
+ {
+  "text": "cut",
+  "start": 6.169,
+  "end": 6.359
+ },
+ {
+  "text": "into",
+  "start": 6.371,
+  "end": 6.526
+ },
+ {
+  "text": "the",
+  "start": 6.538,
+  "end": 6.633
+ },
+ {
+  "text": "bone",
+  "start": 6.645,
+  "end": 7.014
+ },
+ {
+  "text": "and",
+  "start": 7.038,
+  "end": 7.157
+ },
+ {
+  "text": "lock",
+  "start": 7.169,
+  "end": 7.455
+ },
+ {
+  "text": "in",
+  "start": 7.467,
+  "end": 7.574
+ },
+ {
+  "text": "tight",
+  "start": 7.586,
+  "end": 7.907
+ },
+ {
+  "text": "The",
+  "start": 8.252,
+  "end": 8.395
+ },
+ {
+  "text": "jaw",
+  "start": 8.407,
+  "end": 8.633
+ },
+ {
+  "text": "has",
+  "start": 8.645,
+  "end": 8.848
+ },
+ {
+  "text": "two",
+  "start": 8.86,
+  "end": 9.086
+ },
+ {
+  "text": "layers",
+  "start": 9.098,
+  "end": 9.538
+ },
+ {
+  "text": "a",
+  "start": 9.764,
+  "end": 9.788
+ },
+ {
+  "text": "hard",
+  "start": 9.8,
+  "end": 10.133
+ },
+ {
+  "text": "outer",
+  "start": 10.145,
+  "end": 10.383
+ },
+ {
+  "text": "shell",
+  "start": 10.395,
+  "end": 10.645
+ },
+ {
+  "text": "of",
+  "start": 10.657,
+  "end": 10.74
+ },
+ {
+  "text": "cortical",
+  "start": 10.752,
+  "end": 11.169
+ },
+ {
+  "text": "bone",
+  "start": 11.181,
+  "end": 11.526
+ },
+ {
+  "text": "and",
+  "start": 11.895,
+  "end": 11.967
+ },
+ {
+  "text": "a",
+  "start": 11.979,
+  "end": 12.026
+ },
+ {
+  "text": "spongy",
+  "start": 12.038,
+  "end": 12.586
+ },
+ {
+  "text": "honeycomb",
+  "start": 12.895,
+  "end": 13.336
+ },
+ {
+  "text": "core",
+  "start": 13.348,
+  "end": 13.574
+ },
+ {
+  "text": "called",
+  "start": 13.586,
+  "end": 13.859
+ },
+ {
+  "text": "trabecular",
+  "start": 13.871,
+  "end": 14.455
+ },
+ {
+  "text": "bone",
+  "start": 14.467,
+  "end": 14.812
+ },
+ {
+  "text": "The",
+  "start": 15.157,
+  "end": 15.336
+ },
+ {
+  "text": "implant's",
+  "start": 15.348,
+  "end": 15.764
+ },
+ {
+  "text": "surface",
+  "start": 15.776,
+  "end": 16.205
+ },
+ {
+  "text": "is",
+  "start": 16.276,
+  "end": 16.407
+ },
+ {
+  "text": "micro-rough",
+  "start": 16.419,
+  "end": 17.026
+ },
+ {
+  "text": "on",
+  "start": 17.038,
+  "end": 17.145
+ },
+ {
+  "text": "purpose",
+  "start": 17.157,
+  "end": 17.681
+ },
+ {
+  "text": "Over",
+  "start": 18.026,
+  "end": 18.3
+ },
+ {
+  "text": "three",
+  "start": 18.312,
+  "end": 18.526
+ },
+ {
+  "text": "to",
+  "start": 18.538,
+  "end": 18.598
+ },
+ {
+  "text": "six",
+  "start": 18.61,
+  "end": 18.895
+ },
+ {
+  "text": "months",
+  "start": 18.907,
+  "end": 19.312
+ },
+ {
+  "text": "bone-building",
+  "start": 19.49,
+  "end": 20.014
+ },
+ {
+  "text": "cells",
+  "start": 20.026,
+  "end": 20.324
+ },
+ {
+  "text": "crawl",
+  "start": 20.336,
+  "end": 20.669
+ },
+ {
+  "text": "onto",
+  "start": 20.681,
+  "end": 21.014
+ },
+ {
+  "text": "it",
+  "start": 21.026,
+  "end": 21.121
+ },
+ {
+  "text": "and",
+  "start": 21.276,
+  "end": 21.36
+ },
+ {
+  "text": "weave",
+  "start": 21.371,
+  "end": 21.538
+ },
+ {
+  "text": "new",
+  "start": 21.55,
+  "end": 21.812
+ },
+ {
+  "text": "bone",
+  "start": 21.824,
+  "end": 22.074
+ },
+ {
+  "text": "into",
+  "start": 22.086,
+  "end": 22.24
+ },
+ {
+  "text": "every",
+  "start": 22.264,
+  "end": 22.502
+ },
+ {
+  "text": "groove",
+  "start": 22.514,
+  "end": 22.836
+ },
+ {
+  "text": "This",
+  "start": 23.181,
+  "end": 23.431
+ },
+ {
+  "text": "is",
+  "start": 23.443,
+  "end": 23.562
+ },
+ {
+  "text": "osseointegration",
+  "start": 23.574,
+  "end": 24.609
+ },
+ {
+  "text": "living",
+  "start": 24.883,
+  "end": 25.098
+ },
+ {
+  "text": "bone",
+  "start": 25.11,
+  "end": 25.383
+ },
+ {
+  "text": "bonded",
+  "start": 25.395,
+  "end": 25.752
+ },
+ {
+  "text": "directly",
+  "start": 25.764,
+  "end": 26.205
+ },
+ {
+  "text": "to",
+  "start": 26.217,
+  "end": 26.288
+ },
+ {
+  "text": "metal",
+  "start": 26.3,
+  "end": 26.657
+ },
+ {
+  "text": "Next",
+  "start": 27.002,
+  "end": 27.479
+ },
+ {
+  "text": "a",
+  "start": 27.657,
+  "end": 27.693
+ },
+ {
+  "text": "small",
+  "start": 27.705,
+  "end": 27.99
+ },
+ {
+  "text": "connector",
+  "start": 28.002,
+  "end": 28.419
+ },
+ {
+  "text": "called",
+  "start": 28.431,
+  "end": 28.669
+ },
+ {
+  "text": "an",
+  "start": 28.681,
+  "end": 28.752
+ },
+ {
+  "text": "abutment",
+  "start": 28.764,
+  "end": 29.157
+ },
+ {
+  "text": "is",
+  "start": 29.181,
+  "end": 29.264
+ },
+ {
+  "text": "screwed",
+  "start": 29.276,
+  "end": 29.598
+ },
+ {
+  "text": "into",
+  "start": 29.61,
+  "end": 29.752
+ },
+ {
+  "text": "the",
+  "start": 29.764,
+  "end": 29.848
+ },
+ {
+  "text": "top",
+  "start": 29.86,
+  "end": 30.11
+ },
+ {
+  "text": "of",
+  "start": 30.121,
+  "end": 30.181
+ },
+ {
+  "text": "the",
+  "start": 30.193,
+  "end": 30.264
+ },
+ {
+  "text": "implant",
+  "start": 30.276,
+  "end": 30.764
+ },
+ {
+  "text": "Then",
+  "start": 31.11,
+  "end": 31.3
+ },
+ {
+  "text": "a",
+  "start": 31.312,
+  "end": 31.348
+ },
+ {
+  "text": "natural-looking",
+  "start": 31.36,
+  "end": 32.05
+ },
+ {
+  "text": "ceramic",
+  "start": 32.062,
+  "end": 32.514
+ },
+ {
+  "text": "crown",
+  "start": 32.526,
+  "end": 32.812
+ },
+ {
+  "text": "locks",
+  "start": 32.824,
+  "end": 33.121
+ },
+ {
+  "text": "on",
+  "start": 33.133,
+  "end": 33.407
+ },
+ {
+  "text": "Now",
+  "start": 33.752,
+  "end": 34.062
+ },
+ {
+  "text": "every",
+  "start": 34.086,
+  "end": 34.312
+ },
+ {
+  "text": "bite",
+  "start": 34.324,
+  "end": 34.526
+ },
+ {
+  "text": "travels",
+  "start": 34.538,
+  "end": 34.967
+ },
+ {
+  "text": "through",
+  "start": 34.979,
+  "end": 35.086
+ },
+ {
+  "text": "the",
+  "start": 35.098,
+  "end": 35.169
+ },
+ {
+  "text": "crown",
+  "start": 35.181,
+  "end": 35.669
+ },
+ {
+  "text": "and",
+  "start": 35.705,
+  "end": 35.812
+ },
+ {
+  "text": "the",
+  "start": 35.824,
+  "end": 35.919
+ },
+ {
+  "text": "implant",
+  "start": 35.931,
+  "end": 36.419
+ },
+ {
+  "text": "straight",
+  "start": 36.788,
+  "end": 37.062
+ },
+ {
+  "text": "into",
+  "start": 37.074,
+  "end": 37.229
+ },
+ {
+  "text": "the",
+  "start": 37.24,
+  "end": 37.312
+ },
+ {
+  "text": "jawbone",
+  "start": 37.324,
+  "end": 37.848
+ },
+ {
+  "text": "keeping",
+  "start": 38.217,
+  "end": 38.514
+ },
+ {
+  "text": "it",
+  "start": 38.526,
+  "end": 38.61
+ },
+ {
+  "text": "stimulated",
+  "start": 38.621,
+  "end": 39.157
+ },
+ {
+  "text": "and",
+  "start": 39.169,
+  "end": 39.264
+ },
+ {
+  "text": "strong",
+  "start": 39.276,
+  "end": 39.705
+ },
+ {
+  "text": "Without",
+  "start": 40.05,
+  "end": 40.371
+ },
+ {
+  "text": "a",
+  "start": 40.383,
+  "end": 40.419
+ },
+ {
+  "text": "root",
+  "start": 40.431,
+  "end": 40.729
+ },
+ {
+  "text": "that",
+  "start": 41.038,
+  "end": 41.181
+ },
+ {
+  "text": "bone",
+  "start": 41.193,
+  "end": 41.407
+ },
+ {
+  "text": "would",
+  "start": 41.419,
+  "end": 41.55
+ },
+ {
+  "text": "slowly",
+  "start": 41.562,
+  "end": 41.99
+ },
+ {
+  "text": "shrink",
+  "start": 42.002,
+  "end": 42.276
+ },
+ {
+  "text": "away",
+  "start": 42.288,
+  "end": 42.598
+ },
+ {
+  "text": "About",
+  "start": 42.943,
+  "end": 43.276
+ },
+ {
+  "text": "ninety-five",
+  "start": 43.288,
+  "end": 43.859
+ },
+ {
+  "text": "percent",
+  "start": 43.871,
+  "end": 44.193
+ },
+ {
+  "text": "of",
+  "start": 44.205,
+  "end": 44.288
+ },
+ {
+  "text": "implants",
+  "start": 44.3,
+  "end": 44.729
+ },
+ {
+  "text": "are",
+  "start": 44.74,
+  "end": 44.859
+ },
+ {
+  "text": "still",
+  "start": 44.871,
+  "end": 45.157
+ },
+ {
+  "text": "in",
+  "start": 45.169,
+  "end": 45.252
+ },
+ {
+  "text": "place",
+  "start": 45.264,
+  "end": 45.55
+ },
+ {
+  "text": "ten",
+  "start": 45.562,
+  "end": 45.764
+ },
+ {
+  "text": "years",
+  "start": 45.776,
+  "end": 45.979
+ },
+ {
+  "text": "later",
+  "start": 45.99,
+  "end": 46.348
+ }
+]
