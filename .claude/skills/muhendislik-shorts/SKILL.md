@@ -50,6 +50,25 @@ Rules for both:
 - Keep all important content inside the Shorts safe zone: avoid the top ~220 px and the bottom
   ~380 px for labels (the YouTube UI covers them), and the right ~140 px (action buttons).
 
+### 2c. Mandatory process tool rule (ZORUNLU İŞLEM VE ALET DETAYI)
+
+1. **Nothing floats into place by itself.** No screw, bolt, bearing, lens, stent, panel or machine part
+   may drift through empty space onto its seat.
+2. **Every critical step is physically performed on screen** by a realistic 3D tool that enters the
+   frame, does the action and leaves: **robotic arm** with gripper, **hydraulic clamp / holder**, **press**,
+   **welding head** (with arc glow), torque wrench / nut runner, CNC spindle, crane hook, etc.
+3. **Contact micro-effects are mandatory** at every moment of physical contact:
+   - drilling / cutting / grinding: a fine **cooling-water spray (irrigation mist)** at the contact point
+     plus small **micro chips** (metal swarf / sparks / concrete dust) flying off and settling;
+   - every contact / seating / tightening: a soft **pressure ring** expanding from the contact point (0.3–0.5 s);
+   - when the step is done the tool **visibly retracts** (eased 0.4–0.8 s move back out of frame), it never just disappears.
+   All of it is deterministic (seeded) and keyed to the same timeline constants, and each contact gets its Foley cue.
+4. **Labels never stack.** Only one leader-line label is on screen at a time: when a new label opens,
+   the previous one fades out smoothly (0.3–0.4 s, line retracts + box fades) *before or while* the new
+   line draws in — never two leader lines crossing or boxes overlapping. Implement it in the label
+   scheduler: each label's effective end = min(its own end, next label's start). Small info chips without
+   leader lines (e.g. a timer) may coexist only if they don't overlap any box.
+
 ## 3. Captions (subtitles) — fixed, identical on every background
 
 - The caption style below **never changes** with the topic or background.
@@ -301,3 +320,5 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 - [ ] SFX are synthesized (seeded) or CC0 with sources in `assets/sfx/CREDITS.txt`
 - [ ] Mix: voice ducks the bed, every word intelligible, −14 LUFS / ≤ −1.5 dBTP
 - [ ] Single finished `.mp4` at `kanal-1-muhendislik/<topic>/<topic>.mp4`, verified with ffprobe
+- [ ] Every critical step done by a real tool (robot arm, hydraulic holder, press, welding head…); no part floats into place
+- [ ] Contact micro-effects: coolant mist, swarf/sparks, pressure ring, tool retraction; only one leader-line label on screen at a time

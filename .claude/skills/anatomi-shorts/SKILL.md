@@ -59,6 +59,28 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
   when the voice names that part.
 - Safe zone: keep labels out of the top ~220 px, the bottom ~380 px and the right ~140 px.
 
+### 2c. Mandatory procedure tool + hand rule (ZORUNLU İŞLEM VE ALET DETAYI)
+
+1. **Nothing floats into place by itself.** No implant, screw, lens, stent, crown, catheter, basket or
+   other part may drift down through empty space onto its seat.
+2. **Every critical step is physically performed on screen** by a realistic 3D instrument held by a
+   **gloved surgeon's hand** (blue/purple **nitrile glove**, stylised, clean — no blood) that enters the
+   frame, does the action and leaves: e.g. contra-angle handpiece / drill head, torque wrench / driver,
+   scalpel, forceps, catheter or guidewire advanced by hand, laser probe / fiber, retrieval basket handle.
+   Endoluminal steps (inside a vessel, ureter, etc.) show the device entering from its access point and,
+   at least once, a small inset or cut to the hand/handle outside the body driving it.
+3. **Contact micro-effects are mandatory** at every moment of physical contact:
+   - drilling / cutting / grinding: a fine **cooling-water spray (irrigation mist)** at the contact point
+     plus small **micro chips** (bone / tooth / stone micro-chips, never blood) flying off and settling;
+   - every contact / seating / tightening: a soft **pressure ring** expanding from the contact point (0.3–0.5 s);
+   - when the step is done the tool **visibly retracts** (eased 0.4–0.8 s move back out of frame), it never just disappears.
+   All of it is deterministic (seeded) and keyed to the same timeline constants, and each contact gets its Foley cue.
+4. **Labels never stack.** Only one leader-line label is on screen at a time: when a new label opens,
+   the previous one fades out smoothly (0.3–0.4 s, line retracts + box fades) *before or while* the new
+   line draws in — never two leader lines crossing or boxes overlapping. Implement it in the label
+   scheduler: each label's effective end = min(its own end, next label's start). Small info chips without
+   leader lines (e.g. a timer) may coexist only if they don't overlap any box.
+
 ## 3. Captions — fixed on every video
 
 - Position: middle-lower, caption block centred around y ≈ 1300–1450 px.
@@ -290,3 +312,5 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 - [ ] Voice is edge-tts `en-US-ChristopherNeural`
 - [ ] Facts checked, `SOURCES.md` written, disclaimer card on disease/injury topics, no gore
 - [ ] SFX seeded-synth or CC0 (credited), frame-synced; voice ducks the bed; −14 LUFS / ≤ −1.5 dBTP
+- [ ] Every critical step done by a gloved (nitrile) hand + real instrument; no part floats into place
+- [ ] Contact micro-effects: irrigation mist, micro-chips, pressure ring, tool retraction; only one leader-line label on screen at a time
