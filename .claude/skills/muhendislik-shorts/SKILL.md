@@ -352,5 +352,5 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
 - [ ] Every critical step done by a real tool (robot arm, hydraulic holder, press, welding head…); no part floats into place
 - [ ] Contact micro-effects: coolant mist, swarf/sparks, pressure ring, tool retraction; only one leader-line label on screen at a time
 - [ ] 20–30 s total; payoff action from second 1 (0–3 s); one-sentence "why" by 7 s; a camera/zoom/tool change every 2.5–3.5 s
-- [ ] Ends on one result sentence; any legal/safety note only as small text in the last 2 s (not spoken)
+- [ ] Ends on one result sentence; any legal/safety note only as small text in the last 1.5 s (not spoken)
 - [ ] Hook = one of the six §2e patterns (named in the script header); no /yt-viral or /yt-script run needed

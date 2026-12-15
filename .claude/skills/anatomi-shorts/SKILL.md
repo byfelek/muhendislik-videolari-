@@ -174,7 +174,7 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
   In the final message, list each correction in one line: what was requested → what was used → why.
   Record the same in `SOURCES.md`.
 - Educational only: no diagnosis, treatment or dosage advice. For disease/injury topics add
-  `Educational content — not medical advice.` as small on-screen text in the last 2 s only (not spoken).
+  `Educational content — not medical advice.` as small on-screen text in the last 1.5 s only (not spoken).
 - Stylised visuals only (see 2b) so the video stays within YouTube's graphic-content rules;
   no shock thumbnails, no real surgical footage.
 - Put the fact sources in `kanal-2-anatomi/<video-adi>/SOURCES.md`.
@@ -344,5 +344,5 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 - [ ] Every critical step done by a gloved (nitrile) hand + real instrument; no part floats into place
 - [ ] Contact micro-effects: irrigation mist, micro-chips, pressure ring, tool retraction; only one leader-line label on screen at a time
 - [ ] 20–30 s total; payoff action from second 1 (0–3 s); one-sentence "why" by 7 s; a camera/zoom/tool change every 2.5–3.5 s
-- [ ] Ends on one result sentence; legal note only as small text in the last 2 s (not spoken)
+- [ ] Ends on one result sentence; legal note only as small text in the last 1.5 s (not spoken)
 - [ ] Hook = one of the six §2e patterns (named in the script header); no /yt-viral or /yt-script run needed
