@@ -25,7 +25,7 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.
-- YouTube Shorts: **32–35 seconds** (see §2d — fast, payoff-first).
+- YouTube Shorts: **20–30 seconds, ideal 24–28** (see §2d — tight, payoff-first).
 - Video H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`. Keep the file under ~100 MB (GitHub limit); raise `-crf` to 20–22 if needed.
 
@@ -81,39 +81,33 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
    scheduler: each label's effective end = min(its own end, next label's start). Small info chips without
    leader lines (e.g. a timer) may coexist only if they don't overlap any box.
 
-### 2d. Mandatory fast pace, payoff-first edit (ZORUNLU HIZLI TEMPO VE SONUÇ-ÖNCELİKLİ KURGU)
+### 2d. Mandatory tight 20–30 s edit, payoff-first (ZORUNLU 20-30 SANİYE SIKI KURGU KURALI)
 
-1. **Total length 32–35 s** (this overrides any longer target). No slow intro, no long problem set-up,
-   no recap / "so in summary" sentences. Script ≈ 80–88 words at rate `+5%`…`+10%`.
-2. **0–4 s — Payoff hook:** the main action the title promises (stent opening, laser cracking the stone, implant seating, the saw resurfacing bone) is shown in the
-   very first frames, performed by the gloved hand + instrument making contact (§2c). No logo, title card or slow
-   establishing shot before it; the first spoken sentence lands on that action.
-3. **4–9 s — Short "why":** the problem is told in **one short sentence** over a quick cut-away /
-   cross-section; it never takes more than 5 s. Then go straight into the steps.
-4. **Something changes every 3–4 s:** camera angle, push-in / zoom, or an active tool move. No shot holds
-   still longer than 4 s (check the timeline constants; plan beats at ≤ 3.5 s spacing).
-5. **Close on one clear result sentence.** No long warning or goodbye is read aloud; the short legal note
-   (`Educational content — not medical advice.`) appears only as small on-screen text in the last
-   2 seconds, never as voiceover.
-
+1. **Total length strictly 20–30 s (ideal 24–28 s)** — this overrides every longer target elsewhere in this file.
+   Voice-over script **max 55–70 English words** (rate default or `+5%`…`+10%`).
+2. **No dead time:** no idle waiting, no slow camera moves, no long problem set-up, no recap / "so in summary" sentences.
+3. **0–3 s — Payoff hook:** the main action the title promises (stent opening, laser cracking the stone, implant seating, the saw resurfacing bone) is shown from the **first second**, by the gloved hand + instrument making direct contact (§2c). No logo, title card or establishing shot first; the first spoken sentence lands on that action.
+4. **3–7 s — Short "why":** the problem is told in **one short sentence**, at most 4 s, over a quick cut-away / cross-section.
+5. **7–22 s — Main mechanism:** the camera angle, push-in / zoom or an active tool move changes **every 2.5–3.5 s**; no shot ever holds still.
+6. **22–28 s — Clear result:** end on **one punchy result sentence**. No long goodbye or warning is read aloud; `Educational content — not medical advice.` appears only as small on-screen text in the **last 1.5 s**, never as voice-over.
 
 ### 2e. Hook patterns — use one of these six, no extra research (ZORUNLU KANCA KALIPLARI)
 
 Distilled from the 21 proven hook formulas of the youtube-agent pack (`yt-script/hooks.json`). Write the
 script **directly** with one of these six; do **not** run `/yt-viral` or `/yt-script` first. The hook is
-the first spoken line + the 0–4 s payoff shot (§2d) + a 2–4 word on-screen text (different words from the voice).
+the first spoken line + the 0–3 s payoff shot (§2d) + a 2–4 word on-screen text (different words from the voice).
 
-| Pattern | From formula | Shape (0–4 s) | Example line | Fails when |
+| Pattern | From formula | Shape (0–3 s) | Example line | Fails when |
 |---|---|---|---|---|
 | **Visual Proof** | The Receipt + The Reveal | Show the action/result on screen first, explain second | "This is a blocked artery opening — right now." | the shot does not show it in the first 2 s |
-| **Mechanism Reveal** | The Reveal + The Teardown | Promise the hidden mechanism, open the cut-away at once | "Here is what a stent does inside your heart." | the cut-away comes after 4 s |
+| **Mechanism Reveal** | The Reveal + The Teardown | Promise the hidden mechanism, open the cut-away at once | "Here is what a stent does inside your heart." | the cut-away comes after 3 s |
 | **Scale Shock** | The Statistic + The Superlative | One true, sourced number or size, stated flat, with a size reference in frame | "A tube thinner than a pencil lead reopens a heart." | the number is not in `SOURCES.md` — then pick another pattern |
 | **Secret Inside** | The Insider | What happens inside something viewers see every day but never inside | "Inside every heartbeat, four valves slam shut." | it is not actually hidden / everyday |
 | **Before-After** | Before and After | Two states, one cut (or one wipe) between them | "Worn knee. Same knee, new joint surface." | there is no clear visual change |
 | **Extreme Pressure** | The Impossible Claim + The Warning | A force, heat, pressure or precision that sounds impossible, then the proof starts at once | "This laser shatters a kidney stone harder than bone." | proof does not start by 6 s, or the figure is exaggerated |
 
 Rules: one pattern per video (name it in the script header); true and checkable, no clickbait; the title
-and thumbnail promise exactly what 0–4 s shows; script **32–35 s** (≈ 80–88 words), then go straight to
+and thumbnail promise exactly what 0–3 s shows; script **20–30 s** (≈ 55–70 words), then go straight to
 production.
 
 ## 3. Captions — fixed on every video
@@ -166,7 +160,7 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
 
 - Group `words.json` into 2–4-word caption groups (break on punctuation) and drive the
   `#2DD4BF` highlight from each word's `start`/`end`.
-- Video duration = voice length + ~0.6 s tail.
+- Video duration = voice length + ~0.6 s tail (still ≤ 30 s total).
 
 ## 5. Medical accuracy and YouTube safety
 
@@ -333,14 +327,14 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 ```
 
 8. Verify: `ffprobe -v error -show_entries stream=codec_name,width,height,r_frame_rate -show_entries format=duration "$V.mp4"`
-   → h264 1080x1920 60/1, aac, duration 32–35 s.
+   → h264 1080x1920 60/1, aac, duration 20–30 s.
 9. Commit the project and `kanal-2-anatomi/$V/$V.mp4` (renders/ stays ignored), push, and give the
    user the path `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` (send the file with SendUserFile when available).
 
 ## Checklist before delivering
 
 - [ ] Saved as `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` — nothing written to `out/` or `kanal-1-muhendislik/`
-- [ ] 1080x1920, 60 fps, 32–35 s, H.264 + AAC, faststart, < 100 MB
+- [ ] 1080x1920, 60 fps, 20–30 s, H.264 + AAC, faststart, < 100 MB
 - [ ] Dark clinical background, stylised 3D anatomical cut-away, layer reveals, smooth camera
 - [ ] Labels: English name + Latin term, appear when named in the voice, inside the safe zone
 - [ ] Bold white captions, middle-lower, active word `#2DD4BF`, dark strip, in sync
@@ -349,6 +343,6 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 - [ ] SFX seeded-synth or CC0 (credited), frame-synced; voice ducks the bed; −14 LUFS / ≤ −1.5 dBTP
 - [ ] Every critical step done by a gloved (nitrile) hand + real instrument; no part floats into place
 - [ ] Contact micro-effects: irrigation mist, micro-chips, pressure ring, tool retraction; only one leader-line label on screen at a time
-- [ ] 32–35 s total; payoff action in 0–4 s; one-sentence "why" by 9 s; a camera/zoom/tool change every ≤ 4 s
+- [ ] 20–30 s total; payoff action from second 1 (0–3 s); one-sentence "why" by 7 s; a camera/zoom/tool change every 2.5–3.5 s
 - [ ] Ends on one result sentence; legal note only as small text in the last 2 s (not spoken)
 - [ ] Hook = one of the six §2e patterns (named in the script header); no /yt-viral or /yt-script run needed
