@@ -1,0 +1,472 @@
+[
+ {
+  "text": "This",
+  "start": 0.1,
+  "end": 0.371
+ },
+ {
+  "text": "giant",
+  "start": 0.384,
+  "end": 0.693
+ },
+ {
+  "text": "drill",
+  "start": 0.706,
+  "end": 0.963
+ },
+ {
+  "text": "builds",
+  "start": 0.976,
+  "end": 1.298
+ },
+ {
+  "text": "concrete",
+  "start": 1.311,
+  "end": 1.904
+ },
+ {
+  "text": "columns",
+  "start": 1.917,
+  "end": 2.458
+ },
+ {
+  "text": "thirty",
+  "start": 2.484,
+  "end": 2.78
+ },
+ {
+  "text": "meters",
+  "start": 2.793,
+  "end": 3.167
+ },
+ {
+  "text": "underground",
+  "start": 3.18,
+  "end": 3.786
+ },
+ {
+  "text": "grinding",
+  "start": 4.211,
+  "end": 4.559
+ },
+ {
+  "text": "into",
+  "start": 4.572,
+  "end": 4.752
+ },
+ {
+  "text": "weathered",
+  "start": 4.765,
+  "end": 5.1
+ },
+ {
+  "text": "rock",
+  "start": 5.113,
+  "end": 5.461
+ },
+ {
+  "text": "at",
+  "start": 5.5,
+  "end": 5.551
+ },
+ {
+  "text": "crushing",
+  "start": 5.564,
+  "end": 5.976
+ },
+ {
+  "text": "torque",
+  "start": 5.989,
+  "end": 6.337
+ },
+ {
+  "text": "Soft",
+  "start": 6.712,
+  "end": 7.151
+ },
+ {
+  "text": "clay",
+  "start": 7.163,
+  "end": 7.382
+ },
+ {
+  "text": "near",
+  "start": 7.395,
+  "end": 7.614
+ },
+ {
+  "text": "the",
+  "start": 7.627,
+  "end": 7.705
+ },
+ {
+  "text": "surface",
+  "start": 7.718,
+  "end": 8.169
+ },
+ {
+  "text": "would",
+  "start": 8.181,
+  "end": 8.336
+ },
+ {
+  "text": "let",
+  "start": 8.349,
+  "end": 8.504
+ },
+ {
+  "text": "a",
+  "start": 8.517,
+  "end": 8.555
+ },
+ {
+  "text": "skyscraper",
+  "start": 8.568,
+  "end": 9.303
+ },
+ {
+  "text": "sink",
+  "start": 9.315,
+  "end": 9.715
+ },
+ {
+  "text": "So",
+  "start": 10.089,
+  "end": 10.333
+ },
+ {
+  "text": "the",
+  "start": 10.346,
+  "end": 10.462
+ },
+ {
+  "text": "auger",
+  "start": 10.475,
+  "end": 10.772
+ },
+ {
+  "text": "slowly",
+  "start": 10.785,
+  "end": 11.184
+ },
+ {
+  "text": "climbs",
+  "start": 11.197,
+  "end": 11.622
+ },
+ {
+  "text": "back",
+  "start": 11.635,
+  "end": 11.944
+ },
+ {
+  "text": "out",
+  "start": 11.957,
+  "end": 12.163
+ },
+ {
+  "text": "and",
+  "start": 12.498,
+  "end": 12.576
+ },
+ {
+  "text": "concrete",
+  "start": 12.589,
+  "end": 13.169
+ },
+ {
+  "text": "is",
+  "start": 13.181,
+  "end": 13.272
+ },
+ {
+  "text": "pumped",
+  "start": 13.285,
+  "end": 13.555
+ },
+ {
+  "text": "down",
+  "start": 13.568,
+  "end": 13.761
+ },
+ {
+  "text": "its",
+  "start": 13.774,
+  "end": 13.903
+ },
+ {
+  "text": "hollow",
+  "start": 13.916,
+  "end": 14.277
+ },
+ {
+  "text": "stem",
+  "start": 14.29,
+  "end": 14.573
+ },
+ {
+  "text": "under",
+  "start": 14.586,
+  "end": 14.754
+ },
+ {
+  "text": "pressure",
+  "start": 14.767,
+  "end": 15.256
+ },
+ {
+  "text": "Filling",
+  "start": 15.63,
+  "end": 16.016
+ },
+ {
+  "text": "from",
+  "start": 16.029,
+  "end": 16.171
+ },
+ {
+  "text": "the",
+  "start": 16.184,
+  "end": 16.274
+ },
+ {
+  "text": "bottom",
+  "start": 16.287,
+  "end": 16.661
+ },
+ {
+  "text": "up",
+  "start": 16.674,
+  "end": 16.79
+ },
+ {
+  "text": "keeps",
+  "start": 16.803,
+  "end": 17.047
+ },
+ {
+  "text": "the",
+  "start": 17.06,
+  "end": 17.15
+ },
+ {
+  "text": "walls",
+  "start": 17.163,
+  "end": 17.537
+ },
+ {
+  "text": "from",
+  "start": 17.55,
+  "end": 17.705
+ },
+ {
+  "text": "collapsing",
+  "start": 17.718,
+  "end": 18.349
+ },
+ {
+  "text": "A",
+  "start": 18.723,
+  "end": 18.903
+ },
+ {
+  "text": "crane",
+  "start": 18.916,
+  "end": 19.251
+ },
+ {
+  "text": "lowers",
+  "start": 19.264,
+  "end": 19.547
+ },
+ {
+  "text": "a",
+  "start": 19.56,
+  "end": 19.612
+ },
+ {
+  "text": "steel",
+  "start": 19.625,
+  "end": 19.998
+ },
+ {
+  "text": "cage",
+  "start": 20.011,
+  "end": 20.424
+ },
+ {
+  "text": "and",
+  "start": 20.669,
+  "end": 20.746
+ },
+ {
+  "text": "a",
+  "start": 20.759,
+  "end": 20.797
+ },
+ {
+  "text": "vibrator",
+  "start": 20.81,
+  "end": 21.3
+ },
+ {
+  "text": "drives",
+  "start": 21.313,
+  "end": 21.622
+ },
+ {
+  "text": "it",
+  "start": 21.635,
+  "end": 21.777
+ },
+ {
+  "text": "deep",
+  "start": 21.79,
+  "end": 22.009
+ },
+ {
+  "text": "into",
+  "start": 22.022,
+  "end": 22.163
+ },
+ {
+  "text": "the",
+  "start": 22.176,
+  "end": 22.279
+ },
+ {
+  "text": "wet",
+  "start": 22.292,
+  "end": 22.473
+ },
+ {
+  "text": "concrete",
+  "start": 22.486,
+  "end": 23.04
+ },
+ {
+  "text": "Dozens",
+  "start": 23.413,
+  "end": 23.8
+ },
+ {
+  "text": "of",
+  "start": 23.813,
+  "end": 23.89
+ },
+ {
+  "text": "these",
+  "start": 23.903,
+  "end": 24.083
+ },
+ {
+  "text": "columns",
+  "start": 24.096,
+  "end": 24.56
+ },
+ {
+  "text": "now",
+  "start": 24.573,
+  "end": 24.844
+ },
+ {
+  "text": "grip",
+  "start": 24.87,
+  "end": 25.127
+ },
+ {
+  "text": "the",
+  "start": 25.14,
+  "end": 25.23
+ },
+ {
+  "text": "rock",
+  "start": 25.243,
+  "end": 25.54
+ },
+ {
+  "text": "below",
+  "start": 25.553,
+  "end": 25.913
+ },
+ {
+  "text": "One",
+  "start": 26.287,
+  "end": 26.584
+ },
+ {
+  "text": "raft",
+  "start": 26.596,
+  "end": 26.906
+ },
+ {
+  "text": "spreads",
+  "start": 26.919,
+  "end": 27.254
+ },
+ {
+  "text": "the",
+  "start": 27.267,
+  "end": 27.37
+ },
+ {
+  "text": "tower's",
+  "start": 27.382,
+  "end": 27.782
+ },
+ {
+  "text": "weight",
+  "start": 27.795,
+  "end": 28.001
+ },
+ {
+  "text": "across",
+  "start": 28.014,
+  "end": 28.4
+ },
+ {
+  "text": "all",
+  "start": 28.413,
+  "end": 28.594
+ },
+ {
+  "text": "of",
+  "start": 28.607,
+  "end": 28.684
+ },
+ {
+  "text": "them",
+  "start": 28.697,
+  "end": 28.903
+ },
+ {
+  "text": "carrying",
+  "start": 29.174,
+  "end": 29.599
+ },
+ {
+  "text": "it",
+  "start": 29.612,
+  "end": 29.689
+ },
+ {
+  "text": "down",
+  "start": 29.702,
+  "end": 29.947
+ },
+ {
+  "text": "to",
+  "start": 29.96,
+  "end": 30.024
+ },
+ {
+  "text": "solid",
+  "start": 30.037,
+  "end": 30.424
+ },
+ {
+  "text": "ground",
+  "start": 30.437,
+  "end": 30.862
+ }
+]
