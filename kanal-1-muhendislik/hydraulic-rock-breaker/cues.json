@@ -1,0 +1,884 @@
+[
+{
+"t": 0.0,
+"type": "rumble",
+"dur": 3.8,
+"gain_db": -12
+},
+{
+"t": 0.08,
+"type": "boom",
+"dur": 2.6,
+"gain_db": -4
+},
+{
+"t": 0.1,
+"type": "clank",
+"dur": 1.0,
+"gain_db": -7
+},
+{
+"t": 0.1,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -4
+},
+{
+"t": 0.11,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 0.32,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 0.33,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 0.54,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 0.55,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 0.76,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 0.77,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 0.98,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 0.99,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 1.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 1.21,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 1.42,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 1.43,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 1.64,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 1.65,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 1.86,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 1.87,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 2.08,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 2.09,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 2.3,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 2.31,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 2.52,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 2.53,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 2.74,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 2.75,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 2.96,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 2.97,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 3.18,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 3.19,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 3.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 3.41,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 3.4,
+"type": "crack",
+"dur": 1.6,
+"gain_db": -3
+},
+{
+"t": 3.42,
+"type": "boom",
+"dur": 2.4,
+"gain_db": -5
+},
+{
+"t": 3.55,
+"type": "rubble",
+"dur": 1.2,
+"gain_db": -10
+},
+{
+"t": 3.85,
+"type": "whoosh",
+"dur": 1.2,
+"gain_db": -11
+},
+{
+"t": 4.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 4.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 4.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 5.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 5.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 6.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 6.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 6.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 7.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 7.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 8.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 8.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 8.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 9.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 9.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 10.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 10.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 10.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 11.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 11.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 12.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 12.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -9
+},
+{
+"t": 4.01,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 4.81,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 5.61,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 6.41,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 7.21,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 8.01,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 8.81,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 9.61,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 10.41,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 11.21,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 12.01,
+"type": "crunch",
+"dur": 0.35,
+"gain_db": -14
+},
+{
+"t": 6.6,
+"type": "hydraulic",
+"dur": 1.6,
+"gain_db": -16
+},
+{
+"t": 9.3,
+"type": "hiss",
+"dur": 3.4,
+"gain_db": -9
+},
+{
+"t": 9.7,
+"type": "hydraulic",
+"dur": 3.0,
+"gain_db": -13
+},
+{
+"t": 12.45,
+"type": "whoosh",
+"dur": 1.0,
+"gain_db": -9
+},
+{
+"t": 13.0,
+"type": "whoosh",
+"dur": 0.9,
+"gain_db": -10
+},
+{
+"t": 13.6,
+"type": "hydraulic",
+"dur": 8.0,
+"gain_db": -13
+},
+{
+"t": 13.7,
+"type": "hiss",
+"dur": 4.0,
+"gain_db": -11
+},
+{
+"t": 17.0,
+"type": "hiss",
+"dur": 4.5,
+"gain_db": -12
+},
+{
+"t": 21.6,
+"type": "rise",
+"dur": 1.2,
+"gain_db": -12
+},
+{
+"t": 22.7,
+"type": "hammer",
+"dur": 0.4,
+"gain_db": -3
+},
+{
+"t": 22.7,
+"type": "clank",
+"dur": 0.8,
+"gain_db": -6
+},
+{
+"t": 22.72,
+"type": "boom",
+"dur": 1.8,
+"gain_db": -6
+},
+{
+"t": 22.75,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -10
+},
+{
+"t": 23.7,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 24.5,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 25.15,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 25.7,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 26.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 26.65,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 27.05,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 27.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 27.7,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 23.72,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 24.52,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 25.17,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 25.72,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 26.22,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 26.67,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 27.07,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 27.42,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 27.72,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 24.6,
+"type": "hiss",
+"dur": 3.2,
+"gain_db": -16
+},
+{
+"t": 27.9,
+"type": "whoosh",
+"dur": 0.9,
+"gain_db": -9
+},
+{
+"t": 28.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 28.21,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 28.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 28.41,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 28.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 28.61,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 28.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 28.81,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 29.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 29.01,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 29.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 29.21,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 29.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 29.41,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 29.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 29.61,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 29.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 29.81,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 30.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 30.01,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 30.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 30.21,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 30.4,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 30.41,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 30.6,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 30.61,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 30.8,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 30.81,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 31.0,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 31.01,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 31.2,
+"type": "hammer",
+"dur": 0.3,
+"gain_db": -5
+},
+{
+"t": 31.21,
+"type": "crunch",
+"dur": 0.4,
+"gain_db": -9
+},
+{
+"t": 28.0,
+"type": "boom",
+"dur": 1.8,
+"gain_db": -6
+},
+{
+"t": 31.2,
+"type": "crack",
+"dur": 1.8,
+"gain_db": -2
+},
+{
+"t": 31.2,
+"type": "boom",
+"dur": 2.6,
+"gain_db": -4
+},
+{
+"t": 31.3,
+"type": "rubble",
+"dur": 1.8,
+"gain_db": -9
+},
+{
+"t": 31.1,
+"type": "whoosh",
+"dur": 1.2,
+"gain_db": -12
+},
+{
+"t": 30.9,
+"type": "engine",
+"dur": 3.2,
+"gain_db": -15
+},
+{
+"t": 32.3,
+"type": "scoop",
+"dur": 0.9,
+"gain_db": -9
+},
+{
+"t": 32.4,
+"type": "clank",
+"dur": 0.5,
+"gain_db": -10
+},
+{
+"t": 33.3,
+"type": "rubble",
+"dur": 0.9,
+"gain_db": -9
+},
+{
+"t": 33.0,
+"type": "hydraulic",
+"dur": 0.9,
+"gain_db": -16
+}
+]
