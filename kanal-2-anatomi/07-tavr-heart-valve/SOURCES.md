@@ -15,4 +15,8 @@ Hook pattern: Mechanism Reveal / Visual Proof (valve deploys in the first 3 s). 
 ## Deviations from the anatomi-shorts skill defaults (per user's explicit brief)
 - Voice en-US-AndrewNeural (skill default ChristopherNeural); caption highlight #38BDF8 (skill default teal); output also saved as final.mp4.
 
+## v2 visual rebuild (anatomi-shorts §2a-bis)
+- Scene sits inside a translucent blue-glass human silhouette with low-opacity ribs, sternum, spine, pelvis, lungs and bronchi, muscle fibres, diaphragm, liver, kidneys, intestines and striated myocardium. Camera dives from the full body to the valve in the first ~1.8 s.
+- Gloved hand grips the catheter at the femoral access in the main 3D scene (no PiP). Tissue shapes are stylised, not measured anatomy.
+
 Educational 3D animation — not medical advice.
