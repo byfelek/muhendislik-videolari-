@@ -1,0 +1,1 @@
+window.TL={"DUR": 24.6, "hit": 0.34, "t0w": 8.2, "cad": 0.42, "vb": 1.6, "zTop": -2.3, "wheelW": 1.8, "tblDown": [0.7, 1.25], "jawGrab": [1.2, 1.4], "tblUp": [1.4, 2.0], "swDown": [1.5, 1.95], "swRun": [2.0, 3.1], "swUp": [17.3, 18.0], "belt0": 5.8, "tblLow": [14.9, 15.9], "jawOpen": [15.95, 16.3], "tblRise": [16.3, 17.4], "ballLift": [1.8, 2.9], "ballTrack": [2.9, 7.0]};

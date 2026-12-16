@@ -1,0 +1,352 @@
+[
+ {
+  "text": "Behind",
+  "start": 0.1,
+  "end": 0.5
+ },
+ {
+  "text": "this",
+  "start": 0.512,
+  "end": 0.675
+ },
+ {
+  "text": "wall",
+  "start": 0.688,
+  "end": 1.0
+ },
+ {
+  "text": "a",
+  "start": 1.312,
+  "end": 1.325
+ },
+ {
+  "text": "hidden",
+  "start": 1.337,
+  "end": 1.575
+ },
+ {
+  "text": "machine",
+  "start": 1.587,
+  "end": 1.938
+ },
+ {
+  "text": "sweeps",
+  "start": 1.95,
+  "end": 2.362
+ },
+ {
+  "text": "away",
+  "start": 2.375,
+  "end": 2.638
+ },
+ {
+  "text": "fallen",
+  "start": 2.65,
+  "end": 3.062
+ },
+ {
+  "text": "pins",
+  "start": 3.075,
+  "end": 3.45
+ },
+ {
+  "text": "and",
+  "start": 3.462,
+  "end": 3.575
+ },
+ {
+  "text": "rebuilds",
+  "start": 3.587,
+  "end": 4.088
+ },
+ {
+  "text": "ten",
+  "start": 4.1,
+  "end": 4.388
+ },
+ {
+  "text": "in",
+  "start": 4.4,
+  "end": 4.475
+ },
+ {
+  "text": "about",
+  "start": 4.487,
+  "end": 4.75
+ },
+ {
+  "text": "eight",
+  "start": 4.8,
+  "end": 4.95
+ },
+ {
+  "text": "seconds",
+  "start": 4.963,
+  "end": 5.55
+ },
+ {
+  "text": "Fallen",
+  "start": 5.912,
+  "end": 6.338
+ },
+ {
+  "text": "pins",
+  "start": 6.35,
+  "end": 6.625
+ },
+ {
+  "text": "drop",
+  "start": 6.638,
+  "end": 6.95
+ },
+ {
+  "text": "into",
+  "start": 6.963,
+  "end": 7.125
+ },
+ {
+  "text": "the",
+  "start": 7.138,
+  "end": 7.237
+ },
+ {
+  "text": "pit",
+  "start": 7.25,
+  "end": 7.537
+ },
+ {
+  "text": "and",
+  "start": 7.7,
+  "end": 7.825
+ },
+ {
+  "text": "ride",
+  "start": 7.838,
+  "end": 8.037
+ },
+ {
+  "text": "a",
+  "start": 8.05,
+  "end": 8.088
+ },
+ {
+  "text": "belt",
+  "start": 8.1,
+  "end": 8.375
+ },
+ {
+  "text": "to",
+  "start": 8.387,
+  "end": 8.512
+ },
+ {
+  "text": "an",
+  "start": 8.525,
+  "end": 8.675
+ },
+ {
+  "text": "elevator",
+  "start": 8.688,
+  "end": 9.125
+ },
+ {
+  "text": "wheel",
+  "start": 9.137,
+  "end": 9.425
+ },
+ {
+  "text": "The",
+  "start": 9.787,
+  "end": 9.963
+ },
+ {
+  "text": "wheel",
+  "start": 9.975,
+  "end": 10.125
+ },
+ {
+  "text": "lifts",
+  "start": 10.137,
+  "end": 10.375
+ },
+ {
+  "text": "each",
+  "start": 10.387,
+  "end": 10.562
+ },
+ {
+  "text": "pin",
+  "start": 10.575,
+  "end": 10.912
+ },
+ {
+  "text": "and",
+  "start": 11.287,
+  "end": 11.363
+ },
+ {
+  "text": "a",
+  "start": 11.375,
+  "end": 11.412
+ },
+ {
+  "text": "distributor",
+  "start": 11.425,
+  "end": 12.0
+ },
+ {
+  "text": "arm",
+  "start": 12.012,
+  "end": 12.213
+ },
+ {
+  "text": "drops",
+  "start": 12.262,
+  "end": 12.65
+ },
+ {
+  "text": "it",
+  "start": 12.662,
+  "end": 12.762
+ },
+ {
+  "text": "into",
+  "start": 12.775,
+  "end": 13.012
+ },
+ {
+  "text": "a",
+  "start": 13.025,
+  "end": 13.088
+ },
+ {
+  "text": "triangle",
+  "start": 13.1,
+  "end": 13.613
+ },
+ {
+  "text": "cell",
+  "start": 13.625,
+  "end": 14.0
+ },
+ {
+  "text": "Ten",
+  "start": 14.363,
+  "end": 14.65
+ },
+ {
+  "text": "grippers",
+  "start": 14.662,
+  "end": 15.062
+ },
+ {
+  "text": "then",
+  "start": 15.075,
+  "end": 15.287
+ },
+ {
+  "text": "lower",
+  "start": 15.3,
+  "end": 15.55
+ },
+ {
+  "text": "the",
+  "start": 15.562,
+  "end": 15.637
+ },
+ {
+  "text": "full",
+  "start": 15.65,
+  "end": 15.963
+ },
+ {
+  "text": "set",
+  "start": 15.975,
+  "end": 16.262
+ },
+ {
+  "text": "onto",
+  "start": 16.275,
+  "end": 16.462
+ },
+ {
+  "text": "the",
+  "start": 16.475,
+  "end": 16.575
+ },
+ {
+  "text": "deck",
+  "start": 16.587,
+  "end": 16.775
+ },
+ {
+  "text": "together",
+  "start": 16.788,
+  "end": 17.2
+ },
+ {
+  "text": "A",
+  "start": 17.562,
+  "end": 17.75
+ },
+ {
+  "text": "perfect",
+  "start": 17.762,
+  "end": 18.15
+ },
+ {
+  "text": "triangle",
+  "start": 18.163,
+  "end": 18.7
+ },
+ {
+  "text": "ready",
+  "start": 19.062,
+  "end": 19.225
+ },
+ {
+  "text": "for",
+  "start": 19.238,
+  "end": 19.363
+ },
+ {
+  "text": "the",
+  "start": 19.375,
+  "end": 19.438
+ },
+ {
+  "text": "next",
+  "start": 19.45,
+  "end": 19.712
+ },
+ {
+  "text": "throw",
+  "start": 19.725,
+  "end": 20.038
+ },
+ {
+  "text": "All",
+  "start": 20.4,
+  "end": 20.663
+ },
+ {
+  "text": "in",
+  "start": 20.675,
+  "end": 20.75
+ },
+ {
+  "text": "about",
+  "start": 20.762,
+  "end": 21.012
+ },
+ {
+  "text": "eight",
+  "start": 21.05,
+  "end": 21.175
+ },
+ {
+  "text": "seconds",
+  "start": 21.188,
+  "end": 21.762
+ }
+]
