@@ -98,6 +98,28 @@ Rules: one pattern per video (name it in the script header); true and checkable,
 and thumbnail promise exactly what 0–3 s shows; script **20–30 s** (≈ 55–70 words), then go straight to
 production.
 
+### 2f. Reference style guide — AiTelly + Jared Owen (REFERANS KANAL TARZI, KALICI)
+
+Source: the two reference channels as described by the channel owner (@AiTelly for the environment/x-ray look, @JaredOwen for the
+layer-by-layer mechanical look). Their videos were not viewable from the build sandbox, so these are working style rules, not frame-measured
+facts. Permanent default for every engineering production; it overrides §2b wherever they conflict. Do not copy any channel's footage, logos,
+wording or exact compositions — only the principles.
+
+**A. Full-scale machine in a real environment, x-ray cutaway (AiTelly style)**
+1. The subject is a **full-scale 3D machine/device** placed in a realistic setting (construction site, terrain, quarry, plant floor or industrial studio per §2a), never a floating diagram.
+2. The **outer steel body turns semi-transparent (x-ray / cutaway)** to reveal what is inside: pistons, gears, shafts, valves, **fuel/oil/hydraulic flow** (animated particles or glowing streams) and the **energy transfer** path (pressure → motion → work on the material). Show the energy chain end to end.
+3. Opaque shell → glass shell is a smooth dissolve (0.4–0.8 s) with fresnel rim light on the outer panels so the silhouette stays readable.
+
+**B. Layered mechanics with real depth (Jared Owen style)**
+1. Parts **peel/open layer by layer** (housing → cover → assembly → inner part): exploded-view moves with eased, short travel; each layer returns or fades once explained.
+2. **Physical interaction between components:** gears mesh, a piston drives a rod, a valve opens and flow redirects, a spring compresses; every moving part has a visible cause and effect on its neighbour. Nothing animates in isolation.
+3. **Depth-rich metal/tissue shading:** brushed / polished / cast metal with PBR roughness and environment reflections, rubber, glass, oil sheen; soft shadows, contact occlusion and rim lights. **No flat 2D schematic lines** as the main visual (thin leader lines for labels only).
+
+**C. Mandatory camera and control rules**
+1. **0–2 s dive:** the shot starts on the **full-body machine/device seen from outside**, then the camera **dives quickly through the semi-transparent metal shell** into the working mechanism (slow ~0.5 s hold, then a hard push-in over ~1 s). By ~1.8 s the viewer is on the active mechanism under load (§2d.3).
+2. **Operator cab or robotic arm in the main 3D scene:** the machine is shown being **controlled directly in the main scene** — an operator in the cab (hands/levers/joystick visible through the glass), or a robotic arm / actuator performing the action. No corner inset/PiP for this; if the camera is inside the mechanism, cut or whip back to the cab/arm at least once so the cause (control input) and effect (mechanism) are both seen.
+3. Camera changes every 2.5–3.5 s per §2d; orbits slow, motion comes from the machine.
+
 ## 3. Captions (subtitles) — fixed, identical on every background
 
 - The caption style below **never changes** with the topic or background.
@@ -339,6 +361,8 @@ Fallback without HyperFrames: render the HTML page frame-by-frame with Playwrigh
    renders in `kanal-1-muhendislik/<topic>/renders/` are git-ignored) and give the user that file.
 
 ## Checklist before delivering
+
+- [ ] §2f reference style: full-scale machine in a real setting; 0–2 s dive through the semi-transparent shell; x-ray shows flow + energy transfer; layered parts physically interacting; operator cab / robotic arm controlling the machine in the main 3D scene (no PiP, no flat 2D schematic)
 
 - [ ] 1080x1920, 60 fps, 20–30 s, H.264 + AAC
 - [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
