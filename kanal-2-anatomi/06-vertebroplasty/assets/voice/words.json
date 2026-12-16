@@ -1,0 +1,322 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.25
+ },
+ {
+  "text": "thin",
+  "start": 0.263,
+  "end": 0.537
+ },
+ {
+  "text": "steel",
+  "start": 0.55,
+  "end": 0.825
+ },
+ {
+  "text": "needle",
+  "start": 0.838,
+  "end": 1.15
+ },
+ {
+  "text": "is",
+  "start": 1.163,
+  "end": 1.312
+ },
+ {
+  "text": "freezing",
+  "start": 1.325,
+  "end": 1.762
+ },
+ {
+  "text": "this",
+  "start": 1.775,
+  "end": 1.938
+ },
+ {
+  "text": "crushed",
+  "start": 1.95,
+  "end": 2.325
+ },
+ {
+  "text": "spine",
+  "start": 2.337,
+  "end": 2.7
+ },
+ {
+  "text": "bone",
+  "start": 2.712,
+  "end": 2.938
+ },
+ {
+  "text": "from",
+  "start": 2.95,
+  "end": 3.1
+ },
+ {
+  "text": "the",
+  "start": 3.112,
+  "end": 3.188
+ },
+ {
+  "text": "inside",
+  "start": 3.2,
+  "end": 3.775
+ },
+ {
+  "text": "using",
+  "start": 4.15,
+  "end": 4.425
+ },
+ {
+  "text": "liquid",
+  "start": 4.438,
+  "end": 4.688
+ },
+ {
+  "text": "cement",
+  "start": 4.7,
+  "end": 5.15
+ },
+ {
+  "text": "Under",
+  "start": 5.513,
+  "end": 5.812
+ },
+ {
+  "text": "load",
+  "start": 5.825,
+  "end": 6.175
+ },
+ {
+  "text": "tiny",
+  "start": 6.45,
+  "end": 6.763
+ },
+ {
+  "text": "cracks",
+  "start": 6.775,
+  "end": 7.162
+ },
+ {
+  "text": "collapse",
+  "start": 7.175,
+  "end": 7.6
+ },
+ {
+  "text": "the",
+  "start": 7.612,
+  "end": 7.688
+ },
+ {
+  "text": "vertebra",
+  "start": 7.7,
+  "end": 8.175
+ },
+ {
+  "text": "Guided",
+  "start": 8.537,
+  "end": 8.887
+ },
+ {
+  "text": "by",
+  "start": 8.9,
+  "end": 9.037
+ },
+ {
+  "text": "a",
+  "start": 9.05,
+  "end": 9.125
+ },
+ {
+  "text": "surgeon's",
+  "start": 9.137,
+  "end": 9.562
+ },
+ {
+  "text": "hand",
+  "start": 9.575,
+  "end": 9.912
+ },
+ {
+  "text": "the",
+  "start": 10.175,
+  "end": 10.25
+ },
+ {
+  "text": "needle",
+  "start": 10.262,
+  "end": 10.588
+ },
+ {
+  "text": "injects",
+  "start": 10.6,
+  "end": 11.012
+ },
+ {
+  "text": "bone",
+  "start": 11.025,
+  "end": 11.287
+ },
+ {
+  "text": "cement",
+  "start": 11.3,
+  "end": 11.7
+ },
+ {
+  "text": "It",
+  "start": 12.062,
+  "end": 12.238
+ },
+ {
+  "text": "spreads",
+  "start": 12.25,
+  "end": 12.6
+ },
+ {
+  "text": "through",
+  "start": 12.613,
+  "end": 12.725
+ },
+ {
+  "text": "spongy",
+  "start": 12.738,
+  "end": 13.175
+ },
+ {
+  "text": "bone",
+  "start": 13.188,
+  "end": 13.463
+ },
+ {
+  "text": "like",
+  "start": 13.475,
+  "end": 13.625
+ },
+ {
+  "text": "a",
+  "start": 13.637,
+  "end": 13.688
+ },
+ {
+  "text": "web",
+  "start": 13.7,
+  "end": 14.05
+ },
+ {
+  "text": "safely",
+  "start": 14.4,
+  "end": 14.75
+ },
+ {
+  "text": "short",
+  "start": 14.762,
+  "end": 15.062
+ },
+ {
+  "text": "of",
+  "start": 15.075,
+  "end": 15.15
+ },
+ {
+  "text": "the",
+  "start": 15.162,
+  "end": 15.225
+ },
+ {
+  "text": "spinal",
+  "start": 15.238,
+  "end": 15.637
+ },
+ {
+  "text": "canal",
+  "start": 15.65,
+  "end": 16.1
+ },
+ {
+  "text": "As",
+  "start": 16.462,
+  "end": 16.7
+ },
+ {
+  "text": "the",
+  "start": 16.712,
+  "end": 16.8
+ },
+ {
+  "text": "needle",
+  "start": 16.812,
+  "end": 17.137
+ },
+ {
+  "text": "withdraws",
+  "start": 17.15,
+  "end": 17.812
+ },
+ {
+  "text": "the",
+  "start": 18.0,
+  "end": 18.1
+ },
+ {
+  "text": "cement",
+  "start": 18.113,
+  "end": 18.438
+ },
+ {
+  "text": "hardens",
+  "start": 18.45,
+  "end": 18.913
+ },
+ {
+  "text": "into",
+  "start": 18.925,
+  "end": 19.175
+ },
+ {
+  "text": "a",
+  "start": 19.188,
+  "end": 19.275
+ },
+ {
+  "text": "solid",
+  "start": 19.288,
+  "end": 19.762
+ },
+ {
+  "text": "inner",
+  "start": 19.837,
+  "end": 20.025
+ },
+ {
+  "text": "column",
+  "start": 20.038,
+  "end": 20.438
+ },
+ {
+  "text": "The",
+  "start": 20.8,
+  "end": 20.975
+ },
+ {
+  "text": "spine",
+  "start": 20.988,
+  "end": 21.312
+ },
+ {
+  "text": "carries",
+  "start": 21.325,
+  "end": 21.712
+ },
+ {
+  "text": "weight",
+  "start": 21.725,
+  "end": 21.9
+ },
+ {
+  "text": "again",
+  "start": 21.913,
+  "end": 22.288
+ }
+]
