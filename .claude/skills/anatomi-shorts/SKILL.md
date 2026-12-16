@@ -125,6 +125,29 @@ Rules: one pattern per video (name it in the script header); true and checkable,
 and thumbnail promise exactly what 0–3 s shows; script **20–30 s** (≈ 55–70 words), then go straight to
 production.
 
+### 2f. Reference style guide — Zack D. Films + VOKA 3D (REFERANS KANAL TARZI)
+
+Source: the two reference channels as described by the channel owner (@zackdfilms for pace/camera, @VOKA3D for look/material), plus the
+VOKA-style reference clip analysed in this repo (glass body, striated tissue, calm camera, glass labels). The channels' videos themselves were
+not viewable from the build sandbox (video hosts blocked), so these are working rules, not frame-measured facts. Applies on top of §2a-bis, §2c, §2d.
+
+**A. Pace and camera (Zack D. Films style)**
+1. Total 24–28 s, no dead time. Every shot is the next action; nothing "introduces" the topic.
+2. **0–2 s camera dive:** start on the whole translucent mannequin, then dive fast (ease-out: slow first ~0.5 s hold, then a hard push-in over ~1 s)
+   through the relevant body region straight into the target tissue. By ~1.8 s the viewer is on the active intervention (§2d.3).
+3. Intervention first, explanation second: the instrument is already touching or entering tissue when the dive lands.
+4. A new angle, push-in or tool move every 2.5–3.5 s; cuts between body scale and organ scale are allowed (teal scan-wipe flash 0.15 s), orbits stay slow.
+5. Hand/instrument beats: gloved hand shown at the body entry point (§2a-bis.4), then the camera follows the instrument inside the vessel/tissue.
+
+**B. Look and materials (VOKA 3D style)**
+1. Dark clinical backdrop (deep blue/teal) behind a **translucent blue-glass body shell**: fresnel rim glow, near-transparent centre, brighter silhouette edges, faint overhead bokeh. No flat hex-grid void.
+2. Inside the shell: shaded **organic tissue** — striated red muscle (fibre texture + bump), wet clearcoat on organs/vessels, off-white low-opacity bone, pink vessels with soft emissive. Surrounding layers stay at low opacity so the target organ reads first; chest-front layers fade out as the camera dives in.
+3. **Metallic medical device in physical contact with tissue:** brushed-metal / nitinol / glass-capsule materials with specular highlights, the device visibly deforming or displacing tissue (leaflets pushed aside, vessel wall pressed, pressure ring), never floating. Device and tissue share lighting (key + teal rim).
+4. Labels: thin glass callouts, one at a time, leader line to the exact structure (existing §2b/§2c.4 rules).
+5. Calm, confident camera on the tissue; motion comes from the tissue/device, not from shaky moves.
+
+**C. Do not** copy any channel's footage, logos, wording or exact compositions — only the style principles above.
+
 ## 3. Captions — fixed on every video
 
 - Position: middle-lower, caption block centred around y ≈ 1300–1450 px.
@@ -350,6 +373,7 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 
 - [ ] Saved as `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` — nothing written to `out/` or `kanal-1-muhendislik/`
 - [ ] 1080x1920, 60 fps, 20–30 s, H.264 + AAC, faststart, < 100 MB
+- [ ] §2f reference style: 0–2 s dive into tissue, glass shell + organic shaded tissue, metallic device physically interacting with tissue
 - [ ] §2a-bis: no empty background; scene inside a translucent blue-glass human silhouette with low-opacity ribs/muscle/organs/fibres; 0–2 s dive-in to organic tissue; gloved hand in the main 3D scene (no PiP)
 - [ ] Dark clinical background, stylised 3D anatomical cut-away, layer reveals, smooth camera
 - [ ] Labels: English name + Latin term, appear when named in the voice, inside the safe zone
