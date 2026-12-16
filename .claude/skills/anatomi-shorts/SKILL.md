@@ -35,10 +35,25 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
 
 - Dark **clinical / medical-imaging studio**: deep teal-navy gradient `#03121A` → `#06222E`,
   soft vignette, faint hexagonal or MRI-slice grid, subtle floating particles, rim light on the model.
-- Optional context layer behind the model, dimmed and blurred: a faint full-body silhouette with
-  the region of interest glowing (helps viewers locate the organ in the first 2 seconds).
+- The body-silhouette context layer is **mandatory**, not optional — see §2a-bis (it overrides
+  "faint hexagonal grid / empty dark space" wherever they conflict).
 - Never a flat white or flat single-colour background. No real photographs of patients, cadavers
   or surgery.
+
+### 2a-bis. Mandatory transparent human silhouette + organic tissue rule (ZORUNLU ŞEFFAF İNSAN SİLÜETİ VE ORGAN DOKUSU KURALI)
+
+Permanent default for **every** anatomy production from now on; it overrides §2a and §2b wherever they conflict.
+
+1. **No empty background.** The backdrop is never an empty hex grid or a flat dark void; something anatomical always fills the frame.
+2. **Glass mannequin.** Every anatomical scene sits inside a semi-transparent, blue-glass-lit 3D human body
+   silhouette (anatomical glass mannequin). Surrounding tissue stays visible at low opacity: ribs, muscle layers,
+   neighbouring organs and tissue fibres (instanced fibres / layered translucent meshes, rim-lit).
+3. **0–2 s dive-in.** The camera starts outside the glass body and dives quickly through the relevant region
+   (rib cage, head, spine, knee, …) straight onto the target organ with organic, deep, shaded tissue
+   (cardiac muscle, vessel wall, bone tissue) — not flat line diagrams. This dive is the first 2 s of the §2d payoff hook.
+4. **Hand in the main 3D scene, no PiP.** The gloved surgeon's hand is shown directly in the main 3D scene,
+   holding the instrument as it enters through the translucent body surface. A small corner inset / PiP box
+   (e.g. top-right) is **not** allowed; this replaces the "small inset" option in §2c.2.
 
 ### 2b. Main visual
 
@@ -68,7 +83,7 @@ Never write anatomy files into `kanal-1-muhendislik/`, `out/` or the old enginee
    frame, does the action and leaves: e.g. contra-angle handpiece / drill head, torque wrench / driver,
    scalpel, forceps, catheter or guidewire advanced by hand, laser probe / fiber, retrieval basket handle.
    Endoluminal steps (inside a vessel, ureter, etc.) show the device entering from its access point and,
-   at least once, a small inset or cut to the hand/handle outside the body driving it.
+   at least once, the hand/handle outside the body driving it, shown in the main 3D scene through the translucent body surface (§2a-bis; no PiP inset).
 3. **Contact micro-effects are mandatory** at every moment of physical contact:
    - drilling / cutting / grinding: a fine **cooling-water spray (irrigation mist)** at the contact point
      plus small **micro chips** (bone / tooth / stone micro-chips, never blood) flying off and settling;
@@ -335,6 +350,7 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 
 - [ ] Saved as `kanal-2-anatomi/<video-adi>/<video-adi>.mp4` — nothing written to `out/` or `kanal-1-muhendislik/`
 - [ ] 1080x1920, 60 fps, 20–30 s, H.264 + AAC, faststart, < 100 MB
+- [ ] §2a-bis: no empty background; scene inside a translucent blue-glass human silhouette with low-opacity ribs/muscle/organs/fibres; 0–2 s dive-in to organic tissue; gloved hand in the main 3D scene (no PiP)
 - [ ] Dark clinical background, stylised 3D anatomical cut-away, layer reveals, smooth camera
 - [ ] Labels: English name + Latin term, appear when named in the voice, inside the safe zone
 - [ ] Bold white captions, middle-lower, active word `#2DD4BF`, dark strip, in sync
