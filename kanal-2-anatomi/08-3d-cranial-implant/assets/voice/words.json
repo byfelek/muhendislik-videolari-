@@ -1,0 +1,327 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.25
+ },
+ {
+  "text": "3D-printed",
+  "start": 0.263,
+  "end": 1.25
+ },
+ {
+  "text": "titanium",
+  "start": 1.262,
+  "end": 1.887
+ },
+ {
+  "text": "plate",
+  "start": 1.9,
+  "end": 2.237
+ },
+ {
+  "text": "seated",
+  "start": 2.6,
+  "end": 2.913
+ },
+ {
+  "text": "millimeter-perfect",
+  "start": 2.925,
+  "end": 3.862
+ },
+ {
+  "text": "completes",
+  "start": 4.037,
+  "end": 4.475
+ },
+ {
+  "text": "a",
+  "start": 4.487,
+  "end": 4.525
+ },
+ {
+  "text": "missing",
+  "start": 4.537,
+  "end": 4.938
+ },
+ {
+  "text": "piece",
+  "start": 4.95,
+  "end": 5.2
+ },
+ {
+  "text": "of",
+  "start": 5.213,
+  "end": 5.287
+ },
+ {
+  "text": "skull",
+  "start": 5.3,
+  "end": 5.662
+ },
+ {
+  "text": "Without",
+  "start": 6.025,
+  "end": 6.425
+ },
+ {
+  "text": "bone",
+  "start": 6.438,
+  "end": 6.787
+ },
+ {
+  "text": "only",
+  "start": 7.075,
+  "end": 7.263
+ },
+ {
+  "text": "a",
+  "start": 7.275,
+  "end": 7.325
+ },
+ {
+  "text": "thin",
+  "start": 7.338,
+  "end": 7.612
+ },
+ {
+  "text": "membrane",
+  "start": 7.625,
+  "end": 8.075
+ },
+ {
+  "text": "the",
+  "start": 8.338,
+  "end": 8.425
+ },
+ {
+  "text": "dura",
+  "start": 8.438,
+  "end": 8.713
+ },
+ {
+  "text": "mater",
+  "start": 8.725,
+  "end": 9.088
+ },
+ {
+  "text": "shields",
+  "start": 9.45,
+  "end": 9.775
+ },
+ {
+  "text": "the",
+  "start": 9.787,
+  "end": 9.863
+ },
+ {
+  "text": "brain",
+  "start": 9.875,
+  "end": 10.225
+ },
+ {
+  "text": "A",
+  "start": 10.588,
+  "end": 10.75
+ },
+ {
+  "text": "surgeon",
+  "start": 10.762,
+  "end": 11.213
+ },
+ {
+  "text": "lowers",
+  "start": 11.225,
+  "end": 11.562
+ },
+ {
+  "text": "the",
+  "start": 11.575,
+  "end": 11.688
+ },
+ {
+  "text": "custom",
+  "start": 11.7,
+  "end": 12.1
+ },
+ {
+  "text": "plate",
+  "start": 12.125,
+  "end": 12.475
+ },
+ {
+  "text": "into",
+  "start": 12.488,
+  "end": 12.65
+ },
+ {
+  "text": "the",
+  "start": 12.662,
+  "end": 12.75
+ },
+ {
+  "text": "gap",
+  "start": 12.762,
+  "end": 13.125
+ },
+ {
+  "text": "Tiny",
+  "start": 13.488,
+  "end": 13.825
+ },
+ {
+  "text": "titanium",
+  "start": 13.838,
+  "end": 14.5
+ },
+ {
+  "text": "screws",
+  "start": 14.512,
+  "end": 14.863
+ },
+ {
+  "text": "lock",
+  "start": 14.875,
+  "end": 15.1
+ },
+ {
+  "text": "its",
+  "start": 15.113,
+  "end": 15.238
+ },
+ {
+  "text": "tabs",
+  "start": 15.25,
+  "end": 15.575
+ },
+ {
+  "text": "into",
+  "start": 15.588,
+  "end": 15.713
+ },
+ {
+  "text": "healthy",
+  "start": 15.725,
+  "end": 16.0
+ },
+ {
+  "text": "skull",
+  "start": 16.012,
+  "end": 16.387
+ },
+ {
+  "text": "Its",
+  "start": 16.75,
+  "end": 16.95
+ },
+ {
+  "text": "porous",
+  "start": 16.962,
+  "end": 17.35
+ },
+ {
+  "text": "lattice",
+  "start": 17.363,
+  "end": 17.688
+ },
+ {
+  "text": "invites",
+  "start": 17.7,
+  "end": 18.087
+ },
+ {
+  "text": "bone",
+  "start": 18.1,
+  "end": 18.363
+ },
+ {
+  "text": "cells",
+  "start": 18.375,
+  "end": 18.725
+ },
+ {
+  "text": "to",
+  "start": 18.738,
+  "end": 18.825
+ },
+ {
+  "text": "grow",
+  "start": 18.837,
+  "end": 19.175
+ },
+ {
+  "text": "in",
+  "start": 19.188,
+  "end": 19.3
+ },
+ {
+  "text": "and",
+  "start": 19.312,
+  "end": 19.387
+ },
+ {
+  "text": "fuse",
+  "start": 19.4,
+  "end": 19.9
+ },
+ {
+  "text": "The",
+  "start": 20.262,
+  "end": 20.45
+ },
+ {
+  "text": "curve",
+  "start": 20.462,
+  "end": 20.788
+ },
+ {
+  "text": "is",
+  "start": 20.8,
+  "end": 20.887
+ },
+ {
+  "text": "whole",
+  "start": 20.9,
+  "end": 21.137
+ },
+ {
+  "text": "again",
+  "start": 21.15,
+  "end": 21.5
+ },
+ {
+  "text": "spreading",
+  "start": 21.85,
+  "end": 22.212
+ },
+ {
+  "text": "impacts",
+  "start": 22.225,
+  "end": 22.712
+ },
+ {
+  "text": "before",
+  "start": 22.725,
+  "end": 23.113
+ },
+ {
+  "text": "they",
+  "start": 23.125,
+  "end": 23.238
+ },
+ {
+  "text": "reach",
+  "start": 23.25,
+  "end": 23.55
+ },
+ {
+  "text": "the",
+  "start": 23.562,
+  "end": 23.65
+ },
+ {
+  "text": "brain",
+  "start": 23.663,
+  "end": 24.025
+ }
+]

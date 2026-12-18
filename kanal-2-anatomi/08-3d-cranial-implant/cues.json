@@ -1,0 +1,188 @@
+[
+{
+"t": 0,
+"type": "boom",
+"dur": 2.4,
+"gain_db": -9
+},
+{
+"t": 0,
+"type": "rumble",
+"dur": 24.6,
+"gain_db": -13
+},
+{
+"t": 0.45,
+"type": "whoosh",
+"dur": 1.4,
+"gain_db": -12
+},
+{
+"t": 2.5,
+"type": "clank",
+"dur": 0.8,
+"gain_db": -8
+},
+{
+"t": 2.52,
+"type": "click",
+"dur": 0.1,
+"gain_db": -7
+},
+{
+"t": 2.95,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 5.7,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 7.65,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 10.25,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 11.9,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 12.95,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 14.85,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 16.85,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 20.15,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 10.4,
+"type": "whoosh",
+"dur": 2.2,
+"gain_db": -18
+},
+{
+"t": 12.88,
+"type": "clank",
+"dur": 0.8,
+"gain_db": -8
+},
+{
+"t": 12.9,
+"type": "click",
+"dur": 0.1,
+"gain_db": -7
+},
+{
+"t": 13.63,
+"type": "screw",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 14.17,
+"type": "click",
+"dur": 0.1,
+"gain_db": -8
+},
+{
+"t": 14.43,
+"type": "screw",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 14.97,
+"type": "click",
+"dur": 0.1,
+"gain_db": -8
+},
+{
+"t": 15.23,
+"type": "screw",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 15.77,
+"type": "click",
+"dur": 0.1,
+"gain_db": -8
+},
+{
+"t": 16.03,
+"type": "screw",
+"dur": 0.5,
+"gain_db": -12
+},
+{
+"t": 16.57,
+"type": "click",
+"dur": 0.1,
+"gain_db": -8
+},
+{
+"t": 17.0,
+"type": "rise",
+"dur": 3.0,
+"gain_db": -17
+},
+{
+"t": 19.0,
+"type": "crystal",
+"dur": 1.2,
+"gain_db": -16
+},
+{
+"t": 21.3,
+"type": "whoosh",
+"dur": 0.9,
+"gain_db": -13
+},
+{
+"t": 22.2,
+"type": "thud",
+"dur": 0.6,
+"gain_db": -6
+},
+{
+"t": 22.2,
+"type": "shock",
+"dur": 1.8,
+"gain_db": -9
+},
+{
+"t": 22.2,
+"type": "boom",
+"dur": 1.6,
+"gain_db": -12
+}
+]
