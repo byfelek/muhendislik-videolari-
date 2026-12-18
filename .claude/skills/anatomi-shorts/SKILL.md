@@ -148,6 +148,20 @@ not viewable from the build sandbox (video hosts blocked), so these are working 
 
 **C. Do not** copy any channel's footage, logos, wording or exact compositions — only the style principles above.
 
+### 2g. Mandatory rich colour palette + texture contrast (ZORUNLU ZENGİN RENK PALETİ VE DOKU KONTRASTI KURALI)
+
+This rule **overrides** the teal-navy colours in §2a and the "blue-glass" / blue-purple glove wording in §2a-bis and §2c wherever they conflict.
+
+1. **No monochrome blue look.** The outer human silhouette may stay a soft cool glass/ice tone, but the inner scene must use warm, rich anatomical colour contrast against it.
+2. **Tissue colours are realistic and clearly separated:**
+   - bone: warm ivory / cream `#F5E6D3`;
+   - muscle and connective tissue: warm coral / red `#D9534F` / `#E07A5F`;
+   - vessels: vivid ruby red (arterial) and sapphire blue (venous);
+   - nerves and healing signals: warm gold / amber `#F59E0B`;
+   - medical implants: bright silver-titanium or gold-plated.
+3. **The studio background is not the same flat blue every video.** Pick per topic: deep petrol green, dark anthracite-graphite, or a warm clinical navy-burgundy gradient studio light. Keep it dark and vignetted so tissue colours pop.
+4. **Surgeon gloves** are natural sterile cream/latex or dark teal — never light ice blue — so they do not blend into blue light in the scene.
+
 ## 3. Captions — fixed on every video
 
 - Position: middle-lower, caption block centred around y ≈ 1300–1450 px.
@@ -377,6 +391,7 @@ ffmpeg -y -i renders/render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 - [ ] §2a-bis: no empty background; scene inside a translucent blue-glass human silhouette with low-opacity ribs/muscle/organs/fibres; 0–2 s dive-in to organic tissue; gloved hand in the main 3D scene (no PiP)
 - [ ] Dark clinical background, stylised 3D anatomical cut-away, layer reveals, smooth camera
 - [ ] Labels: English name + Latin term, appear when named in the voice, inside the safe zone
+- [ ] §2g: rich warm tissue palette (ivory bone, coral muscle, ruby/sapphire vessels, amber nerves, silver/gold implants), non-blue topic-based studio, cream or dark-teal gloves — no monochrome blue
 - [ ] Bold white captions, middle-lower, active word `#2DD4BF`, dark strip, in sync
 - [ ] Voice is edge-tts `en-US-ChristopherNeural`
 - [ ] Facts checked, `SOURCES.md` written, disclaimer card on disease/injury topics, no gore
