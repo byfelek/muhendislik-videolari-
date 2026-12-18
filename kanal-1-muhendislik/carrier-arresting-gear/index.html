@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>How a 30-Ton Fighter Jet Stops in 2 Seconds on a Ship</title>
+<script src="assets/lib/three.min.js"></script>
+<script src="assets/voice/captions.js"></script>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #8FA9C4; }
+  #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: Inter, 'Helvetica Neue', Arial, sans-serif; }
+  #bg { position: absolute; left: -80px; top: -80px; width: 1240px; height: 2600px; }
+  #gl { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  #vignette { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 78% 64% at 50% 46%, rgba(0,0,0,0) 56%, rgba(0,0,0,.6) 100%); }
+  #flash { position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none; }
+  #hook { position: absolute; left: 0; right: 0; top: 250px; text-align: center; }
+  #hook span { display: inline-block; padding: 12px 28px; border-radius: 10px; background: rgba(5,11,24,.74); border: 2px solid #38BDF8;
+    color: #fff; font: 900 58px/1.1 Inter, Arial, sans-serif; letter-spacing: 2px; text-shadow: 0 3px 14px rgba(0,0,0,.6); }
+  #chip { position: absolute; left: 60px; top: 330px; padding: 8px 18px; border-radius: 8px; background: rgba(5,11,24,.7); border: 1.5px solid rgba(255,255,255,.55);
+    color: #fff; font: 600 24px/1.2 'JetBrains Mono', 'DejaVu Sans Mono', monospace; letter-spacing: 2px; opacity: 0; }
+  #chip b { color: #FF9A3C; }
+  svg#lines { position: absolute; inset: 0; }
+  .lbl { position: absolute; padding: 16px 22px 14px; border: 2px solid #38BDF8; border-radius: 6px;
+    background: rgba(5,11,24,.78); color: #fff; box-shadow: 0 0 24px rgba(56,189,248,.2); }
+  .lbl b { display: block; font: 800 36px/1.1 Inter, Arial, sans-serif; letter-spacing: 1px; }
+  .lbl i { display: block; margin-top: 8px; font: 500 21px/1.2 'JetBrains Mono', 'DejaVu Sans Mono', monospace; font-style: normal; color: #A5DEFA; letter-spacing: 1px; }
+  #cap { position: absolute; left: 60px; right: 60px; top: 1380px; transform: translateY(-50%); text-align: center; }
+  #cap .strip { display: inline-block; max-width: 940px; padding: 12px 26px; border-radius: 18px; background: rgba(0,0,0,.68);
+    font: 800 72px/1.16 Inter, Arial, sans-serif; color: #fff; text-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  #cap .w { display: inline-block; margin: 0 .12em; }
+  #cap .w.on { color: #38BDF8; transform: scale(1.08); }
+  #note { position: absolute; left: 0; right: 0; top: 1518px; text-align: center; font: 600 24px/1.3 Inter, Arial, sans-serif; color: rgba(255,255,255,.9);
+    text-shadow: 0 2px 8px rgba(0,0,0,.8); opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root">
+  <canvas id="bg" width="1240" height="2600"></canvas>
+  <canvas id="gl" width="1080" height="1920"></canvas>
+  <div id="vignette"></div>
+  <div id="flash"></div>
+  <div id="hook"><span>2 SECONDS TO STOP</span></div>
+  <div id="chip"><b>●</b> SLOW MOTION · 0.2×</div>
+  <svg id="lines" width="1080" height="1920"></svg>
+  <div id="labels"></div>
+  <div id="cap"></div>
+  <div id="note">Stylised animation. Flight-deck operations are for trained crews only.</div>
+</div>
+<script src="scene_a.js"></script>
+<script src="scene_b.js"></script>
+<script src="scene_c.js"></script>
+</body>
+</html>
