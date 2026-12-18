@@ -1,0 +1,317 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.311
+ },
+ {
+  "text": "curved",
+  "start": 0.324,
+  "end": 0.679
+ },
+ {
+  "text": "titanium",
+  "start": 0.692,
+  "end": 1.363
+ },
+ {
+  "text": "plate",
+  "start": 1.376,
+  "end": 1.732
+ },
+ {
+  "text": "locks",
+  "start": 1.745,
+  "end": 2.074
+ },
+ {
+  "text": "a",
+  "start": 2.087,
+  "end": 2.126
+ },
+ {
+  "text": "snapped",
+  "start": 2.139,
+  "end": 2.547
+ },
+ {
+  "text": "collarbone",
+  "start": 2.561,
+  "end": 3.166
+ },
+ {
+  "text": "back",
+  "start": 3.179,
+  "end": 3.455
+ },
+ {
+  "text": "together",
+  "start": 3.468,
+  "end": 3.942
+ },
+ {
+  "text": "millimeter",
+  "start": 4.271,
+  "end": 4.771
+ },
+ {
+  "text": "by",
+  "start": 4.784,
+  "end": 4.916
+ },
+ {
+  "text": "millimeter",
+  "start": 4.929,
+  "end": 5.574
+ },
+ {
+  "text": "A",
+  "start": 5.958,
+  "end": 6.129
+ },
+ {
+  "text": "fall",
+  "start": 6.142,
+  "end": 6.458
+ },
+ {
+  "text": "on",
+  "start": 6.471,
+  "end": 6.537
+ },
+ {
+  "text": "the",
+  "start": 6.55,
+  "end": 6.603
+ },
+ {
+  "text": "shoulder",
+  "start": 6.616,
+  "end": 7.076
+ },
+ {
+  "text": "snaps",
+  "start": 7.089,
+  "end": 7.51
+ },
+ {
+  "text": "the",
+  "start": 7.524,
+  "end": 7.616
+ },
+ {
+  "text": "S-shaped",
+  "start": 7.629,
+  "end": 8.129
+ },
+ {
+  "text": "clavicle",
+  "start": 8.142,
+  "end": 8.708
+ },
+ {
+  "text": "and",
+  "start": 8.853,
+  "end": 8.905
+ },
+ {
+  "text": "the",
+  "start": 8.918,
+  "end": 8.971
+ },
+ {
+  "text": "shoulder",
+  "start": 8.984,
+  "end": 9.379
+ },
+ {
+  "text": "drops",
+  "start": 9.392,
+  "end": 9.866
+ },
+ {
+  "text": "A",
+  "start": 10.247,
+  "end": 10.432
+ },
+ {
+  "text": "clamp",
+  "start": 10.445,
+  "end": 10.787
+ },
+ {
+  "text": "aligns",
+  "start": 10.8,
+  "end": 11.182
+ },
+ {
+  "text": "the",
+  "start": 11.195,
+  "end": 11.274
+ },
+ {
+  "text": "broken",
+  "start": 11.287,
+  "end": 11.668
+ },
+ {
+  "text": "ends",
+  "start": 11.682,
+  "end": 12.063
+ },
+ {
+  "text": "A",
+  "start": 12.445,
+  "end": 12.616
+ },
+ {
+  "text": "drill",
+  "start": 12.629,
+  "end": 13.05
+ },
+ {
+  "text": "cooled",
+  "start": 13.221,
+  "end": 13.576
+ },
+ {
+  "text": "by",
+  "start": 13.589,
+  "end": 13.747
+ },
+ {
+  "text": "water",
+  "start": 13.761,
+  "end": 14.221
+ },
+ {
+  "text": "opens",
+  "start": 14.616,
+  "end": 14.932
+ },
+ {
+  "text": "guide",
+  "start": 14.945,
+  "end": 15.208
+ },
+ {
+  "text": "holes",
+  "start": 15.221,
+  "end": 15.629
+ },
+ {
+  "text": "then",
+  "start": 15.905,
+  "end": 16.063
+ },
+ {
+  "text": "locking",
+  "start": 16.076,
+  "end": 16.471
+ },
+ {
+  "text": "screws",
+  "start": 16.484,
+  "end": 16.866
+ },
+ {
+  "text": "bite",
+  "start": 16.879,
+  "end": 17.076
+ },
+ {
+  "text": "the",
+  "start": 17.089,
+  "end": 17.182
+ },
+ {
+  "text": "cortical",
+  "start": 17.195,
+  "end": 17.668
+ },
+ {
+  "text": "bone",
+  "start": 17.682,
+  "end": 18.076
+ },
+ {
+  "text": "and",
+  "start": 18.129,
+  "end": 18.247
+ },
+ {
+  "text": "compress",
+  "start": 18.261,
+  "end": 18.787
+ },
+ {
+  "text": "the",
+  "start": 18.8,
+  "end": 18.905
+ },
+ {
+  "text": "fracture",
+  "start": 18.918,
+  "end": 19.511
+ },
+ {
+  "text": "New",
+  "start": 19.892,
+  "end": 20.195
+ },
+ {
+  "text": "bone",
+  "start": 20.208,
+  "end": 20.471
+ },
+ {
+  "text": "bridges",
+  "start": 20.497,
+  "end": 20.853
+ },
+ {
+  "text": "the",
+  "start": 20.866,
+  "end": 20.958
+ },
+ {
+  "text": "gap",
+  "start": 20.971,
+  "end": 21.353
+ },
+ {
+  "text": "and",
+  "start": 21.761,
+  "end": 21.813
+ },
+ {
+  "text": "the",
+  "start": 21.826,
+  "end": 21.892
+ },
+ {
+  "text": "shoulder",
+  "start": 21.905,
+  "end": 22.326
+ },
+ {
+  "text": "carries",
+  "start": 22.339,
+  "end": 22.734
+ },
+ {
+  "text": "full",
+  "start": 22.747,
+  "end": 22.997
+ },
+ {
+  "text": "load",
+  "start": 23.011,
+  "end": 23.234
+ },
+ {
+  "text": "again",
+  "start": 23.247,
+  "end": 23.603
+ }
+]
