@@ -1,0 +1,446 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden;
+      background: radial-gradient(120% 75% at 50% 42%, #0B1628 0%, #07101f 55%, #050B18 100%); }
+    #grid { position: absolute; inset: 0; opacity: 0.55;
+      background-image: linear-gradient(rgba(56,189,248,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.07) 1px, transparent 1px);
+      background-size: 72px 72px; -webkit-mask-image: radial-gradient(70% 55% at 50% 45%, #000 20%, transparent 100%); }
+    #stage-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    #vig { position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 46%, transparent 55%, rgba(2,5,12,0.78) 100%); }
+    #leaders { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    .lb { position: absolute; padding: 12px 18px 12px 18px; background: rgba(5,11,24,0.75); border: 2px solid #38BDF8; border-radius: 6px;
+      font-family: "JetBrains Mono", monospace; color: #fff; opacity: 0; }
+    .lb.hot { border-color: rgba(255,255,255,0.6); }
+    .lb .t { font-size: 25px; font-weight: 700; letter-spacing: 0.08em; }
+    .lb .s { margin-top: 6px; font-size: 22px; letter-spacing: 0.06em; text-transform: uppercase; color: #8fd8ff; }
+    .lb.hot .s { color: #ffb072; }
+    #hook { position: absolute; left: 48px; width: 840px; top: 250px; text-align: center; color: #fff; opacity: 0; }
+    #hook .k { font-family: "JetBrains Mono", monospace; font-size: 28px; letter-spacing: 0.22em; color: #8fd8ff; text-shadow: 0 3px 14px #000; }
+    #hook .b { font-family: "League Gothic", sans-serif; font-size: 230px; line-height: 0.95; color: #ff8a3d; letter-spacing: 0.01em; text-shadow: 0 0 40px rgba(255,120,30,0.55), 0 5px 20px #000; }
+    #hook .c { font-family: "JetBrains Mono", monospace; font-size: 30px; letter-spacing: 0.12em; color: #fff; text-shadow: 0 3px 14px #000; }
+    #flash { position: absolute; inset: 0; opacity: 0; background: radial-gradient(70% 55% at 45% 48%, #ffffff 0%, #ffd9a0 30%, #ff8a3d 70%, #7a2a05 100%); }
+    #fade { position: absolute; inset: 0; background: #02050c; opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="stage" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+    <div id="grid" data-layout-ignore></div>
+    <canvas id="stage-canvas" width="1080" height="1920" data-layout-ignore></canvas>
+    <div id="vig" data-layout-ignore></div>
+    <svg id="leaders" viewBox="0 0 1080 1920" data-layout-ignore></svg>
+    <div id="lbs" data-layout-ignore></div>
+    <div id="hook" data-layout-ignore><div class="k">FIGHTER JET TURBOFAN · CROSS-SECTION</div><div class="b">1,700 °C</div><div class="c">HOTTER THAN THE METAL ITSELF</div></div>
+    <div id="flash" data-layout-ignore></div>
+    <div id="fade" data-layout-ignore></div>
+  </div>
+  <script>
+    (function () {
+      const W = 1080, H = 1920;
+      const V3 = THREE.Vector3;
+      const canvas = document.getElementById("stage-canvas");
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.15;
+      renderer.localClippingEnabled = true;
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(40, W / H, 0.1, 400);
+      camera.setViewOffset(W, H, 72, 0, W, H);
+
+      const clamp01 = (x) => Math.min(1, Math.max(0, x));
+      const lerp = (a, b, k) => a + (b - a) * k;
+      const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+      const smooth = (a, b, t) => ease(clamp01((t - a) / (b - a)));
+      function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+      const rnd = mulberry32(20261220);
+
+      // ---------- lights ----------
+      scene.add(new THREE.HemisphereLight(0x9cc4ff, 0x0a0c10, 0.7));
+      const key = new THREE.DirectionalLight(0xfff0dd, 1.9); key.position.set(5, 8, 9); scene.add(key);
+      const rim = new THREE.DirectionalLight(0x3fa9ff, 1.8); rim.position.set(-8, 3, -6); scene.add(rim);
+      const flameLight = new THREE.PointLight(0xff8a3d, 0, 10, 2); flameLight.position.set(0, 0.5, -0.6); scene.add(flameLight);
+      const heroLight = new THREE.PointLight(0xff7a2a, 0, 9, 2); heroLight.position.set(100 - 1.6, 1.8, 1.2); scene.add(heroLight);
+
+      // ---------- sprites ----------
+      function sprite(kind) {
+        const c = document.createElement("canvas"); c.width = c.height = 64; const g = c.getContext("2d");
+        if (kind === "ring") {
+          g.clearRect(0, 0, 64, 64);
+          const r = g.createRadialGradient(32, 32, 6, 32, 32, 30); r.addColorStop(0, "rgba(0,0,0,0.95)"); r.addColorStop(0.45, "rgba(0,0,0,0.9)"); r.addColorStop(0.62, "rgba(120,235,255,1)"); r.addColorStop(0.8, "rgba(60,190,255,0.5)"); r.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+        } else {
+          const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, "rgba(255,255,255,1)"); r.addColorStop(0.25, "rgba(255,255,255,0.65)"); r.addColorStop(0.6, "rgba(255,255,255,0.15)"); r.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = r; g.fillRect(0, 0, 64, 64);
+        }
+        return new THREE.CanvasTexture(c);
+      }
+      const spSoft = sprite("soft"), spRing = sprite("ring");
+      function mkPoints(n, size, opts = {}) {
+        const geo = new THREE.BufferGeometry();
+        const pos = new Float32Array(n * 3), col = new Float32Array(n * 3);
+        geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+        geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+        const m = new THREE.PointsMaterial(Object.assign({ size, map: spSoft, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, sizeAttenuation: true }, opts));
+        const pts = new THREE.Points(geo, m); pts.frustumCulled = false;
+        return { pts, pos, col, geo, n };
+      }
+      const flameRGB = (k, out, i, b) => { // k 0 (white-hot) .. 1 (deep red)
+        const r = lerp(1.0, 0.7, k), g = lerp(0.9, 0.12, Math.pow(k, 0.8)), bl = lerp(0.6, 0.02, Math.pow(k, 0.6));
+        out[i] = r * b; out[i + 1] = g * b; out[i + 2] = bl * b;
+      };
+
+      // =====================================================================
+      //                          ENGINE (axis = Y)
+      // =====================================================================
+      const E = new THREE.Group(); scene.add(E);
+      const clipP = new THREE.Plane(new THREE.Vector3(0, 0, -1), 3);
+      const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
+      const cm = (o) => Object.assign({ clippingPlanes: [clipP], side: THREE.DoubleSide }, o);
+      const mStd = (c, o = {}) => new THREE.MeshStandardMaterial(cm(Object.assign({ color: c, roughness: 0.42, metalness: 0.8 }, o)));
+      const interp = (arr, y) => { for (let i = 0; i < arr.length - 1; i++) { if (y <= arr[i + 1][0]) { const u = (y - arr[i][0]) / (arr[i + 1][0] - arr[i][0]); return lerp(arr[i][1], arr[i + 1][1], clamp01(u)); } } return arr[arr.length - 1][1]; };
+      const gasR = [[-6.6, 2.25], [-4.8, 2.05], [-1.8, 1.7], [-1.3, 1.95], [1.3, 1.95], [1.7, 1.9], [3.8, 1.55], [5.6, 1.1], [7, 0.95]];
+      const hubR = [[-6.6, 0.55], [-1.8, 1.05], [1.3, 1.0], [3.8, 0.8], [7, 0.3]];
+
+      const outer = [[2.45, -7.0], [2.72, -6.8], [2.98, -6.2], [2.98, -3.0], [2.74, -0.5], [2.5, 1.2], [2.25, 2.8], [1.95, 4.2], [1.4, 5.8], [1.0, 7.0]];
+      const casing = new THREE.Mesh(new THREE.LatheGeometry(outer.map((p) => new THREE.Vector2(p[0], p[1])), 96), mStd(0x3d5272, { roughness: 0.55, metalness: 0.5 }));
+      E.add(casing);
+      const inner = outer.map((p) => new THREE.Vector2(p[0] - 0.2, p[1]));
+      const liner = new THREE.Mesh(new THREE.LatheGeometry(inner, 96), mStd(0x1a2538, { roughness: 0.6 })); E.add(liner);
+      // section-cut outline (technical look)
+      const cutMat = new THREE.LineBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.9 });
+      [-1, 1].forEach((s) => { const g = new THREE.BufferGeometry().setFromPoints(outer.map((p) => new V3(s * p[0], p[1], 0))); E.add(new THREE.Line(g, cutMat)); });
+      // shaft + hub
+      E.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 11.5, 32), mStd(0x7d8ea8, { roughness: 0.5, metalness: 0.45 })), 0, -0.3, 0));
+      const hubL = [[0.55, -6.6], [0.8, -6.3], [1.05, -4.4], [1.05, -1.8], [1.0, -1.3], [1.0, 1.3], [0.8, 3.8], [0.3, 7]];
+      E.add(new THREE.Mesh(new THREE.LatheGeometry(hubL.map((p) => new THREE.Vector2(p[0], p[1])), 64), mStd(0x5f7396, { roughness: 0.5, metalness: 0.45 })));
+      { const cn = at(new THREE.Mesh(new THREE.ConeGeometry(0.62, 1.1, 32), mStd(0x8896ab, { roughness: 0.25 })), 0, -7.0, 0); cn.rotation.x = Math.PI; E.add(cn); }
+
+      const unitBox = new THREE.BoxGeometry(1, 1, 1);
+      function bladeRing(n, y, chord, thick, rIn, rOut, pitch, mat, off = 0) {
+        const im = new THREE.InstancedMesh(unitBox, mat, n); const m = new THREE.Matrix4(), q = new THREE.Quaternion(), qa = new THREE.Quaternion(), qb = new THREE.Quaternion();
+        const rm = (rIn + rOut) / 2, span = rOut - rIn;
+        for (let i = 0; i < n; i++) {
+          const phi = (i / n) * Math.PI * 2 + off;
+          qa.setFromAxisAngle(new V3(0, 1, 0), phi - Math.PI / 2); qb.setFromAxisAngle(new V3(1, 0, 0), pitch); q.copy(qa).multiply(qb);
+          m.compose(new V3(rm * Math.sin(phi), y, rm * Math.cos(phi)), q, new V3(span, chord, thick)); im.setMatrixAt(i, m);
+        }
+        im.instanceMatrix.needsUpdate = true; im.frustumCulled = false; E.add(im); return im;
+      }
+      // fan
+      const fan = bladeRing(22, -6.0, 0.55, 0.07, 0.7, 2.7, 0.7, mStd(0x9aa7ba, { roughness: 0.28 }));
+      // compressor stages
+      const comp = [];
+      for (let s = 0; s < 7; s++) {
+        const y = -4.7 + s * 0.46; const ro = interp(gasR, y) * 0.97, ri = interp(hubR, y);
+        comp.push(bladeRing(30 - s, y, 0.3, 0.045, ri, ro, 0.55, mStd(0x7f8da3, { roughness: 0.3 }), s * 0.3));
+        bladeRing(26, y + 0.23, 0.12, 0.05, ri + 0.1, ro, -0.35, mStd(0x34455f), 0.1);
+      }
+      // combustor liner + injectors
+      const linerM = new THREE.MeshStandardMaterial(cm({ color: 0x5a3a24, roughness: 0.5, metalness: 0.6, transparent: true, opacity: 0.35, emissive: 0xff5a1a, emissiveIntensity: 0 }));
+      const cOut = new THREE.Mesh(new THREE.LatheGeometry([[1.88, -1.3], [1.88, 1.25]].map((p) => new THREE.Vector2(p[0], p[1])), 80), linerM);
+      const cIn = new THREE.Mesh(new THREE.LatheGeometry([[1.08, -1.3], [1.08, 1.25]].map((p) => new THREE.Vector2(p[0], p[1])), 80), linerM);
+      E.add(cOut, cIn);
+      for (let i = 0; i < 14; i++) { const a = (i / 14) * Math.PI * 2; E.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.18, 0.4, 14), mStd(0xb08b5c, { roughness: 0.3 })), 1.48 * Math.sin(a), -1.4, 1.48 * Math.cos(a))); }
+      // NGV + HP turbine + LP turbines
+      const ngvM = mStd(0x55606f, { roughness: 0.4, emissive: 0x000000 });
+      const ngv = bladeRing(26, 1.5, 0.42, 0.08, 1.0, 1.9, 0.9, ngvM);
+      const hpM = mStd(0x6c7787, { roughness: 0.35, emissive: 0x000000 });
+      const HPN = 40, hp = bladeRing(HPN, 1.95, 0.4, 0.07, 1.0, 1.88, -0.8, hpM);
+      E.add(at(new THREE.Mesh(new THREE.CylinderGeometry(1.0, 1.0, 0.28, 48), mStd(0x3a4458)), 0, 1.95, 0));
+      const lpM = mStd(0x6c7787, { roughness: 0.35, emissive: 0x000000 });
+      const lp1 = bladeRing(34, 3.1, 0.38, 0.06, 0.82, 1.6, -0.7, lpM), lp2 = bladeRing(30, 3.9, 0.36, 0.06, 0.74, 1.45, -0.7, lpM);
+      // exhaust cone
+      const coneM = mStd(0x5b6778, { roughness: 0.3, emissive: 0x000000 });
+      E.add(new THREE.Mesh(new THREE.LatheGeometry([[0.78, 4.4], [0.55, 5.6], [0.12, 7.0]].map((p) => new THREE.Vector2(p[0], p[1])), 48), coneM));
+
+      // flame particles (full ring, clipped by plane)
+      const NF = 3400, fl = mkPoints(NF, 0.34, { clippingPlanes: [clipP] }); E.add(fl.pts);
+      const fs = []; for (let i = 0; i < NF; i++) fs.push({ th: rnd() * 6.2832, r: 1.12 + rnd() * 0.68, ph: rnd(), sp: 0.7 + rnd() * 0.7, j: rnd() * 10 });
+      const NG = 18, glow = mkPoints(NG, 2.6, { clippingPlanes: [clipP], opacity: 0.5 }); E.add(glow.pts);
+      const NI = 160, imp = mkPoints(NI, 0.2, { clippingPlanes: [clipP] }); E.add(imp.pts);
+      const is_ = []; for (let i = 0; i < NI; i++) is_.push({ th: rnd() * 6.2832, r: 1.0 + rnd() * 0.88, ph: rnd(), sp: 1.5 + rnd() * 2 });
+
+      // angle of HP turbine: slows to a stop with blade 0 resting at PHI_T
+      const PHI_T = 2.62;
+      const w0 = 9.0; const omega = (t) => w0 * (0.3 + 0.7 * smooth(0, 1.6, t)) * (1 - smooth(6.3, 8.3, t));
+      const rawAng = (t) => { let a = 0; const dt = 1 / 90; for (let u = 0; u < t; u += dt) a += omega(u) * dt; return a; };
+      const RAW_END = rawAng(8.4);
+      const hpAngle = (t) => rawAng(Math.min(t, 8.4)) + (PHI_T - RAW_END);
+      // target blade world position (HP blade 0 final)
+      const bladeTarget = new V3(1.44 * Math.sin(PHI_T), 1.95, 1.44 * Math.cos(PHI_T));
+
+      // =====================================================================
+      //                    HERO BLADE  (group at x = +100)
+      // =====================================================================
+      const OX = 100, Hh = new THREE.Group(); Hh.position.set(OX, 0, 0); scene.add(Hh); Hh.visible = false;
+      const CH = 1.7, SPAN = 4.0, K = 34, M = 30;
+      const prof = (xf) => { const yt = 5 * 0.3 * (0.2969 * Math.sqrt(xf) - 0.126 * xf - 0.3516 * xf * xf + 0.2843 * xf * xf * xf - 0.1036 * xf * xf * xf * xf); return { zc: -0.14 * Math.sin(Math.PI * xf), h: yt + 0.02 * xf }; };
+      const sc = (yf) => lerp(1, 0.78, clamp01(yf)), tw = (yf) => -0.3 * clamp01(yf);
+      function surf(xf, yf, side, off, out) {
+        const s = sc(yf), p = prof(xf), th = tw(yf);
+        let lx = (xf - 0.45) * CH * s, lz;
+        if (xf < 0.0005 && off > 0) { lx -= off * 1.2; lz = p.zc * CH * s; }
+        else { lz = (p.zc + side * p.h) * CH * s + side * off * (0.5 + 0.5 * Math.min(1, xf * 5)); if (off > 0) lx -= off * 1.0 * Math.max(0, 1 - xf * 8); }
+        const c = Math.cos(th), sn = Math.sin(th);
+        return (out || new V3()).set(lx * c + lz * sn, yf * SPAN, -lx * sn + lz * c);
+      }
+      const cen = (xf, yf, out) => surf(xf, yf, 0, 0, out);
+      function loft(off, withCap) {
+        const ringXf = [], ringSide = [];
+        for (let i = 0; i <= K; i++) { const u = i / K; ringXf.push(0.5 * (1 - Math.cos(Math.PI * u))); ringSide.push(1); }
+        for (let i = K - 1; i >= 1; i--) { const u = i / K; ringXf.push(0.5 * (1 - Math.cos(Math.PI * u))); ringSide.push(-1); }
+        const N = ringXf.length; const pos = [], ax = [], ay = [], idx = [];
+        for (let m = 0; m <= M; m++) { const yf = m / M; for (let i = 0; i < N; i++) { const v = surf(ringXf[i], yf, ringSide[i], off); pos.push(v.x, v.y, v.z); ax.push(ringXf[i]); ay.push(yf); } }
+        for (let m = 0; m < M; m++) for (let i = 0; i < N; i++) { const a = m * N + i, b = m * N + (i + 1) % N, c = (m + 1) * N + i, d = (m + 1) * N + (i + 1) % N; idx.push(a, c, b, b, c, d); }
+        if (withCap) { const ci = pos.length / 3; const v = surf(0.45, 1, 0, 0); pos.push(v.x, v.y + (off > 0 ? 0.0 : 0), v.z); ax.push(0.45); ay.push(1); for (let i = 0; i < N; i++) { const a = M * N + i, b = M * N + (i + 1) % N; idx.push(a, ci, b); } }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("aX", new THREE.Float32BufferAttribute(ax, 1)); g.setAttribute("aY", new THREE.Float32BufferAttribute(ay, 1)); g.setIndex(idx); g.computeVertexNormals(); return g;
+      }
+      const bladeU = { uXray: { value: 0 }, uHeat: { value: 0 }, uCool: { value: 0 } };
+      const bladeMat = new THREE.ShaderMaterial({
+        uniforms: bladeU, transparent: true, side: THREE.DoubleSide, depthWrite: true,
+        vertexShader: `attribute float aX; attribute float aY; varying vec3 vN; varying vec3 vV; varying float vX; varying float vY;
+          void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vV=-mv.xyz; vN=normalize(normalMatrix*normal); vX=aX; vY=aY; gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: `uniform float uXray; uniform float uHeat; uniform float uCool; varying vec3 vN; varying vec3 vV; varying float vX; varying float vY;
+          void main(){
+            vec3 N = normalize(vN); if(!gl_FrontFacing) N=-N; vec3 V = normalize(vV);
+            vec3 L1 = normalize(vec3(0.5,0.6,0.8)); vec3 L2 = normalize(vec3(-0.7,0.2,0.4));
+            float d = max(dot(N,L1),0.0)*0.9 + max(dot(N,L2),0.0)*0.35 + 0.18;
+            float sp = pow(max(dot(N,normalize(L1+V)),0.0), 48.0);
+            float rim = pow(1.0-abs(dot(N,V)), 2.2);
+            vec3 steel = vec3(0.50,0.56,0.66)*d + vec3(0.9,0.95,1.0)*sp*0.6 + vec3(0.1,0.25,0.4)*rim*0.5;
+            float sp2 = uCool*1.35 - 0.15; float cooled = 1.0 - smoothstep(sp2-0.18, sp2+0.18, vX);
+            float h = uHeat * (0.62 + 0.38*(1.0-vX)) * (1.0 - 0.9*cooled);
+            vec3 col = mix(steel, vec3(0.95,0.10,0.02)*(0.55+d*0.6), smoothstep(0.08,0.55,h));
+            col = mix(col, vec3(1.0,0.50,0.10), smoothstep(0.55,0.95,h));
+            col += vec3(0.05,0.2,0.45)*cooled*uHeat*(0.3+rim);
+            vec3 xr = vec3(0.12,0.38,0.62)*(0.35+rim*1.4) + col*0.35;
+            col = mix(col, xr, 0.88*uXray); col = mix(col, vec3(col.b*0.6,col.g*0.8,col.b)*0.9, 0.0);
+            float a = mix(1.0, 0.09+rim*0.62+h*0.05, uXray);
+            gl_FragColor = vec4(col, a);
+          }`
+      });
+      const blade = new THREE.Mesh(loft(0, true), bladeMat); blade.renderOrder = 5; Hh.add(blade);
+      // ribs (x-ray outlines)
+      const ribMat = new THREE.LineBasicMaterial({ color: 0x7fdcff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+      const ribs = new THREE.Group();
+      for (let m = 0; m <= 12; m++) { const yf = m / 12; const pts = []; for (let i = 0; i <= K; i++) pts.push(surf(0.5 * (1 - Math.cos(Math.PI * i / K)), yf, 1, 0)); for (let i = K - 1; i >= 0; i--) pts.push(surf(0.5 * (1 - Math.cos(Math.PI * i / K)), yf, -1, 0)); ribs.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ribMat)); }
+      ribs.renderOrder = 3; Hh.add(ribs);
+      // root parts
+      const rootM = new THREE.MeshStandardMaterial({ color: 0x7a8696, roughness: 0.35, metalness: 0.85, transparent: true, emissive: 0x000000 });
+      [[2.0, 0.22, 1.25, -0.12], [0.95, 0.5, 0.55, -0.46], [1.3, 0.18, 0.7, -0.78], [1.05, 0.18, 0.62, -0.98]].forEach((b) => { const m = new THREE.Mesh(new THREE.BoxGeometry(b[0], b[1], b[2]), rootM); m.position.y = b[3]; Hh.add(m); });
+      // channels
+      const chM = new THREE.MeshBasicMaterial({ color: 0x1a8cff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+      const mkPath = (legs) => { const pts = []; legs.forEach((lg) => { const n = lg.length; lg.forEach((p) => pts.push(cen(p[0], p[1], new V3()))); }); return new THREE.CatmullRomCurve3(pts, false, "catmullrom", 0.25); };
+      const P1 = mkPath([[[0.13, -0.30], [0.13, 0.05], [0.13, 0.5], [0.13, 0.9], [0.17, 0.965], [0.215, 0.975], [0.255, 0.965], [0.30, 0.9], [0.30, 0.5], [0.30, 0.12], [0.34, 0.045], [0.385, 0.035], [0.43, 0.045], [0.47, 0.12], [0.47, 0.5], [0.47, 0.9]]]);
+      const P2 = mkPath([[[0.62, -0.30], [0.62, 0.05], [0.62, 0.5], [0.62, 0.9], [0.66, 0.965], [0.71, 0.975], [0.76, 0.965], [0.80, 0.9], [0.80, 0.5], [0.80, 0.12]]]);
+      [P1, P2].forEach((c) => { const t = new THREE.Mesh(new THREE.TubeGeometry(c, 260, 0.042, 8, false), chM); t.renderOrder = 2; Hh.add(t); });
+      const tableOf = (c) => c.getSpacedPoints(500);
+      const T1 = tableOf(P1), T2 = tableOf(P2);
+      const NC = 420, cold = mkPoints(NC, 0.115); cold.pts.renderOrder = 10; Hh.add(cold.pts);
+      const cs = []; for (let i = 0; i < NC; i++) cs.push({ ph: rnd(), sp: 0.16 + rnd() * 0.08, path: i % 5 < 3 ? 0 : 1, jx: (rnd() - 0.5) * 0.05, jz: (rnd() - 0.5) * 0.05 });
+      // holes
+      const holes = []; const addRow = (xf, ys) => ys.forEach((y) => holes.push({ xf, yf: y }));
+      addRow(0.03, [0.10, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]);
+      addRow(0.2, [0.15, 0.32, 0.5, 0.68, 0.85]); addRow(0.38, [0.24, 0.41, 0.59, 0.76]); addRow(0.56, [0.15, 0.32, 0.5, 0.68, 0.85]); addRow(0.74, [0.24, 0.41, 0.59, 0.76]);
+      const NH = holes.length; const hp_ = mkPoints(NH, 0.085, { map: spRing, blending: THREE.NormalBlending }); hp_.pts.renderOrder = 8; Hh.add(hp_.pts);
+      holes.forEach((h, i) => { h.t0 = 14.9 + (h.xf * 0.5 + h.yf * 0.35); const v = surf(h.xf, h.yf, 1, 0.012); h.p = v; hp_.pos.set([v.x, v.y, v.z], i * 3); });
+      // branch lines from channel to hole
+      const brPts = []; const chX = [0.13, 0.30, 0.47, 0.62, 0.80];
+      holes.forEach((h) => { let best = chX[0]; chX.forEach((c) => { if (Math.abs(c - h.xf) < Math.abs(best - h.xf)) best = c; }); const a = cen(best, h.yf, new V3()), b = surf(h.xf, h.yf, 1, 0); brPts.push(a, b); });
+      const brMat = new THREE.LineBasicMaterial({ color: 0x5fe0ff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
+      const br = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(brPts), brMat); br.renderOrder = 4; Hh.add(br);
+      // film jets
+      const JP = 20, NJ = NH * JP, jets = mkPoints(NJ, 0.12); jets.pts.renderOrder = 11; Hh.add(jets.pts);
+      const js = []; for (let i = 0; i < NJ; i++) js.push({ ph: rnd(), rate: 0.55 + rnd() * 0.35, dy: (rnd() - 0.5) * 2, dz: rnd(), spd: 0.35 + rnd() * 0.25 });
+      // shield shell
+      const shU = { uAmt: { value: 0 }, uProg: { value: 0 }, uT: { value: 0 } };
+      const shMat = new THREE.ShaderMaterial({
+        uniforms: shU, transparent: true, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
+        vertexShader: `attribute float aX; attribute float aY; varying vec3 vN; varying vec3 vV; varying float vX; varying float vY;
+          void main(){ vec4 mv = modelViewMatrix*vec4(position,1.0); vV=-mv.xyz; vN=normalize(normalMatrix*normal); vX=aX; vY=aY; gl_Position=projectionMatrix*mv; }`,
+        fragmentShader: `uniform float uAmt; uniform float uProg; uniform float uT; varying vec3 vN; varying vec3 vV; varying float vX; varying float vY;
+          void main(){ vec3 N=normalize(vN); vec3 V=normalize(vV); float rim=pow(1.0-abs(dot(N,V)),1.6);
+            float wipe = 1.0 - smoothstep(uProg*1.25-0.2, uProg*1.25, vX);
+            float fl = 0.85 + 0.15*sin(vY*40.0 - uT*6.0 + vX*18.0);
+            float a = uAmt * wipe * (0.10 + 0.55*rim) * fl;
+            gl_FragColor = vec4(vec3(0.25,0.78,1.0)*1.1, a); }`
+      });
+      const shield = new THREE.Mesh(loft(0.085, true), shMat); shield.renderOrder = 12; Hh.add(shield);
+      // hot gas
+      const NGAS = 1500, gas = mkPoints(NGAS, 0.2); gas.pts.renderOrder = 13; Hh.add(gas.pts);
+      const gs = []; for (let i = 0; i < NGAS; i++) { const sd = rnd() < 0.5 ? -1 : 1; gs.push({ ph: rnd(), sp: 3.0 + rnd() * 1.4, y: -0.8 + rnd() * 5.6, z: sd * (0.05 + Math.pow(rnd(), 1.4) * 1.6), sd, w: rnd() * 10 }); }
+      const tmpV = new V3();
+
+      // =====================================================================
+      //                              CAMERA
+      // =====================================================================
+      const camKeys = [
+        { t: 0.0, T: [0, -0.4, 0], D: 24.5, A: -0.3, E: 0.04 },
+        { t: 3.4, T: [0, 0.4, 0], D: 19.5, A: -0.2, E: 0.06 },
+        { t: 8.0, T: [0.5, 1.7, -0.4], D: 8.8, A: -0.05, E: 0.08 },
+        { t: 9.15, T: [bladeTarget.x, bladeTarget.y, bladeTarget.z], D: 3.8, A: 0.15, E: 0.02 },
+        { t: 9.2, T: [OX - 0.55, 1.9, 0.0], D: 2.3, A: -0.55, E: 0.1, cut: true },
+        { t: 10.7, T: [OX - 0.15, 2.0, 0], D: 3.6, A: -0.35, E: 0.08 },
+        { t: 12.8, T: [OX, 1.7, 0], D: 7.8, A: -0.15, E: 0.05 },
+        { t: 14.7, T: [OX, 1.8, 0], D: 6.8, A: 0.1, E: 0.06 },
+        { t: 15.9, T: [OX + 0.15, 2.2, 0.3], D: 3.4, A: 0.35, E: 0.1 },
+        { t: 18.6, T: [OX + 0.1, 2.0, 0], D: 4.8, A: 0.5, E: 0.12 },
+        { t: 22.0, T: [OX, 2.0, 0], D: 6.4, A: 0.22, E: 0.08 }
+      ];
+      function camAt(t) {
+        let k0 = camKeys[0], k1 = camKeys[0];
+        for (let i = 0; i < camKeys.length - 1; i++) { if (t >= camKeys[i].t && t <= camKeys[i + 1].t) { k0 = camKeys[i]; k1 = camKeys[i + 1]; break; } if (t > camKeys[camKeys.length - 1].t) { k0 = k1 = camKeys[camKeys.length - 1]; } }
+        if (k1.cut) return k0;
+        let u = k1.t > k0.t ? clamp01((t - k0.t) / (k1.t - k0.t)) : 1; u = 0.4 * u + 0.6 * ease(u);
+        return { T: [0, 1, 2].map((i) => lerp(k0.T[i], k1.T[i], u)), D: lerp(k0.D, k1.D, u), A: lerp(k0.A, k1.A, u), E: lerp(k0.E, k1.E, u) };
+      }
+
+      // =====================================================================
+      //                    LABELS (DOM, projected anchors)
+      // =====================================================================
+      const svg = document.getElementById("leaders"), lbHost = document.getElementById("lbs");
+      const NS = "http://www.w3.org/2000/svg";
+      const LB = [
+        { t0: 3.8, t1: 7.9, x: 60, y: 560, w: 410, t: "COMBUSTION FLAME", s: "1,700 °C", hot: true, a: () => new V3(0.9, 0.0, -1.2) },
+        { t0: 6.0, t1: 8.1, x: 60, y: 840, w: 470, t: "HP TURBINE BLADE", s: "ALLOY MELTS ≈ 1,300 °C", hot: true, a: () => bladeTarget },
+        { t0: 11.0, t1: 13.2, x: 60, y: 1010, w: 470, t: "COMPRESSOR AIR", s: "COOLER · HIGH PRESSURE", a: () => cen(0.13, -0.24, new V3()).add(new V3(OX, 0, 0)) },
+        { t0: 13.4, t1: 15.4, x: 500, y: 420, w: 420, t: "MAZE CHANNELS", s: "INTERNAL SERPENTINE PATHS", a: () => cen(0.30, 0.55, new V3()).add(new V3(OX, 0, 0)) },
+        { t0: 16.0, t1: 18.6, x: 500, y: 420, w: 410, t: "FILM-COOLING HOLES", s: "LASER-DRILLED · Ø ≈ 0.3 mm", a: () => surf(0.38, 0.59, 1, 0.02, new V3()).add(new V3(OX, 0, 0)) },
+        { t0: 18.9, t1: 21.6, x: 500, y: 330, w: 380, t: "COOL AIR SHIELD", s: "BLADE STAYS BELOW MELTING", a: () => surf(0.6, 0.78, 1, 0.1, new V3()).add(new V3(OX, 0, 0)) },
+        { t0: 19.7, t1: 21.6, x: 60, y: 560, w: 330, t: "HOT GAS", s: "1,700 °C", hot: true, a: () => new V3(OX - 1.3, 3.3, 0.5) }
+      ];
+      LB.forEach((l) => {
+        const d = document.createElement("div"); d.className = "lb" + (l.hot ? " hot" : ""); d.style.left = l.x + "px"; d.style.top = l.y + "px"; d.style.width = l.w + "px";
+        d.innerHTML = '<div class="t">' + l.t + '</div><div class="s">' + l.s + "</div>"; lbHost.appendChild(d); l.el = d;
+        l.ln = document.createElementNS(NS, "polyline"); l.ln.setAttribute("fill", "none"); l.ln.setAttribute("stroke", l.hot ? "rgba(255,255,255,0.75)" : "#38BDF8"); l.ln.setAttribute("stroke-width", "2"); svg.appendChild(l.ln);
+        l.dot = document.createElementNS(NS, "circle"); l.dot.setAttribute("r", "7"); l.dot.setAttribute("fill", "none"); l.dot.setAttribute("stroke", l.hot ? "#fff" : "#38BDF8"); l.dot.setAttribute("stroke-width", "2.5"); svg.appendChild(l.dot);
+      });
+      const hookEl = document.getElementById("hook"), flashEl = document.getElementById("flash"), fadeEl = document.getElementById("fade");
+
+      // =====================================================================
+      //                              FRAME
+      // =====================================================================
+      function renderAt(t) {
+        const isHero = t >= 9.2;
+        E.visible = !isHero; Hh.visible = isHero;
+        // camera
+        const c = camAt(t);
+        camera.position.set(c.T[0] + c.D * Math.sin(c.A) * Math.cos(c.E), c.T[1] + c.D * Math.sin(c.E), c.T[2] + c.D * Math.cos(c.A) * Math.cos(c.E));
+        if (t > 8.2 && t < 9.2) { const sh = (t - 8.2) * 0.012; camera.position.x += Math.sin(t * 70) * sh; camera.position.y += Math.cos(t * 83) * sh; }
+        camera.lookAt(c.T[0], c.T[1], c.T[2]); camera.updateMatrixWorld();
+
+        if (!isHero) {
+          // opening cut
+          clipP.constant = lerp(3.0, 0.0, smooth(0.1, 1.9, t));
+          cutMat.opacity = 0.9;
+          const ig = smooth(0.7, 1.9, t);
+          const heat = smooth(1.5, 3.8, t);
+          fan.rotation.y = t * 4.2; comp.forEach((m, i) => { m.rotation.y = t * (3.2 + i * 0.25) * (i % 2 ? -1 : 1) * (1 - 0.6 * smooth(6, 8.3, t)); });
+          const a = hpAngle(t); hp.rotation.y = a; lp1.rotation.y = a * 0.9; lp2.rotation.y = a * 0.8;
+          const em = new THREE.Color(1.0, 0.16, 0.02);
+          hpM.emissive.copy(em); hpM.emissiveIntensity = 2.6 * heat * (0.92 + 0.08 * Math.sin(t * 17));
+          ngvM.emissive.copy(em); ngvM.emissiveIntensity = 1.5 * heat;
+          lpM.emissive.set(0xff3a08); lpM.emissiveIntensity = 0.9 * heat; coneM.emissive.set(0xff3a08); coneM.emissiveIntensity = 0.45 * heat;
+          linerM.emissiveIntensity = 1.4 * ig;
+          flameLight.intensity = 55 * ig * (0.9 + 0.1 * Math.sin(t * 23)); flameLight.position.set(0.8, 0.3 + 0.8 * heat, -0.8);
+          // flame particles
+          const fp = fl.pos, fcl = fl.col;
+          for (let i = 0; i < NF; i++) {
+            const s = fs[i]; const f = (s.ph + t * 0.34 * s.sp) % 1; const y = -1.15 + f * 5.0;
+            const th = s.th + Math.sin(t * 2.0 + s.j) * 0.15 + (y > 1.7 ? (y - 1.7) * 0.45 : 0);
+            const r = s.r * (y > 2.1 ? lerp(1, 0.9, clamp01((y - 2.1) / 1.6)) : 1) + Math.sin(t * 7 + s.j * 3) * 0.05;
+            fp[i * 3] = r * Math.sin(th); fp[i * 3 + 1] = y; fp[i * 3 + 2] = r * Math.cos(th);
+            let b = ig * clamp01(f / 0.05) * (f < 0.62 ? 1 : Math.pow(1 - (f - 0.62) / 0.38, 1.6));
+            b *= 0.85 + 0.35 * Math.exp(-Math.pow((f - 0.57) / 0.05, 2)); b *= 0.8 * (0.7 + 0.3 * Math.sin(t * 20 + s.j * 9));
+            flameRGB(clamp01(f * 1.25), fcl, i * 3, b * 0.55);
+          }
+          fl.geo.attributes.position.needsUpdate = true; fl.geo.attributes.color.needsUpdate = true;
+          // glow sprites
+          for (let i = 0; i < NG; i++) { const th = (i / NG) * 6.2832; const y = i % 3 === 0 ? -0.5 : i % 3 === 1 ? 0.3 : 1.0; glow.pos[i * 3] = 1.45 * Math.sin(th); glow.pos[i * 3 + 1] = y; glow.pos[i * 3 + 2] = 1.45 * Math.cos(th); const b = ig * 0.5 * (0.8 + 0.2 * Math.sin(t * 9 + i)); glow.col[i * 3] = 1.0 * b; glow.col[i * 3 + 1] = 0.42 * b; glow.col[i * 3 + 2] = 0.08 * b; }
+          glow.geo.attributes.position.needsUpdate = true; glow.geo.attributes.color.needsUpdate = true;
+          // impact sparks on HP blade leading edge
+          for (let i = 0; i < NI; i++) { const s = is_[i]; const f = (s.ph + t * s.sp) % 1; const th = s.th + f * 0.6; const y = 1.62 + f * 0.7; imp.pos[i * 3] = s.r * Math.sin(th); imp.pos[i * 3 + 1] = y; imp.pos[i * 3 + 2] = s.r * Math.cos(th); const b = smooth(1.0, 2.2, t) * (1 - f) * 0.9; imp.col[i * 3] = 1 * b; imp.col[i * 3 + 1] = 0.7 * b; imp.col[i * 3 + 2] = 0.3 * b; }
+          imp.geo.attributes.position.needsUpdate = true; imp.geo.attributes.color.needsUpdate = true;
+        } else {
+          // ---------- hero ----------
+          const xr = smooth(9.7, 10.8, t) * (1 - 0.62 * smooth(16.2, 17.5, t));
+          bladeU.uXray.value = xr; bladeMat.depthWrite = xr < 0.4;
+          bladeU.uHeat.value = smooth(9.0, 9.5, t);
+          bladeU.uCool.value = smooth(16.4, 19.8, t);
+          shU.uProg.value = smooth(15.9, 18.6, t); shU.uAmt.value = smooth(15.9, 16.8, t) * (0.8 + 0.2 * smooth(18, 20, t)); shU.uT.value = t;
+          rootM.emissive.setRGB(1, 0.15, 0.02); rootM.emissiveIntensity = 0.9 * bladeU.uHeat.value * (1 - smooth(16.4, 19.8, t)) * (1 - xr * 0.5); rootM.opacity = lerp(1, 0.28, xr);
+          ribMat.opacity = 0.55 * xr; chM.opacity = 0.34 * smooth(10.0, 10.9, t); brMat.opacity = 0.5 * smooth(12.8, 13.8, t) * (xr > 0.2 ? 1 : 0.4);
+          heroLight.intensity = 38 * bladeU.uHeat.value * (1 - 0.8 * smooth(16.6, 19.8, t)); heroLight.position.set(OX - 1.7, 1.8 + Math.sin(t) * 0.3, 1.0);
+          // cold air in channels
+          const front1 = smooth(10.3, 12.0, t), front2 = smooth(10.6, 12.4, t);
+          for (let i = 0; i < NC; i++) {
+            const s = cs[i]; const T = s.path ? T2 : T1; const fr = s.path ? front2 : front1;
+            const u = ((s.ph + (t - 10.3) * s.sp) % 1 + 1) % 1 * fr; const fi = u * (T.length - 1), i0 = Math.floor(fi), k = fi - i0; const p0 = T[i0], p1 = T[Math.min(i0 + 1, T.length - 1)];
+            cold.pos[i * 3] = lerp(p0.x, p1.x, k) + s.jx; cold.pos[i * 3 + 1] = lerp(p0.y, p1.y, k); cold.pos[i * 3 + 2] = lerp(p0.z, p1.z, k) + s.jz;
+            const b = fr > 0.01 ? 0.9 * Math.min(1, u * 14) * (0.75 + 0.25 * Math.sin(t * 15 + i)) : 0; cold.col[i * 3] = 0.45 * b; cold.col[i * 3 + 1] = 0.88 * b; cold.col[i * 3 + 2] = 1.0 * b;
+          }
+          cold.geo.attributes.position.needsUpdate = true; cold.geo.attributes.color.needsUpdate = true;
+          // holes
+          for (let i = 0; i < NH; i++) { const h = holes[i]; const k = smooth(h.t0, h.t0 + 0.35, t); const b = k; hp_.col[i * 3] = b; hp_.col[i * 3 + 1] = b; hp_.col[i * 3 + 2] = b; }
+          hp_.pts.material.opacity = smooth(14.9, 15.6, t); hp_.geo.attributes.color.needsUpdate = true; hp_.geo.attributes.position.needsUpdate = true;
+          // film jets
+          const sp = new V3();
+          for (let hI = 0; hI < NH; hI++) {
+            const h = holes[hI]; const on = smooth(h.t0 + 0.05, h.t0 + 0.4, t); const burst = lerp(0.55, 0.28, smooth(h.t0, h.t0 + 2.0, t));
+            for (let j = 0; j < JP; j++) {
+              const idx = hI * JP + j, s = js[idx];
+              const a = ((s.ph + (t - h.t0) * s.rate) % 1 + 1) % 1;
+              const xf = h.xf + a * s.spd * (1.1 - h.xf * 0.4); const yf = h.yf + s.dy * 0.06 * a;
+              const off = 0.03 + burst * (3.5 * a) * Math.exp(-3.5 * a) + 0.05 * a + s.dz * 0.025 * a;
+              let b = on * Math.min(1, a * 10) * Math.pow(1 - a, 0.6) * (xf < 0.99 ? 1 : 0);
+              if (xf >= 0.99) { surf(0.99, yf, 1, off, sp); } else { surf(xf, yf, 1, off, sp); }
+              jets.pos[idx * 3] = sp.x; jets.pos[idx * 3 + 1] = sp.y; jets.pos[idx * 3 + 2] = sp.z;
+              jets.col[idx * 3] = 0.6 * b * 1.4; jets.col[idx * 3 + 1] = 0.95 * b * 1.4; jets.col[idx * 3 + 2] = 1.0 * b;
+            }
+          }
+          jets.geo.attributes.position.needsUpdate = true; jets.geo.attributes.color.needsUpdate = true;
+          // hot gas (clamped around blade profile; shield pushes it away)
+          const gap = lerp(0.0, 0.2, smooth(16.4, 18.6, t)); const gin = smooth(9.2, 9.9, t) * (1 - smooth(21.2, 21.8, t));
+          for (let i = 0; i < NGAS; i++) {
+            const s = gs[i]; const u = (s.ph + (t - 9.2) * s.sp / 11) % 1; let x = -5.2 + u * 10.4; let y = s.y + Math.sin(t * 3 + s.w) * 0.05; let z = s.z + Math.sin(t * 5 + s.w * 2) * 0.04;
+            const yf = clamp01(y / SPAN); const th = tw(yf), cc = Math.cos(th), sn = Math.sin(th);
+            let lx = x * cc - z * sn, lz = x * sn + z * cc; const ss = sc(yf);
+            const xf = lx / (CH * ss) + 0.45; let near = 0;
+            if (y > -0.05 && y < SPAN + 0.05) {
+              if (xf > 0.0 && xf < 1.0) { const p = prof(xf); const zc = p.zc * CH * ss, hh = p.h * CH * ss + gap; const dz = lz - zc; if (Math.abs(dz) < hh) { lz = zc + s.sd * hh; } near = 1 - clamp01(Math.abs(lz - zc) / (hh + 0.35)); }
+              else if (xf <= 0.0 && xf > -0.3 && gap > 0) { const dx = -xf * CH * ss; const pushz = 0; lx = lx - (gap > 0.01 ? Math.max(0, gap - dx) * 0.0 : 0); }
+            }
+            x = lx * cc + lz * sn; z = -lx * sn + lz * cc;
+            // hot gas never reaches the metal after the shield: fade the particles squeezed on the surface
+            let b = gin * (0.55 + 0.7 * near) * smooth(-5.2, -3.8, lx) * (1 - smooth(4.0, 5.2, lx));
+            gas.pos[i * 3] = x; gas.pos[i * 3 + 1] = y; gas.pos[i * 3 + 2] = z;
+            const k = clamp01(0.15 + 0.5 * (1 - near)); flameRGB(k, gas.col, i * 3, b * 0.42);
+          }
+          gas.geo.attributes.position.needsUpdate = true; gas.geo.attributes.color.needsUpdate = true;
+        }
+        // labels
+        LB.forEach((l) => {
+          const vis = smooth(l.t0, l.t0 + 0.35, t) * (1 - smooth(l.t1 - 0.3, l.t1, t));
+          l.el.style.opacity = vis.toFixed(3);
+          const pr = smooth(l.t0, l.t0 + 0.5, t) * (1 - smooth(l.t1 - 0.3, l.t1, t));
+          if (vis <= 0.001) { l.ln.setAttribute("points", ""); l.dot.setAttribute("r", "0"); return; }
+          const a = l.a().clone().project(camera); const ax = (a.x * 0.5 + 0.5) * W, ay = (-a.y * 0.5 + 0.5) * H;
+          const bh = 92; const sx = ax > l.x + l.w ? l.x + l.w : l.x; const sy = l.y + bh / 2;
+          const ex = lerp(sx, ax, pr), ey = lerp(sy, ay, pr);
+          l.ln.setAttribute("points", sx + "," + sy + " " + ex + "," + ey); l.ln.setAttribute("opacity", vis.toFixed(3));
+          l.dot.setAttribute("cx", ax); l.dot.setAttribute("cy", ay); l.dot.setAttribute("r", (7 * smooth(0.0, 1, pr)).toFixed(2)); l.dot.setAttribute("opacity", vis.toFixed(3));
+        });
+        hookEl.style.opacity = (smooth(0.15, 0.7, t) * (1 - smooth(2.7, 3.2, t))).toFixed(3);
+        const fb = smooth(8.55, 9.2, t) * (1 - smooth(9.2, 9.75, t)); flashEl.style.opacity = fb.toFixed(3);
+        fadeEl.style.opacity = (smooth(21.55, 22.0, t) + (1 - smooth(0, 0.25, t)) * 0.0).toFixed(3);
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
+      renderAt(0);
+      window.__renderAt = renderAt;
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: 22, duration: 22, ease: "none" }, 0);
+      window.__timelines["stage"] = tl;
+    })();
+  </script>
+</template>

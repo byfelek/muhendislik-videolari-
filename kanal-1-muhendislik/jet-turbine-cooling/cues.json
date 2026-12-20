@@ -1,0 +1,16 @@
+[
+ {"t":0.150,"type":"metal_scrape","dur":1.6,"gain_db":-10,"ambience":"studio"},
+ {"t":0.800,"type":"jet","dur":8.0,"gain_db":-9},
+ {"t":1.000,"type":"crack","dur":0.9,"gain_db":-6},
+ {"t":7.950,"type":"whoosh","dur":1.3,"gain_db":-10},
+ {"t":9.200,"type":"crack","dur":0.6,"gain_db":-5},
+ {"t":9.150,"type":"whoosh","dur":1.0,"gain_db":-10},
+ {"t":9.700,"type":"whoosh","dur":1.0,"gain_db":-11},
+ {"t":10.300,"type":"hydraulic","dur":1.2,"gain_db":-9},
+ {"t":10.350,"type":"liquid","dur":5.0,"gain_db":-13},
+ {"t":14.900,"type":"hydraulic","dur":0.8,"gain_db":-8},
+ {"t":15.450,"type":"jet","dur":4.8,"gain_db":-12},
+ {"t":15.750,"type":"whoosh","dur":1.0,"gain_db":-11},
+ {"t":16.400,"type":"liquid","dur":4.5,"gain_db":-13},
+ {"t":18.450,"type":"whoosh","dur":1.2,"gain_db":-11}
+]
