@@ -1,0 +1,59 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .cap { position: absolute; left: 48px; width: 840px; top: 1300px; height: 150px; display: flex; align-items: center; justify-content: center; text-align: center; overflow: visible; }
+    .ci { display: inline-block; max-width: 820px; padding: 12px 24px 14px; border-radius: 18px; background: rgba(0,0,0,0.65); font-family: "Inter", sans-serif; font-weight: 900; font-size: 70px; line-height: 1.08; color: #ffffff; letter-spacing: -0.01em; text-shadow: 0 2px 8px rgba(0,0,0,0.6); }
+    .w { display: inline-block; margin: 0 0.13em; }
+  </style>
+  <div id="root" data-composition-id="captions" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+    <div id="cap0" class="cap clip" data-start="3.4" data-duration="1.357" data-track-index="2"><span id="cap0i" class="ci"><span id="c0w0" class="w">This</span> <span id="c0w1" class="w">metal</span> <span id="c0w2" class="w">cylinder</span> <span id="c0w3" class="w">travels</span></span></div>
+    <div id="cap1" class="cap clip" data-start="4.757" data-duration="1.453" data-track-index="2"><span id="cap1i" class="ci"><span id="c1w0" class="w">hundreds</span> <span id="c1w1" class="w">of</span> <span id="c1w2" class="w">miles</span> <span id="c1w3" class="w">inside</span></span></div>
+    <div id="cap2" class="cap clip" data-start="6.21" data-duration="1.619" data-track-index="2"><span id="cap2i" class="ci"><span id="c2w0" class="w">underground</span> <span id="c2w1" class="w">pipelines</span> <span id="c2w2" class="w">with</span> <span id="c2w3" class="w">zero</span></span></div>
+    <div id="cap3" class="cap clip" data-start="7.829" data-duration="0.664" data-track-index="2"><span id="cap3i" class="ci"><span id="c3w0" class="w">engine.</span></span></div>
+    <div id="cap4" class="cap clip" data-start="8.493" data-duration="1.476" data-track-index="2"><span id="cap4i" class="ci"><span id="c4w0" class="w">High-pressure</span> <span id="c4w1" class="w">oil</span> <span id="c4w2" class="w">pushes</span> <span id="c4w3" class="w">against</span></span></div>
+    <div id="cap5" class="cap clip" data-start="9.969" data-duration="0.857" data-track-index="2"><span id="cap5i" class="ci"><span id="c5w0" class="w">its</span> <span id="c5w1" class="w">rubber</span> <span id="c5w2" class="w">seals</span> <span id="c5w3" class="w">like</span></span></div>
+    <div id="cap6" class="cap clip" data-start="10.826" data-duration="1.167" data-track-index="2"><span id="cap6i" class="ci"><span id="c6w0" class="w">a</span> <span id="c6w1" class="w">giant</span> <span id="c6w2" class="w">piston,</span></span></div>
+    <div id="cap7" class="cap clip" data-start="11.993" data-duration="1.631" data-track-index="2"><span id="cap7i" class="ci"><span id="c7w0" class="w">scraping</span> <span id="c7w1" class="w">away</span> <span id="c7w2" class="w">thick</span> <span id="c7w3" class="w">buildup.</span></span></div>
+    <div id="cap8" class="cap clip" data-start="13.624" data-duration="0.762" data-track-index="2"><span id="cap8i" class="ci"><span id="c8w0" class="w">Inside,</span></span></div>
+    <div id="cap9" class="cap clip" data-start="14.386" data-duration="1.19" data-track-index="2"><span id="cap9i" class="ci"><span id="c9w0" class="w">magnetic</span> <span id="c9w1" class="w">sensors</span> <span id="c9w2" class="w">scan</span> <span id="c9w3" class="w">the</span></span></div>
+    <div id="cap10" class="cap clip" data-start="15.576" data-duration="1.0" data-track-index="2"><span id="cap10i" class="ci"><span id="c10w0" class="w">steel</span> <span id="c10w1" class="w">walls</span> <span id="c10w2" class="w">in</span> <span id="c10w3" class="w">real</span></span></div>
+    <div id="cap11" class="cap clip" data-start="16.576" data-duration="0.667" data-track-index="2"><span id="cap11i" class="ci"><span id="c11w0" class="w">time,</span></span></div>
+    <div id="cap12" class="cap clip" data-start="17.243" data-duration="1.619" data-track-index="2"><span id="cap12i" class="ci"><span id="c12w0" class="w">catching</span> <span id="c12w1" class="w">microscopic</span> <span id="c12w2" class="w">cracks</span> <span id="c12w3" class="w">and</span></span></div>
+    <div id="cap13" class="cap clip" data-start="18.862" data-duration="1.726" data-track-index="2"><span id="cap13i" class="ci"><span id="c13w0" class="w">corrosion</span> <span id="c13w1" class="w">before</span> <span id="c13w2" class="w">a</span> <span id="c13w3" class="w">catastrophic</span></span></div>
+    <div id="cap14" class="cap clip" data-start="20.588" data-duration="1.231" data-track-index="2"><span id="cap14i" class="ci"><span id="c14w0" class="w">leak</span> <span id="c14w1" class="w">ever</span> <span id="c14w2" class="w">happens.</span></span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const fit = (el) => { try { const r = window.__hyperframes.fitTextFontSize(el.textContent, { fontFamily: "Inter", fontWeight: 900, maxWidth: 760, baseFontSize: 70, minFontSize: 44, step: 2 }); if (r && r.fontSize) el.style.fontSize = r.fontSize + "px"; } catch (e) {} };
+      function grp(i, s, e, starts) {
+        const inner = document.getElementById("cap" + i + "i"); fit(inner);
+        tl.fromTo(inner, { opacity: 0, y: 20, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.14, ease: "back.out(2)" }, s);
+        starts.forEach((ws, j) => {
+          const w = "#c" + i + "w" + j;
+          tl.fromTo(w, { color: "#ffffff", scale: 1 }, { color: "#38BDF8", scale: 1.08, duration: 0.08, ease: "power2.out" }, ws);
+          const next = j + 1 < starts.length ? starts[j + 1] : e - 0.1;
+          tl.to(w, { color: "#ffffff", scale: 1, duration: 0.08, ease: "power2.in" }, Math.max(ws + 0.08, next));
+        });
+        tl.to(inner, { opacity: 0, duration: 0.08, ease: "power2.in" }, e - 0.08);
+      }
+      grp(0,3.4,4.757,[3.4, 3.674, 3.948, 4.364]);
+      grp(1,4.757,6.21,[4.757, 5.15, 5.245, 5.686]);
+      grp(2,6.21,7.829,[6.21, 6.721, 7.305, 7.448]);
+      grp(3,7.829,8.493,[7.829]);
+      grp(4,8.493,9.969,[8.493, 9.112, 9.326, 9.66]);
+      grp(5,9.969,10.826,[9.969, 10.112, 10.386, 10.707]);
+      grp(6,10.826,11.993,[10.826, 10.874, 11.267]);
+      grp(7,11.993,13.624,[11.993, 12.362, 12.564, 12.814]);
+      grp(8,13.624,14.386,[13.624]);
+      grp(9,14.386,15.576,[14.386, 14.838, 15.29, 15.493]);
+      grp(10,15.576,16.576,[15.576, 15.921, 16.231, 16.338]);
+      grp(11,16.576,17.243,[16.576]);
+      grp(12,17.243,18.862,[17.243, 17.636, 18.338, 18.767]);
+      grp(13,18.862,20.588,[18.862, 19.433, 19.767, 19.838]);
+      grp(14,20.588,21.819,[20.588, 20.814, 20.969]);
+      tl.set({}, {}, 22);
+      window.__timelines["captions"] = tl;
+    })();
+  </script>
+</template>
