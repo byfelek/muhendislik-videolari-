@@ -1,21 +1,19 @@
 <template>
   <style>
     #root { position: absolute; inset: 0; overflow: hidden;
-      background: radial-gradient(110% 75% at 45% 42%, #0b1627 0%, #060c17 55%, #03060c 100%); }
-    #grid { position: absolute; inset: 0; opacity: 0.35;
-      background-image: linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
-      background-size: 90px 90px; }
+      background: radial-gradient(120% 80% at 50% 38%, #0e1c30 0%, #070e1a 55%, #03060c 100%); }
+    #grid { position: absolute; inset: 0; opacity: 0.30;
+      background-image: linear-gradient(rgba(56,189,248,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(56,189,248,0.05) 1px, transparent 1px);
+      background-size: 96px 96px; }
     #stage-canvas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
-    #vig { position: absolute; inset: 0; background: radial-gradient(90% 70% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.65) 100%); pointer-events: none; }
+    #vig { position: absolute; inset: 0; background: radial-gradient(95% 70% at 50% 42%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.70) 100%); pointer-events: none; }
     #lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; pointer-events: none; }
-    .lbl { position: absolute; padding: 12px 20px 14px; border: 1.5px solid rgba(56,189,248,0.9); border-radius: 6px;
-      background: rgba(5,11,24,0.75); opacity: 0; }
+    .lbl { position: absolute; padding: 12px 20px 14px; border: 1.5px solid rgba(56,189,248,0.9); border-radius: 6px; background: rgba(5,11,24,0.78); opacity: 0; }
     .lbl .ti { font-family: "Inter", sans-serif; font-weight: 800; font-size: 30px; letter-spacing: 0.08em; color: #fff; white-space: nowrap; }
-    .lbl .su { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 28px; letter-spacing: 0.06em; color: #7dd3fc; margin-top: 4px; white-space: nowrap; text-transform: uppercase; }
-    #replay { position: absolute; left: 60px; top: 262px; padding: 8px 18px; border-radius: 4px; background: rgba(255,170,60,0.14);
-      border: 1.5px solid rgba(255,190,90,0.8); color: #ffc46b; font-family: "JetBrains Mono","Courier New",monospace; font-weight: 700; font-size: 24px; letter-spacing: 0.14em; opacity: 0; }
-    #disc { position: absolute; left: 40px; width: 860px; top: 1478px; text-align: center; font-family: "Inter", sans-serif; font-weight: 600;
-      font-size: 34px; color: rgba(255,255,255,0.92); text-shadow: 0 2px 8px rgba(0,0,0,0.7); opacity: 0; }
+    .lbl .su { font-family: "JetBrains Mono", "Courier New", monospace; font-size: 28px; letter-spacing: 0.04em; color: #7dd3fc; margin-top: 4px; white-space: nowrap; text-transform: uppercase; }
+    #replay { position: absolute; left: 60px; top: 262px; padding: 8px 18px; border-radius: 4px; background: rgba(255,170,60,0.16);
+      border: 1.5px solid rgba(255,190,90,0.85); color: #ffc46b; font-family: "JetBrains Mono","Courier New",monospace; font-weight: 700; font-size: 28px; letter-spacing: 0.12em; opacity: 0; }
+    #disc { position: absolute; left: 40px; width: 860px; top: 1478px; text-align: center; font-family: "Inter", sans-serif; font-weight: 600; font-size: 34px; color: rgba(255,255,255,0.95); opacity: 0; }
     #disc span { background: rgba(0,0,0,0.6); padding: 6px 18px; border-radius: 10px; }
     #fade { position: absolute; inset: 0; background: #02040a; opacity: 0; pointer-events: none; }
   </style>
@@ -34,451 +32,578 @@
       const W = 1080, H = 1920, DUR = 22;
       const canvas = document.getElementById("stage-canvas");
       const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
-      renderer.setPixelRatio(1);
-      renderer.setSize(W, H, false);
-      renderer.setClearColor(0x000000, 0);
+      renderer.setPixelRatio(1); renderer.setSize(W, H, false); renderer.setClearColor(0x000000, 0);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.25;
-
+      renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+      renderer.localClippingEnabled = true;
       const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(40, W / H, 0.05, 120);
-      camera.setViewOffset(W, H, 54, 0, W, H);
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+      camera.setViewOffset(W, H, 40, 0, W, H);
 
-      // ---------- helpers ----------
+      // ================= helpers =================
       const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
       const clamp01 = (x) => Math.min(1, Math.max(0, x));
       const lerp = (a, b, k) => a + (b - a) * k;
       const ease = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
-      const easeQ = (x) => (x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2);
       const smooth = (a, b, t) => ease(clamp01((t - a) / (b - a)));
       const pulse = (a, b, c, d, t) => smooth(a, b, t) * (1 - smooth(c, d, t));
       function mulberry32(a) { return function () { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
-      const rnd = mulberry32(20261220);
-      const std = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.5, metalness: 0.1 }, o));
-      const rot90 = (g) => { g.rotateX(Math.PI / 2); return g; };
-      function tube(pts, r, mat, seg = 64) {
-        const curve = new THREE.CatmullRomCurve3(pts);
-        const m = new THREE.Mesh(new THREE.TubeGeometry(curve, seg, r, 8, false), mat);
-        m.userData.curve = curve; return m;
+      const rnd = mulberry32(20261221);
+      const clip = new THREE.Plane(new THREE.Vector3(1, 0, 0), 9);   // keeps x >= -constant : cut-away of the camera-side half
+      const CP = [clip];
+      function phys(color, o = {}) {
+        return new THREE.MeshPhysicalMaterial(Object.assign({ color, roughness: 0.5, metalness: 0.0, clippingPlanes: CP, side: THREE.DoubleSide }, o));
+      }
+      const skinMat = (color, op, extra = {}) => phys(color, Object.assign({ transparent: op < 1, opacity: op, depthWrite: op >= 0.95, sheen: 0.8, sheenColor: new THREE.Color(0xffa08c), sheenRoughness: 0.5, clearcoat: 0.12, clearcoatRoughness: 0.5 }, extra));
+      function makeTex(draw, w, h) { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+      const glowTex = makeTex((g, w) => { const gr = g.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.22, "rgba(255,255,255,0.55)"); gr.addColorStop(1, "rgba(255,255,255,0)"); g.fillStyle = gr; g.fillRect(0, 0, w, w); }, 128, 128);
+      function glow(color, size) { const m = new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 }); const s = new THREE.Sprite(m); s.scale.setScalar(size); s.renderOrder = 30; scene.add(s); return s; }
+
+      // swept tube with per-position radius (organic tapering), uv.x = world distance along the path
+      function sweepTube(curve, rad, segs = 48, radial = 10, ph = 0) {
+        const fr = curve.computeFrenetFrames(segs, false), pos = [], nor = [], uv = [], idx = [], aph = [];
+        const total = curve.getLength(); const P = new THREE.Vector3();
+        for (let i = 0; i <= segs; i++) {
+          const u = i / segs; curve.getPointAt(u, P); const r = rad(u);
+          for (let j = 0; j <= radial; j++) {
+            const a = (j / radial) * Math.PI * 2, c = Math.cos(a), s = Math.sin(a);
+            const nx = fr.normals[i].x * c + fr.binormals[i].x * s, ny = fr.normals[i].y * c + fr.binormals[i].y * s, nz = fr.normals[i].z * c + fr.binormals[i].z * s;
+            pos.push(P.x + nx * r, P.y + ny * r, P.z + nz * r); nor.push(nx, ny, nz); uv.push(u * total, j / radial); aph.push(ph);
+          }
+        }
+        for (let i = 0; i < segs; i++) for (let j = 0; j < radial; j++) { const a = i * (radial + 1) + j, b = a + radial + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
+        g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("aPh", new THREE.Float32BufferAttribute(aph, 1)); g.setIndex(idx);
+        g.userData.curve = curve; return g;
+      }
+      const mesh = (g, m, ro) => { const o = new THREE.Mesh(g, m); if (ro !== undefined) o.renderOrder = ro; return o; };
+      const crv = (pts) => new THREE.CatmullRomCurve3(pts.map((p) => V3(p[0], p[1], p[2])));
+      const yz = (arr) => arr.map((p) => [0, p[0], p[1]]);   // helper: [y,z] -> [x,y,z]
+
+      // flowing-light shader (vessels / nerves)
+      function flowMat(base, glowc, scale, speed) {
+        return new THREE.ShaderMaterial({
+          uniforms: { uTime: { value: 0 }, uGain: { value: 0.0 }, uDim: { value: 1 }, uScale: { value: scale }, uSpeed: { value: speed }, uBase: { value: new THREE.Color(base) }, uGlow: { value: new THREE.Color(glowc) } },
+          vertexShader: "attribute float aPh; varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vPh; void main(){ vUv=uv; vPh=aPh; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }",
+          fragmentShader: "uniform float uTime,uGain,uDim,uScale,uSpeed; uniform vec3 uBase,uGlow; varying vec2 vUv; varying vec3 vN; varying vec3 vV; varying float vPh; void main(){ vec3 n=normalize(vN); float l=max(dot(n,normalize(vec3(0.3,0.6,0.7))),0.0)*0.75+0.35; float rim=pow(1.0-max(dot(n,normalize(vV)),0.0),2.5); float b=pow(0.5+0.5*sin((vUv.x*uScale-uTime*uSpeed+vPh)*6.2831),10.0); vec3 c=uBase*l*uDim+uGlow*(b*uGain+rim*0.35*uGain+0.06); gl_FragColor=vec4(pow(c,vec3(0.4545)),1.0); }"
+        });
       }
 
-      // ---------- lights ----------
-      scene.add(new THREE.HemisphereLight(0x9cc4ff, 0x1a0f10, 0.75));
-      const lampA = new THREE.DirectionalLight(0xbfd8ff, 0.9); lampA.position.set(-5, 6, 8); scene.add(lampA);
-      const lampB = new THREE.DirectionalLight(0xffc690, 0.8); lampB.position.set(5, -3, 2); scene.add(lampB);
-      const headlamp = new THREE.PointLight(0xfff0dd, 3.2, 9, 1.4); scene.add(headlamp);
-      const cavLamp = new THREE.PointLight(0xffd9a0, 0, 4, 1.6); cavLamp.position.set(0.1, 0.25, -3.3); scene.add(cavLamp);
+      // ================= lights =================
+      scene.add(new THREE.HemisphereLight(0xa8c8ff, 0x2a1418, 0.85));
+      const keyL = new THREE.DirectionalLight(0xdfeaff, 1.5); keyL.position.set(-9, 8, 6); scene.add(keyL);
+      const rimL = new THREE.DirectionalLight(0xff9a62, 1.1); rimL.position.set(7, -3, -8); scene.add(rimL);
+      const fillL = new THREE.DirectionalLight(0x4fb8ff, 0.7); fillL.position.set(-6, -6, -3); scene.add(fillL);
+      const specLight = new THREE.SpotLight(0xfff2dc, 0, 9, 0.42, 0.7, 1.2); scene.add(specLight); scene.add(specLight.target);
+      const cavLamp = new THREE.PointLight(0xffd7a0, 0, 4, 1.6); cavLamp.position.set(-0.6, 0.5, -3.3); scene.add(cavLamp);
 
-      // ---------- head silhouette (translucent hologram) ----------
-      const headMat = new THREE.ShaderMaterial({
-        transparent: true, depthWrite: false, side: THREE.FrontSide,
-        uniforms: { uA: { value: 1 } },
+      // ================= palette =================
+      const CORAL = 0xff8672, ROSE = 0xff9fa6, IVORY = 0xf3e4c6, GOLD = 0xffc933;
+
+      // ================= backdrop: head hologram =================
+      const holoShader = (a0) => new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, side: THREE.FrontSide, uniforms: { uA: { value: a0 } },
         vertexShader: "varying vec3 vN; varying vec3 vV; varying vec3 vW; void main(){ vec4 mv=modelViewMatrix*vec4(position,1.0); vN=normalize(normalMatrix*normal); vV=normalize(-mv.xyz); vW=(modelMatrix*vec4(position,1.0)).xyz; gl_Position=projectionMatrix*mv; }",
-        fragmentShader: "uniform float uA; varying vec3 vN; varying vec3 vV; varying vec3 vW; void main(){ float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.0); float sc=smoothstep(0.80,0.95,fract(vW.y*4.0)); vec3 c=mix(vec3(0.10,0.28,0.50),vec3(0.38,0.80,1.0),f); float a=(f*0.8+0.05+sc*0.07)*uA; gl_FragColor=vec4(c,a); }"
+        fragmentShader: "uniform float uA; varying vec3 vN; varying vec3 vV; varying vec3 vW; void main(){ float f=pow(1.0-abs(dot(normalize(vN),normalize(vV))),2.2); float sc=smoothstep(0.78,0.96,fract(vW.y*3.0)); vec3 c=mix(vec3(0.08,0.24,0.44),vec3(0.40,0.82,1.0),f); float a=(f*0.85+0.06+sc*0.07)*uA; gl_FragColor=vec4(pow(c,vec3(0.4545)),a); }"
       });
-      const head = new THREE.Group();
-      const hs = new THREE.Mesh(new THREE.SphereGeometry(1, 64, 48), headMat); hs.scale.set(3.05, 3.5, 3.2); hs.position.set(0.5, 0.2, -3.2); head.add(hs);
-      const nose = new THREE.Mesh(new THREE.SphereGeometry(0.55, 32, 24), headMat); nose.scale.set(0.9, 1.0, 0.7); nose.position.set(3.6, -0.2, -3.2); head.add(nose);
-      const jaw = new THREE.Mesh(new THREE.SphereGeometry(1, 48, 32), headMat); jaw.scale.set(1.9, 1.2, 1.6); jaw.position.set(2.1, -2.6, -3.2); 
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(1.15, 1.35, 5, 40, 1, true), headMat); neck.position.set(0.0, -4.6, -3.2); head.add(neck);
-      head.renderOrder = 10;
-      head.traverse((o) => { o.renderOrder = 10; });
-      scene.add(head);
+      const headMat = holoShader(1);
+      // profile outline (x forward, y up) of a right-profile head, extruded sideways
+      const pr = [[-1.7, -8.5], [-1.9, -4.6], [-3.0, -2.8], [-4.2, -0.2], [-4.1, 2.4], [-3.0, 4.2], [-1.0, 5.1], [1.3, 5.0], [3.1, 4.0], [3.9, 2.6], [4.0, 1.5], [4.6, 0.5], [5.5, -0.7], [4.7, -1.2], [4.6, -1.9], [4.3, -2.6], [4.4, -3.5], [3.6, -4.3], [1.9, -4.1], [0.7, -4.7], [0.8, -8.5]];
+      const hsh = new THREE.Shape(); hsh.moveTo(pr[0][0], pr[0][1]); hsh.splineThru(pr.slice(1).map((p) => new THREE.Vector2(p[0], p[1]))); hsh.closePath();
+      const slabG = new THREE.ExtrudeGeometry(hsh, { depth: 7.6, bevelEnabled: true, bevelThickness: 1.1, bevelSize: 1.0, bevelSegments: 8, curveSegments: 60 });
+      const slab = mesh(slabG, headMat, 1); slab.position.set(0, 0, -8.7); scene.add(slab);   // front surface sits at z ~ 0
+      // coronal-section backdrop (appears as the head is cut open)
+      const bdTex = makeTex((g, w, h) => {
+        const gr = g.createRadialGradient(w * 0.45, h * 0.5, 40, w * 0.5, h * 0.5, w * 0.75);
+        gr.addColorStop(0, "rgba(20,52,86,0.95)"); gr.addColorStop(1, "rgba(5,12,24,0.95)"); g.fillStyle = gr; g.fillRect(0, 0, w, h);
+        g.globalAlpha = 0.22; g.strokeStyle = "#38bdf8"; g.lineWidth = 2;
+        for (let i = 0; i < 9; i++) { g.beginPath(); g.ellipse(w * 0.46, h * 0.40, w * (0.12 + i * 0.045), h * (0.10 + i * 0.045), 0, 0, Math.PI * 2); g.stroke(); }
+        g.globalAlpha = 0.10; for (let i = 0; i < 700; i++) { g.fillStyle = i % 3 ? "#7dd3fc" : "#ffffff"; g.fillRect(Math.abs(Math.sin(i * 91.7)) * w, Math.abs(Math.sin(i * 17.3 + 4)) * h, 2, 2); }
+      }, 1024, 1536);
+      const bdG = new THREE.BufferGeometry();
+      bdG.setAttribute("position", new THREE.Float32BufferAttribute([1.9, 22, -2, 1.9, 22, -14, 1.9, -22, -14, 1.9, -22, -2].flatMap((v, i) => v), 3));
+      // quad (x,y,z): corners listed z-major below
+      bdG.setAttribute("position", new THREE.Float32BufferAttribute([1.9, 20, 4, 1.9, 20, -13, 1.9, -20, -13, 1.9, -20, 4], 3));
+      bdG.setAttribute("uv", new THREE.Float32BufferAttribute([1, 1, 0, 1, 0, 0, 1, 0], 2)); bdG.setIndex([0, 1, 2, 0, 2, 3]);
+      const bdMat = new THREE.MeshBasicMaterial({ map: bdTex, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide });
+      const backdrop = mesh(bdG, bdMat, 0); scene.add(backdrop);
 
-      // pinna (outer ear)
-      const pinnaMat = std(0xd9a08f, { transparent: true, opacity: 0.38, emissive: 0x3a1a18, roughness: 0.7, depthWrite: false, side: THREE.DoubleSide });
-      const pinna = new THREE.Group();
-      const p1 = new THREE.Mesh(new THREE.TorusGeometry(1.0, 0.16, 14, 48, Math.PI * 1.75), pinnaMat); p1.scale.set(0.72, 1.05, 0.9); p1.rotation.z = Math.PI * 0.62; pinna.add(p1);
-      const p2 = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.09, 10, 40, Math.PI * 1.4), pinnaMat); p2.scale.set(0.7, 1.0, 0.9); p2.rotation.z = Math.PI * 0.75; p2.position.set(0.05, -0.05, 0.02); pinna.add(p2);
-      const lobe = new THREE.Mesh(new THREE.SphereGeometry(0.28, 20, 16), pinnaMat); lobe.position.set(-0.05, -0.95, 0.0); lobe.scale.set(0.9, 1.1, 0.6); pinna.add(lobe);
-      pinna.position.set(0.0, 0.1, 0.05); pinna.renderOrder = 6; scene.add(pinna);
+      // ================= canal geometry =================
+      const canalCurve = new THREE.CatmullRomCurve3([V3(0, 0.00, 0.46), V3(0, 0.03, 0.12), V3(0, 0.12, -0.45), V3(0, 0.13, -1.0), V3(0, -0.04, -1.55), V3(0, -0.12, -2.05), V3(0, -0.05, -2.62)]);
+      const rc = (u) => 0.30 + 0.24 * Math.pow(Math.max(0, 1 - u / 0.17), 2) + 0.015 * Math.sin(u * 7);
+      const canalSkin = mesh(sweepTube(canalCurve, (u) => rc(u) * 1.20, 90, 36), skinMat(CORAL, 0.34, { emissive: 0x3a0e0a }), 3);
+      const canalBone = mesh(sweepTube(canalCurve, (u) => rc(u) * 1.08, 90, 36), skinMat(IVORY, 0.22, { emissive: 0x2a2014 }), 4);
+      const canalLine = mesh(sweepTube(canalCurve, (u) => rc(u) * 0.95, 90, 36), skinMat(ROSE, 0.55, { emissive: 0x4a1218, roughness: 0.35 }), 5);
+      scene.add(canalSkin, canalBone, canalLine);
+      // cut-face ribbons (layered tissue seen at the section plane)
+      const T3 = V3(0, 0, 0);
+      function ribbon(sign, r0, r1, color, op) {
+        const n = 120, pos = [], idx = [];
+        for (let i = 0; i <= n; i++) { const u = i / n; canalCurve.getPointAt(u, T3); const t = canalCurve.getTangentAt(u); const ny = -t.z, nz = t.y, l = Math.hypot(ny, nz) || 1; const r = rc(u);
+          pos.push(0, T3.y + sign * (ny / l) * r * r0, T3.z + sign * (nz / l) * r * r0, 0, T3.y + sign * (ny / l) * r * r1, T3.z + sign * (nz / l) * r * r1); }
+        for (let i = 0; i < n; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx);
+        return mesh(g, new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, side: THREE.DoubleSide, depthWrite: false }), 6);
+      }
+      [1, -1].forEach((s) => { scene.add(ribbon(s, 0.92, 1.0, 0xffb3b8, 0.95), ribbon(s, 1.0, 1.1, 0xf6e6c8, 0.85), ribbon(s, 1.1, 1.22, 0xff7a68, 0.95)); });
+      // tissue cut-face slab (texture painted in z/y space) around canal + cavity
+      const SZ = [-7.4, 3.2], SY = [-4.2, 4.6];
+      const slabTex = makeTex((g, w, h) => {
+        const X = (z) => ((z - SZ[0]) / (SZ[1] - SZ[0])) * w, Y = (y) => ((SY[1] - y) / (SY[1] - SY[0])) * h;
+        g.clearRect(0, 0, w, h);
+        const gr = g.createLinearGradient(X(0.4), 0, X(-6), 0); gr.addColorStop(0, "rgba(236,120,104,0.60)"); gr.addColorStop(0.45, "rgba(200,96,98,0.46)"); gr.addColorStop(1, "rgba(120,70,96,0.30)");
+        g.fillStyle = gr; g.fillRect(X(0.42), 0, w, h); g.clearRect(X(0.42) - 1, 0, 0, 0);
+        g.fillStyle = gr; g.fillRect(0, 0, X(0.42), h);
+        g.clearRect(X(0.42), 0, w - X(0.42), h);
+        // bone speckle + mastoid air cells
+        for (let i = 0; i < 1400; i++) { const z = -0.6 - Math.abs(Math.sin(i * 12.9)) * 6.6, y = -4 + Math.abs(Math.sin(i * 7.7 + 1)) * 8.6; g.fillStyle = i % 4 ? "rgba(255,236,210,0.08)" : "rgba(40,12,20,0.10)"; g.beginPath(); g.arc(X(z), Y(y), 3 + (i % 7), 0, 7); g.fill(); }
+        g.globalCompositeOperation = "destination-out"; g.fillStyle = "#000"; g.strokeStyle = "#000";
+        g.beginPath(); for (let i = 0; i <= 80; i++) { const u = i / 80, P = canalCurve.getPointAt(u), t = canalCurve.getTangentAt(u), l = Math.hypot(t.y, t.z) || 1, r = rc(u) * 0.99; const zz = P.z - (t.y / l) * r, yy = P.y + (t.z / l) * r; i ? g.lineTo(X(zz), Y(yy)) : g.moveTo(X(zz), Y(yy)); }
+        for (let i = 80; i >= 0; i--) { const u = i / 80, P = canalCurve.getPointAt(u), t = canalCurve.getTangentAt(u), l = Math.hypot(t.y, t.z) || 1, r = rc(u) * 0.99; g.lineTo(X(P.z + (t.y / l) * r), Y(P.y - (t.z / l) * r)); }
+        g.fill();
+        g.beginPath(); g.ellipse(X(-3.2), Y(0.45), (0.78 / (SZ[1] - SZ[0])) * w, (1.2 / (SY[1] - SY[0])) * h, 0, 0, 7); g.fill();   // tympanic cavity
+        g.globalCompositeOperation = "destination-in";
+        const mk = g.createLinearGradient(0, 0, 0, h); mk.addColorStop(0, "rgba(0,0,0,0)"); mk.addColorStop(0.16, "rgba(0,0,0,1)"); mk.addColorStop(0.86, "rgba(0,0,0,1)"); mk.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = mk; g.fillRect(0, 0, w, h);
+        const mk2 = g.createLinearGradient(0, 0, w, 0); mk2.addColorStop(0, "rgba(0,0,0,0)"); mk2.addColorStop(0.2, "rgba(0,0,0,1)"); mk2.addColorStop(1, "rgba(0,0,0,1)");
+        g.fillStyle = mk2; g.fillRect(0, 0, w, h);
+        g.globalCompositeOperation = "source-over";
+        g.strokeStyle = "rgba(255,150,130,0.55)"; g.lineWidth = 5; g.beginPath(); g.moveTo(X(0.42), Y(3.3)); g.lineTo(X(0.42), Y(-3.4)); g.stroke();
+      }, 1560, 1664);
+      const sg = new THREE.BufferGeometry();
+      sg.setAttribute("position", new THREE.Float32BufferAttribute([0, SY[1], SZ[1], 0, SY[1], SZ[0], 0, SY[0], SZ[0], 0, SY[0], SZ[1]].map((v, i) => v), 3));
+      // corners: (x,y,z) -> reorder properly
+      sg.setAttribute("position", new THREE.Float32BufferAttribute([0.015, SY[1], SZ[0], 0.015, SY[1], SZ[1], 0.015, SY[0], SZ[1], 0.015, SY[0], SZ[0]], 3));
+      sg.setAttribute("uv", new THREE.Float32BufferAttribute([0, 1, 1, 1, 1, 0, 0, 0], 2)); sg.setIndex([0, 1, 2, 0, 2, 3]);
+      const cutSlab = mesh(sg, new THREE.MeshBasicMaterial({ map: slabTex, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false }), 2); scene.add(cutSlab);
 
-      // ---------- ear canal ----------
-      const canalMat = std(0xc27a6c, { transparent: true, opacity: 0.30, emissive: 0x4c1d18, roughness: 0.85, side: THREE.DoubleSide, depthWrite: false });
-      const canal = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.40, 0.40, 2.8, 48, 14, true)), canalMat); canal.position.set(0, 0, -1.4); canal.renderOrder = 5; scene.add(canal);
-      const concha = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.70, 0.40, 0.45, 48, 1, true)), canalMat); concha.position.set(0, 0, 0.2); concha.renderOrder = 5; scene.add(concha);
-      const ringMat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false });
-      for (let i = 0; i < 11; i++) {
-        const r = new THREE.Mesh(new THREE.TorusGeometry(0.405, 0.005, 6, 64), ringMat); r.position.set(0, 0, -0.1 - i * 0.26); r.renderOrder = 6; scene.add(r);
-      }
-      // canal wall capillaries (ruby / sapphire)
-      const ruby = std(0xd3173f, { emissive: 0x6a0a1e, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 });
-      const sapph = std(0x2250e6, { emissive: 0x0b2380, roughness: 0.25, metalness: 0.2, transparent: true, opacity: 0.92 });
-      const vessels = []; // {curve, kind, n, speed}
-      function addVessel(pts, r, kind) {
-        const m = tube(pts, r, kind === 0 ? ruby : sapph, 80); scene.add(m);
-        vessels.push({ curve: m.userData.curve, kind, n: 6, sp: 0.07 + rnd() * 0.07, ph: rnd() });
-      }
-      for (let i = 0; i < 5; i++) {
-        const a0 = rnd() * Math.PI * 2, dir = rnd() < 0.5 ? -1 : 1, pts = [];
-        for (let k = 0; k < 7; k++) { const a = a0 + dir * k * 0.28 + Math.sin(k * 1.7 + i) * 0.1, r = 0.385; pts.push(V3(Math.cos(a) * r, Math.sin(a) * r, 0.0 - k * 0.45)); }
-        addVessel(pts, 0.009, i % 2);
-      }
-      // middle-ear capillary net
-      for (let i = 0; i < 9; i++) {
-        const a0 = rnd() * Math.PI * 2, dir = rnd() < 0.5 ? -1 : 1, pts = [], z0 = -2.85 - rnd() * 0.3;
-        for (let k = 0; k < 7; k++) { const a = a0 + dir * k * 0.33 + Math.sin(k * 1.3 + i) * 0.12, r = 1.0 + rnd() * 0.12; pts.push(V3(Math.cos(a) * r, Math.sin(a) * r, z0 - k * 0.27)); }
-        addVessel(pts, 0.014, i % 3 === 0 ? 1 : 0);
-      }
-      const beadGeo = new THREE.SphereGeometry(1, 10, 8);
-      let nBeads = 0; vessels.forEach((v) => (nBeads += v.n));
-      const beadsR = new THREE.InstancedMesh(beadGeo, new THREE.MeshBasicMaterial({ color: 0xff3b5c }), nBeads);
-      const beadsS = new THREE.InstancedMesh(beadGeo, new THREE.MeshBasicMaterial({ color: 0x4d7bff }), nBeads);
-      scene.add(beadsR); scene.add(beadsS);
+      // ================= pinna (auricle) =================
+      const ear = new THREE.Group();
+      const outline = [[0.0, -1.30], [-0.42, -1.02], [-0.72, -0.30], [-0.78, 0.46], [-0.50, 1.16], [0.12, 1.42], [0.56, 1.14], [0.64, 0.56], [0.56, -0.10], [0.46, -0.70], [0.22, -1.16]];
+      const esh = new THREE.Shape(); esh.moveTo(outline[0][0], outline[0][1]); esh.splineThru(outline.slice(1).map((p) => new THREE.Vector2(p[0], p[1]))); esh.closePath();
+      const hole = new THREE.Path(); hole.absarc(0.12, -0.25, 0.5, 0, Math.PI * 2, true); esh.holes.push(hole);
+      const plate = mesh(new THREE.ExtrudeGeometry(esh, { depth: 0.1, bevelEnabled: true, bevelThickness: 0.06, bevelSize: 0.06, bevelSegments: 5, curveSegments: 64 }), skinMat(0xf0a592, 1.0, { emissive: 0x2c0c08, roughness: 0.48 }), 8);
+      ear.add(plate);
+      const rimPts = outline.concat([outline[0]]).map((p) => V3(p[0] * 0.94, p[1] * 0.94, 0.16));
+      const rim = mesh(sweepTube(new THREE.CatmullRomCurve3(rimPts, true), (u) => 0.085 + 0.025 * Math.sin(u * 12), 160, 14), skinMat(0xf4ad9a, 1.0, { emissive: 0x2c0c08 }), 8); ear.add(rim);
+      const anti = mesh(sweepTube(crv([[0.40, 0.88, 0.14], [0.02, 0.92, 0.15], [-0.36, 0.55, 0.15], [-0.46, 0.0, 0.14], [-0.36, -0.62, 0.13]]), (u) => 0.055 + 0.02 * Math.sin(u * 3), 60, 12), skinMat(0xf0a08c, 1.0, { emissive: 0x2c0c08 }), 8); ear.add(anti);
+      const antiB = mesh(sweepTube(crv([[0.02, 0.92, 0.15], [0.26, 0.60, 0.14], [0.34, 0.34, 0.13]]), (u) => 0.045, 24, 10), skinMat(0xf0a08c, 1.0, { emissive: 0x2c0c08 }), 8); ear.add(antiB);
+      const conchaRim = mesh(new THREE.TorusGeometry(0.52, 0.07, 14, 60), skinMat(0xf6b5a3, 1.0, { emissive: 0x2c0c08 }), 8); conchaRim.position.set(0.12, -0.25, 0.14); ear.add(conchaRim);
+      const tragus = mesh(new THREE.SphereGeometry(1, 24, 18), skinMat(0xf2a894, 1.0, { emissive: 0x2c0c08 }), 8); tragus.scale.set(0.12, 0.22, 0.10); tragus.position.set(0.56, -0.12, 0.16); ear.add(tragus);
+      const lobe = mesh(new THREE.SphereGeometry(1, 28, 20), skinMat(0xf6b09c, 1.0, { emissive: 0x2c0c08 }), 8); lobe.scale.set(0.34, 0.34, 0.14); lobe.position.set(0.0, -1.0, 0.10); ear.add(lobe);
+      ear.position.set(-0.12, 0.25, 0.46); ear.rotation.y = 0.36; scene.add(ear);
 
-      // ---------- middle-ear cavity shell ----------
-      const cav = new THREE.Mesh(rot90(new THREE.CylinderGeometry(1.15, 1.15, 2.2, 48, 8, true)), std(0x7a3a3e, { transparent: true, opacity: 0.22, emissive: 0x2a0d12, side: THREE.BackSide, depthWrite: false }));
-      cav.position.set(0, 0, -3.95); cav.renderOrder = 4; scene.add(cav);
-      const cavBack = new THREE.Mesh(new THREE.CircleGeometry(1.15, 48), std(0x3a1a24, { transparent: true, opacity: 0.6, emissive: 0x1a0810, side: THREE.DoubleSide }));
-      cavBack.position.set(0, 0, -5.05); scene.add(cavBack);
-
-      // ---------- tympanic membrane (deformable) ----------
-      const DR = 0.42, RINGS = 14, SEG = 48;
-      const dpos = [], didx = [];
+      // ================= tympanic membrane (deformable ellipse) =================
+      const E0 = canalCurve.getPointAt(1);
+      const nD = V3(0, -0.78, 0.62).normalize(), uD = V3(0, 0.62, 0.78).normalize();
+      const drumRoot = new THREE.Group(); drumRoot.position.copy(E0); drumRoot.matrixAutoUpdate = false;
+      drumRoot.matrix.makeBasis(V3(1, 0, 0), uD, nD).setPosition(E0); drumRoot.matrixWorldNeedsUpdate = true; scene.add(drumRoot);
+      const DRX = 0.30, DRY = 0.48, RINGS = 14, SEG = 48, dpos = [], didx = [];
       dpos.push(0, 0, 0);
-      for (let r = 1; r <= RINGS; r++) for (let s = 0; s < SEG; s++) { const a = (s / SEG) * Math.PI * 2, rr = (r / RINGS) * DR; dpos.push(Math.cos(a) * rr, Math.sin(a) * rr, 0); }
+      for (let r = 1; r <= RINGS; r++) for (let s = 0; s < SEG; s++) { const a = (s / SEG) * Math.PI * 2, q = r / RINGS; dpos.push(Math.cos(a) * q * DRX, Math.sin(a) * q * DRY, 0); }
       for (let s = 0; s < SEG; s++) didx.push(0, 1 + s, 1 + ((s + 1) % SEG));
-      for (let r = 1; r < RINGS; r++) for (let s = 0; s < SEG; s++) {
-        const a = 1 + (r - 1) * SEG + s, b = 1 + (r - 1) * SEG + ((s + 1) % SEG), c = 1 + r * SEG + s, d = 1 + r * SEG + ((s + 1) % SEG);
-        didx.push(a, c, b, b, c, d);
-      }
-      const drumGeo = new THREE.BufferGeometry();
-      drumGeo.setAttribute("position", new THREE.Float32BufferAttribute(dpos, 3)); drumGeo.setIndex(didx);
-      const drumMat = std(0xf0e0d6, { transparent: true, opacity: 0.55, emissive: 0x3a1c22, roughness: 0.35, side: THREE.DoubleSide, depthWrite: false });
-      const drum = new THREE.Mesh(drumGeo, drumMat); drum.position.set(0, 0, -2.8); drum.renderOrder = 7; scene.add(drum);
+      for (let r = 1; r < RINGS; r++) for (let s = 0; s < SEG; s++) { const a = 1 + (r - 1) * SEG + s, b = 1 + (r - 1) * SEG + ((s + 1) % SEG), c = 1 + r * SEG + s, d = 1 + r * SEG + ((s + 1) % SEG); didx.push(a, c, b, b, c, d); }
+      const drumGeo = new THREE.BufferGeometry(); drumGeo.setAttribute("position", new THREE.Float32BufferAttribute(dpos, 3)); drumGeo.setIndex(didx);
+      const drumMat = phys(0xf1e2d8, { transparent: true, opacity: 0.62, emissive: 0x3a1c22, roughness: 0.28, clearcoat: 0.6, depthWrite: false });
+      const drum = mesh(drumGeo, drumMat, 9); drumRoot.add(drum);
+      const drumRim = mesh(new THREE.TorusGeometry(1, 0.05, 10, 64), new THREE.MeshStandardMaterial({ color: 0xe8c8b8, emissive: 0x5a2a2a, roughness: 0.4, clippingPlanes: CP }), 9); drumRim.scale.set(DRX, DRY, 1); drumRoot.add(drumRim);
+      const stressRing = mesh(new THREE.TorusGeometry(1, 0.032, 10, 64), new THREE.MeshBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }), 25); stressRing.scale.set(DRX * 1.06, DRY * 1.06, 1); drumRoot.add(stressRing);
+      const stressRing2 = mesh(new THREE.TorusGeometry(1, 0.02, 10, 64), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false }), 25); drumRoot.add(stressRing2);
+      const stressGlow = glow(0xff2a1a, 1.5); const stressGlow2 = glow(0xff3a2a, 0.9);
+      // profile of the membrane (cut edge) so the bending is visible edge-on
+      const PROF = 44, profBeads = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshStandardMaterial({ color: 0xf4e6dc, emissive: 0x4a2a2a, roughness: 0.3 }), PROF); profBeads.renderOrder = 10; scene.add(profBeads);
+      const profMatTmp = new THREE.Matrix4();
       function updateDrum(dent, vib) {
         const p = drumGeo.attributes.position, n = p.count;
-        for (let i = 0; i < n; i++) {
-          const x = p.getX(i), y = p.getY(i), q = Math.min(1, Math.hypot(x, y) / DR), prof = 1 - q * q;
-          p.setZ(i, -prof * (0.10 + dent) + prof * vib);
-        }
+        for (let i = 0; i < n; i++) { const x = p.getX(i), y = p.getY(i), q = Math.min(1, Math.hypot(x / DRX, y / DRY)), prof = 1 - q * q; p.setZ(i, -prof * (0.07 + dent) + prof * vib); }
         p.needsUpdate = true; drumGeo.computeVertexNormals();
+        const col = new THREE.Color().setRGB(0.95, 0.9 - 0.6 * Math.min(1, dent * 7), 0.86 - 0.7 * Math.min(1, dent * 7)); profBeads.material.color.copy(col); drumMat.color.copy(col);
+        for (let i = 0; i < PROF; i++) { const s = i / (PROF - 1) * 2 - 1, prof = 1 - s * s; const lp = V3(0, s * DRY, -prof * (0.07 + dent) + prof * vib).applyMatrix4(drumRoot.matrix); profMatTmp.makeScale(0.034, 0.034, 0.034).setPosition(lp); profBeads.setMatrixAt(i, profMatTmp); }
+        profBeads.instanceMatrix.needsUpdate = true;
       }
-      const drumRim = new THREE.Mesh(new THREE.TorusGeometry(DR, 0.008, 8, 64), std(0xe9c9b8, { emissive: 0x4a2a2a })); drumRim.position.set(0, 0, -2.8); scene.add(drumRim);
 
-      // ---------- ossicles (ivory) ----------
-      const ivory = std(0xf3e2bf, { emissive: 0x6a4410, emissiveIntensity: 0.35, roughness: 0.38, metalness: 0.05 });
-      const capsule = (r, l, mat) => new THREE.Mesh(new THREE.CapsuleGeometry(r, l, 6, 12), mat);
-      // malleus pivots near the head; handle sticks to the drum umbo
-      const malleus = new THREE.Group(); malleus.position.set(0, 0.46, -3.1);
-      const mHandle = capsule(0.036, 0.46, ivory); mHandle.position.set(0, -0.2, 0.08); mHandle.rotation.x = -0.28; malleus.add(mHandle);
-      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.085, 20, 16), ivory); mHead.position.set(0, 0.0, 0.0); malleus.add(mHead);
-      const mNeck = capsule(0.03, 0.12, ivory); mNeck.position.set(0.03, 0.0, 0.0); mNeck.rotation.z = Math.PI / 2; malleus.add(mNeck);
-      scene.add(malleus);
-      const incus = new THREE.Group(); incus.position.set(0, 0.46, -3.34);
-      const iBody = new THREE.Mesh(new THREE.SphereGeometry(0.1, 20, 16), ivory); iBody.scale.set(0.9, 1.0, 1.15); incus.add(iBody);
-      const iLong = capsule(0.028, 0.34, ivory); iLong.position.set(0, -0.2, -0.1); iLong.rotation.x = 0.25; incus.add(iLong);
-      const iShort = capsule(0.03, 0.18, ivory); iShort.position.set(0, 0.0, -0.17); iShort.rotation.x = Math.PI / 2; incus.add(iShort);
-      const iLent = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), ivory); iLent.position.set(0, -0.38, -0.17); incus.add(iLent);
-      scene.add(incus);
-      const stapes = new THREE.Group(); stapes.position.set(0, 0.08, -3.54);
-      const sHead = new THREE.Mesh(new THREE.SphereGeometry(0.04, 12, 10), ivory); stapes.add(sHead);
-      const sArc1 = new THREE.Mesh(new THREE.TorusGeometry(0.1, 0.014, 8, 24, Math.PI), ivory); sArc1.rotation.set(0, Math.PI / 2, 0); sArc1.position.set(0, 0, -0.1); sArc1.rotation.x = Math.PI / 2; stapes.add(sArc1);
-      const sFoot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 16, 12), ivory); sFoot.scale.set(0.8, 1.2, 0.18); sFoot.position.set(0, 0, -0.21); stapes.add(sFoot);
-      scene.add(stapes);
-      const ossGlow = new THREE.PointLight(0xffd68a, 0, 2.2, 1.5); ossGlow.position.set(0.1, 0.3, -3.3); scene.add(ossGlow);
+      // ================= middle ear: cavity + ossicles (anatomical) =================
+      const cavity = mesh(new THREE.SphereGeometry(1, 40, 30), skinMat(0xc27a8a, 0.16, { emissive: 0x2a0d18, side: THREE.BackSide }), 3); cavity.scale.set(0.82, 1.28, 0.88); cavity.position.set(0.0, 0.45, -3.2); scene.add(cavity);
+      const ivory = phys(IVORY, { roughness: 0.34, clearcoat: 0.5, clearcoatRoughness: 0.35, emissive: 0x6a4410, emissiveIntensity: 0.3, sheen: 0.4, sheenColor: new THREE.Color(0xffe9c0) });
+      const noClip = (m) => { m.clippingPlanes = null; return m; }; noClip(ivory);
+      // malleus
+      const malleus = new THREE.Group(); const mPivot = V3(0, 0.78, -2.95); malleus.position.copy(mPivot); scene.add(malleus);
+      const mCurve = new THREE.CatmullRomCurve3([V3(0, -0.07, -2.66), V3(0, 0.12, -2.55), V3(0, 0.32, -2.52), V3(0, 0.55, -2.68), V3(0, 0.74, -2.92)].map((p) => p.sub(mPivot)));
+      malleus.add(mesh(sweepTube(mCurve, (u) => lerp(0.048, 0.034, Math.sin(u * 3.1) * 0.5 + 0.25) + (u > 0.85 ? 0.03 : 0) + (u < 0.06 ? 0.025 : 0), 40, 14), ivory, 12));
+      const mHead = mesh(new THREE.SphereGeometry(1, 28, 22), ivory, 12); mHead.scale.set(0.105, 0.12, 0.10); mHead.position.set(0, 0.06, -0.03); malleus.add(mHead);
+      const mLat = mesh(new THREE.ConeGeometry(0.04, 0.12, 12), ivory, 12); mLat.position.set(0, -0.28, 0.35); mLat.rotation.x = -1.2; malleus.add(mLat);
+      const mAnt = mesh(sweepTube(crv([[0, 0.02, 0.02], [0, -0.1, 0.2], [0, -0.2, 0.38]]), (u) => 0.02 * (1 - u * 0.7), 14, 8), ivory, 12); malleus.add(mAnt);
+      // incus
+      const incus = new THREE.Group(); const iPivot = V3(0, 0.80, -3.22); incus.position.copy(iPivot); scene.add(incus);
+      const iBody = mesh(new THREE.SphereGeometry(1, 28, 22), ivory, 12); iBody.scale.set(0.13, 0.12, 0.15); incus.add(iBody);
+      incus.add(mesh(sweepTube(crv([[0, 0.0, -0.05], [0, 0.07, -0.20], [0, 0.10, -0.32]]), (u) => 0.055 * (1 - u * 0.75), 14, 10), ivory, 12));   // short process
+      incus.add(mesh(sweepTube(new THREE.CatmullRomCurve3([V3(0, -0.07, 0.03), V3(0, -0.28, 0.08), V3(0, -0.52, 0.04), V3(0, -0.66, -0.05)]), (u) => 0.048 * (1 - u * 0.65), 30, 10), ivory, 12));  // long process
+      const iLent = mesh(new THREE.SphereGeometry(0.05, 16, 12), ivory, 12); iLent.position.set(0, -0.69, -0.06); incus.add(iLent);
+      // stapes (stirrup)
+      const stapes = new THREE.Group(); stapes.position.set(0, 0.06, -3.4); stapes.rotation.y = 0.5; scene.add(stapes);
+      const sHead = mesh(new THREE.SphereGeometry(0.052, 16, 12), ivory, 12); stapes.add(sHead);
+      [-1, 1].forEach((s) => stapes.add(mesh(sweepTube(crv([[0, 0.0, -0.04], [s * 0.09, 0.0, -0.12], [s * 0.15, 0.0, -0.22], [s * 0.11, 0.0, -0.32]]), (u) => 0.02 + 0.006 * u, 24, 8), ivory, 12)));
+      const sFoot = mesh(new THREE.SphereGeometry(1, 24, 16), ivory, 12); sFoot.scale.set(0.15, 0.07, 0.017); sFoot.rotation.set(0, Math.PI / 2, 0); sFoot.scale.set(0.017, 0.2, 0.11); sFoot.position.set(0, 0.0, -0.33); stapes.add(sFoot);
+      const ossGlow = glow(0xffd68a, 1.0);
+      // tendon/ligament threads
+      const sl = mesh(sweepTube(crv([[0, 0.3, -2.9], [0, 0.55, -2.8], [0, 0.88, -2.55]]), (u) => 0.012, 12, 6), new THREE.MeshStandardMaterial({ color: 0xe8b79c, roughness: 0.6 }), 12); scene.add(sl);
 
-      // ---------- cochlea + golden auditory nerves ----------
-      const gold = std(0xf2c23c, { emissive: 0x9a6100, emissiveIntensity: 0.4, roughness: 0.28, metalness: 0.55 });
-      const hel = [];
-      for (let i = 0; i <= 90; i++) { const u = i / 90, a = u * Math.PI * 5, r = lerp(0.55, 0.16, u); hel.push(V3(0.05 + Math.cos(a) * r * 0.8, -0.5 + Math.sin(a) * r * 0.8, -4.1 - u * 0.9)); }
-      const cochlea = tube(hel, 0.06, gold, 180); scene.add(cochlea);
-      const helCurve = cochlea.userData.curve;
-      const nerveMat = std(0xffd35a, { emissive: 0xb87400, emissiveIntensity: 0.35, roughness: 0.3, metalness: 0.4 });
-      const nerves = [];
-      for (let i = 0; i < 6; i++) {
-        const a = (i / 6) * Math.PI * 2, ox = Math.cos(a) * 0.05, oy = Math.sin(a) * 0.05;
-        const pts = [V3(0.05 + ox, -0.55 + oy, -4.9), V3(0.12 + ox + rnd() * 0.1, -0.35 + oy, -5.3), V3(0.25 + rnd() * 0.3, 0.1 + rnd() * 0.2, -5.9), V3(0.1 + rnd() * 0.5, 0.9 + rnd() * 0.3, -6.7), V3(0.0 + rnd() * 0.5, 2.0, -7.6)];
-        const m = tube(pts, 0.026, nerveMat, 60); scene.add(m); nerves.push(m.userData.curve);
+      // ================= inner ear: cochlea, canals, nerves =================
+      const CC = { z: -4.62, y: -0.40 };
+      const spiral = []; const NT = 2.7;
+      for (let i = 0; i <= 140; i++) { const u = i / 140, a = u * NT * Math.PI * 2 + 0.0, r = lerp(0.92, 0.17, Math.pow(u, 0.85)); spiral.push(V3(0.16 + u * 0.10, CC.y + Math.sin(a) * r, CC.z + Math.cos(a) * r)); }
+      const spCurve = new THREE.CatmullRomCurve3(spiral);
+      const cochOuter = mesh(sweepTube(spCurve, (u) => lerp(0.15, 0.055, u), 220, 16), phys(0xf4dcc4, { transparent: true, opacity: 0.55, roughness: 0.25, clearcoat: 0.7, emissive: 0x4a3018, depthWrite: false }), 13); noClip(cochOuter.material); scene.add(cochOuter);
+      const cochMat = flowMat(0xe8a822, 0xfff0a0, 2.2, 0.9);
+      const cochInner = mesh(sweepTube(spCurve, (u) => lerp(0.085, 0.03, u), 220, 12), cochMat, 14); scene.add(cochInner);
+      const vest = mesh(new THREE.SphereGeometry(1, 28, 20), phys(0xf4dcc4, { transparent: true, opacity: 0.5, roughness: 0.3, emissive: 0x4a3018, depthWrite: false }), 13); noClip(vest.material); vest.scale.set(0.24, 0.26, 0.26); vest.position.set(0.18, 0.15, -3.9); scene.add(vest);
+      const sc = (cz, cy, ry, rz, rot) => { const g = new THREE.TorusGeometry(0.40, 0.034, 10, 56); const m = mesh(g, noClip(phys(0xf0d8bc, { transparent: true, opacity: 0.8, roughness: 0.3, emissive: 0x3a2812 })), 13); m.position.set(0.22, cy, cz); m.rotation.set(rz, ry, rot); m.scale.set(1, 1, 1); scene.add(m); };
+      sc(-4.1, 1.0, 0, 0, 0.3); sc(-4.45, 1.12, 1.2, 0.3, 0.2); sc(-4.0, 0.95, 0.6, 1.2, 0.8);
+      // auditory nerve bundle (golden fibres) -> brain stem
+      const nerveMat = flowMat(0xf0b82a, 0xfff3b0, 1.4, 1.5); const NF_ = 9, nerveCurves = [];
+      for (let i = 0; i < NF_; i++) {
+        const a = (i / NF_) * Math.PI * 2, ox = Math.cos(a) * 0.07, oy = Math.sin(a) * 0.07;
+        const c = crv([[0.2 + ox, CC.y + oy, CC.z - 0.05], [0.24 + ox * 1.2, CC.y + 0.5 + oy, CC.z - 0.12], [0.26 + ox * 1.4, 1.5 + oy, CC.z - 0.30 + ox], [0.24 + ox * 1.1, 2.55 + oy, CC.z - 0.4], [0.2 + ox * 0.7, 3.2 + oy, -4.9 + ox]]);
+        nerveCurves.push(c); scene.add(mesh(sweepTube(c, (u) => 0.034 * (1 - 0.3 * u), 80, 8, i * 0.11), nerveMat, 14));
       }
-      const NP = 6 * 5;
-      const pulses = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 10), new THREE.MeshBasicMaterial({ color: 0xfff1b0, transparent: true, opacity: 0.95, blending: THREE.AdditiveBlending, depthWrite: false }), NP + 6);
-      scene.add(pulses);
-      const cochLight = new THREE.Mesh(new THREE.SphereGeometry(0.05, 16, 12), new THREE.MeshBasicMaterial({ color: 0xfff0b0, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false }));
-      scene.add(cochLight);
+      // brain (hologram with gyri)
+      const brainG = new THREE.SphereGeometry(1, 96, 64);
+      { const p = brainG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i); const k = 1 + 0.045 * Math.sin(x * 7 + y * 5) * Math.cos(z * 6) + 0.03 * Math.sin(x * 11 + z * 9 + y * 4) + (Math.abs(x) < 0.06 && y > 0 ? -0.05 : 0); p.setXYZ(i, x * k * 1.3, y * k * 0.92, z * k * 1.02); } brainG.computeVertexNormals(); }
+      const brainMat = new THREE.MeshPhysicalMaterial({ color: 0xc9a0e8, roughness: 0.4, transparent: true, opacity: 0.58, emissive: 0x3a1a68, emissiveIntensity: 0.6, clearcoat: 0.5, sheen: 0.6, sheenColor: new THREE.Color(0xffb0f0), depthWrite: false });
+      const brain = mesh(brainG, brainMat, 15); brain.position.set(0.5, 3.75, -4.7); brain.scale.setScalar(1.15); scene.add(brain);
+      const brainGlow = glow(0xffd36a, 5.0);
 
-      // ---------- wax plug ----------
-      const waxGeo = new THREE.SphereGeometry(1, 96, 64);
-      {
-        const p = waxGeo.attributes.position, cols = [];
-        for (let i = 0; i < p.count; i++) {
-          const x = p.getX(i), y = p.getY(i), z = p.getZ(i);
-          const n = 0.10 * Math.sin(x * 5.1 + y * 3.3) * Math.cos(z * 4.7 + x * 2.1) + 0.06 * Math.sin(y * 9.3 + z * 7.7) + 0.035 * Math.sin(x * 17 + z * 13 + y * 11);
-          const k = 1 + n;
-          p.setXYZ(i, x * 0.355 * k, y * 0.355 * k, z * 0.40 * k * 1.0);
-          const c = 0.55 + 0.45 * (0.5 + 0.5 * Math.sin(x * 6 + y * 4 + z * 9)); cols.push(0.5 * c, 0.27 * c, 0.05 * c);
+      // ================= capillaries: organic branching ruby/sapphire =================
+      const rubyMat = flowMat(0xc00f30, 0xff7a96, 1.6, 0.6), sapMat = flowMat(0x1a3fd0, 0x86a8ff, 1.6, -0.55);
+      const vtmp = V3(0, 0, 0);
+      function vessel(root, dir, len, r, depth, mat) {
+        const pts = [root.clone()]; const p = root.clone(), d = dir.clone().normalize();
+        for (let i = 0; i < 4; i++) { d.x += (rnd() - 0.5) * 0.55; d.y += (rnd() - 0.5) * 0.55; d.z += (rnd() - 0.5) * 0.55; d.normalize(); p.addScaledVector(d, len / 4); pts.push(p.clone()); }
+        const c = new THREE.CatmullRomCurve3(pts); scene.add(mesh(sweepTube(c, (u) => r * (1 - 0.6 * u), 28, 6, rnd()), mat, 11));
+        if (depth > 0) for (const k of [0.4, 0.72]) { const pt = c.getPointAt(k), tg = c.getTangentAt(k); const side = V3((rnd() - 0.5), (rnd() - 0.5), (rnd() - 0.5)).cross(tg).normalize().multiplyScalar(0.8).add(tg).normalize(); vessel(pt, side, len * 0.62, r * 0.62, depth - 1, mat); }
+      }
+      for (let i = 0; i < 9; i++) {  // along the canal wall (far half)
+        const u = 0.12 + (i / 9) * 0.84, P = canalCurve.getPointAt(u), t = canalCurve.getTangentAt(u), l = Math.hypot(t.y, t.z) || 1, th = 0.35 + rnd() * 2.4, r = rc(u) * 1.22;
+        const root = V3(Math.sin(th) * r, P.y + (t.z / l) * Math.cos(th) * r, P.z - (t.y / l) * Math.cos(th) * r);
+        vessel(root, V3(0.0, -t.y * (i % 2 ? 1 : -1), -t.z * (i % 2 ? 1 : -1)), 0.5, 0.017, 2, i % 3 ? rubyMat : sapMat);
+      }
+      for (let i = 0; i < 7; i++) vessel(V3(0.35 + rnd() * 0.5, -0.6 + rnd() * 1.8, -2.9 - rnd() * 1.0), V3(rnd() - 0.5, rnd() - 0.2, -0.6), 0.8, 0.022, 2, i % 3 ? rubyMat : sapMat);   // cavity net
+      for (let i = 0; i < 5; i++) vessel(V3(0.3 + rnd() * 0.3, -1.2 + rnd() * 2.2, 0.2 + rnd() * 0.5), V3(0.1, rnd() - 0.5, 0.2), 0.9, 0.026, 2, i % 2 ? rubyMat : sapMat);   // pinna base
+
+      // ================= ear wax (deformable amber mass) =================
+      const ZL = 0.40, WRX = 0.255;
+      const waxGeo = new THREE.SphereGeometry(1, 88, 60); const waxRest = waxGeo.attributes.position.array.slice(); const wcols = [];
+      for (let i = 0; i < waxGeo.attributes.position.count; i++) {
+        const x = waxRest[i * 3], y = waxRest[i * 3 + 1], z = waxRest[i * 3 + 2];
+        const n = 0.075 * Math.sin(x * 6.1 + y * 4.3) * Math.cos(z * 5.7 + x * 2.1) + 0.045 * Math.sin(y * 11.3 + z * 8.7) + 0.02 * Math.sin(x * 22 + z * 17 + y * 13);
+        const k = 1 + n; waxRest[i * 3] = x * WRX * k; waxRest[i * 3 + 1] = y * WRX * k; waxRest[i * 3 + 2] = z * ZL * k;
+        const c = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(x * 7 + y * 5 + z * 9)) * (0.7 + 0.3 * Math.sin(z * 22)); wcols.push(0.55 * c, 0.27 * c, 0.05 * c);
+      }
+      waxGeo.setAttribute("color", new THREE.Float32BufferAttribute(wcols, 3));
+      const waxMat = new THREE.MeshPhysicalMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.05, clearcoat: 0.7, clearcoatRoughness: 0.28, emissive: 0x4a2200, emissiveIntensity: 0.9 });
+      const wax = mesh(waxGeo, waxMat, 16); scene.add(wax);
+      const waxL = new THREE.PointLight(0xff9a3a, 0, 1.8, 1.6); scene.add(waxL);
+      function deformWax(cz, pull, neck, press) {
+        const p = waxGeo.attributes.position, n = p.count;
+        for (let i = 0; i < n; i++) {
+          const x = waxRest[i * 3], y = waxRest[i * 3 + 1], z = waxRest[i * 3 + 2], a = z / ZL, w = smooth(-0.35, 1.0, a);
+          const thin = 1 - neck * 0.6 * 4 * w * (1 - w), zz = (z + pull * Math.pow(w, 1.2)) * (1 - 0.05 * press);
+          p.setXYZ(i, x * thin * (1 + 0.04 * press), y * thin * (1 + 0.04 * press), zz + cz);
         }
-        waxGeo.setAttribute("color", new THREE.Float32BufferAttribute(cols, 3)); waxGeo.computeVertexNormals();
+        p.needsUpdate = true; waxGeo.computeVertexNormals();
       }
-      const waxMat = new THREE.MeshStandardMaterial({ vertexColors: true, color: 0xffffff, roughness: 0.38, metalness: 0.08, emissive: 0x3a1a00, emissiveIntensity: 0.9 });
-      const wax = new THREE.Mesh(waxGeo, waxMat); scene.add(wax);
-      const waxL = new THREE.PointLight(0xff9a3a, 0.0, 2.2, 1.6); scene.add(waxL);
 
-      // ---------- micro-vacuum + nitrile-gloved hand ----------
-      const C = V3(0.0, -0.04, -2.07);
-      const D = V3(-0.5, -0.42, -5.4).normalize();
-      const vac = new THREE.Group();
-      const steel = std(0xcfd8e3, { metalness: 0.9, roughness: 0.22 });
-      const tipTube = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.045, 0.055, 2.5, 20)), steel); tipTube.position.z = 1.25; vac.add(tipTube);
-      const nozzle = new THREE.Mesh(new THREE.TorusGeometry(0.055, 0.016, 10, 24), std(0x38bdf8, { emissive: 0x0a5a82, metalness: 0.3 })); nozzle.position.z = 0.0; vac.add(nozzle);
-      const bodyM = std(0x141b26, { roughness: 0.4, metalness: 0.5 });
-      const vbody = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.11, 0.095, 1.7, 24)), bodyM); vbody.position.z = 3.2; vac.add(vbody);
-      const cone = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.062, 0.11, 0.35, 24)), bodyM); cone.position.z = 2.5; vac.add(cone);
-      for (let i = 0; i < 4; i++) { const g = new THREE.Mesh(new THREE.TorusGeometry(0.108, 0.012, 8, 24), std(0x38bdf8, { emissive: 0x0a4a70 })); g.position.z = 2.85 + i * 0.1; vac.add(g); }
-      const hose = tube([V3(0, 0, 4.0), V3(0.05, 0.3, 4.7), V3(0.6, 1.0, 5.7), V3(1.5, 1.2, 7.1), V3(2.6, 1.1, 8.7)], 0.075, std(0x0b0f16, { roughness: 0.6 }), 40); vac.add(hose);
-      const nitrile = std(0x2d78e8, { roughness: 0.30, metalness: 0.0, emissive: 0x0a2a70, emissiveIntensity: 0.35 });
-      function seg(a, b, r) { const dir = new THREE.Vector3().subVectors(b, a), m = new THREE.Mesh(new THREE.CapsuleGeometry(r, dir.length(), 6, 12), nitrile); m.position.copy(a).add(b).multiplyScalar(0.5); m.quaternion.setFromUnitVectors(V3(0, 1, 0), dir.clone().normalize()); return m; }
-      const hand = new THREE.Group();
-      hand.add(seg(V3(0.0, 0.17, 1.5), V3(0.0, 0.2, 1.95), 0.05)); hand.add(seg(V3(0.0, 0.2, 1.95), V3(0.02, 0.26, 2.4), 0.05));   // index
-      hand.add(seg(V3(0.15, -0.02, 1.55), V3(0.15, -0.08, 1.95), 0.055)); hand.add(seg(V3(0.15, -0.08, 1.95), V3(0.12, -0.12, 2.3), 0.055)); // thumb
-      hand.add(seg(V3(-0.12, -0.13, 1.8), V3(-0.12, -0.17, 2.3), 0.05));  // middle
-      hand.add(seg(V3(-0.2, -0.08, 2.1), V3(-0.22, -0.14, 2.6), 0.047));  // ring
-      hand.add(seg(V3(0.08, 0.2, 2.5), V3(0.2, 0.22, 3.1), 0.06));
-      const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), nitrile); palm.scale.set(0.36, 0.26, 0.55); palm.position.set(0.04, 0.1, 3.0); hand.add(palm);
-      hand.add(seg(V3(0.05, 0.1, 3.4), V3(0.7, 0.55, 5.4), 0.21));         // wrist/forearm
-      const cuff = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.27, 0.3, 0.7, 20)), std(0xe9eef5, { roughness: 0.8 })); cuff.position.set(0.5, 0.42, 5.0); cuff.lookAt(V3(0.9, 0.75, 6.0)); hand.add(cuff);
-      hand.add(seg(V3(0.7, 0.55, 5.4), V3(1.9, 1.3, 8.6), 0.3));
-      hand.position.z = 1.1; hand.scale.setScalar(0.8); vac.add(hand);
-      scene.add(vac);
-
-      // ---------- cotton swab (holographic replay) ----------
-      const swabMat = std(0xbfeaff, { transparent: true, opacity: 0.0, emissive: 0x4fb8ff, emissiveIntensity: 0.9, roughness: 0.6, depthWrite: false });
-      const cottonMat = std(0xf4fbff, { transparent: true, opacity: 0.0, emissive: 0x8ad0ff, emissiveIntensity: 0.55, roughness: 0.95, depthWrite: false });
-      const swab = new THREE.Group();
-      const stick = new THREE.Mesh(rot90(new THREE.CylinderGeometry(0.028, 0.028, 2.6, 12)), swabMat); stick.position.z = 1.45; swab.add(stick);
-      const cotGeo = new THREE.SphereGeometry(0.16, 20, 16);
-      { const p = cotGeo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.12 * Math.sin(x * 40 + y * 30) * Math.cos(z * 35); p.setXYZ(i, x * k, y * k, z * k * 1.9); } cotGeo.computeVertexNormals(); }
-      const cotton = new THREE.Mesh(cotGeo, cottonMat); cotton.position.z = 0.18; swab.add(cotton);
-      swab.renderOrder = 8; scene.add(swab);
-
-      // ---------- sound rings ----------
-      const RING_N = 22, RT0 = 10.0, RDT = 0.5, RSP = 5.0, RZ0 = 3.2;
-      const rings = [];
-      const ringGeo = new THREE.TorusGeometry(1, 0.012, 8, 80);
-      for (let k = 0; k < RING_N; k++) {
-        const mat = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
-        const m = new THREE.Mesh(ringGeo, mat); m.renderOrder = 9; scene.add(m); rings.push({ m, mat, tk: RT0 + k * RDT, tc: null });
+      // ================= surgeon hand + Zoellner suction probe + speculum =================
+      const probe = new THREE.Group(); scene.add(probe);   // tip at local origin, shaft toward +z
+      const steel = new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1.0, roughness: 0.18 });
+      const rod = (r0, r1, l, z0, mat) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r0, l, 24, 1), mat); m.rotation.x = Math.PI / 2; m.position.z = z0 + l / 2; return m; };
+      probe.add(rod(0.040, 0.040, 2.6, 0.0, steel)); probe.add(rod(0.040, 0.060, 0.5, 2.6, steel)); probe.add(rod(0.060, 0.060, 0.5, 3.1, steel));
+      const tipRing = new THREE.Mesh(new THREE.TorusGeometry(0.043, 0.010, 10, 24), new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0a5a82, emissiveIntensity: 1.2 })); probe.add(tipRing);
+      const hb = new THREE.MeshStandardMaterial({ color: 0x151c28, roughness: 0.35, metalness: 0.6 });
+      probe.add(rod(0.12, 0.12, 1.4, 3.6, hb));
+      for (let i = 0; i < 4; i++) { const g = new THREE.Mesh(new THREE.TorusGeometry(0.122, 0.012, 8, 28), steel); g.position.z = 3.8 + i * 0.28; probe.add(g); }
+      const port = new THREE.Mesh(new THREE.TorusGeometry(0.075, 0.022, 10, 24), steel); port.position.set(0, 0.13, 4.5); port.rotation.x = 1.3; probe.add(port);
+      probe.add(mesh(sweepTube(crv([[0, 0, 5.0], [0, 0.15, 5.6], [0.1, 0.9, 6.6], [0.2, 2.2, 8.4], [0.2, 3.6, 10.2]]), () => 0.07, 40, 10), new THREE.MeshStandardMaterial({ color: 0x0b0f16, roughness: 0.55 }), 12));
+      // nitrile glove hand (anatomical, pen/power grip)
+      const nit = new THREE.MeshPhysicalMaterial({ color: 0x2a7de8, roughness: 0.30, clearcoat: 0.7, clearcoatRoughness: 0.22, sheen: 0.4, sheenColor: new THREE.Color(0x9ad0ff), emissive: 0x06235e, emissiveIntensity: 0.4 });
+      const hand = new THREE.Group(); hand.scale.setScalar(1.3); hand.position.set(0, -0.12, -1.3); probe.add(hand);
+      const palm = new THREE.Mesh(new THREE.SphereGeometry(1, 36, 28), nit); palm.scale.set(0.40, 0.24, 0.66); palm.position.set(0.05, 0.38, 4.62); hand.add(palm);
+      for (let i = 0; i < 4; i++) {
+        const zi = 3.62 + i * 0.19, L = [1.0, 1.08, 1.0, 0.82][i];
+        const c = crv([[0.17, 0.42, zi + 0.2], [0.10, 0.37 + 0.02 * L, zi], [-0.0, 0.25, zi - 0.03], [-0.15, 0.06, zi - 0.02], [-0.13, -0.14, zi + 0.0 + (L < 0.9 ? 0.02 : 0)]]);
+        hand.add(mesh(sweepTube(c, (u) => 0.082 - 0.02 * u, 28, 14), nit, 12));
+        const kn = new THREE.Mesh(new THREE.SphereGeometry(0.09, 16, 12), nit); kn.position.set(0.17, 0.42, zi + 0.2); hand.add(kn);
+        const tipC = new THREE.Mesh(new THREE.SphereGeometry(0.066, 14, 10), nit); tipC.position.set(-0.13, -0.14, zi); hand.add(tipC);
       }
-      // ---------- ambience particles ----------
-      const NDUST = 150, dpts = new Float32Array(NDUST * 3), dseed = [];
-      for (let i = 0; i < NDUST; i++) dseed.push([rnd() * Math.PI * 2, 0.05 + rnd() * 0.33, rnd(), 0.02 + rnd() * 0.06, rnd() * 6]);
+      hand.add(mesh(sweepTube(crv([[0.0, 0.30, 5.05], [-0.14, 0.16, 4.5], [-0.20, 0.08, 4.05], [-0.16, 0.02, 3.55]]), (u) => 0.088 - 0.03 * u, 30, 14), nit, 12));    // thumb
+      const thTip = new THREE.Mesh(new THREE.SphereGeometry(0.058, 14, 10), nit); thTip.position.set(-0.16, 0.02, 3.5); hand.add(thTip);
+      const forearm = crv([[0.05, 0.42, 5.0], [0.12, 0.8, 5.7], [0.2, 1.7, 7.2], [0.3, 3.0, 9.2], [0.4, 4.6, 11.5]]);
+      hand.add(mesh(sweepTube(forearm, (u) => 0.19 + 0.10 * u, 50, 18), nit, 12));
+      const cuff = mesh(sweepTube(crv([[0.17, 1.35, 6.5], [0.22, 2.0, 7.6], [0.3, 3.3, 9.6]]), (u) => 0.30 + 0.12 * u, 20, 18), new THREE.MeshStandardMaterial({ color: 0xe8edf5, roughness: 0.85 }), 12); hand.add(cuff);
+      const gown = mesh(sweepTube(crv([[0.3, 3.3, 9.6], [0.4, 4.6, 11.5], [0.5, 6.4, 14.0]]), (u) => 0.46 + 0.2 * u, 20, 18), new THREE.MeshStandardMaterial({ color: 0x9fc8b8, roughness: 0.9 }), 12); hand.add(gown);
+      // speculum (otoscope funnel) with LED ring, cut open like the canal
+      const spec = new THREE.Group(); scene.add(spec);   // narrow tip at local z=0, flares toward +z
+      const lp = [[0.19, 0], [0.21, 0.12], [0.27, 0.36], [0.38, 0.72], [0.48, 1.0], [0.5, 1.08]].map((p) => new THREE.Vector2(p[0], p[1]));
+      const specGeo = new THREE.LatheGeometry(lp, 56); specGeo.rotateX(Math.PI / 2);
+      const specMat = new THREE.MeshStandardMaterial({ color: 0x242b36, metalness: 0.85, roughness: 0.3, side: THREE.DoubleSide, clippingPlanes: CP });
+      spec.add(new THREE.Mesh(specGeo, specMat));
+      const specRim = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.032, 12, 56), new THREE.MeshStandardMaterial({ color: 0xd0d8e2, metalness: 1.0, roughness: 0.2, clippingPlanes: CP })); specRim.position.z = 1.08; spec.add(specRim);
+      const led = new THREE.Mesh(new THREE.TorusGeometry(0.455, 0.02, 10, 56), new THREE.MeshBasicMaterial({ color: 0xfff3dc })); led.position.z = 1.03; spec.add(led);
+      const head2 = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.56, 0.5, 40, 1, true), new THREE.MeshStandardMaterial({ color: 0x1a212c, metalness: 0.8, roughness: 0.35, side: THREE.DoubleSide, clippingPlanes: CP })); head2.rotation.x = Math.PI / 2; head2.position.z = 1.34; spec.add(head2);
+      const lens = new THREE.Mesh(new THREE.TorusGeometry(0.6, 0.03, 10, 48), steel); lens.position.z = 1.6; spec.add(lens);
+      spec.add(mesh(sweepTube(crv([[0, 0.5, 1.3], [0, 1.2, 1.9], [0.1, 2.3, 3.0], [0.15, 3.6, 4.4]]), () => 0.11, 30, 14), new THREE.MeshStandardMaterial({ color: 0x1a212c, metalness: 0.7, roughness: 0.4 }), 12));
+      const beam = new THREE.Mesh(new THREE.ConeGeometry(0.52, 3.2, 40, 1, true), new THREE.ShaderMaterial({
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, uniforms: { uA: { value: 0 } },
+        vertexShader: "varying float vY; varying vec3 vN; varying vec3 vV; void main(){ vY=position.y; vN=normalize(normalMatrix*normal); vec4 mv=modelViewMatrix*vec4(position,1.0); vV=normalize(-mv.xyz); gl_Position=projectionMatrix*mv; }",
+        fragmentShader: "uniform float uA; varying float vY; varying vec3 vN; varying vec3 vV; void main(){ float f=clamp((vY+1.6)/3.2,0.0,1.0); float e=pow(abs(dot(normalize(vN),normalize(vV))),0.8); gl_FragColor=vec4(vec3(1.0,0.92,0.78)*0.55*e*f*uA, 1.0); }" }));
+      beam.rotation.x = -Math.PI / 2; beam.position.z = -1.6; beam.renderOrder = 22; spec.add(beam);
+
+      // ================= cotton swab (hologram replay) =================
+      const swabMat = new THREE.MeshStandardMaterial({ color: 0xe8f6ff, emissive: 0x4fb8ff, emissiveIntensity: 0.8, transparent: true, opacity: 0, roughness: 0.6, depthWrite: false });
+      const cotMat = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0x9ad4ff, emissiveIntensity: 0.9, transparent: true, opacity: 0, roughness: 1.0, depthWrite: false });
+      const swab = new THREE.Group(); scene.add(swab);   // tip at local z=0
+      swab.add(rod(0.032, 0.032, 3.4, 0.2, swabMat));
+      const cotG = new THREE.SphereGeometry(0.17, 28, 22);
+      { const p = cotG.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + 0.10 * Math.sin(x * 50 + y * 37) * Math.cos(z * 41) + 0.05 * Math.sin(z * 90 + x * 60); p.setXYZ(i, x * k * 0.92, y * k * 0.92, z * k * 1.55); } cotG.computeVertexNormals(); }
+      const cotton = new THREE.Mesh(cotG, cotMat); cotton.position.z = 0.24; swab.add(cotton);
+
+      // ================= sound waves =================
+      const RING_N = 22, RT0 = 9.8, RDT = 0.5, RSP = 4.6, RZ0 = 3.4;
+      const capG = new THREE.SphereGeometry(1, 40, 12, 0, Math.PI * 2, 0, 1.1); capG.rotateX(-Math.PI / 2);
+      const rimG = new THREE.TorusGeometry(0.89, 0.025, 8, 64);
+      const rings = []; for (let k = 0; k < RING_N; k++) {
+        const g = new THREE.Group(), cm = new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+        const rm = new THREE.MeshBasicMaterial({ color: 0x8fe0ff, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+        const c = new THREE.Mesh(capG, cm), r = new THREE.Mesh(rimG, rm); r.position.z = -0.0; r.position.z = -(1 - Math.cos(1.1)) * 0 ; g.add(c); g.add(r); g.renderOrder = 24; c.renderOrder = 24; r.renderOrder = 24; scene.add(g);
+        rings.push({ g, cm, rm, tk: RT0 + k * RDT, tc: null });
+      }
+      // ================= particles =================
+      const NDUST = 220, dpts = new Float32Array(NDUST * 3), dseed = [];
+      for (let i = 0; i < NDUST; i++) dseed.push([rnd(), rnd(), rnd(), 0.02 + rnd() * 0.05]);
       const dustGeo = new THREE.BufferGeometry(); dustGeo.setAttribute("position", new THREE.BufferAttribute(dpts, 3));
-      const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.011, color: 0xaadcff, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
-      dust.frustumCulled = false; scene.add(dust);
-      // wax flakes / suction stream
-      const NF = 60, fpts = new Float32Array(NF * 3), fseed = [];
-      for (let i = 0; i < NF; i++) fseed.push([rnd() * Math.PI * 2, rnd() * 0.32, rnd(), 0.9 + rnd() * 0.8]);
+      const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.028, color: 0xaadcff, transparent: true, opacity: 0.4, depthWrite: false, blending: THREE.AdditiveBlending })); dust.frustumCulled = false; scene.add(dust);
+      const NFK = 70, fpts = new Float32Array(NFK * 3), fseed = [];
+      for (let i = 0; i < NFK; i++) fseed.push([rnd() * 6.28, rnd() * 0.22, rnd(), 0.9 + rnd() * 0.9]);
       const flakeGeo = new THREE.BufferGeometry(); flakeGeo.setAttribute("position", new THREE.BufferAttribute(fpts, 3));
-      const flakes = new THREE.Points(flakeGeo, new THREE.PointsMaterial({ size: 0.04, color: 0xe08a2a, transparent: true, opacity: 0.0, depthWrite: false }));
-      flakes.frustumCulled = false; scene.add(flakes);
+      const flakes = new THREE.Points(flakeGeo, new THREE.PointsMaterial({ size: 0.05, color: 0xe08a2a, transparent: true, opacity: 0, depthWrite: false })); flakes.frustumCulled = false; scene.add(flakes);
+      const suckGlow = glow(0x6fd6ff, 0.7);
+      const cochSpark = glow(0xfff0b0, 0.7), nerveSparks = []; for (let i = 0; i < 6; i++) nerveSparks.push(glow(0xffe58a, 0.5));
+      const waveHit = glow(0x7fdcff, 1.0), waxHit = glow(0xff6a3a, 1.0);
 
-      // ---------- motion model ----------
-      const waxZ = (t) => {
-        if (t < 6.45) return -2.45;
-        if (t < 7.0) return lerp(-2.45, -1.55, ease((t - 6.45) / 0.55));
-        if (t < 7.4) return -1.55;
-        if (t < 9.2) return lerp(-1.55, -2.45, ease((t - 7.4) / 1.8));
-        return -2.45;
+      // ================= motion model (seekable, deterministic) =================
+      const CZ = (z) => { let best = canalCurve.getPointAt(clamp01((0.46 - z) / 3.08)); return best.y; };   // canal centre height at z
+      const WAXZ0 = -2.12;      // packed position (centre z)
+      const waxBase = (t) => {
+        if (t < 5.0) return WAXZ0;
+        if (t < 5.7) return lerp(WAXZ0, -0.95, ease((t - 5.0) / 0.7));   // replay rewind
+        if (t < 6.1) return -0.95;
+        if (t < 8.0) return lerp(-0.95, WAXZ0, ease((t - 6.1) / 1.9));    // swab pushes it deeper
+        return WAXZ0;
       };
-      const pullB = (t) => 6.2 * Math.pow(clamp01((t - 12.7) / 1.15), 1.7);
-      const vacB = (t) => {
-        if (t < 2.7) return 7.0 * (1 - ease(clamp01((t - 0.15) / 2.55)));
-        if (t < 6.2) return 0.025 * Math.sin(t * 30) * smooth(2.7, 3.0, t);
-        if (t < 6.9) return lerp(0, 4.6, ease((t - 6.2) / 0.7));
-        if (t < 10.8) return 4.6;
-        if (t < 12.3) return lerp(4.6, 0, ease((t - 10.8) / 1.5));
-        if (t < 12.7) return 0.02 * Math.sin(t * 40);
-        return pullB(t);
+      const pullDist = (t) => {
+        if (t >= 2.75 && t < 5.0) return 0.07 + 0.05 * Math.sin(t * 9) * smooth(2.75, 3.2, t);
+        if (t >= 12.45 && t < 12.9) return 0.8 * smooth(12.45, 12.88, t);
+        if (t >= 12.9 && t < 13.25) return 0.8 * (1 - smooth(12.9, 13.2, t));
+        return 0;
       };
-      const waxPresent = (t) => t < 13.95;
-      const waxCenter = (t, out) => {
-        if (t >= 12.7) return out.copy(C).addScaledVector(D, 0.4).addScaledVector(D, -pullB(t));
-        const z = waxZ(t);
-        out.set(0, -0.02, z);
-        if (t > 12.3) { out.x += 0.012 * Math.sin(t * 55); out.y += 0.008 * Math.cos(t * 47); }
-        if (t > 3.0 && t < 6.2) { out.x += 0.006 * Math.sin(t * 61); out.y += 0.006 * Math.cos(t * 53); }
-        return out;
+      const waxNeck = (t) => (t >= 12.45 && t < 13.2 ? (t < 12.9 ? smooth(12.45, 12.88, t) : 1 - smooth(12.9, 13.1, t)) : 0.1 * pulse(2.75, 3.2, 4.8, 5.0, t));
+      const outDist = (t) => 6.0 * Math.pow(clamp01((t - 12.9) / 1.2), 1.6);
+      const waxPos = (t) => waxBase(t) + outDist(t);
+      const waxPresent = (t) => t < 14.3;
+      const waxFrontZ = (t) => (t < 12.9 ? waxBase(t) + ZL + pullDist(t) : waxBase(t) + ZL + outDist(t) + pullDist(t));
+      const waxHitF = (t) => (waxPresent(t) ? waxFrontZ(t) : -99);
+      // probe tip: z & y
+      const probeTipZ = (t) => {
+        if (t < 2.7) { const k = ease(clamp01((t - 0.35) / 2.35)); return lerp(5.0, waxFrontZ(2.7) - 0.01, k); }
+        if (t < 5.0) return waxFrontZ(t) - 0.01;
+        if (t < 5.7) return lerp(waxFrontZ(5.0) - 0.01, 5.0, ease((t - 5.0) / 0.7));
+        if (t < 10.9) return 5.0;
+        if (t < 12.3) return lerp(5.0, waxFrontZ(12.3) - 0.01, ease((t - 10.9) / 1.4));
+        if (t < 12.9) return waxFrontZ(t) - 0.01;
+        return waxFrontZ(t) - 0.01;
       };
-      const waxFront = (t) => (waxPresent(t) && t < 12.7 ? waxZ(t) + 0.40 : (t >= 12.7 && t < 13.95 ? C.z + D.z * 0 + (-pullB(t) * D.z) : -99));
-      // precompute contact time for every ring (blocked by wax) - deterministic
-      rings.forEach((r) => {
-        for (let u = r.tk; u < r.tk + 2.5; u += 0.01) {
-          const z = RZ0 - RSP * (u - r.tk), f = waxFront(u);
-          if (f > -50 && z <= f + 0.04) { r.tc = u; break; }
-          if (z < -2.8) break;
-        }
-      });
-      const drumHits = rings.filter((r) => r.tc === null).map((r) => r.tk + (RZ0 + 2.8) / RSP);
+      const probeOff = (t) => (t < 2.1 ? 1.0 - ease(clamp01((t - 0.35) / 1.6)) : (t > 14.0 ? smooth(14.0, 15.0, t) : (t > 5.0 && t < 5.7 ? smooth(5.0, 5.6, t) : (t > 10.9 && t < 12.0 ? 1 - smooth(10.9, 11.9, t) : (t >= 5.7 && t <= 10.9 ? 1 : 0)))));
+      const specZ = (t) => { // narrow tip z (wide end toward +z)
+        if (t < 1.0) return 3.4;
+        if (t < 2.0) return lerp(3.4, 0.28, ease((t - 1.0) / 1.0));
+        if (t < 5.0) return 0.28;
+        if (t < 5.7) return lerp(0.28, 3.4, ease((t - 5.0) / 0.7));
+        if (t < 10.9) return 3.4;
+        if (t < 11.9) return lerp(3.4, 0.28, ease((t - 10.9) / 1.0));
+        if (t < 14.0) return 0.28;
+        return lerp(0.28, 3.4, ease((t - 14.0) / 0.9));
+      };
+      const specY = (z) => 0.03 + 0.0 * z;
+      // sound rings: precompute contact with the wax, deterministic
+      rings.forEach((r) => { for (let u = r.tk; u < r.tk + 3.0; u += 0.01) { const z = RZ0 - RSP * (u - r.tk), f = waxHitF(u); if (f > -50 && z <= f + 0.05) { r.tc = u; break; } if (z < -2.7) break; } });
+      const drumHits = rings.filter((r) => r.tc === null).map((r) => r.tk + (RZ0 + 2.62) / RSP);
       const drumVib = (t) => { let v = 0; for (const ta of drumHits) { const u = t - ta; if (u > 0 && u < 1.2) v += Math.exp(-u * 4.5) * Math.sin(u * 2 * Math.PI * 9); } return v; };
-      const pressure = (t) => {
-        let p = smooth(8.4, 9.3, t) * (t < 12.7 ? 1 : 0);
-        if (t >= 12.7) { const u = t - 12.7; p = Math.exp(-u * 7) * Math.cos(u * 14) * 0.9; }
-        return p;
-      };
-      const wake = (t) => smooth(14.0, 15.4, t);
-      const ossEnv = (t) => { let e = 0.0; for (const ta of drumHits) { const u = t - ta; if (u > 0) e += Math.exp(-u * 2.2) * smooth(0, 0.1, u); } return Math.min(1, e); };
+      const pressure = (t) => { let p = smooth(7.7, 8.5, t) * (t < 12.9 ? 1 : 0); if (t >= 12.9) { const u = t - 12.9; p = Math.exp(-u * 7) * Math.cos(u * 15) * 0.9; } return p; };
+      const wake = (t) => smooth(13.7, 14.9, t);
+      const nerveGo = (t) => smooth(15.4, 16.2, t);
+      const ossEnv = (t) => { let e = 0; for (const ta of drumHits) { const u = t - ta; if (u > 0) e += Math.exp(-u * 2.0) * smooth(0, 0.1, u); } return Math.min(1, e); };
 
-      // camera keyframes: [t, pos, look, fov]
+      // camera keys [t, azimuth deg, target, R]
       const KF = [
-        [0.0, V3(0.8, 0.3, 19), V3(0.0, 0.1, -3.0), 36],
-        [0.9, V3(0.7, 0.25, 16), V3(0.0, 0.05, -2.5), 36],
-        [2.35, V3(-0.08, -0.1, -0.15), V3(0.0, -0.04, -3.0), 62],
-        [6.3, V3(-0.08, -0.1, -0.15), V3(0.0, -0.04, -3.0), 62],
-        [7.5, V3(1.2, 0.85, -0.55), V3(0.0, 0.0, -2.0), 48],
-        [12.0, V3(1.35, 0.7, -0.9), V3(0.0, 0.0, -2.0), 48],
-        [13.0, V3(1.25, 0.6, -0.5), V3(0.0, 0.0, -1.9), 48],
-        [14.0, V3(0.15, 0.15, -2.0), V3(0.0, 0.1, -3.3), 58],
-        [14.95, V3(0.85, 0.55, -2.95), V3(0.0, 0.2, -3.5), 62],
-        [18.2, V3(0.95, 0.6, -2.95), V3(0.0, 0.0, -3.9), 62],
-        [21.6, V3(-0.8, 0.55, -2.95), V3(0.05, -0.1, -4.1), 62],
+        [0.0, 32, V3(-0.3, 1.0, 3.4), 21],
+        [1.1, 32, V3(-0.2, 1.0, 3.2), 21],
+        [2.9, 86, V3(0, -1.0, -2.2), 29],
+        [3.6, 86, V3(0, -1.0, -2.2), 29],
+        [4.7, 84, V3(0, -0.85, -0.5), 17.5],
+        [5.2, 84, V3(0, -0.85, -0.5), 17.5],
+        [6.6, 80, V3(0, -0.9, -1.2), 22],
+        [9.6, 80, V3(0, -0.9, -1.4), 19],
+        [10.4, 82, V3(0, -0.9, -1.2), 17],
+        [12.2, 84, V3(0, -0.9, -1.0), 16.5],
+        [13.6, 86, V3(0, -0.8, -0.7), 16],
+        [15.2, 78, V3(0, -0.45, -3.1), 11.5],
+        [17.0, 88, V3(0, -0.5, -3.25), 10.5],
+        [18.5, 88, V3(0, -0.2, -4.2), 14],
+        [21.7, 88, V3(0, 0.5, -2.7), 31],
       ];
-      function camAt(t, pos, look, out) {
+      function camAt(t, camPos, look, cam) {
         let i = 0; while (i < KF.length - 2 && t >= KF[i + 1][0]) i++;
         const a = KF[i], b = KF[i + 1], k = ease(clamp01((t - a[0]) / (b[0] - a[0])));
-        pos.lerpVectors(a[1], b[1], k); look.lerpVectors(a[2], b[2], k); out.fov = lerp(a[3], b[3], k);
-        // gentle handheld-like drift
-        pos.x += 0.025 * Math.sin(t * 0.9); pos.y += 0.02 * Math.cos(t * 0.7);
+        const az = (lerp(a[1], b[1], k) + 1.2 * Math.sin(t * 0.6)) * Math.PI / 180, R = lerp(a[3], b[3], k);
+        look.lerpVectors(a[2], b[2], k); look.y += 0.05 * Math.sin(t * 0.8);
+        camPos.set(look.x - R * Math.sin(az), look.y + 0.0, look.z + R * Math.cos(az));
       }
 
-      // ---------- labels ----------
-      const lblRoot = document.getElementById("lbls"), svg = document.getElementById("lines");
+      // ================= labels =================
+      const lblRoot = document.getElementById("lbls"), svg = document.getElementById("lines"), NS = "http://www.w3.org/2000/svg";
+      const tipW = V3(0, 0, 0), wcW = V3(0, 0, 0);
       const LB = [
-        { id: "vac", t0: 2.5, t1: 5.9, ti: "MICRO-VACUUM", su: "suction tip", box: [80, 330], anchor: (t) => V3(0, 0, 0) },
-        { id: "wax", t0: 3.4, t1: 6.2, ti: "EARWAX PLUG", su: "hardened cerumen", box: [470, 560], anchor: (t) => waxCenter(t, V3(0, 0, 0)) },
-        { id: "swab", t0: 7.6, t1: 9.8, ti: "COTTON SWAB", su: "pushes wax deeper", box: [520, 420], anchor: (t) => V3(0, 0, waxZ(t) + 0.6) },
-        { id: "drum", t0: 9.6, t1: 12.4, ti: "EARDRUM", su: "pressed \u00b7 sound blocked", box: [90, 760], anchor: (t) => V3(0.0, 0.0, -2.8) },
-        { id: "oss", t0: 15.0, t1: 17.4, ti: "EAR BONES", su: "malleus \u00b7 incus \u00b7 stapes", box: [520, 430], anchor: (t) => V3(0.0, 0.3, -3.3) },
-        { id: "nerve", t0: 17.1, t1: 19.6, ti: "AUDITORY NERVE", su: "golden signal pathway", box: [500, 330], anchor: (t) => V3(0.2, 0.0, -5.6) },
-        { id: "coch", t0: 19.2, t1: 21.4, ti: "COCHLEA", su: "sound restored", box: [90, 520], anchor: (t) => V3(0.05, -0.5, -4.4) },
+        { id: "pin", t0: 0.55, t1: 1.9, ti: "OUTER EAR", su: "auricle", box: [90, 430], anchor: () => V3(0.2, 1.3, 0.5) },
+        { id: "vac", t0: 3.0, t1: 5.0, ti: "MICRO-VACUUM", su: "suction probe", box: [110, 380], anchor: () => tipW },
+        { id: "wax", t0: 3.2, t1: 5.0, ti: "HARDENED WAX", su: "cerumen plug", box: [540, 1000], anchor: () => wcW },
+        { id: "swab", t0: 6.3, t1: 8.8, ti: "COTTON SWAB", su: "pushes wax deeper", box: [440, 380], anchor: () => V3(0, 0.1, waxHitF(7) + 0.3) },
+        { id: "drum", t0: 8.2, t1: 12.4, ti: "EARDRUM BENT", su: "sound blocked", box: [70, 1010], anchor: () => V3(0, -0.05, -2.64) },
+        { id: "oss", t0: 15.0, t1: 17.4, ti: "EAR BONES", su: "malleus \u00b7 incus \u00b7 stapes", box: [440, 380], anchor: () => V3(0, 0.5, -3.1) },
+        { id: "nerve", t0: 17.2, t1: 19.4, ti: "AUDITORY NERVE", su: "signal to the brain", box: [400, 1000], anchor: () => V3(0.2, 0.5, -4.8) },
+        { id: "brain", t0: 19.4, t1: 21.4, ti: "BRAIN", su: "hearing restored", box: [560, 330], anchor: () => V3(0.5, 3.75, -4.7) },
       ];
-      const NS = "http://www.w3.org/2000/svg";
       LB.forEach((l) => {
         const d = document.createElement("div"); d.className = "lbl"; d.style.left = l.box[0] + "px"; d.style.top = l.box[1] + "px";
         d.innerHTML = '<div class="ti">' + l.ti + '</div><div class="su">' + l.su + "</div>"; lblRoot.appendChild(d); l.el = d;
-        l.line = document.createElementNS(NS, "line"); l.line.setAttribute("stroke", "#38BDF8"); l.line.setAttribute("stroke-width", "2"); l.line.setAttribute("stroke-opacity", "0.85"); svg.appendChild(l.line);
-        l.dot = document.createElementNS(NS, "circle"); l.dot.setAttribute("r", "7"); l.dot.setAttribute("fill", "none"); l.dot.setAttribute("stroke", "#38BDF8"); l.dot.setAttribute("stroke-width", "2"); svg.appendChild(l.dot);
-        l.w = 0; l.h = 0;
+        l.line = document.createElementNS(NS, "line"); l.line.setAttribute("stroke", "#38BDF8"); l.line.setAttribute("stroke-width", "2"); svg.appendChild(l.line);
+        l.dot = document.createElementNS(NS, "circle"); l.dot.setAttribute("r", "8"); l.dot.setAttribute("fill", "none"); l.dot.setAttribute("stroke", "#38BDF8"); l.dot.setAttribute("stroke-width", "2"); svg.appendChild(l.dot); l.w = 0; l.h = 0;
       });
-      const tmpV = V3(0, 0, 0), tipV = V3(0, 0, 0), wc = V3(0, 0, 0), camPos = V3(0, 0, 0), camLook = V3(0, 0, 0), qa = new THREE.Matrix4();
+      const camPos = V3(0, 0, 0), camLook = V3(0, 0, 0), tmp = V3(0, 0, 0), M4 = new THREE.Matrix4(), Q0 = new THREE.Quaternion(), P1 = V3(0, 0, 0);
       const replayEl = document.getElementById("replay"), discEl = document.getElementById("disc"), fadeEl = document.getElementById("fade");
 
-      // ---------- frame ----------
+      // ================= frame =================
       function renderAt(t) {
-        // camera
         camAt(t, camPos, camLook, camera);
-        camera.position.copy(camPos); camera.lookAt(camLook); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
-        headlamp.position.copy(camPos); cavLamp.intensity = 1.1 * smooth(13.5, 14.8, t);
+        camera.position.copy(camPos); camera.lookAt(camLook); camera.updateMatrixWorld(); camera.updateProjectionMatrix();
 
-        // head fades once we are inside
-        headMat.uniforms.uA.value = 1 - smooth(1.7, 2.3, t);
-        head.visible = t < 2.4; pinna.visible = t < 2.6;
-        pinnaMat.opacity = 0.38 * (1 - smooth(1.9, 2.4, t));
-
-        // vacuum
-        const b = vacB(t);
-        tipV.copy(C).addScaledVector(D, -b);
-        vac.position.copy(tipV); vac.lookAt(tipV.x - D.x, tipV.y - D.y, tipV.z - D.z);
-        vac.visible = !(t > 7.2 && t < 10.6) && t < 14.0;
-        hand.visible = b > 0.01 || t < 6.9 || t > 12.5;
-        nozzle.material.emissiveIntensity = 1.0 + 1.0 * pulse(2.7, 3.0, 5.9, 6.2, t) + 1.2 * pulse(12.2, 12.5, 13.5, 13.8, t);
+        // head profile -> cut-away section
+        const cut = smooth(1.35, 2.75, t);
+        clip.constant = lerp(9, 0, cut);
+        headMat.uniforms.uA.value = 1 - smooth(1.5, 2.3, t); slab.visible = t < 2.4;
+        bdMat.opacity = smooth(2.2, 3.2, t) * 0.95; cutSlab.material.opacity = smooth(1.9, 3.0, t) * 0.62;
 
         // wax
-        waxCenter(t, wc); wax.position.copy(wc); wax.visible = waxPresent(t);
-        wax.rotation.set(0.15 + 0.1 * Math.sin(wc.z * 3.0), 0.4, 0.2);
-        const suck = pulse(2.7, 3.0, 5.9, 6.2, t) + pulse(12.3, 12.6, 13.4, 13.7, t);
-        waxL.position.set(wc.x, wc.y + 0.1, wc.z + 0.55); waxL.intensity = 1.1 + 0.4 * suck;
-        const glitch = (t > 6.4 && t < 7.1) ? (Math.sin(t * 160) > 0.1 ? 1 : 0) : 0;
-        waxMat.emissiveIntensity = 0.9 + 1.4 * glitch + 0.3 * pressure(t);
-        wax.scale.set(1 + 0.06 * pressure(t), 1 + 0.06 * pressure(t), 1 - 0.05 * pressure(t));
+        const cz = waxPos(t), pr = pressure(t);
+        const sc = (t > 12.9 && t < 14.0) ? 0 : 0;
+        deformWax(cz + 0.0, pullDist(t), waxNeck(t), pr);
+        wax.position.set(0.0, CZ(cz) * 0.8 - 0.0, 0); wax.visible = waxPresent(t);
+        const jit = (t > 2.75 && t < 5.0) ? 0.004 * Math.sin(t * 61) : 0;
+        wax.position.x = jit; wax.rotation.set(0, 0, 0);
+        const glitch = (t > 4.9 && t < 5.9) ? (Math.sin(t * 150) > 0.0 ? 1 : 0) : 0;
+        waxMat.emissiveIntensity = 0.9 + 1.5 * glitch + 0.5 * pr;
+        const wcm = cz + ZL * 0.5; waxL.position.set(-0.5, wax.position.y + 0.1, cz + 0.4); waxL.intensity = waxPresent(t) ? 0.9 : 0;
+        wcW.set(0, wax.position.y, cz + 0.1);
+
+        // probe + speculum
+        const off = probeOff(t), tz = probeTipZ(t), pitch = 0.62 * off;
+        probe.position.set(0, 0.02 + 1.4 * off, tz); probe.rotation.set(-pitch, 0, 0);
+        probe.visible = t < 15.2 && (t < 5.8 || t > 10.8) ? true : (t >= 5.8 && t <= 10.8 ? false : false);
+        if (t > 5.0 && t < 5.8) probe.visible = true;
+        const sz = specZ(t), so = (sz > 0.3 ? (sz - 0.28) / 3.12 : 0);
+        spec.position.set(0, specY(sz) + 1.1 * so, sz); spec.rotation.set(-0.5 * so, 0, 0); spec.visible = sz < 3.35;
+        beam.material.uniforms.uA.value = 0.9 * (1 - so);
+        specLight.position.set(0, spec.position.y + 0.1, sz + 1.0); specLight.target.position.set(0, 0, sz - 2.5); specLight.intensity = sz < 3.3 ? 8 * (1 - so) : 0;
+        tipW.set(0, probe.position.y, tz - 0.0);
+        const suck = pulse(2.75, 3.1, 4.7, 5.0, t) + pulse(12.3, 12.6, 13.4, 13.9, t);
+        tipRing.material.emissiveIntensity = 1.0 + 1.6 * Math.min(1, suck);
+        suckGlow.position.set(0, probe.position.y, tz + 0.02); suckGlow.material.opacity = 0.7 * Math.min(1, suck) * (probe.visible ? 1 : 0);
+
+        // flakes toward the tip
+        const fa = Math.min(1, suck) * (probe.visible ? 1 : 0);
+        for (let i = 0; i < NFK; i++) { const [a, rr, ph, sp] = fseed[i], f = (((ph + t * sp) % 1) + 1) % 1; const z0 = tz - 0.05 - rr * 0.3; fpts[i * 3] = Math.cos(a) * rr * (1 - f); fpts[i * 3 + 1] = probe.position.y + Math.sin(a) * rr * (1 - f); fpts[i * 3 + 2] = lerp(z0 - 0.25, tz, f); }
+        flakeGeo.attributes.position.needsUpdate = true; flakes.material.opacity = 0.95 * fa; flakes.visible = fa > 0.01;
 
         // swab replay
-        const swA = pulse(7.0, 7.5, 9.5, 10.1, t);
-        swabMat.opacity = 0.55 * swA; cottonMat.opacity = 0.95 * swA; swab.visible = swA > 0.002;
-        swab.position.set(0.0, -0.02, waxZ(t) + 0.40 + 0.16); swab.rotation.set(0, Math.PI, 0);
-        replayEl.style.opacity = pulse(6.3, 6.7, 9.9, 10.3, t) * (0.75 + 0.25 * Math.sin(t * 9));
+        const swA = pulse(5.5, 6.0, 8.9, 9.6, t);
+        const swTip = t < 6.1 ? lerp(3.2, waxHitF(6.1) + 0.02, ease(clamp01((t - 5.5) / 0.6))) : (t < 8.9 ? waxHitF(t) + 0.02 : lerp(waxHitF(8.9) + 0.02, 3.2, ease((t - 8.9) / 0.7)));
+        swab.position.set(0, 0.02, swTip); swab.rotation.set(0, 0, 0); swab.visible = swA > 0.002; swabMat.opacity = 0.9 * swA; cotMat.opacity = 1.0 * swA;
+        replayEl.style.opacity = pulse(4.9, 5.2, 9.0, 9.5, t) * (0.75 + 0.25 * Math.sin(t * 9));
 
-        // drum
-        const pr = pressure(t);
-        updateDrum(0.07 * pr, 0.012 * drumVib(t) + 0.004 * Math.sin(t * 60) * wake(t) * ossEnv(t));
-        drumMat.emissive.setRGB(lerp(0.23, 0.95, pr), lerp(0.11, 0.1, pr), lerp(0.13, 0.12, pr)); drumMat.emissiveIntensity = 1 + 0.5 * pr;
-        const camZ = camPos.z;
-        drumMat.opacity = 0.55 * (1 - 0.85 * smooth(-2.45, -2.9, camZ)); // eardrum turns glassy as camera passes behind it
+        // drum + stress
+        updateDrum(0.075 * pr, 0.012 * drumVib(t));
+        drumMat.emissive.setRGB(lerp(0.23, 0.9, pr), lerp(0.11, 0.08, pr), lerp(0.13, 0.08, pr)); drumMat.opacity = 0.62 * (1 - 0.35 * wake(t));
+        const sr = clamp01(pr) * (t < 12.9 ? 1 : 0);
+        stressRing.material.opacity = 0.95 * sr * (0.65 + 0.35 * Math.sin(t * 8)); stressRing2.material.opacity = 0.7 * sr;
+        const ex = ((t * 1.4) % 1); stressRing2.scale.set(DRX * (0.25 + 0.85 * ex), DRY * (0.25 + 0.85 * ex), 1); stressRing2.material.opacity *= (1 - ex);
+        const gTop = V3(0, DRY, -0.07).applyMatrix4(drumRoot.matrix), gBot = V3(0, -DRY, -0.07).applyMatrix4(drumRoot.matrix);
+        stressGlow.position.copy(gTop); stressGlow2.position.copy(gBot); stressGlow.material.opacity = 0.9 * sr; stressGlow2.material.opacity = 0.9 * sr;
 
-        // ossicles vibration
+        // ossicles
         const wk = wake(t), env = 0.3 + 0.7 * ossEnv(t), A = wk * env, ph = t * 2 * Math.PI * 8;
-        malleus.rotation.x = 0.07 * A * Math.sin(ph); incus.rotation.x = -0.06 * A * Math.sin(ph + 0.35); stapes.position.z = -3.54 + 0.018 * A * Math.sin(ph + 0.7);
-        ivory.emissive.setRGB(lerp(0.15, 0.55, wk), lerp(0.10, 0.34, wk), lerp(0.03, 0.12, wk)); ivory.emissiveIntensity = 0.35 + 0.9 * wk * (0.6 + 0.4 * Math.sin(t * 5));
-        ossGlow.intensity = 1.8 * wk * (0.6 + 0.4 * Math.sin(t * 6));
-        gold.emissiveIntensity = 0.25 + 1.0 * wk; nerveMat.emissiveIntensity = 0.2 + 1.1 * wk;
+        malleus.rotation.x = 0.10 * A * Math.sin(ph); incus.rotation.x = -0.09 * A * Math.sin(ph + 0.35); stapes.position.z = -3.4 + 0.02 * A * Math.sin(ph + 0.7);
+        ivory.emissive.setRGB(lerp(0.15, 0.62, wk), lerp(0.10, 0.38, wk), lerp(0.03, 0.12, wk)); ivory.emissiveIntensity = 0.35 + 0.8 * wk * (0.6 + 0.4 * Math.sin(t * 6));
+        ossGlow.position.set(0, 0.55, -3.1); ossGlow.material.opacity = 0.45 * wk * (0.6 + 0.4 * Math.sin(t * 6)); cavLamp.intensity = 1.6 * wk;
 
-        // capillary beads
-        const mR = new THREE.Matrix4(), q0 = new THREE.Quaternion(), sc = V3(1, 1, 1), pp = V3(0, 0, 0);
-        let iR = 0, iS = 0;
-        vessels.forEach((v) => {
-          for (let j = 0; j < v.n; j++) {
-            const u = (((j / v.n + v.ph + t * v.sp) % 1) + 1) % 1; v.curve.getPointAt(u, pp);
-            sc.setScalar(v.kind === 0 ? 0.017 : 0.016); mR.compose(pp, q0, sc);
-            if (v.kind === 0) beadsR.setMatrixAt(iR++, mR); else beadsS.setMatrixAt(iS++, mR);
-          }
-        });
-        beadsR.count = iR; beadsS.count = iS; beadsR.instanceMatrix.needsUpdate = true; beadsS.instanceMatrix.needsUpdate = true;
+        // flowing light
+        [rubyMat, sapMat, nerveMat, cochMat].forEach((m) => { m.uniforms.uTime.value = t; });
+        rubyMat.uniforms.uGain.value = 0.55; sapMat.uniforms.uGain.value = 0.55;
+        nerveMat.uniforms.uGain.value = 1.8 * nerveGo(t); nerveMat.uniforms.uDim.value = lerp(1.3, 2.0, wk);
+        cochMat.uniforms.uGain.value = 1.6 * smooth(14.8, 15.8, t); cochMat.uniforms.uDim.value = lerp(1.2, 2.2, wk);
+        // electric sparks racing up the nerve
+        nerveSparks.forEach((s, i) => { const u = (((t - 15.6) * 0.34 + i / nerveSparks.length) % 1 + 1) % 1; nerveCurves[i % nerveCurves.length].getPointAt(u, P1); s.position.copy(P1); s.material.opacity = 0.9 * nerveGo(t) * Math.sin(Math.PI * u) ; s.scale.setScalar(0.5 + 0.2 * Math.sin(t * 12 + i)); });
+        const cu = (((t - 15.2) * 0.45) % 1 + 1) % 1; spCurve.getPointAt(cu, P1); cochSpark.position.copy(P1); cochSpark.material.opacity = 0.9 * smooth(15.0, 15.8, t);
+        const bg = smooth(18.9, 19.9, t) * (0.7 + 0.3 * Math.sin(t * 7)); brainGlow.position.set(0.5, 3.75, -4.7); brainGlow.material.opacity = 0.75 * bg;
+        brainMat.emissiveIntensity = 0.5 + 1.6 * bg; brain.visible = true;
 
-        // nerve pulses + cochlea light
-        let ip = 0;
-        for (let n = 0; n < nerves.length; n++) for (let j = 0; j < 5; j++) {
-          const u = (((j / 5 + n * 0.17 + t * 0.55) % 1) + 1) % 1; nerves[n].getPointAt(u, pp);
-          sc.setScalar(0.05 * wk * (0.6 + 0.4 * Math.sin(t * 9 + n + j))); mR.compose(pp, q0, sc); pulses.setMatrixAt(ip++, mR);
-        }
-        const cu = (((t - 15.3) * 0.5) % 1 + 1) % 1; helCurve.getPointAt(cu, pp); cochLight.position.copy(pp);
-        cochLight.material.opacity = 0.7 * smooth(15.6, 16.4, t); cochLight.scale.setScalar(1 + 0.3 * Math.sin(t * 10));
-        sc.setScalar(0.0001); mR.compose(pp, q0, sc);
-        while (ip < NP + 6) pulses.setMatrixAt(ip++, mR);
-        pulses.instanceMatrix.needsUpdate = true;
-
-        // sound rings
+        // sound waves
         rings.forEach((r) => {
-          const u = t - r.tk; let vis = 0, z = RZ0 - RSP * u, rad = 0.34, col = 0;
+          const u = t - r.tk; let z = RZ0 - RSP * u, vis = 0, red = 0, rho = 0.3;
           if (u > 0) {
-            if (r.tc !== null && t >= r.tc) {
-              const a = t - r.tc; z = waxFront(r.tc) + 0.05; vis = Math.max(0, 1 - a / 0.4); rad = 0.34 * (1 + a * 1.2); col = 1;
-            } else if (z > -2.8) { vis = smooth(0, 0.25, u) * (z < 1.2 ? 1 : 0.5); }
-            else { const a = (-2.8 - z) / RSP; vis = Math.max(0, 1 - a / 1.1); rad = 0.34 + a * 0.55; }
+            if (r.tc !== null && t >= r.tc) { const a = t - r.tc; z = waxHitF(r.tc) + 0.06; vis = Math.max(0, 1 - a / 0.45); rho = 0.3 * (1 + a * 1.4); red = 1; }
+            else if (z > -2.62) vis = smooth(0, 0.3, u);
+            else { const a = (-2.62 - z) / RSP; vis = Math.max(0, 1 - a / 1.0); rho = 0.3 + a * 0.5; }
+            if (r.tc === null && z > 0.2) rho = lerp(0.3, 1.7, clamp01((z - 0.2) / 2.6));
           }
-          r.m.visible = vis > 0.01; r.m.position.set(0, 0, z); r.m.scale.set(rad, rad, 1);
-          r.mat.opacity = 0.8 * vis; r.mat.color.setRGB(col ? 1.0 : 0.22, col ? 0.45 : 0.74, col ? 0.35 : 0.97);
+          const y = (z < 0.46 && z > -2.62) ? CZ(z) : (z >= 0.46 ? 0.0 : 0.0);
+          r.g.visible = vis > 0.01; r.g.position.set(0, y, z); r.g.scale.set(rho / 0.89, rho / 0.89, rho * 0.9);
+          r.cm.opacity = 0.22 * vis; r.rm.opacity = 0.95 * vis;
+          const cr = red ? 1.0 : 0.22, cg = red ? 0.4 : 0.74, cb = red ? 0.3 : 0.97; r.cm.color.setRGB(cr, cg, cb); r.rm.color.setRGB(red ? 1 : 0.55, red ? 0.5 : 0.88, red ? 0.4 : 1);
         });
+        // impact flashes
+        let hitA = 0; for (const ta of drumHits) { const u = t - ta; if (u > 0 && u < 0.35) hitA = Math.max(hitA, 1 - u / 0.35); }
+        waveHit.position.copy(V3(0, -0.05, -2.62).applyMatrix4(M4.identity())); waveHit.material.opacity = 0.9 * hitA; waveHit.scale.setScalar(1.2 * (1 + (1 - hitA) * 0.8));
+        let blk = 0; for (const r of rings) if (r.tc !== null) { const a = t - r.tc; if (a > 0 && a < 0.35) blk = Math.max(blk, 1 - a / 0.35); }
+        waxHit.position.set(0, wax.position.y, waxHitF(t) + 0.05); waxHit.material.opacity = 0.8 * blk;
 
-        // dust (kept near the viewing axis)
-        for (let i = 0; i < NDUST; i++) {
-          const [a, rr, ph, sp, off] = dseed[i], z = 2 - (((ph * 9 + t * sp * 3 + off) % 9) + 9) % 9 + 0.0 * 0, ang = a + t * sp;
-          dpts[i * 3] = Math.cos(ang) * rr * (z < -2.8 ? 3 : 1); dpts[i * 3 + 1] = Math.sin(ang) * rr * (z < -2.8 ? 3 : 1); dpts[i * 3 + 2] = z - (z < -2.8 ? 0 : 0);
-        }
-        dustGeo.attributes.position.needsUpdate = true; dust.visible = t > 1.6;
-        // flakes
-        const fa = Math.min(1, suck);
-        for (let i = 0; i < NF; i++) {
-          const [a, rr, ph, sp] = fseed[i], f = (((ph + t * sp) % 1) + 1) % 1;
-          const zf = tipV.z + 0.0, base = wc.z + 0.42;
-          fpts[i * 3] = Math.cos(a) * rr * (1 - f) + tipV.x * f; fpts[i * 3 + 1] = Math.sin(a) * rr * (1 - f) + tipV.y * f; fpts[i * 3 + 2] = lerp(base - 0.05, tipV.z, f);
-        }
-        flakeGeo.attributes.position.needsUpdate = true; flakes.material.opacity = 0.9 * fa; flakes.visible = fa > 0.01;
+        // dust motes
+        for (let i = 0; i < NDUST; i++) { const [a, b, c, sp] = dseed[i]; dpts[i * 3] = -0.9 + (a * 1.6 + 0.12 * Math.sin(t * sp * 5 + i)); dpts[i * 3 + 1] = -3.0 + b * 7 + ((t * sp * 0.6) % 1) * 0.3; dpts[i * 3 + 2] = 3.0 - c * 9 + 0.1 * Math.cos(t * sp * 4 + i); }
+        dustGeo.attributes.position.needsUpdate = true; dust.visible = t > 2.4;
 
         renderer.render(scene, camera);
 
         // ---------- label overlay ----------
         LB.forEach((l) => {
-          let a = pulse(l.t0, l.t0 + 0.35, l.t1 - 0.3, l.t1, t);
-          if (l.id === "vac") tmpV.copy(tipV).addScaledVector(D, -0.05); else tmpV.copy(l.anchor(t));
+          const a = pulse(l.t0, l.t0 + 0.35, l.t1 - 0.3, l.t1, t);
           if (a < 0.003) { l.el.style.opacity = 0; l.line.setAttribute("opacity", 0); l.dot.setAttribute("opacity", 0); return; }
           if (!l.w) { l.w = l.el.offsetWidth || 340; l.h = l.el.offsetHeight || 84; }
-          tmpV.project(camera);
-          const ax = (tmpV.x * 0.5 + 0.5) * W, ay = (1 - (tmpV.y * 0.5 + 0.5)) * H;
-          const bx = l.box[0] + (ax > l.box[0] + l.w / 2 ? l.w : 0), by = l.box[1] + l.h / 2;
-          const k = smooth(l.t0, l.t0 + 0.35, t);
+          tmp.copy(l.anchor(t)); tmp.project(camera);
+          const ax = (tmp.x * 0.5 + 0.5) * W, ay = (1 - (tmp.y * 0.5 + 0.5)) * H;
+          const bx = l.box[0] + l.w / 2, by = l.box[1] + (ay > l.box[1] ? l.h : 0);
+          const k = smooth(l.t0, l.t0 + 0.4, t), kk = smooth(l.t0 + 0.2, l.t0 + 0.5, t);
           l.line.setAttribute("x1", bx); l.line.setAttribute("y1", by); l.line.setAttribute("x2", lerp(bx, ax, k)); l.line.setAttribute("y2", lerp(by, ay, k));
           l.line.setAttribute("opacity", a); l.dot.setAttribute("cx", ax); l.dot.setAttribute("cy", ay); l.dot.setAttribute("opacity", a * k);
-          l.el.style.opacity = a * smooth(l.t0 + 0.2, l.t0 + 0.5, t); l.el.style.transform = "translateY(" + (1 - smooth(l.t0 + 0.2, l.t0 + 0.5, t)) * 10 + "px)";
+          l.el.style.opacity = a * kk; l.el.style.transform = "translateY(" + (1 - kk) * 10 + "px)";
         });
         discEl.style.opacity = smooth(20.5, 20.75, t);
         fadeEl.style.opacity = smooth(21.55, 22.0, t) + (1 - smooth(0, 0.35, t)) * 0.8;
@@ -486,9 +611,7 @@
 
       window.addEventListener("hf-seek", (ev) => renderAt(ev.detail.time));
       renderAt(0);
-      const tl = gsap.timeline({ paused: true });
-      const clock = { t: 0 };
-      tl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
+      const tl = gsap.timeline({ paused: true }); const clock = { t: 0 }; tl.to(clock, { t: DUR, duration: DUR, ease: "none" }, 0);
       window.__timelines["stage"] = tl;
     })();
   </script>
