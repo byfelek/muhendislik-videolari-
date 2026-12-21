@@ -1,0 +1,29 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: "Inter", sans-serif; text-align: center; color: #fff; }
+    .t { position: absolute; left: 110px; width: 760px; text-shadow: 0 4px 22px rgba(0,0,0,0.85), 0 0 3px rgba(0,0,0,0.9); font-weight: 900; line-height: 1.04; }
+    .k { font-size: 36px; letter-spacing: 0.16em; color: #7fd8ff; font-weight: 800; }
+    .big { font-size: 84px; }
+    .red { color: #ff5a4d; }
+    .legal { position: absolute; left: 0; width: 940px; top: 1500px; text-align: center; }
+    .legal span { display: inline-block; padding: 12px 26px; border-radius: 16px; background: rgba(0,0,0,0.62); font-weight: 600; font-size: 34px; color: #e8f4ff; }
+  </style>
+  <div id="root" data-composition-id="overlay" data-start="0" data-duration="22" data-width="1080" data-height="1920">
+    <div id="hook" class="t clip" data-start="0.1" data-duration="2.7" data-track-index="3" style="top: 250px"><div id="hk" class="k">A CLOT HIDING IN YOUR LEG</div><div id="hb" class="big" style="margin-top: 18px">COULD STOP<br><span class="red">YOUR BREATHING</span></div></div>
+    <div id="rehook" class="t clip" data-start="7.95" data-duration="1.25" data-track-index="3" style="top: 320px"><div id="rb" style="font-size: 70px">BUT HOW DO YOU<br><span class="red">GRAB A CLOT</span><br>INSIDE A VEIN?</div></div>
+    <div id="legal" class="legal clip" data-start="20.5" data-duration="1.5" data-track-index="3"><span id="legal-t">Educational 3D animation — not medical advice.</span></div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#hb", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)" }, 0.1);
+      tl.fromTo("#hk", { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.25 }, 0.1);
+      tl.to("#hook", { opacity: 0, duration: 0.25 }, 2.55);
+      tl.fromTo("#rb", { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(2)" }, 7.95);
+      tl.to("#rehook", { opacity: 0, duration: 0.2 }, 9.0);
+      tl.fromTo("#legal-t", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 20.5);
+      tl.set({}, {}, 22);
+      window.__timelines["overlay"] = tl;
+    })();
+  </script>
+</template>
