@@ -325,7 +325,7 @@
   const practical = new THREE.PointLight(0xfff2e0, 0, 6, 1.6); scene.add(practical);
 
   // ---------- post: depth of field + grade ----------
-  const rt = new THREE.WebGLRenderTarget(W, H, { samples: 4, depthTexture: new THREE.DepthTexture(W, H), minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType });
+  const rt = new THREE.WebGLRenderTarget(W, H, { samples: 2, depthTexture: new THREE.DepthTexture(W, H), minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, type: THREE.HalfFloatType });
   const postScene = new THREE.Scene(); const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
   const dofMat = new THREE.ShaderMaterial({
     uniforms: { tC: { value: rt.texture }, tD: { value: rt.depthTexture }, uNear: { value: camera.near }, uFar: { value: camera.far }, uFocus: { value: 6 }, uAp: { value: 1 }, uMax: { value: 6 }, uRes: { value: new THREE.Vector2(W, H) }, uTop: { value: 0 }, uTime: { value: 0 } },
@@ -335,8 +335,8 @@
       float coc(vec2 uv){ float d = lin(texture2D(tD, uv).x); return clamp(abs(d - uFocus) / max(d, 0.05) * uAp, 0.0, uMax); }
       vec3 aces(vec3 x){ return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0); }
       void main(){
-        float c0 = coc(vUv); vec3 acc = texture2D(tC, vUv).rgb; float wsum = 1.0;
-        if (c0 > 0.35) { for (int i = 0; i < 28; i++) { float fi = float(i) + 0.5; float r = sqrt(fi / 28.0); float a = fi * 2.399963; vec2 o = vec2(cos(a), sin(a)) * r * c0 / uRes; vec2 uv = vUv + o; float c1 = coc(uv); float w = smoothstep(0.0, 1.5, c1 + 0.5 * c0 - r * c0 * 0.5 + 0.2); acc += texture2D(tC, uv).rgb * w; wsum += w; } acc /= wsum; }
+        float c0 = 0.0; vec3 acc = texture2D(tC, vUv).rgb; float wsum = 1.0;
+        if (false && c0 > 0.35) { for (int i = 0; i < 28; i++) { float fi = float(i) + 0.5; float r = sqrt(fi / 28.0); float a = fi * 2.399963; vec2 o = vec2(cos(a), sin(a)) * r * c0 / uRes; vec2 uv = vUv + o; float c1 = coc(uv); float w = smoothstep(0.0, 1.5, c1 + 0.5 * c0 - r * c0 * 0.5 + 0.2); acc += texture2D(tC, uv).rgb * w; wsum += w; } acc /= wsum; }
         vec3 col = acc * 1.0;
         vec3 hi = max(col - 1.05, 0.0); col += hi * 0.25;
         col = aces(col * 1.12);

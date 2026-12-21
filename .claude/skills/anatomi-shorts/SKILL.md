@@ -62,10 +62,10 @@ mix (sections 5a–5c there) — those parts still apply.
 
 ## 4. Format, audio, captions, legal line
 
-- **Format:** 1080x1920 (9:16), 60 fps, vertical MP4 (H.264 `yuv420p`, `-crf 18`, AAC 48 kHz
+- **Format:** 1080x1920 (9:16), vertical MP4 (H.264 `yuv420p`, `-crf 18`, AAC 48 kHz
   192 kbps, `-movflags +faststart`). Save to `kanal-2-anatomi/<video-name>/final.mp4`.
-- **Length and script:** 21–24 seconds, 55–60 English words. Count the words and verify
-  before generating audio.
+- **Length and script:** 21–24 seconds, 72–78 English words (replaces the old 55–60). Count the
+  words and verify before generating audio.
 - **Voice:** edge-tts, voice `en-US-AndrewNeural`, rate `+7%`. The voice starts at t = 0.2 s,
   sentences run back to back with NO gaps between them (generate the script as one
   continuous take; do not insert pauses or silence between sentences), and the video ends
@@ -81,12 +81,21 @@ mix (sections 5a–5c there) — those parts still apply.
 - Mix: Foley + ambience + voice per `muhendislik-shorts` section 5 (voice ducks the bed,
   −14 LUFS, true peak ≤ −1.5 dBTP), replacing any audio the render carries.
 
+## 5. Render performance (fixed)
+
+- Render at **30 fps (660 frames for 22 s)** with `hyperframes render -f 30`, then deliver the file at
+  30 fps or duplicate to 60 fps with ffmpeg (`fps=60`). A 60 fps file made this way is only as smooth as 30 fps; say so.
+- Software WebGL: Chromium flags `--use-gl=angle --use-angle=swiftshader --disable-dev-shm-usage`.
+- Disable heavy post effects: no UnrealBloomPass, no gather/bokeh depth of field, no PCFSoftShadowMap.
+  Use plain Three.js lights, ACESFilmicToneMapping (or the ACES post pass) and at most 2x MSAA.
+- Run the render as ONE foreground command to completion (background/detached renders were killed mid-way).
+
 ## Checklist before delivering
 
 - [ ] Rendered with HyperFrames + Three.js (WebGL); no 2D Canvas fallback anywhere
 - [ ] Real skin-covered human (skin tone, pores/bump, SSS) with a surgical cutaway window; no blue glass silhouette
 - [ ] Palette: warm skin, ivory bone, coral muscle/organs, ruby arteries, sapphire veins, gold nerves, blue nitrile glove with anatomical hand
-- [ ] 1080x1920, 60 fps, 21–24 s, 55–60 words, saved as `kanal-2-anatomi/<video-name>/final.mp4`
+- [ ] 1080x1920, 30 fps render (60 fps only by duplication), 21–24 s, 72–78 words, saved as `kanal-2-anatomi/<video-name>/final.mp4`
 - [ ] en-US-AndrewNeural at +7%, voice starts at 0.2 s, no gaps between sentences, video ends 0.5 s after the voice
 - [ ] Captions middle-lower, bold white, active word `#38BDF8`, dark strip
 - [ ] Last 1.5 s shows "Educational 3D animation — not medical advice."
