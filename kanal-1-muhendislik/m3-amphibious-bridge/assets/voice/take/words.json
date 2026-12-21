@@ -1,0 +1,362 @@
+[
+ {
+  "text": "This",
+  "start": 0.1,
+  "end": 0.334
+ },
+ {
+  "text": "massive",
+  "start": 0.345,
+  "end": 0.707
+ },
+ {
+  "text": "four-wheel-drive",
+  "start": 0.719,
+  "end": 1.42
+ },
+ {
+  "text": "truck",
+  "start": 1.432,
+  "end": 1.712
+ },
+ {
+  "text": "drives",
+  "start": 1.724,
+  "end": 2.051
+ },
+ {
+  "text": "straight",
+  "start": 2.063,
+  "end": 2.378
+ },
+ {
+  "text": "into",
+  "start": 2.39,
+  "end": 2.623
+ },
+ {
+  "text": "a",
+  "start": 2.635,
+  "end": 2.717
+ },
+ {
+  "text": "river",
+  "start": 2.728,
+  "end": 3.137
+ },
+ {
+  "text": "and",
+  "start": 3.184,
+  "end": 3.278
+ },
+ {
+  "text": "unfolds",
+  "start": 3.289,
+  "end": 3.78
+ },
+ {
+  "text": "into",
+  "start": 3.792,
+  "end": 4.014
+ },
+ {
+  "text": "a",
+  "start": 4.025,
+  "end": 4.107
+ },
+ {
+  "text": "floating",
+  "start": 4.119,
+  "end": 4.504
+ },
+ {
+  "text": "bridge",
+  "start": 4.516,
+  "end": 4.808
+ },
+ {
+  "text": "in",
+  "start": 4.82,
+  "end": 4.878
+ },
+ {
+  "text": "seconds",
+  "start": 4.89,
+  "end": 5.45
+ },
+ {
+  "text": "Giant",
+  "start": 5.786,
+  "end": 6.148
+ },
+ {
+  "text": "hydraulic",
+  "start": 6.16,
+  "end": 6.721
+ },
+ {
+  "text": "arms",
+  "start": 6.732,
+  "end": 7.013
+ },
+ {
+  "text": "swing",
+  "start": 7.024,
+  "end": 7.293
+ },
+ {
+  "text": "out",
+  "start": 7.305,
+  "end": 7.433
+ },
+ {
+  "text": "aluminum",
+  "start": 7.445,
+  "end": 7.795
+ },
+ {
+  "text": "pontoons",
+  "start": 7.807,
+  "end": 8.344
+ },
+ {
+  "text": "to",
+  "start": 8.368,
+  "end": 8.45
+ },
+ {
+  "text": "stabilize",
+  "start": 8.461,
+  "end": 9.045
+ },
+ {
+  "text": "the",
+  "start": 9.057,
+  "end": 9.115
+ },
+ {
+  "text": "hull",
+  "start": 9.127,
+  "end": 9.419
+ },
+ {
+  "text": "on",
+  "start": 9.431,
+  "end": 9.536
+ },
+ {
+  "text": "water",
+  "start": 9.548,
+  "end": 9.875
+ },
+ {
+  "text": "while",
+  "start": 10.167,
+  "end": 10.33
+ },
+ {
+  "text": "its",
+  "start": 10.342,
+  "end": 10.471
+ },
+ {
+  "text": "huge",
+  "start": 10.482,
+  "end": 10.821
+ },
+ {
+  "text": "tires",
+  "start": 10.833,
+  "end": 11.207
+ },
+ {
+  "text": "retract",
+  "start": 11.218,
+  "end": 11.674
+ },
+ {
+  "text": "inside",
+  "start": 11.685,
+  "end": 12.071
+ },
+ {
+  "text": "the",
+  "start": 12.083,
+  "end": 12.141
+ },
+ {
+  "text": "frame",
+  "start": 12.153,
+  "end": 12.562
+ },
+ {
+  "text": "and",
+  "start": 12.597,
+  "end": 12.714
+ },
+ {
+  "text": "twin",
+  "start": 12.725,
+  "end": 13.006
+ },
+ {
+  "text": "water",
+  "start": 13.017,
+  "end": 13.321
+ },
+ {
+  "text": "jets",
+  "start": 13.344,
+  "end": 13.601
+ },
+ {
+  "text": "steer",
+  "start": 13.613,
+  "end": 13.882
+ },
+ {
+  "text": "it",
+  "start": 13.893,
+  "end": 13.964
+ },
+ {
+  "text": "into",
+  "start": 13.975,
+  "end": 14.115
+ },
+ {
+  "text": "position",
+  "start": 14.127,
+  "end": 14.618
+ },
+ {
+  "text": "Once",
+  "start": 14.957,
+  "end": 15.26
+ },
+ {
+  "text": "multiple",
+  "start": 15.272,
+  "end": 15.692
+ },
+ {
+  "text": "rigs",
+  "start": 15.704,
+  "end": 15.926
+ },
+ {
+  "text": "lock",
+  "start": 15.938,
+  "end": 16.148
+ },
+ {
+  "text": "together",
+  "start": 16.16,
+  "end": 16.499
+ },
+ {
+  "text": "with",
+  "start": 16.51,
+  "end": 16.65
+ },
+ {
+  "text": "heavy",
+  "start": 16.662,
+  "end": 16.884
+ },
+ {
+  "text": "steel",
+  "start": 16.896,
+  "end": 17.176
+ },
+ {
+  "text": "couplers",
+  "start": 17.188,
+  "end": 17.678
+ },
+ {
+  "text": "they",
+  "start": 17.842,
+  "end": 17.924
+ },
+ {
+  "text": "form",
+  "start": 17.936,
+  "end": 18.181
+ },
+ {
+  "text": "a",
+  "start": 18.193,
+  "end": 18.251
+ },
+ {
+  "text": "solid",
+  "start": 18.263,
+  "end": 18.648
+ },
+ {
+  "text": "floating",
+  "start": 18.66,
+  "end": 18.987
+ },
+ {
+  "text": "highway",
+  "start": 18.999,
+  "end": 19.396
+ },
+ {
+  "text": "strong",
+  "start": 19.407,
+  "end": 19.77
+ },
+ {
+  "text": "enough",
+  "start": 19.781,
+  "end": 20.015
+ },
+ {
+  "text": "to",
+  "start": 20.027,
+  "end": 20.097
+ },
+ {
+  "text": "carry",
+  "start": 20.108,
+  "end": 20.424
+ },
+ {
+  "text": "a",
+  "start": 20.436,
+  "end": 20.494
+ },
+ {
+  "text": "seventy-ton",
+  "start": 20.506,
+  "end": 21.16
+ },
+ {
+  "text": "battle",
+  "start": 21.172,
+  "end": 21.499
+ },
+ {
+  "text": "tank",
+  "start": 21.51,
+  "end": 21.756
+ },
+ {
+  "text": "across",
+  "start": 21.767,
+  "end": 22.071
+ },
+ {
+  "text": "the",
+  "start": 22.083,
+  "end": 22.153
+ },
+ {
+  "text": "water",
+  "start": 22.165,
+  "end": 22.538
+ }
+]
