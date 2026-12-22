@@ -129,7 +129,7 @@ const LAB = [
   { t0: 13.0, t1: 14.5, a: "GENTLE PULSE", b: "TRAVELS UP THE WIRE", p: () => [456, 980], x: 490, y: 330, w: 410, c: "#ffc933" },
   { t0: 14.95, t1: 16.9, a: "HYPOGLOSSAL NERVE", b: "MOVES THE TONGUE", p: () => [566, 790], x: 460, y: 1060, w: 440, c: "#ffc933" },
   { t0: 16.95, t1: 18.3, a: "AIRWAY OPEN", b: "TONGUE HELD FORWARD", p: () => [530, 690], x: 480, y: 330, w: 410, c: "#5cf2b0" }];
-function legal(t) { const k = ss(20.5, 20.65, t); if (k <= 0) return; g.save(); g.globalAlpha = k; g.font = `700 30px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; const s = "Educational animation — not medical advice.", w = g.measureText(s).width; rrect(500 - w / 2 - 20, 1462, w + 40, 52, 10); g.fillStyle = "rgba(0,0,0,.72)"; g.fill(); g.fillStyle = "#fff"; g.fillText(s, 500, 1489); g.restore(); }
+function legal(t) { const k = ss(20.5, 20.65, t); if (k <= 0) return; g.save(); g.globalAlpha = k; g.font = `700 30px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; const s = "Educational 3D animation — not medical advice.", w = g.measureText(s).width; rrect(500 - w / 2 - 20, 1462, w + 40, 52, 10); g.fillStyle = "rgba(0,0,0,.72)"; g.fill(); g.fillStyle = "#fff"; g.fillText(s, 500, 1489); g.restore(); }
 
 function render(t) {
   g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; setC(t); const jolt = t > 6.1 && t < 7.2 ? 7 * exp(-(t - 6.1) * 4) : 0, hit = t > 1.38 && t < 2 ? 9 * exp(-(t - 1.38) * 8) : 0; C.x += (jolt + hit) * sin(t * 90) / C.s; C.y += (jolt + hit) * cos(t * 77) / C.s;
