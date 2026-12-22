@@ -57,7 +57,7 @@ supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are wit
   being spoken in `#38BDF8`, soft dark strip behind (`rgba(0,0,0,0.55)`, rounded), subtle text
   shadow. Keep clear of the top ~220 px, bottom ~380 px and right ~140 px.
 - **Legal line:** during the last 1.5 seconds, a small subtitle reads exactly:
-  `Educational 3D animation — not medical advice.`
+  `Educational animation — not medical advice.`
 - **Mix:** Foley + ambience + voice per `muhendislik-shorts` section 5 (voice ducks the bed,
   −14 LUFS, true peak ≤ −1.5 dBTP); replace any audio the render carries with `mix.wav`.
 - **Hook:** optimise the 0–3 s hook and the ~8 s re-hook locally with the installed
@@ -71,5 +71,5 @@ supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are wit
 - [ ] 1080x1920, 60 fps, 21–24 s, 72–78 words, saved as `kanal-2-anatomi/<video-name>/final.mp4`
 - [ ] en-US-AndrewNeural +7%, voice starts at 0.2 s, no gaps, video ends 0.5 s after the voice
 - [ ] Captions middle-lower, bold white, active word `#38BDF8`, dark strip
-- [ ] Last 1.5 s shows "Educational 3D animation — not medical advice."
+- [ ] Last 1.5 s shows "Educational animation — not medical advice."
 - [ ] Verified with `ffprobe` (size, fps, duration, audio stream)
