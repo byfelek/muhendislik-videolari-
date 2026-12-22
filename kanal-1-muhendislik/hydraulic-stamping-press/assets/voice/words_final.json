@@ -1,0 +1,398 @@
+[
+{
+"text": "A",
+"start": 0.15,
+"end": 0.233,
+"raw": "A"
+},
+{
+"text": "six-thousand-ton",
+"start": 0.244,
+"end": 1.015,
+"raw": "six-thousand-ton"
+},
+{
+"text": "hydraulic",
+"start": 1.027,
+"end": 1.634,
+"raw": "hydraulic"
+},
+{
+"text": "press",
+"start": 1.646,
+"end": 1.891,
+"raw": "press"
+},
+{
+"text": "crushes",
+"start": 1.903,
+"end": 2.265,
+"raw": "crushes"
+},
+{
+"text": "a",
+"start": 2.289,
+"end": 2.347,
+"raw": "a"
+},
+{
+"text": "flat",
+"start": 2.359,
+"end": 2.709,
+"raw": "flat"
+},
+{
+"text": "sheet",
+"start": 2.721,
+"end": 2.966,
+"raw": "sheet"
+},
+{
+"text": "of",
+"start": 2.978,
+"end": 3.06,
+"raw": "of"
+},
+{
+"text": "steel",
+"start": 3.071,
+"end": 3.433,
+"raw": "steel"
+},
+{
+"text": "into",
+"start": 3.445,
+"end": 3.655,
+"raw": "into"
+},
+{
+"text": "a",
+"start": 3.667,
+"end": 3.737,
+"raw": "a"
+},
+{
+"text": "precision",
+"start": 3.749,
+"end": 4.216,
+"raw": "precision"
+},
+{
+"text": "car",
+"start": 4.228,
+"end": 4.473,
+"raw": "car"
+},
+{
+"text": "door",
+"start": 4.485,
+"end": 4.683,
+"raw": "door"
+},
+{
+"text": "in",
+"start": 4.695,
+"end": 4.835,
+"raw": "in"
+},
+{
+"text": "just",
+"start": 4.847,
+"end": 5.069,
+"raw": "just"
+},
+{
+"text": "seconds",
+"start": 5.081,
+"end": 5.571,
+"raw": "seconds."
+},
+{
+"text": "Without",
+"start": 5.709,
+"end": 6.069,
+"raw": "Without"
+},
+{
+"text": "exact",
+"start": 6.081,
+"end": 6.443,
+"raw": "exact"
+},
+{
+"text": "pressure",
+"start": 6.455,
+"end": 6.782,
+"raw": "pressure"
+},
+{
+"text": "control",
+"start": 6.793,
+"end": 7.237,
+"raw": "control,"
+},
+{
+"text": "that",
+"start": 7.424,
+"end": 7.553,
+"raw": "that"
+},
+{
+"text": "metal",
+"start": 7.564,
+"end": 7.88,
+"raw": "metal"
+},
+{
+"text": "would",
+"start": 7.891,
+"end": 7.997,
+"raw": "would"
+},
+{
+"text": "instantly",
+"start": 8.008,
+"end": 8.452,
+"raw": "instantly"
+},
+{
+"text": "tear",
+"start": 8.464,
+"end": 8.826,
+"raw": "tear"
+},
+{
+"text": "or",
+"start": 8.919,
+"end": 9.095,
+"raw": "or"
+},
+{
+"text": "wrinkle",
+"start": 9.106,
+"end": 9.41,
+"raw": "wrinkle"
+},
+{
+"text": "like",
+"start": 9.422,
+"end": 9.562,
+"raw": "like"
+},
+{
+"text": "paper",
+"start": 9.574,
+"end": 9.994,
+"raw": "paper."
+},
+{
+"text": "Inside",
+"start": 10.139,
+"end": 10.565,
+"raw": "Inside"
+},
+{
+"text": "the",
+"start": 10.577,
+"end": 10.635,
+"raw": "the"
+},
+{
+"text": "massive",
+"start": 10.647,
+"end": 10.997,
+"raw": "massive"
+},
+{
+"text": "steel",
+"start": 11.009,
+"end": 11.29,
+"raw": "steel"
+},
+{
+"text": "frame",
+"start": 11.301,
+"end": 11.652,
+"raw": "frame,"
+},
+{
+"text": "high-pressure",
+"start": 11.9,
+"end": 12.356,
+"raw": "high-pressure"
+},
+{
+"text": "hydraulic",
+"start": 12.368,
+"end": 12.929,
+"raw": "hydraulic"
+},
+{
+"text": "cylinders",
+"start": 12.94,
+"end": 13.419,
+"raw": "cylinders"
+},
+{
+"text": "drive",
+"start": 13.431,
+"end": 13.735,
+"raw": "drive"
+},
+{
+"text": "the",
+"start": 13.746,
+"end": 13.828,
+"raw": "the"
+},
+{
+"text": "upper",
+"start": 13.84,
+"end": 14.108,
+"raw": "upper"
+},
+{
+"text": "die",
+"start": 14.12,
+"end": 14.272,
+"raw": "die"
+},
+{
+"text": "downward",
+"start": 14.284,
+"end": 14.739,
+"raw": "downward"
+},
+{
+"text": "while",
+"start": 14.774,
+"end": 14.926,
+"raw": "while"
+},
+{
+"text": "nitrogen",
+"start": 14.938,
+"end": 15.394,
+"raw": "nitrogen"
+},
+{
+"text": "gas",
+"start": 15.405,
+"end": 15.686,
+"raw": "gas"
+},
+{
+"text": "cushions",
+"start": 15.697,
+"end": 16.036,
+"raw": "cushions"
+},
+{
+"text": "push",
+"start": 16.048,
+"end": 16.293,
+"raw": "push"
+},
+{
+"text": "back",
+"start": 16.305,
+"end": 16.538,
+"raw": "back"
+},
+{
+"text": "from",
+"start": 16.55,
+"end": 16.679,
+"raw": "from"
+},
+{
+"text": "below",
+"start": 16.69,
+"end": 17.041,
+"raw": "below,"
+},
+{
+"text": "gripping",
+"start": 17.218,
+"end": 17.463,
+"raw": "gripping"
+},
+{
+"text": "the",
+"start": 17.475,
+"end": 17.556,
+"raw": "the"
+},
+{
+"text": "edges",
+"start": 17.568,
+"end": 17.965,
+"raw": "edges"
+},
+{
+"text": "so",
+"start": 18.059,
+"end": 18.164,
+"raw": "so"
+},
+{
+"text": "the",
+"start": 18.176,
+"end": 18.246,
+"raw": "the"
+},
+{
+"text": "steel",
+"start": 18.257,
+"end": 18.631,
+"raw": "steel"
+},
+{
+"text": "stretches",
+"start": 18.643,
+"end": 19.04,
+"raw": "stretches"
+},
+{
+"text": "smoothly",
+"start": 19.052,
+"end": 19.496,
+"raw": "smoothly"
+},
+{
+"text": "into",
+"start": 19.507,
+"end": 19.683,
+"raw": "into"
+},
+{
+"text": "complex",
+"start": 19.694,
+"end": 20.115,
+"raw": "complex"
+},
+{
+"text": "curves",
+"start": 20.127,
+"end": 20.5,
+"raw": "curves"
+},
+{
+"text": "without",
+"start": 20.512,
+"end": 20.851,
+"raw": "without"
+},
+{
+"text": "ever",
+"start": 20.862,
+"end": 21.026,
+"raw": "ever"
+},
+{
+"text": "cracking",
+"start": 21.038,
+"end": 21.47,
+"raw": "cracking."
+}
+]

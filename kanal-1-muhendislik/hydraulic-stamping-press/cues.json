@@ -1,0 +1,254 @@
+[
+{
+"t": 0.0,
+"type": "servo",
+"dur": 0.62,
+"gain_db": -16
+},
+{
+"t": 0.8,
+"type": "suction",
+"dur": 0.28,
+"gain_db": -15
+},
+{
+"t": 0.8,
+"type": "clunk",
+"dur": 0.2,
+"gain_db": -16
+},
+{
+"t": 0.9,
+"type": "servo",
+"dur": 0.5,
+"gain_db": -18
+},
+{
+"t": 1.18,
+"type": "ram_down",
+"dur": 0.72,
+"gain_db": -9
+},
+{
+"t": 1.9,
+"type": "slam",
+"dur": 1.2,
+"gain_db": -6
+},
+{
+"t": 1.9,
+"type": "crunch",
+"dur": 0.3,
+"gain_db": -15
+},
+{
+"t": 2.35,
+"type": "release",
+"dur": 0.9,
+"gain_db": -13
+},
+{
+"t": 2.5,
+"type": "whoosh",
+"dur": 0.9,
+"gain_db": -15
+},
+{
+"t": 3.7,
+"type": "shimmer",
+"dur": 1.1,
+"gain_db": -20
+},
+{
+"t": 5.7,
+"type": "alarm",
+"dur": 0.4,
+"gain_db": -23
+},
+{
+"t": 5.75,
+"type": "crumple",
+"dur": 0.65,
+"gain_db": -16
+},
+{
+"t": 6.75,
+"type": "tear",
+"dur": 0.45,
+"gain_db": -13
+},
+{
+"t": 7.25,
+"type": "riser",
+"dur": 0.75,
+"gain_db": -13
+},
+{
+"t": 7.95,
+"type": "xray",
+"dur": 0.85,
+"gain_db": -14
+},
+{
+"t": 8.12,
+"type": "ram_down",
+"dur": 0.3,
+"gain_db": -18
+},
+{
+"t": 8.42,
+"type": "slam",
+"dur": 0.6,
+"gain_db": -13
+},
+{
+"t": 8.42,
+"type": "tear",
+"dur": 0.3,
+"gain_db": -17
+},
+{
+"t": 9.02,
+"type": "crumple",
+"dur": 0.5,
+"gain_db": -11
+},
+{
+"t": 9.55,
+"type": "release",
+"dur": 0.6,
+"gain_db": -17
+},
+{
+"t": 9.8,
+"type": "whoosh",
+"dur": 1.0,
+"gain_db": -14
+},
+{
+"t": 10.6,
+"type": "oil",
+"dur": 2.0,
+"gain_db": -17
+},
+{
+"t": 12.2,
+"type": "pump",
+"dur": 2.8,
+"gain_db": -13
+},
+{
+"t": 12.55,
+"type": "ram_down",
+"dur": 1.0,
+"gain_db": -15
+},
+{
+"t": 12.7,
+"type": "whoosh",
+"dur": 0.95,
+"gain_db": -16
+},
+{
+"t": 13.55,
+"type": "clamp",
+"dur": 0.5,
+"gain_db": -7
+},
+{
+"t": 13.6,
+"type": "stretch",
+"dur": 1.35,
+"gain_db": -15
+},
+{
+"t": 14.15,
+"type": "gas",
+"dur": 0.9,
+"gain_db": -17
+},
+{
+"t": 14.95,
+"type": "clunk",
+"dur": 0.35,
+"gain_db": -10
+},
+{
+"t": 15.2,
+"type": "gas",
+"dur": 1.3,
+"gain_db": -14
+},
+{
+"t": 15.2,
+"type": "release",
+"dur": 1.2,
+"gain_db": -16
+},
+{
+"t": 15.95,
+"type": "xray",
+"dur": 0.7,
+"gain_db": -13
+},
+{
+"t": 16.4,
+"type": "servo",
+"dur": 0.7,
+"gain_db": -18
+},
+{
+"t": 17.2,
+"type": "suction",
+"dur": 0.28,
+"gain_db": -15
+},
+{
+"t": 17.3,
+"type": "servo",
+"dur": 0.8,
+"gain_db": -18
+},
+{
+"t": 17.95,
+"type": "trim",
+"dur": 0.72,
+"gain_db": -18
+},
+{
+"t": 18.0,
+"type": "whoosh",
+"dur": 0.9,
+"gain_db": -16
+},
+{
+"t": 18.75,
+"type": "shimmer",
+"dur": 1.2,
+"gain_db": -18
+},
+{
+"t": 20.0,
+"type": "servo",
+"dur": 0.72,
+"gain_db": -18
+},
+{
+"t": 20.75,
+"type": "clunk",
+"dur": 0.35,
+"gain_db": -9
+},
+{
+"t": 20.75,
+"type": "release",
+"dur": 0.3,
+"gain_db": -20
+},
+{
+"t": 20.9,
+"type": "servo",
+"dur": 1.1,
+"gain_db": -17
+}
+]
