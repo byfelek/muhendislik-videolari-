@@ -1,0 +1,337 @@
+[
+{
+"raw": "In",
+"start": 0.15,
+"end": 0.248
+},
+{
+"raw": "severe",
+"start": 0.26,
+"end": 0.564
+},
+{
+"raw": "obstructive",
+"start": 0.575,
+"end": 1.043
+},
+{
+"raw": "sleep",
+"start": 1.054,
+"end": 1.381
+},
+{
+"raw": "apnea,",
+"start": 1.393,
+"end": 1.802
+},
+{
+"raw": "your",
+"start": 2.059,
+"end": 2.152
+},
+{
+"raw": "relaxed",
+"start": 2.164,
+"end": 2.573
+},
+{
+"raw": "tongue",
+"start": 2.585,
+"end": 2.783
+},
+{
+"raw": "collapses",
+"start": 2.795,
+"end": 3.309
+},
+{
+"raw": "backward",
+"start": 3.321,
+"end": 3.753
+},
+{
+"raw": "during",
+"start": 3.765,
+"end": 4.01
+},
+{
+"raw": "sleep,",
+"start": 4.022,
+"end": 4.419
+},
+{
+"raw": "completely",
+"start": 4.688,
+"end": 5.178
+},
+{
+"raw": "blocking",
+"start": 5.19,
+"end": 5.61
+},
+{
+"raw": "your",
+"start": 5.622,
+"end": 5.762
+},
+{
+"raw": "airway",
+"start": 5.774,
+"end": 6.194
+},
+{
+"raw": "and",
+"start": 6.23,
+"end": 6.358
+},
+{
+"raw": "stopping",
+"start": 6.37,
+"end": 6.744
+},
+{
+"raw": "your",
+"start": 6.755,
+"end": 6.849
+},
+{
+"raw": "breath.",
+"start": 6.86,
+"end": 7.258
+},
+{
+"raw": "Instead",
+"start": 7.593,
+"end": 8.002
+},
+{
+"raw": "of",
+"start": 8.014,
+"end": 8.095
+},
+{
+"raw": "wearing",
+"start": 8.107,
+"end": 8.387
+},
+{
+"raw": "a",
+"start": 8.399,
+"end": 8.458
+},
+{
+"raw": "bulky",
+"start": 8.469,
+"end": 8.808
+},
+{
+"raw": "mask,",
+"start": 8.82,
+"end": 9.24
+},
+{
+"raw": "a",
+"start": 9.462,
+"end": 9.497
+},
+{
+"raw": "tiny",
+"start": 9.509,
+"end": 9.789
+},
+{
+"raw": "implanted",
+"start": 9.801,
+"end": 10.222
+},
+{
+"raw": "sensor",
+"start": 10.233,
+"end": 10.584
+},
+{
+"raw": "near",
+"start": 10.595,
+"end": 10.759
+},
+{
+"raw": "your",
+"start": 10.771,
+"end": 10.911
+},
+{
+"raw": "ribs",
+"start": 10.923,
+"end": 11.168
+},
+{
+"raw": "detects",
+"start": 11.18,
+"end": 11.577
+},
+{
+"raw": "every",
+"start": 11.588,
+"end": 11.822
+},
+{
+"raw": "breath",
+"start": 11.834,
+"end": 12.114
+},
+{
+"raw": "attempt",
+"start": 12.126,
+"end": 12.5
+},
+{
+"raw": "and",
+"start": 12.628,
+"end": 12.722
+},
+{
+"raw": "sends",
+"start": 12.733,
+"end": 12.979
+},
+{
+"raw": "a",
+"start": 12.99,
+"end": 13.025
+},
+{
+"raw": "gentle",
+"start": 13.049,
+"end": 13.376
+},
+{
+"raw": "pulse",
+"start": 13.388,
+"end": 13.644
+},
+{
+"raw": "along",
+"start": 13.68,
+"end": 13.948
+},
+{
+"raw": "a",
+"start": 13.96,
+"end": 14.007
+},
+{
+"raw": "thin",
+"start": 14.018,
+"end": 14.369
+},
+{
+"raw": "wire",
+"start": 14.38,
+"end": 14.696
+},
+{
+"raw": "to",
+"start": 14.708,
+"end": 14.789
+},
+{
+"raw": "your",
+"start": 14.801,
+"end": 14.918
+},
+{
+"raw": "golden",
+"start": 14.93,
+"end": 15.257
+},
+{
+"raw": "tongue",
+"start": 15.268,
+"end": 15.479
+},
+{
+"raw": "nerve.",
+"start": 15.49,
+"end": 15.794
+},
+{
+"raw": "Instantly,",
+"start": 16.133,
+"end": 16.658
+},
+{
+"raw": "your",
+"start": 16.729,
+"end": 16.822
+},
+{
+"raw": "tongue",
+"start": 16.834,
+"end": 17.044
+},
+{
+"raw": "moves",
+"start": 17.056,
+"end": 17.301
+},
+{
+"raw": "forward,",
+"start": 17.313,
+"end": 17.722
+},
+{
+"raw": "opening",
+"start": 18.049,
+"end": 18.317
+},
+{
+"raw": "the",
+"start": 18.329,
+"end": 18.411
+},
+{
+"raw": "airway",
+"start": 18.423,
+"end": 18.855
+},
+{
+"raw": "so",
+"start": 18.878,
+"end": 19.077
+},
+{
+"raw": "smooth",
+"start": 19.088,
+"end": 19.486
+},
+{
+"raw": "oxygen",
+"start": 19.497,
+"end": 19.93
+},
+{
+"raw": "flows",
+"start": 19.941,
+"end": 20.28
+},
+{
+"raw": "freely",
+"start": 20.292,
+"end": 20.677
+},
+{
+"raw": "all",
+"start": 20.689,
+"end": 20.852
+},
+{
+"raw": "night",
+"start": 20.864,
+"end": 21.051
+},
+{
+"raw": "long.",
+"start": 21.063,
+"end": 21.401
+}
+]
