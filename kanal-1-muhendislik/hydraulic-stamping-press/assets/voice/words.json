@@ -1,0 +1,332 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.264
+ },
+ {
+  "text": "six-thousand-ton",
+  "start": 0.275,
+  "end": 1.046
+ },
+ {
+  "text": "hydraulic",
+  "start": 1.058,
+  "end": 1.665
+ },
+ {
+  "text": "press",
+  "start": 1.677,
+  "end": 1.922
+ },
+ {
+  "text": "crushes",
+  "start": 1.934,
+  "end": 2.296
+ },
+ {
+  "text": "a",
+  "start": 2.32,
+  "end": 2.378
+ },
+ {
+  "text": "flat",
+  "start": 2.39,
+  "end": 2.74
+ },
+ {
+  "text": "sheet",
+  "start": 2.752,
+  "end": 2.997
+ },
+ {
+  "text": "of",
+  "start": 3.009,
+  "end": 3.091
+ },
+ {
+  "text": "steel",
+  "start": 3.102,
+  "end": 3.464
+ },
+ {
+  "text": "into",
+  "start": 3.476,
+  "end": 3.686
+ },
+ {
+  "text": "a",
+  "start": 3.698,
+  "end": 3.768
+ },
+ {
+  "text": "precision",
+  "start": 3.78,
+  "end": 4.247
+ },
+ {
+  "text": "car",
+  "start": 4.259,
+  "end": 4.504
+ },
+ {
+  "text": "door",
+  "start": 4.516,
+  "end": 4.714
+ },
+ {
+  "text": "in",
+  "start": 4.726,
+  "end": 4.866
+ },
+ {
+  "text": "just",
+  "start": 4.878,
+  "end": 5.1
+ },
+ {
+  "text": "seconds",
+  "start": 5.112,
+  "end": 5.602
+ },
+ {
+  "text": "Without",
+  "start": 5.938,
+  "end": 6.3
+ },
+ {
+  "text": "exact",
+  "start": 6.312,
+  "end": 6.674
+ },
+ {
+  "text": "pressure",
+  "start": 6.686,
+  "end": 7.013
+ },
+ {
+  "text": "control",
+  "start": 7.024,
+  "end": 7.468
+ },
+ {
+  "text": "that",
+  "start": 7.655,
+  "end": 7.784
+ },
+ {
+  "text": "metal",
+  "start": 7.795,
+  "end": 8.111
+ },
+ {
+  "text": "would",
+  "start": 8.122,
+  "end": 8.228
+ },
+ {
+  "text": "instantly",
+  "start": 8.239,
+  "end": 8.683
+ },
+ {
+  "text": "tear",
+  "start": 8.695,
+  "end": 9.057
+ },
+ {
+  "text": "or",
+  "start": 9.15,
+  "end": 9.326
+ },
+ {
+  "text": "wrinkle",
+  "start": 9.337,
+  "end": 9.641
+ },
+ {
+  "text": "like",
+  "start": 9.653,
+  "end": 9.793
+ },
+ {
+  "text": "paper",
+  "start": 9.805,
+  "end": 10.225
+ },
+ {
+  "text": "Inside",
+  "start": 10.564,
+  "end": 10.996
+ },
+ {
+  "text": "the",
+  "start": 11.008,
+  "end": 11.066
+ },
+ {
+  "text": "massive",
+  "start": 11.078,
+  "end": 11.428
+ },
+ {
+  "text": "steel",
+  "start": 11.44,
+  "end": 11.721
+ },
+ {
+  "text": "frame",
+  "start": 11.732,
+  "end": 12.083
+ },
+ {
+  "text": "high-pressure",
+  "start": 12.421,
+  "end": 12.877
+ },
+ {
+  "text": "hydraulic",
+  "start": 12.889,
+  "end": 13.45
+ },
+ {
+  "text": "cylinders",
+  "start": 13.461,
+  "end": 13.94
+ },
+ {
+  "text": "drive",
+  "start": 13.952,
+  "end": 14.256
+ },
+ {
+  "text": "the",
+  "start": 14.267,
+  "end": 14.349
+ },
+ {
+  "text": "upper",
+  "start": 14.361,
+  "end": 14.629
+ },
+ {
+  "text": "die",
+  "start": 14.641,
+  "end": 14.793
+ },
+ {
+  "text": "downward",
+  "start": 14.805,
+  "end": 15.26
+ },
+ {
+  "text": "while",
+  "start": 15.295,
+  "end": 15.447
+ },
+ {
+  "text": "nitrogen",
+  "start": 15.459,
+  "end": 15.915
+ },
+ {
+  "text": "gas",
+  "start": 15.926,
+  "end": 16.207
+ },
+ {
+  "text": "cushions",
+  "start": 16.218,
+  "end": 16.557
+ },
+ {
+  "text": "push",
+  "start": 16.569,
+  "end": 16.814
+ },
+ {
+  "text": "back",
+  "start": 16.826,
+  "end": 17.059
+ },
+ {
+  "text": "from",
+  "start": 17.071,
+  "end": 17.2
+ },
+ {
+  "text": "below",
+  "start": 17.211,
+  "end": 17.562
+ },
+ {
+  "text": "gripping",
+  "start": 17.784,
+  "end": 18.029
+ },
+ {
+  "text": "the",
+  "start": 18.041,
+  "end": 18.122
+ },
+ {
+  "text": "edges",
+  "start": 18.134,
+  "end": 18.531
+ },
+ {
+  "text": "so",
+  "start": 18.625,
+  "end": 18.73
+ },
+ {
+  "text": "the",
+  "start": 18.742,
+  "end": 18.812
+ },
+ {
+  "text": "steel",
+  "start": 18.823,
+  "end": 19.197
+ },
+ {
+  "text": "stretches",
+  "start": 19.209,
+  "end": 19.606
+ },
+ {
+  "text": "smoothly",
+  "start": 19.618,
+  "end": 20.062
+ },
+ {
+  "text": "into",
+  "start": 20.073,
+  "end": 20.249
+ },
+ {
+  "text": "complex",
+  "start": 20.26,
+  "end": 20.681
+ },
+ {
+  "text": "curves",
+  "start": 20.693,
+  "end": 21.066
+ },
+ {
+  "text": "without",
+  "start": 21.078,
+  "end": 21.417
+ },
+ {
+  "text": "ever",
+  "start": 21.428,
+  "end": 21.592
+ },
+ {
+  "text": "cracking",
+  "start": 21.604,
+  "end": 22.036
+ }
+]
