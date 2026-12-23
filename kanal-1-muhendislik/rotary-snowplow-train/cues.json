@@ -1,0 +1,278 @@
+[
+{
+"t": 0,
+"type": "e_engine",
+"dur": 3.3,
+"gain_db": -15
+},
+{
+"t": 0,
+"type": "drum",
+"dur": 3.2,
+"gain_db": -15
+},
+{
+"t": 0,
+"type": "blast",
+"dur": 3.3,
+"gain_db": -10
+},
+{
+"t": 0.25,
+"type": "crunch",
+"dur": 0.6,
+"gain_db": -5
+},
+{
+"t": 0.25,
+"type": "shred",
+"dur": 2.95,
+"gain_db": -8
+},
+{
+"t": 2.75,
+"type": "whoosh",
+"dur": 0.65,
+"gain_db": -9
+},
+{
+"t": 3.05,
+"type": "e_engine",
+"dur": 4.3,
+"gain_db": -18
+},
+{
+"t": 3.05,
+"type": "blast",
+"dur": 4.2,
+"gain_db": -17
+},
+{
+"t": 3.95,
+"type": "shred",
+"dur": 2.05,
+"gain_db": -12
+},
+{
+"t": 5.5,
+"type": "crumple",
+"dur": 0.6,
+"gain_db": -12
+},
+{
+"t": 6.16,
+"type": "slam",
+"dur": 0.9,
+"gain_db": -5
+},
+{
+"t": 6.44,
+"type": "tear",
+"dur": 0.55,
+"gain_db": -10
+},
+{
+"t": 6.46,
+"type": "ping",
+"dur": 0.2,
+"gain_db": -10
+},
+{
+"t": 6.55,
+"type": "ping",
+"dur": 0.2,
+"gain_db": -11
+},
+{
+"t": 6.66,
+"type": "ping",
+"dur": 0.2,
+"gain_db": -9
+},
+{
+"t": 6.8,
+"type": "slam",
+"dur": 0.8,
+"gain_db": -7
+},
+{
+"t": 6.85,
+"type": "whoosh",
+"dur": 0.65,
+"gain_db": -9
+},
+{
+"t": 7.15,
+"type": "blast",
+"dur": 1.1,
+"gain_db": -15
+},
+{
+"t": 7.4,
+"type": "riser",
+"dur": 0.55,
+"gain_db": -14
+},
+{
+"t": 7.95,
+"type": "xray",
+"dur": 1.0,
+"gain_db": -8
+},
+{
+"t": 9.0,
+"type": "e_engine",
+"dur": 3.1,
+"gain_db": -12
+},
+{
+"t": 9.95,
+"type": "whoosh",
+"dur": 0.7,
+"gain_db": -14
+},
+{
+"t": 11.0,
+"type": "whoosh",
+"dur": 0.6,
+"gain_db": -14
+},
+{
+"t": 11.0,
+"type": "gears",
+"dur": 1.2,
+"gain_db": -10
+},
+{
+"t": 11.85,
+"type": "whoosh",
+"dur": 0.65,
+"gain_db": -12
+},
+{
+"t": 12.0,
+"type": "spinup",
+"dur": 1.9,
+"gain_db": -13
+},
+{
+"t": 13.85,
+"type": "whoosh",
+"dur": 0.7,
+"gain_db": -13
+},
+{
+"t": 14.3,
+"type": "shred",
+"dur": 1.5,
+"gain_db": -13
+},
+{
+"t": 15.5,
+"type": "whoosh",
+"dur": 0.7,
+"gain_db": -13
+},
+{
+"t": 15.95,
+"type": "xray",
+"dur": 0.6,
+"gain_db": -15
+},
+{
+"t": 16.2,
+"type": "spinup",
+"dur": 2.4,
+"gain_db": -9
+},
+{
+"t": 16.2,
+"type": "drum",
+"dur": 2.5,
+"gain_db": -17
+},
+{
+"t": 18.0,
+"type": "whoosh",
+"dur": 0.75,
+"gain_db": -11
+},
+{
+"t": 18.7,
+"type": "blast",
+"dur": 4.28,
+"gain_db": -8
+},
+{
+"t": 19.3,
+"type": "whoosh",
+"dur": 0.8,
+"gain_db": -10
+},
+{
+"t": 19.4,
+"type": "e_engine",
+"dur": 3.58,
+"gain_db": -17
+},
+{
+"t": 19.6,
+"type": "shred",
+"dur": 3.38,
+"gain_db": -18
+},
+{
+"t": 21.0,
+"type": "whoosh",
+"dur": 0.8,
+"gain_db": -13
+},
+{
+"t": 21.35,
+"type": "servo",
+"dur": 0.7,
+"gain_db": -13
+},
+{
+"t": 22.05,
+"type": "clunk",
+"dur": 0.3,
+"gain_db": -12
+},
+{
+"t": 22.1,
+"type": "servo",
+"dur": 0.6,
+"gain_db": -15
+},
+{
+"t": 14.35,
+"type": "strike",
+"dur": 0.16,
+"gain_db": -10
+},
+{
+"t": 14.629,
+"type": "strike",
+"dur": 0.16,
+"gain_db": -10
+},
+{
+"t": 14.907,
+"type": "strike",
+"dur": 0.16,
+"gain_db": -10
+},
+{
+"t": 15.186,
+"type": "strike",
+"dur": 0.16,
+"gain_db": -10
+},
+{
+"t": 15.465,
+"type": "strike",
+"dur": 0.16,
+"gain_db": -10
+}
+]

@@ -1,0 +1,372 @@
+[
+ {
+  "text": "This",
+  "start": 0.1,
+  "end": 0.357
+ },
+ {
+  "text": "massive",
+  "start": 0.369,
+  "end": 0.743
+ },
+ {
+  "text": "rotary",
+  "start": 0.754,
+  "end": 1.14
+ },
+ {
+  "text": "snowplow",
+  "start": 1.151,
+  "end": 1.665
+ },
+ {
+  "text": "train",
+  "start": 1.677,
+  "end": 2.028
+ },
+ {
+  "text": "chews",
+  "start": 2.039,
+  "end": 2.32
+ },
+ {
+  "text": "straight",
+  "start": 2.331,
+  "end": 2.658
+ },
+ {
+  "text": "through",
+  "start": 2.67,
+  "end": 2.81
+ },
+ {
+  "text": "ten-foot",
+  "start": 2.822,
+  "end": 3.242
+ },
+ {
+  "text": "walls",
+  "start": 3.254,
+  "end": 3.546
+ },
+ {
+  "text": "of",
+  "start": 3.558,
+  "end": 3.64
+ },
+ {
+  "text": "packed",
+  "start": 3.651,
+  "end": 3.967
+ },
+ {
+  "text": "snow",
+  "start": 3.978,
+  "end": 4.259
+ },
+ {
+  "text": "without",
+  "start": 4.282,
+  "end": 4.586
+ },
+ {
+  "text": "stopping",
+  "start": 4.598,
+  "end": 5.007
+ },
+ {
+  "text": "Standard",
+  "start": 5.342,
+  "end": 5.798
+ },
+ {
+  "text": "wedge",
+  "start": 5.809,
+  "end": 6.043
+ },
+ {
+  "text": "plows",
+  "start": 6.055,
+  "end": 6.37
+ },
+ {
+  "text": "get",
+  "start": 6.382,
+  "end": 6.522
+ },
+ {
+  "text": "jammed",
+  "start": 6.534,
+  "end": 6.931
+ },
+ {
+  "text": "and",
+  "start": 6.943,
+  "end": 7.036
+ },
+ {
+  "text": "derail",
+  "start": 7.048,
+  "end": 7.55
+ },
+ {
+  "text": "when",
+  "start": 7.562,
+  "end": 7.725
+ },
+ {
+  "text": "deep",
+  "start": 7.737,
+  "end": 7.935
+ },
+ {
+  "text": "snow",
+  "start": 7.947,
+  "end": 8.181
+ },
+ {
+  "text": "hardens",
+  "start": 8.193,
+  "end": 8.613
+ },
+ {
+  "text": "into",
+  "start": 8.625,
+  "end": 8.812
+ },
+ {
+  "text": "ice",
+  "start": 8.823,
+  "end": 9.279
+ },
+ {
+  "text": "Inside",
+  "start": 9.618,
+  "end": 10.062
+ },
+ {
+  "text": "the",
+  "start": 10.073,
+  "end": 10.132
+ },
+ {
+  "text": "steel",
+  "start": 10.143,
+  "end": 10.447
+ },
+ {
+  "text": "housing",
+  "start": 10.459,
+  "end": 10.868
+ },
+ {
+  "text": "heavy",
+  "start": 11.207,
+  "end": 11.405
+ },
+ {
+  "text": "diesel",
+  "start": 11.417,
+  "end": 11.756
+ },
+ {
+  "text": "engines",
+  "start": 11.767,
+  "end": 12.048
+ },
+ {
+  "text": "drive",
+  "start": 12.059,
+  "end": 12.281
+ },
+ {
+  "text": "a",
+  "start": 12.293,
+  "end": 12.351
+ },
+ {
+  "text": "massive",
+  "start": 12.363,
+  "end": 12.807
+ },
+ {
+  "text": "spinning",
+  "start": 12.819,
+  "end": 13.169
+ },
+ {
+  "text": "wheel",
+  "start": 13.181,
+  "end": 13.344
+ },
+ {
+  "text": "lined",
+  "start": 13.356,
+  "end": 13.648
+ },
+ {
+  "text": "with",
+  "start": 13.66,
+  "end": 13.765
+ },
+ {
+  "text": "angled",
+  "start": 13.8,
+  "end": 14.15
+ },
+ {
+  "text": "cutting",
+  "start": 14.162,
+  "end": 14.419
+ },
+ {
+  "text": "blades",
+  "start": 14.431,
+  "end": 14.91
+ },
+ {
+  "text": "These",
+  "start": 15.249,
+  "end": 15.506
+ },
+ {
+  "text": "blades",
+  "start": 15.517,
+  "end": 15.821
+ },
+ {
+  "text": "slice",
+  "start": 15.833,
+  "end": 16.171
+ },
+ {
+  "text": "the",
+  "start": 16.183,
+  "end": 16.265
+ },
+ {
+  "text": "snowpack",
+  "start": 16.277,
+  "end": 16.814
+ },
+ {
+  "text": "and",
+  "start": 16.826,
+  "end": 16.919
+ },
+ {
+  "text": "feed",
+  "start": 16.931,
+  "end": 17.141
+ },
+ {
+  "text": "it",
+  "start": 17.153,
+  "end": 17.235
+ },
+ {
+  "text": "into",
+  "start": 17.246,
+  "end": 17.468
+ },
+ {
+  "text": "a",
+  "start": 17.48,
+  "end": 17.55
+ },
+ {
+  "text": "high-speed",
+  "start": 17.562,
+  "end": 18.111
+ },
+ {
+  "text": "centrifugal",
+  "start": 18.122,
+  "end": 18.87
+ },
+ {
+  "text": "impeller",
+  "start": 18.882,
+  "end": 19.302
+ },
+ {
+  "text": "behind",
+  "start": 19.314,
+  "end": 19.735
+ },
+ {
+  "text": "them",
+  "start": 19.746,
+  "end": 19.921
+ },
+ {
+  "text": "blasting",
+  "start": 20.295,
+  "end": 20.751
+ },
+ {
+  "text": "tons",
+  "start": 20.763,
+  "end": 21.02
+ },
+ {
+  "text": "of",
+  "start": 21.031,
+  "end": 21.101
+ },
+ {
+  "text": "snow",
+  "start": 21.113,
+  "end": 21.393
+ },
+ {
+  "text": "forty",
+  "start": 21.405,
+  "end": 21.721
+ },
+ {
+  "text": "meters",
+  "start": 21.732,
+  "end": 22.083
+ },
+ {
+  "text": "clear",
+  "start": 22.094,
+  "end": 22.375
+ },
+ {
+  "text": "of",
+  "start": 22.386,
+  "end": 22.445
+ },
+ {
+  "text": "the",
+  "start": 22.457,
+  "end": 22.515
+ },
+ {
+  "text": "tracks",
+  "start": 22.527,
+  "end": 22.971
+ },
+ {
+  "text": "through",
+  "start": 22.994,
+  "end": 23.111
+ },
+ {
+  "text": "an",
+  "start": 23.122,
+  "end": 23.204
+ },
+ {
+  "text": "adjustable",
+  "start": 23.216,
+  "end": 23.695
+ },
+ {
+  "text": "chute",
+  "start": 23.707,
+  "end": 24.08
+ }
+]
