@@ -1,0 +1,434 @@
+[
+{
+"text": "This",
+"start": 0.15,
+"end": 0.307,
+"raw": "This"
+},
+{
+"text": "spinning",
+"start": 0.318,
+"end": 0.587,
+"raw": "spinning"
+},
+{
+"text": "steel",
+"start": 0.599,
+"end": 0.879,
+"raw": "steel"
+},
+{
+"text": "drum",
+"start": 0.891,
+"end": 1.124,
+"raw": "drum"
+},
+{
+"text": "turns",
+"start": 1.148,
+"end": 1.451,
+"raw": "turns"
+},
+{
+"text": "a",
+"start": 1.463,
+"end": 1.522,
+"raw": "a"
+},
+{
+"text": "solid",
+"start": 1.533,
+"end": 1.93,
+"raw": "solid"
+},
+{
+"text": "tree",
+"start": 1.942,
+"end": 2.152,
+"raw": "tree"
+},
+{
+"text": "stump",
+"start": 2.164,
+"end": 2.456,
+"raw": "stump"
+},
+{
+"text": "into",
+"start": 2.468,
+"end": 2.596,
+"raw": "into"
+},
+{
+"text": "sawdust",
+"start": 2.608,
+"end": 3.099,
+"raw": "sawdust"
+},
+{
+"text": "in",
+"start": 3.11,
+"end": 3.192,
+"raw": "in"
+},
+{
+"text": "seconds",
+"start": 3.204,
+"end": 3.718,
+"raw": "seconds."
+},
+{
+"text": "Without",
+"start": 3.813,
+"end": 4.104,
+"raw": "Without"
+},
+{
+"text": "a",
+"start": 4.116,
+"end": 4.162,
+"raw": "a"
+},
+{
+"text": "forestry",
+"start": 4.174,
+"end": 4.641,
+"raw": "forestry"
+},
+{
+"text": "mulcher",
+"start": 4.653,
+"end": 5.073,
+"raw": "mulcher,"
+},
+{
+"text": "clearing",
+"start": 5.133,
+"end": 5.477,
+"raw": "clearing"
+},
+{
+"text": "dense",
+"start": 5.489,
+"end": 5.723,
+"raw": "dense"
+},
+{
+"text": "land",
+"start": 5.734,
+"end": 5.991,
+"raw": "land"
+},
+{
+"text": "takes",
+"start": 6.003,
+"end": 6.26,
+"raw": "takes"
+},
+{
+"text": "weeks",
+"start": 6.272,
+"end": 6.505,
+"raw": "weeks"
+},
+{
+"text": "of",
+"start": 6.517,
+"end": 6.587,
+"raw": "of"
+},
+{
+"text": "heavy",
+"start": 6.599,
+"end": 6.856,
+"raw": "heavy"
+},
+{
+"text": "digging",
+"start": 6.868,
+"end": 7.206,
+"raw": "digging."
+},
+{
+"text": "Inside",
+"start": 7.323,
+"end": 7.709,
+"raw": "Inside"
+},
+{
+"text": "the",
+"start": 7.721,
+"end": 7.791,
+"raw": "the"
+},
+{
+"text": "armored",
+"start": 7.803,
+"end": 8.118,
+"raw": "armored"
+},
+{
+"text": "head",
+"start": 8.13,
+"end": 8.422,
+"raw": "head,"
+},
+{
+"text": "a",
+"start": 8.559,
+"end": 8.57,
+"raw": "a"
+},
+{
+"text": "high-torque",
+"start": 8.582,
+"end": 9.143,
+"raw": "high-torque"
+},
+{
+"text": "hydraulic",
+"start": 9.155,
+"end": 9.727,
+"raw": "hydraulic"
+},
+{
+"text": "motor",
+"start": 9.739,
+"end": 10.042,
+"raw": "motor"
+},
+{
+"text": "drives",
+"start": 10.054,
+"end": 10.346,
+"raw": "drives"
+},
+{
+"text": "a",
+"start": 10.358,
+"end": 10.393,
+"raw": "a"
+},
+{
+"text": "heavy",
+"start": 10.405,
+"end": 10.72,
+"raw": "heavy"
+},
+{
+"text": "belt",
+"start": 10.732,
+"end": 10.977,
+"raw": "belt"
+},
+{
+"text": "system",
+"start": 10.989,
+"end": 11.386,
+"raw": "system,"
+},
+{
+"text": "spinning",
+"start": 11.53,
+"end": 11.798,
+"raw": "spinning"
+},
+{
+"text": "the",
+"start": 11.81,
+"end": 11.903,
+"raw": "the"
+},
+{
+"text": "rotor",
+"start": 11.915,
+"end": 12.254,
+"raw": "rotor"
+},
+{
+"text": "at",
+"start": 12.266,
+"end": 12.359,
+"raw": "at"
+},
+{
+"text": "two",
+"start": 12.371,
+"end": 12.604,
+"raw": "two"
+},
+{
+"text": "thousand",
+"start": 12.616,
+"end": 13.048,
+"raw": "thousand"
+},
+{
+"text": "RPM",
+"start": 13.06,
+"end": 13.656,
+"raw": "RPM."
+},
+{
+"text": "Dozens",
+"start": 13.753,
+"end": 14.078,
+"raw": "Dozens"
+},
+{
+"text": "of",
+"start": 14.09,
+"end": 14.148,
+"raw": "of"
+},
+{
+"text": "replaceable",
+"start": 14.16,
+"end": 14.756,
+"raw": "replaceable"
+},
+{
+"text": "tungsten",
+"start": 14.768,
+"end": 15.083,
+"raw": "tungsten"
+},
+{
+"text": "carbide",
+"start": 15.095,
+"end": 15.609,
+"raw": "carbide"
+},
+{
+"text": "teeth",
+"start": 15.62,
+"end": 15.831,
+"raw": "teeth"
+},
+{
+"text": "strike",
+"start": 15.842,
+"end": 16.111,
+"raw": "strike"
+},
+{
+"text": "the",
+"start": 16.123,
+"end": 16.193,
+"raw": "the"
+},
+{
+"text": "wood",
+"start": 16.205,
+"end": 16.31,
+"raw": "wood"
+},
+{
+"text": "like",
+"start": 16.321,
+"end": 16.52,
+"raw": "like"
+},
+{
+"text": "rapid",
+"start": 16.532,
+"end": 16.847,
+"raw": "rapid"
+},
+{
+"text": "hammers",
+"start": 16.859,
+"end": 17.373,
+"raw": "hammers,"
+},
+{
+"text": "shredding",
+"start": 17.511,
+"end": 17.827,
+"raw": "shredding"
+},
+{
+"text": "roots",
+"start": 17.839,
+"end": 18.084,
+"raw": "roots"
+},
+{
+"text": "underground",
+"start": 18.096,
+"end": 18.598,
+"raw": "underground"
+},
+{
+"text": "while",
+"start": 18.61,
+"end": 18.761,
+"raw": "while"
+},
+{
+"text": "internal",
+"start": 18.773,
+"end": 19.194,
+"raw": "internal"
+},
+{
+"text": "shear",
+"start": 19.205,
+"end": 19.451,
+"raw": "shear"
+},
+{
+"text": "bars",
+"start": 19.462,
+"end": 19.743,
+"raw": "bars"
+},
+{
+"text": "block",
+"start": 19.755,
+"end": 20.093,
+"raw": "block"
+},
+{
+"text": "flying",
+"start": 20.105,
+"end": 20.42,
+"raw": "flying"
+},
+{
+"text": "debris",
+"start": 20.432,
+"end": 20.876,
+"raw": "debris"
+},
+{
+"text": "and",
+"start": 20.933,
+"end": 21.015,
+"raw": "and"
+},
+{
+"text": "protect",
+"start": 21.026,
+"end": 21.365,
+"raw": "protect"
+},
+{
+"text": "the",
+"start": 21.377,
+"end": 21.447,
+"raw": "the"
+},
+{
+"text": "machine's",
+"start": 21.459,
+"end": 21.844,
+"raw": "machine's"
+},
+{
+"text": "chassis",
+"start": 21.856,
+"end": 22.393,
+"raw": "chassis."
+}
+]
