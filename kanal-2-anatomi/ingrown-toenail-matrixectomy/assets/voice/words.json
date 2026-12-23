@@ -1,0 +1,357 @@
+[
+ {
+  "text": "A",
+  "start": 0.1,
+  "end": 0.252
+ },
+ {
+  "text": "surgeon",
+  "start": 0.264,
+  "end": 0.649
+ },
+ {
+  "text": "carefully",
+  "start": 0.661,
+  "end": 1.093
+ },
+ {
+  "text": "slices",
+  "start": 1.105,
+  "end": 1.689
+ },
+ {
+  "text": "and",
+  "start": 1.7,
+  "end": 1.806
+ },
+ {
+  "text": "pulls",
+  "start": 1.817,
+  "end": 2.109
+ },
+ {
+  "text": "out",
+  "start": 2.121,
+  "end": 2.238
+ },
+ {
+  "text": "the",
+  "start": 2.25,
+  "end": 2.308
+ },
+ {
+  "text": "sharp",
+  "start": 2.32,
+  "end": 2.682
+ },
+ {
+  "text": "edge",
+  "start": 2.693,
+  "end": 2.857
+ },
+ {
+  "text": "of",
+  "start": 2.869,
+  "end": 2.95
+ },
+ {
+  "text": "a",
+  "start": 2.962,
+  "end": 3.021
+ },
+ {
+  "text": "severely",
+  "start": 3.032,
+  "end": 3.593
+ },
+ {
+  "text": "ingrown",
+  "start": 3.605,
+  "end": 3.967
+ },
+ {
+  "text": "toenail",
+  "start": 3.978,
+  "end": 4.399
+ },
+ {
+  "text": "When",
+  "start": 4.735,
+  "end": 4.921
+ },
+ {
+  "text": "a",
+  "start": 4.933,
+  "end": 4.957
+ },
+ {
+  "text": "nail",
+  "start": 4.968,
+  "end": 5.178
+ },
+ {
+  "text": "curves",
+  "start": 5.19,
+  "end": 5.471
+ },
+ {
+  "text": "downward",
+  "start": 5.482,
+  "end": 5.938
+ },
+ {
+  "text": "it",
+  "start": 6.148,
+  "end": 6.23
+ },
+ {
+  "text": "pierces",
+  "start": 6.242,
+  "end": 6.615
+ },
+ {
+  "text": "swollen",
+  "start": 6.627,
+  "end": 7.013
+ },
+ {
+  "text": "tissue",
+  "start": 7.024,
+  "end": 7.445
+ },
+ {
+  "text": "irritating",
+  "start": 7.678,
+  "end": 8.181
+ },
+ {
+  "text": "nearby",
+  "start": 8.193,
+  "end": 8.496
+ },
+ {
+  "text": "nerves",
+  "start": 8.508,
+  "end": 8.999
+ },
+ {
+  "text": "and",
+  "start": 9.01,
+  "end": 9.08
+ },
+ {
+  "text": "triggering",
+  "start": 9.092,
+  "end": 9.548
+ },
+ {
+  "text": "painful",
+  "start": 9.559,
+  "end": 9.945
+ },
+ {
+  "text": "infection",
+  "start": 9.957,
+  "end": 10.447
+ },
+ {
+  "text": "After",
+  "start": 10.786,
+  "end": 11.125
+ },
+ {
+  "text": "removing",
+  "start": 11.136,
+  "end": 11.499
+ },
+ {
+  "text": "the",
+  "start": 11.51,
+  "end": 11.58
+ },
+ {
+  "text": "trapped",
+  "start": 11.592,
+  "end": 11.931
+ },
+ {
+  "text": "strip",
+  "start": 11.943,
+  "end": 12.211
+ },
+ {
+  "text": "down",
+  "start": 12.223,
+  "end": 12.421
+ },
+ {
+  "text": "to",
+  "start": 12.433,
+  "end": 12.492
+ },
+ {
+  "text": "the",
+  "start": 12.503,
+  "end": 12.597
+ },
+ {
+  "text": "base",
+  "start": 12.608,
+  "end": 13.064
+ },
+ {
+  "text": "the",
+  "start": 13.263,
+  "end": 13.356
+ },
+ {
+  "text": "doctor",
+  "start": 13.368,
+  "end": 13.742
+ },
+ {
+  "text": "applies",
+  "start": 13.753,
+  "end": 14.139
+ },
+ {
+  "text": "a",
+  "start": 14.15,
+  "end": 14.197
+ },
+ {
+  "text": "chemical",
+  "start": 14.209,
+  "end": 14.559
+ },
+ {
+  "text": "solution",
+  "start": 14.571,
+  "end": 14.968
+ },
+ {
+  "text": "to",
+  "start": 14.98,
+  "end": 15.05
+ },
+ {
+  "text": "the",
+  "start": 15.062,
+  "end": 15.132
+ },
+ {
+  "text": "nail",
+  "start": 15.143,
+  "end": 15.342
+ },
+ {
+  "text": "matrix",
+  "start": 15.354,
+  "end": 15.915
+ },
+ {
+  "text": "This",
+  "start": 16.253,
+  "end": 16.522
+ },
+ {
+  "text": "seals",
+  "start": 16.534,
+  "end": 16.779
+ },
+ {
+  "text": "the",
+  "start": 16.791,
+  "end": 16.884
+ },
+ {
+  "text": "root",
+  "start": 16.896,
+  "end": 17.083
+ },
+ {
+  "text": "cells",
+  "start": 17.094,
+  "end": 17.375
+ },
+ {
+  "text": "on",
+  "start": 17.386,
+  "end": 17.48
+ },
+ {
+  "text": "that",
+  "start": 17.492,
+  "end": 17.655
+ },
+ {
+  "text": "edge",
+  "start": 17.667,
+  "end": 17.971
+ },
+ {
+  "text": "so",
+  "start": 18.122,
+  "end": 18.228
+ },
+ {
+  "text": "the",
+  "start": 18.239,
+  "end": 18.321
+ },
+ {
+  "text": "nail",
+  "start": 18.333,
+  "end": 18.566
+ },
+ {
+  "text": "grows",
+  "start": 18.578,
+  "end": 18.905
+ },
+ {
+  "text": "straight",
+  "start": 18.917,
+  "end": 19.244
+ },
+ {
+  "text": "forward",
+  "start": 19.256,
+  "end": 19.711
+ },
+ {
+  "text": "without",
+  "start": 19.816,
+  "end": 20.108
+ },
+ {
+  "text": "ever",
+  "start": 20.132,
+  "end": 20.307
+ },
+ {
+  "text": "digging",
+  "start": 20.319,
+  "end": 20.599
+ },
+ {
+  "text": "into",
+  "start": 20.611,
+  "end": 20.763
+ },
+ {
+  "text": "the",
+  "start": 20.774,
+  "end": 20.844
+ },
+ {
+  "text": "skin",
+  "start": 20.856,
+  "end": 21.078
+ },
+ {
+  "text": "again",
+  "start": 21.09,
+  "end": 21.417
+ }
+]
