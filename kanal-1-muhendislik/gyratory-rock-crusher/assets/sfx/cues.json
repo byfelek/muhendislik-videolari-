@@ -1,0 +1,387 @@
+[
+ {
+  "t": 0.0,
+  "type": "hydraulic",
+  "dur": 1.5,
+  "gain_db": -9,
+  "ambience": "field"
+ },
+ {
+  "t": 0.0,
+  "type": "rumble",
+  "dur": 22.9333,
+  "gain_db": -15
+ },
+ {
+  "t": 1.0,
+  "type": "liquid",
+  "dur": 1.4,
+  "gain_db": -20
+ },
+ {
+  "t": 3.2,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -11
+ },
+ {
+  "t": 4.9,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -11
+ },
+ {
+  "t": 7.95,
+  "type": "whoosh",
+  "dur": 1.35,
+  "gain_db": -8
+ },
+ {
+  "t": 8.0,
+  "type": "impact",
+  "dur": 0.8,
+  "gain_db": -8
+ },
+ {
+  "t": 10.0,
+  "type": "motor",
+  "dur": 12.9333,
+  "gain_db": -15
+ },
+ {
+  "t": 10.6,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -12
+ },
+ {
+  "t": 15.2,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -12
+ },
+ {
+  "t": 19.1,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -12
+ },
+ {
+  "t": 21.75,
+  "type": "whoosh",
+  "dur": 1.0,
+  "gain_db": -12
+ },
+ {
+  "t": 0.468,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 0.652,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 1.052,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 1.433,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 1.618,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 2.167,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 2.428,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 2.889,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 3.054,
+  "type": "impact",
+  "dur": 0.55,
+  "gain_db": -7
+ },
+ {
+  "t": 1.131,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 1.93,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 2.439,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 2.925,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 3.447,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 3.935,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 4.36,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 4.82,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 5.288,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 5.76,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 6.195,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 6.707,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 7.238,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 7.792,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 8.221,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 8.661,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 9.174,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 9.889,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 10.378,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 10.84,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 11.379,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 11.838,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 12.285,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 12.936,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 13.644,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 14.111,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 14.578,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 15.024,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 15.618,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 16.086,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 16.593,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 17.258,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 17.825,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 18.443,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 18.997,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 19.619,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 20.18,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 20.886,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 21.344,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 21.959,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 22.415,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -9
+ },
+ {
+  "t": 21.216,
+  "type": "crack",
+  "dur": 0.6,
+  "gain_db": -3
+ },
+ {
+  "t": 20.71,
+  "type": "metal_scrape",
+  "dur": 0.35,
+  "gain_db": -10
+ }
+]

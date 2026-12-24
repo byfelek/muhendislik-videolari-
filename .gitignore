@@ -2,3 +2,8 @@
 liquid-cooling/.hyperframes/
 liquid-cooling/renders/
 node_modules/
+kanal-*/*/assets/video.mp4
+kanal-*/*/assets/part*.mp4
+kanal-*/*/assets/sfx/*.wav
+kanal-*/*/assets/audio/*.wav
+kanal-*/*/assets/voice/vo.wav
