@@ -1,0 +1,1 @@
+All effects are synthesized by tools/sfx_synth.py (fixed seed); no third-party recordings.

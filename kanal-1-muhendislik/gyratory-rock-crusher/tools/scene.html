@@ -1,0 +1,553 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- camera ---------- */
+const KEYS=[ // t, target x,y,z, distance, yaw, pitch
+ [0.0, -2.6,5.9,0, 36, 0.10,0.38],
+ [1.7, -2.2,5.5,0, 30, 0.07,0.46],
+ [3.2,  0.0,4.8,0, 21, 0.02,0.66],
+ [4.9,  0.0,4.4,0, 20,-0.10,0.70],
+ [5.8,  0.2,0.2,0, 34,-0.06,0.26],
+ [7.9,  0.4,0.8,0, 33, 0.02,0.22],
+ [9.6,  0.8,0.9,0, 34, 0.06,0.17],
+ [10.8, 3.3,-1.3,0, 30, 0.16,0.15],
+ [12.4, 3.0,-1.7,0, 28, 0.12,0.17],
+ [13.6, 0.4,-1.7,0, 20, 0.02,0.21],
+ [14.5, 0.2,-1.3,0, 21,-0.05,0.22],
+ [15.8, 0.0,2.0,0, 24,-0.10,0.17],
+ [18.6, 0.0,2.0,0, 22, 0.14,0.17],
+ [19.9,-2.0,1.6,1, 15, 0.14,0.24],
+ [21.4,-1.7,1.2,1, 15, 0.06,0.24],
+ [22.95,0.4,0.9,0, 34, 0.00,0.20]];
+const CAM={};
+function setCam(t){
+  let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;
+  const a=KEYS[i],b=KEYS[i+1],u=ease(seg(t,a[0],b[0]));
+  const v=a.map((x,k)=>lerp(x,b[k],u));
+  const [,tx,ty,tz,d,yaw,pitch]=v;
+  const cp=Math.cos(pitch),sp=Math.sin(pitch),cy=Math.cos(yaw),sy=Math.sin(yaw);
+  CAM.pos=[tx+d*cp*sy, ty+d*sp, tz+d*cp*cy];
+  CAM.f=[-cp*sy,-sp,-cp*cy]; CAM.r=[cy,0,-sy]; CAM.u=[-sp*sy,cp,-sp*cy];
+  CAM.F=2250; CAM.cx=540; CAM.cy=850; CAM.yaw=yaw; CAM.pitch=pitch; CAM.d=d;
+}
+function proj(p){
+  const x=p[0]-CAM.pos[0],y=p[1]-CAM.pos[1],z=p[2]-CAM.pos[2],f=CAM.f,r=CAM.r,u=CAM.u;
+  const d=x*f[0]+y*f[1]+z*f[2]; const k=CAM.F/Math.max(d,0.5);
+  return [CAM.cx+(x*r[0]+z*r[2])*k, CAM.cy-(x*u[0]+y*u[1]+z*u[2])*k, d];
+}
+
+/* ---------- face list ---------- */
+let faces=[];
+const L=(()=>{const v=[-0.45,0.75,0.55],m=Math.hypot(...v);return v.map(x=>x/m)})();
+const RIM=[0.8,0.2,-0.55];
+function shade(col,n,spec){
+  const d=Math.max(0,n[0]*L[0]+n[1]*L[1]+n[2]*L[2]);
+  const rim=Math.max(0,n[0]*RIM[0]+n[1]*RIM[1]+n[2]*RIM[2]);
+  const k=0.36+0.78*d, s=spec*Math.pow(d,14)*255;
+  return [col[0]*k+s+rim*22, col[1]*k+s+rim*30, col[2]*k+s+rim*44];
+}
+const css=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`;
+// add polygon with outward normal n; cull if facing away
+function poly(pts,n,col,o={}){
+  let mx=0,my=0,mz=0;for(const p of pts){mx+=p[0];my+=p[1];mz+=p[2]}
+  const m=pts.length;mx/=m;my/=m;mz/=m;
+  if(!o.two && n[0]*(CAM.pos[0]-mx)+n[1]*(CAM.pos[1]-my)+n[2]*(CAM.pos[2]-mz)<=0)return;
+  const q=pts.map(proj); if(q.some(p=>p[2]<1))return;
+  const fc=(mx-CAM.pos[0])*CAM.f[0]+(my-CAM.pos[1])*CAM.f[1]+(mz-CAM.pos[2])*CAM.f[2];
+  faces.push({q,d:fc+(o.bias||0),fill:css(shade(col,n,o.spec??0.25),o.a??1),a:o.a??1,edge:o.edge});
+}
+function flush(){
+  faces.sort((a,b)=>b.d-a.d);
+  for(const f of faces){
+    ctx.beginPath();ctx.moveTo(f.q[0][0],f.q[0][1]);for(let i=1;i<f.q.length;i++)ctx.lineTo(f.q[i][0],f.q[i][1]);ctx.closePath();
+    ctx.fillStyle=f.fill;ctx.fill();
+    if(f.edge){ctx.strokeStyle=f.edge;ctx.lineWidth=1.1;ctx.stroke()}
+    else if(f.a>=1){ctx.strokeStyle=f.fill;ctx.lineWidth=1.1;ctx.stroke()}
+  }
+  faces=[];
+}
+/* surface of revolution. profile [[r,y],...]; inward flips normals; axis(y)->[dx,dz] */
+function lathe(prof,col,o={}){
+  const N=o.n||56;
+  for(let j=0;j<prof.length-1;j++){
+    const [r0,y0]=prof[j],[r1,y1]=prof[j+1];
+    const o0=o.axis?o.axis(y0):[0,0],o1=o.axis?o.axis(y1):[0,0];
+    const dr=r1-r0,dy=y1-y0,m=Math.hypot(dr,dy)||1; let nr=dy/m,ny=-dr/m; if(o.inward){nr=-nr;ny=-ny}
+    for(let i=0;i<N;i++){
+      const a0=i/N*TAU,a1=(i+1)/N*TAU,am=(a0+a1)/2;
+      const P=(r,y,a,of)=>[r*Math.sin(a)+of[0],y,r*Math.cos(a)+of[1]];
+      let oo=o;
+      if(o.sector){oo=Object.assign({},o,o.sector(am,(y0+y1)/2)||{})}
+      if(oo.skip)continue;
+      poly([P(r0,y0,a0,o0),P(r0,y0,a1,o0),P(r1,y1,a1,o1),P(r1,y1,a0,o1)],[nr*Math.sin(am),ny,nr*Math.cos(am)],oo.col||col,oo);
+    }
+  }
+}
+function box(c,u,v,w,col,o={}){ // centre, half-vectors
+  const P=(a,b,d)=>[c[0]+a*u[0]+b*v[0]+d*w[0],c[1]+a*u[1]+b*v[1]+d*w[1],c[2]+a*u[2]+b*v[2]+d*w[2]];
+  const nm=(x,s)=>{const m=Math.hypot(...x)||1;return [x[0]*s/m,x[1]*s/m,x[2]*s/m]};
+  for(const s of[-1,1]){
+    poly([P(s,-1,-1),P(s,1,-1),P(s,1,1),P(s,-1,1)],nm(u,s),col,o);
+    poly([P(-1,s,-1),P(1,s,-1),P(1,s,1),P(-1,s,1)],nm(v,s),col,o);
+    poly([P(-1,-1,s),P(1,-1,s),P(1,1,s),P(-1,1,s)],nm(w,s),col,o);
+  }
+}
+const vadd=(a,b)=>[a[0]+b[0],a[1]+b[1],a[2]+b[2]], vmul=(a,s)=>[a[0]*s,a[1]*s,a[2]*s];
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const unit=a=>{const m=Math.hypot(...a)||1;return vmul(a,1/m)};
+function cyl(p0,p1,r,col,o={}){ // cylinder between points
+  const ax=unit([p1[0]-p0[0],p1[1]-p0[1],p1[2]-p0[2]]);
+  const e1=unit(cross(ax,Math.abs(ax[1])<0.9?[0,1,0]:[1,0,0])),e2=cross(ax,e1),N=o.n||20;
+  const ring=(c,a)=>vadd(c,vadd(vmul(e1,Math.cos(a)*r),vmul(e2,Math.sin(a)*r)));
+  const c0=[],c1=[];
+  for(let i=0;i<N;i++){const a0=i/N*TAU,a1=(i+1)/N*TAU,am=(a0+a1)/2;
+    const n=vadd(vmul(e1,Math.cos(am)),vmul(e2,Math.sin(am)));
+    poly([ring(p0,a0),ring(p0,a1),ring(p1,a1),ring(p1,a0)],n,col,o);
+    c0.push(ring(p0,a0));c1.push(ring(p1,a0));}
+  poly(c0,vmul(ax,-1),o.cap||col,o);poly(c1,ax,o.cap||col,o);
+}
+
+/* ---------- machine kinematics ---------- */
+const OM=TAU*1.15;                         // wobble (visual speed)
+const phase=t=>OM*t;
+const ECC=0.36, PIVOT=6.3;
+function axisAt(t){const p=phase(t);return y=>{const e=ECC*clamp((PIVOT-y)/(PIVOT+0.4),0,1.15);return[e*Math.sin(p),e*Math.cos(p)]}}
+const Rm=y=>lerp(2.55,1.05,clamp(y/4.4));   // mantle radius
+const Rc=y=>y<2?lerp(3.02,3.45,clamp(y/2)):lerp(3.45,4.35,clamp((y-2)/3.2)); // concave radius
+
+const STEEL=[118,130,146], DARK=[62,70,84], MANT=[150,160,172], LINER=[148,112,86], PAINT=[214,150,38], BRONZE=[196,150,76], MOTOR=[36,108,170];
+
+/* ---------- rocks ---------- */
+const ico=(()=>{const g=(1+Math.sqrt(5))/2;const v=[[-1,g,0],[1,g,0],[-1,-g,0],[1,-g,0],[0,-1,g],[0,1,g],[0,-1,-g],[0,1,-g],[g,0,-1],[g,0,1],[-g,0,-1],[-g,0,1]].map(unit);
+const f=[[0,11,5],[0,5,1],[0,1,7],[0,7,10],[0,10,11],[1,5,9],[5,11,4],[11,10,2],[10,7,6],[7,1,8],[3,9,4],[3,4,2],[3,2,6],[3,6,8],[3,8,9],[4,9,5],[2,4,11],[6,2,10],[8,6,7],[9,8,1]];return{v,f}})();
+const SHAPES=[];{const r=rng(11);for(let s=0;s<14;s++)SHAPES.push(ico.v.map(p=>vmul(p,0.68+r()*0.55)))}
+const RCOL=[[139,118,98],[160,139,112],[112,102,95],[150,120,92],[126,112,104],[170,150,126]];
+function drawRock(p,s,shape,rot,col,o){
+  const V=SHAPES[shape],c=Math.cos(rot),sn=Math.sin(rot),c2=Math.cos(rot*.7),s2=Math.sin(rot*.7);
+  const pts=V.map(v=>{let x=v[0]*c-v[1]*sn,y=v[0]*sn+v[1]*c,z=v[2];const y2=y*c2-z*s2;z=y*s2+z*c2;return[p[0]+x*s,p[1]+y2*s,p[2]+z*s]});
+  for(const f of ico.f){const a=pts[f[0]],b=pts[f[1]],d=pts[f[2]];
+    const n=unit(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[d[0]-a[0],d[1]-a[1],d[2]-a[2]]));
+    poly([a,b,d],n,col,o||{spec:0.06});}
+}
+/* truck placement */
+const TRUCK={hx:-5.7,hy:7.15,hz:-0.6};           // bed hinge
+const bedAngle=t=>lerp(0.34,0.88,ease(seg(t,0,1.5)))*(1-ease(seg(t,6.0,7.5))*0.6);
+const EV=[];                                   // foley events
+const ROCKS=[];
+(function build(){
+  const r=rng(5);
+  function make(spawn,big,fromTruck){
+    const th=(r()*TAU);                        // chamber angle it settles at
+    const o={spawn,th,shape:r()*14|0,col:RCOL[r()*6|0],size:big,spin:(r()-.5)*5,j:r(),truck:fromTruck,
+      start:fromTruck?[TRUCK.hx+0.1+r()*0.3,TRUCK.hy+0.2+r()*0.6,TRUCK.hz+(r()-.5)*2.6]:null,
+      fall:fromTruck?0.75+r()*0.3:0.55};
+    o.land=spawn+o.fall;
+    // first squeeze: mantle closes on angle th when phase == th
+    const next=a=>{const k=Math.ceil((OM*a-th)/TAU);return (th+k*TAU)/OM};
+    o.t1=next(o.land+0.55+r()*0.7); o.t2=next(o.t1+0.75+r()*0.3); o.out=o.t2+0.45;
+    ROCKS.push(o);
+  }
+  for(let i=0;i<34;i++) make(-0.55+i*0.085+r()*0.05, 0.52+r()*0.34, true);        // hook dump
+  for(let i=0;i<118;i++) make(2.6+i*0.17+r()*0.1, 0.42+r()*0.28, false);           // continuous feed
+  ROCKS.forEach((o,i)=>{ if(o.truck&&i%4==0) EV.push({t:o.land,type:'impact',g:-7}); });
+})();
+function chamberPos(th,y,size,t){
+  const ax=axisAt(t)(y), rm=Rm(y), rc=Rc(y);
+  // mantle surface along angle th (offset axis projected)
+  const inner=rm+ax[0]*Math.sin(th)+ax[1]*Math.cos(th);
+  const rr=clamp((inner+rc)/2, inner+size*0.55, Math.max(inner+size*0.55,rc-size*0.55));
+  const mid=Math.min(rr,rc-size*0.4);
+  return [mid*Math.sin(th),y,mid*Math.cos(th)];
+}
+function rocks(t,vis){
+  for(const o of ROCKS){
+    if(t<o.spawn||t>o.out+1.6)continue;
+    if(t>19.2&&t<22.4&&Math.abs(Math.atan2(Math.sin(o.th-HTH),Math.cos(o.th-HTH)))<0.6)continue;
+    const th=o.th,s=o.size;
+    if(t<o.land){
+      const u=(t-o.spawn)/o.fall, end=chamberPos(th,4.55+o.j*0.5,s,o.land);
+      const st=o.start||[end[0]*0.9,8.6+o.j,end[2]*0.9];
+      const p=[lerp(st[0],end[0],u),lerp(st[1],end[1],u*u)+(o.truck?Math.sin(u*Math.PI)*1.1:0),lerp(st[2],end[2],u)];
+      drawRock(p,s,o.shape,o.spin*t,o.col);
+    } else if(t<o.t1){
+      const u=(t-o.land)/(o.t1-o.land), y=lerp(4.55+o.j*0.5,3.2+o.j*0.5,u*u);
+      drawRock(chamberPos(th,y,s,t),s,o.shape,o.spin*o.land+u*o.spin*0.3,o.col);
+    } else if(t<o.t2){
+      const u=(t-o.t1)/(o.t2-o.t1), y=lerp(3.1+o.j*0.4,1.25+o.j*0.3,u*u);
+      for(let k=0;k<3;k++){
+        const a=th+(k-1)*0.2, pop=Math.sin(Math.min(1,u*4)*Math.PI)*0.12;
+        drawRock(chamberPos(a,y+(k-1)*0.28+pop,s*0.55,t),s*0.54,(o.shape+k*3)%14,o.spin+k+u*1.5,o.col);
+      }
+    } else {
+      const u=t-o.t2;
+      for(let k=0;k<7;k++){
+        const a=th+(k-3)*0.085; let y=1.15+o.j*0.3+((k*37)%7)*0.07 - u*u*(3.2+(k%3)*0.7)-u*0.8;
+        let p;
+        if(y>-0.1)p=chamberPos(a,y,0.2,t);
+        else{const rr=2.85-Math.min(0.9,(-0.1-y)*0.3);p=[rr*Math.sin(a),y,rr*Math.cos(a)];}
+        if(y<-3.75)continue;
+        drawRock(p,0.14+((k*13)%5)*0.022,(o.shape+k)%14,o.spin*t+k,o.col);
+      }
+    }
+  }
+}
+// cracks audible: one per squeeze beat, thinned
+{let last=-1;const all=[];for(const o of ROCKS){all.push([o.t1,-9]);all.push([o.t2,-13])}
+ all.sort((a,b)=>a[0]-b[0]);for(const [t,g] of all){if(t<22.8&&t-last>0.42){EV.push({t,type:'crack',g});last=t}}}
+
+/* hero rock: visibly squeezed on every pass, then shatters on the word "shatter" */
+const HTH=-1.15, HY=1.9, HS=0.82; let HBREAK=21.25;
+function heroGap(t){const a=axisAt(t)(HY);const inner=Rm(HY)+a[0]*Math.sin(HTH)+a[1]*Math.cos(HTH);return[inner,Rc(HY)]}
+function hero(t){
+  if(t<19.3)return;
+  const rad=[Math.sin(HTH),0,Math.cos(HTH)],tan=[Math.cos(HTH),0,-Math.sin(HTH)];
+  if(t<HBREAK){
+    const enter=ease(seg(t,19.3,19.9));
+    const [inner,rc]=heroGap(t),k=clamp((rc-inner)/(2*HS),0.55,1),mid=(inner+rc)/2,y=lerp(4.2,HY,enter);
+    const P=v=>{const a=v[0]*HS*k*(1+0),b=v[1]*HS*(1+(1-k)*0.7),c=v[2]*HS*(1+(1-k)*0.7);return[rad[0]*(mid+a)+tan[0]*c,y+b,rad[2]*(mid+a)+tan[2]*c]};
+    const pts=SHAPES[3].map(P);
+    for(const f of ico.f){const a=pts[f[0]],b=pts[f[1]],d=pts[f[2]];
+      const n=unit(cross([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[d[0]-a[0],d[1]-a[1],d[2]-a[2]]));
+      const hot=seg(t,20.3,HBREAK);
+      poly([a,b,d],n,[196+40*hot,150-30*hot,105-30*hot],{bias:-1.4,spec:.1,edge:'rgba(60,35,20,.55)'});}
+  } else {
+    const u=t-HBREAK,r=rng(41),[inner,rc]=heroGap(HBREAK),mid=(inner+rc)/2;
+    for(let i=0;i<22;i++){const dr=(r()-.5)*.9,dc=(r()-.5)*1.5,dy=(r()-.5)*1.2,s=0.13+r()*0.22,v=r();
+      const y=HY+dy+Math.sin(Math.min(u*5,1)*1.57)*dy*0.5-u*u*(2.6+v*2.4);
+      if(y<-4)continue; const rr=mid+dr*(y>0?1:0.4);
+      drawRock([rad[0]*rr+tan[0]*dc*(1+u*0.5),y,rad[2]*rr+tan[2]*dc*(1+u*0.5)],s,i%14,u*6*(v-.5)+i,[186,146,108],{bias:-1.4,spec:.08});}
+  }
+}
+function heroFx(t){
+  const [inner,rc]=heroGap(t),m=(inner+rc)/2,p=[m*Math.sin(HTH),HY,m*Math.cos(HTH)],q=proj(p);
+  const R=HS*CAM.F/q[2];
+  if(t>20.2&&t<HBREAK){const n=seg(t,20.2,HBREAK),r=rng(9);ctx.save();ctx.strokeStyle='rgba(30,14,6,.95)';ctx.lineWidth=5;
+    for(let k=0;k<6;k++){let x=q[0],y=q[1],an=k/6*TAU+r();ctx.beginPath();ctx.moveTo(x,y);
+      for(let j=0;j<4;j++){an+=(r()-.5)*1.1;const l=R*0.2*clamp(n*4-j);x+=Math.cos(an)*l;y+=Math.sin(an)*l;ctx.lineTo(x,y)}ctx.stroke()}ctx.restore();}
+  const v=t-HBREAK;
+  if(v>=0&&v<0.6){puff(p,0.6+v*2.6,0.55*(1-v/0.6));ctx.save();ctx.globalCompositeOperation='lighter';ctx.strokeStyle=`rgba(255,214,140,${1-v/0.6})`;ctx.lineWidth=6;
+    for(let k=0;k<12;k++){const an=k*TAU/12+0.3,r0=R*0.5+v*520;ctx.beginPath();ctx.moveTo(q[0]+Math.cos(an)*r0,q[1]+Math.sin(an)*r0);ctx.lineTo(q[0]+Math.cos(an)*(r0+55),q[1]+Math.sin(an)*(r0+55));ctx.stroke()}ctx.restore();}
+}
+
+/* ---------- static background ---------- */
+const BG=document.createElement('canvas');BG.width=1500;BG.height=2600;
+(function(){
+  const g=BG.getContext('2d'),r=rng(21),hz=1100;
+  let s=g.createLinearGradient(0,0,0,hz);s.addColorStop(0,'#1d3553');s.addColorStop(.55,'#5d7896');s.addColorStop(1,'#d8b48a');
+  g.fillStyle=s;g.fillRect(0,0,1500,hz+5);
+  let sun=g.createRadialGradient(1150,850,10,1150,850,600);sun.addColorStop(0,'rgba(255,220,170,.65)');sun.addColorStop(1,'rgba(255,200,140,0)');
+  g.fillStyle=sun;g.fillRect(0,200,1500,1200);
+  // pit benches
+  const ridge=(base,amp,col,step)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,2600);let y=base;g.lineTo(0,y);
+    for(let x=0;x<=1500;x+=step){y=base+(r()-.5)*amp;g.lineTo(x,y);g.lineTo(x+step*.7,y+(r()-.5)*8)}g.lineTo(1500,2600);g.fill();};
+  ridge(930,120,'#8d7f7c',110);ridge(1020,70,'#86705f',160);
+  for(let i=0;i<9;i++){const y=1070+i*i*13+i*30;ridge(y,26,`rgb(${126-i*9},${96-i*7},${74-i*6})`,240);
+    g.fillStyle='rgba(235,200,160,.16)';g.fillRect(0,y+6,1500,4+i);
+    for(let k=0;k<160;k++){const x=r()*1500,yy=y+16+r()*(30+i*22),q=2+r()*(4+i);g.fillStyle=`rgba(${r()<.5?'40,28,20':'190,160,130'},.28)`;g.fillRect(x,yy,q*1.6,q)}}
+  // distant plant: conveyor + towers
+  g.strokeStyle='#4d4a50';g.lineWidth=5;g.fillStyle='#55525a';
+  g.beginPath();g.moveTo(860,1085);g.lineTo(1420,880);g.stroke();
+  for(let x=900;x<1400;x+=70){const y=1085-(x-860)*.366;g.beginPath();g.moveTo(x,y);g.lineTo(x-14,1110);g.moveTo(x,y);g.lineTo(x+14,1110);g.stroke()}
+  g.fillRect(1380,850,90,260);g.fillRect(150,960,70,140);g.fillRect(232,995,46,105);g.fillRect(172,900,8,70);
+  let hazeG=g.createLinearGradient(0,820,0,1250);hazeG.addColorStop(0,'rgba(216,180,138,0)');hazeG.addColorStop(.55,'rgba(216,180,138,.34)');hazeG.addColorStop(1,'rgba(216,180,138,0)');
+  g.fillStyle=hazeG;g.fillRect(0,820,1500,430);
+  g.fillStyle='rgba(8,12,22,.28)';g.fillRect(0,0,1500,2600);
+})();
+function background(t){
+  const horizon=CAM.cy-CAM.F*Math.tan(CAM.pitch)*0.55;
+  ctx.drawImage(BG,-210-CAM.yaw*420-CAM.pos[0]*4,horizon-1100+260);
+  const top=horizon-840; if(top>0){ctx.fillStyle='#172c47';ctx.fillRect(0,0,W,top+2)}
+  const bot=horizon-840+2600; if(bot<H){ctx.fillStyle='#19120d';ctx.fillRect(0,bot-2,W,H-bot+2)}
+}
+
+/* ---------- scene pieces ---------- */
+let XR=0;   // x-ray amount 0..1
+const scanY=t=>lerp(8.2,-5.2,ease(seg(t,8.0,9.3)));
+function shellSector(base){ // opaque before x-ray; translucent front after the scan passes
+  return (a,y)=>{
+    let d=Math.atan2(Math.sin(a-CAM.yaw),Math.cos(a-CAM.yaw));
+    if(Math.abs(d)>1.22||y<XR) return null;
+    const edge=Math.abs(d)>1.11;
+    return {a:edge?0.55:0.075,col:edge?[90,190,235]:[110,190,240],edge:edge?'rgba(125,211,252,.8)':'rgba(125,211,252,.20)'};
+  };
+}
+function foundations(){
+  // concrete piers
+  for(const x of[-4.3,4.3]){box([x,-5.0,-1.6],[0.75,0,0],[0,1.3,0],[0,0,0.9],[120,116,110]);box([x,-5.0,2.4],[0.75,0,0],[0,1.3,0],[0,0,0.9],[128,123,116]);}
+  box([0,-6.7,0],[8.8,0,0],[0,0.3,0],[0,0,4.6],[92,86,80],{bias:6});
+}
+function conveyor(t){
+  box([0,-5.35,3.2],[1.55,0,0],[0,0.16,0],[0,0,5.6],[38,40,46],{bias:1.5});
+  for(const x of[-1.7,1.7])box([x,-5.25,3.2],[0.12,0,0],[0,0.3,0],[0,0,5.6],PAINT);
+  for(let i=0;i<9;i++){const z=-2+i*1.3;cyl([-1.6,-5.65,z],[1.6,-5.65,z],0.17,DARK,{n:10})}
+}
+function gravelFlow(t){
+  const r=rng(99);
+  const amt=seg(t,1.8,3.2);
+  for(let i=0;i<230;i++){
+    const x=(r()-.5)*2.5,zz=r(),s=0.09+r()*0.1,shape=r()*14|0,col=RCOL[r()*6|0],ph=r();
+    const z=-1.4+((zz*10+t*1.9)%10);
+    if(z>8.6)continue;
+    if(ph>amt)continue;
+    drawRock([x*(1-Math.abs(x)*0.15),-5.1+0.22*(1-Math.abs(x)/1.3)*ph,z],s,shape,ph*9,col,{spec:.05,bias:-0.2});
+  }
+  for(let i=0;i<70;i++){ // falling stream
+    const a=r()*TAU,rr=1.2+r()*1.4,ph=r(),s=0.07+r()*0.07;
+    const u=(ph+t*1.6)%1; if(amt<ph)continue;
+    drawRock([rr*Math.sin(a)*(1-u*.5),-3.4-u*u*1.6,rr*Math.cos(a)*(1-u*.5)],s,i%14,t*4+i,RCOL[i%6]);
+  }
+}
+function lowerFrame(t){
+  // lower shell ring + discharge legs
+  lathe([[3.55,-0.55],[3.55,0.05]],PAINT,{sector:shellSector(),spec:.3});
+  lathe([[3.62,-0.75],[3.85,-0.75],[3.85,-0.45],[3.62,-0.45]],PAINT,{sector:shellSector(),n:56});
+  for(let k=0;k<4;k++){const a=k*TAU/4+Math.PI/4;const c=[3.35*Math.sin(a),-2.2,3.35*Math.cos(a)];
+    const front=Math.cos(a-CAM.yaw)>0.2&&XR<-2;
+    box(c,[0.55*Math.cos(a),0,-0.55*Math.sin(a)],[0,1.55,0],[0.28*Math.sin(a),0,0.28*Math.cos(a)],PAINT,front?{a:0.35,edge:'rgba(125,211,252,.5)'}:{});}
+  lathe([[3.5,-3.75],[3.85,-3.75],[3.85,-3.45],[3.5,-3.45]],PAINT,{sector:shellSector()});
+  // gear-case floor
+  lathe([[0.01,-3.5],[1.9,-3.5],[2.0,-3.2]],DARK,{sector:shellSector(),n:40,two:true});
+}
+function drive(t){
+  const p=phase(t);
+  const off=[0.2*Math.sin(p),0.2*Math.cos(p)];
+  // ring (bevel) gear rotating with eccentric
+  cyl([0,-2.85,0],[0,-2.55,0],1.45,[150,126,86],{n:36,spec:.5});
+  for(let i=0;i<30;i++){const a=p+i*TAU/30,s=Math.sin(a),c=Math.cos(a);
+    box([1.55*s,-2.72,1.55*c],[0.14*s,-0.08,0.14*c],[0,0.14,0],[0.09*c,0,-0.09*s],i%10==0?[235,190,80]:BRONZE,{spec:.6});}
+  // eccentric sleeve
+  const ax=y=>off;
+  lathe([[0.86,-2.55],[0.86,-0.75]],BRONZE,{axis:ax,n:30,spec:.6});
+  lathe([[0.01,-0.75],[0.86,-0.75]],[225,180,100],{axis:ax,n:30,two:true});
+  for(let i=0;i<3;i++){const a=p+i*0.22-0.22; // thick side of the sleeve
+    cyl([off[0]+0.9*Math.sin(a),-2.5,off[1]+0.9*Math.cos(a)],[off[0]+0.9*Math.sin(a),-0.8,off[1]+0.9*Math.cos(a)],0.12,[250,205,90],{n:8,spec:.7})}
+  // pinion + countershaft
+  const wp=p*3.4;
+  cyl([1.55,-2.95,0],[2.05,-2.95,0],0.42,BRONZE,{n:24,spec:.6});
+  for(let i=0;i<14;i++){const a=wp+i*TAU/14,s=Math.sin(a),c=Math.cos(a);
+    box([1.8,-2.95+0.48*s,0.48*c],[0.26,0,0],[0,0.09*s,0.09*c],[0,0.055*c,-0.055*s],i%7==0?[240,200,90]:BRONZE,{spec:.6});}
+  cyl([2.05,-2.95,0],[6.1,-2.95,0],0.2,[190,198,208],{spec:.9,n:16});
+  for(const x of[2.7,3.6,5.2]){const a=wp;box([x,-2.95+0.2*Math.sin(a),0.2*Math.cos(a)],[0.18,0,0],[0,0.05*Math.sin(a),0.05*Math.cos(a)],[0,0.05*Math.cos(a),-0.05*Math.sin(a)],[60,70,85])}
+  cyl([2.35,-2.95,0],[2.6,-2.95,0],0.34,DARK);
+  cyl([5.6,-2.95,0],[6.0,-2.95,0],0.5,DARK);   // coupling
+  // electric motor
+  cyl([6.1,-2.95,0],[8.3,-2.95,0],0.98,MOTOR,{n:30,spec:.45});
+  for(let x=6.35;x<8.1;x+=0.3)cyl([x,-2.95,0],[x+0.09,-2.95,0],1.1,[52,132,196],{n:30});
+  cyl([8.3,-2.95,0],[8.75,-2.95,0],0.8,DARK,{n:30});
+  box([7.2,-2.0,0],[0.5,0,0],[0,0.2,0],[0,0,0.45],[40,92,140]);
+  box([7.2,-4.25,0],[1.3,0,0],[0,0.3,0],[0,0,0.9],DARK);
+  box([7.2,-5.5,0],[1.6,0,0],[0,0.95,0],[0,0,1.2],[120,116,110]);
+}
+function mantle(t){
+  const ax=axisAt(t);
+  const tilt=y=>ax(y);
+  lathe([[2.3,-0.45],[2.62,0.0],[2.32,0.65],[2.02,1.5],[1.72,2.4],[1.42,3.3],[1.08,4.35],[0.62,4.65]],MANT,{axis:tilt,n:52,spec:.55});
+  for(const y of[0.65,1.5,2.4,3.3]){const r=Rm(y)-0.0;lathe([[r+0.04,y-0.04],[r+0.02,y+0.04]],[92,102,118],{axis:tilt,n:52,bias:-0.08})}
+  // fixed reference stripe: proves the cone does not spin
+  const a=CAM.yaw*0+0.0, da=0.075;
+  const ys=[0.05,0.65,1.5,2.4,3.3,4.3];
+  for(let i=0;i<ys.length-1;i++){const P=(y,aa)=>{const o=ax(y),r=[2.62,2.32,2.02,1.72,1.42,1.08][i+(y==ys[i]?0:1)]+0.05;return[r*Math.sin(aa)+o[0],y,r*Math.cos(aa)+o[1]]};
+    poly([P(ys[i],a-da),P(ys[i],a+da),P(ys[i+1],a+da),P(ys[i+1],a-da)],[Math.sin(a),0.3,Math.cos(a)],[252,196,40],{bias:-0.2,spec:.2});}
+  lathe([[0.01,-0.45],[2.3,-0.45]],DARK,{axis:tilt,n:40,two:true});
+  // main shaft: up to spider pivot, down into the eccentric
+  const sh=(y0,y1,r)=>{const a0=ax(y0),a1=ax(y1);cyl([a0[0],y0,a0[1]],[a1[0],y1,a1[1]],r,[178,188,200],{n:22,spec:.8})};
+  sh(4.55,6.35,0.42);sh(-0.45,4.55,0.5);
+  const o=[0.2*Math.sin(phase(t)),0.2*Math.cos(phase(t))];cyl([o[0],-2.75,o[1]],[o[0],-0.45,o[1]],0.5,[178,188,200],{n:18,spec:.8});
+  const top=ax(4.65);lathe([[0.62,4.65],[0.58,5.0],[0.43,5.05]],DARK,{axis:ax,n:24});
+}
+function concaves(t){
+  const liner=(k)=>(a,y)=>{const s=shellSector()(a,y);if(s)return Object.assign({},s,{a:s.a*0.6});
+    const i=Math.floor((a/TAU*56)/4)+k;return{col:i%2?LINER:[132,100,80]}};
+  const ys=[0,0.7,1.4,2.0,2.8,3.6,4.4,5.2];
+  for(let j=0;j<ys.length-1;j++)lathe([[Rc(ys[j]),ys[j]],[Rc(ys[j+1]),ys[j+1]]],LINER,{inward:true,sector:liner(j),spec:.3});
+}
+function outerShell(t){
+  const sec=shellSector();
+  lathe([[3.55,0.05],[3.7,1.0],[3.95,2.0],[4.35,3.1],[4.7,4.2],[5.0,5.2]],PAINT,{sector:sec,spec:.35});
+  for(const [r,y] of[[3.62,0.1],[4.0,2.1],[4.98,5.1]]){
+    lathe([[r,y],[r+0.32,y],[r+0.32,y+0.26],[r,y+0.26]],[232,170,48],{sector:sec});
+    for(let i=0;i<28;i++){const a=i*TAU/28;if(sec(a,y))continue;cyl([(r+0.19)*Math.sin(a),y+0.26,(r+0.19)*Math.cos(a)],[(r+0.19)*Math.sin(a),y+0.42,(r+0.19)*Math.cos(a)],0.08,[190,196,205],{n:6,bias:-0.1})}
+  }
+  // hopper rim
+  lathe([[5.0,5.2],[5.05,5.75]],[206,142,34],{sector:sec});
+  lathe([[5.05,5.75],[4.45,5.75]],[240,186,66],{sector:sec,two:true});
+  lathe([[4.45,5.75],[4.35,5.2]],LINER,{inward:true,sector:sec});
+}
+function spider(t){
+  const seeThrough=XR<6?{a:0.92}:{};
+  for(const a of[Math.PI/2,-Math.PI/2]){
+    const s=Math.sin(a),c=Math.cos(a);
+    for(let k=0;k<6;k++){const r0=0.6+k*0.72,r1=r0+0.72,y=6.55-((r0+r1)/2-0.6)*0.1;
+      box([(r0+r1)/2*s,y,(r0+r1)/2*c],[0.37*s,-0.036*Math.sign(s),0.37*c],[0,0.3-k*0.012,0],[0.36*c,0,-0.36*s],PAINT,{spec:.35});}
+    box([4.75*s,6.0,4.75*c],[0.3*s,0,0.3*c],[0,0.45,0],[0.45*c,0,-0.45*s],PAINT);
+  }
+  lathe([[0.92,5.95],[0.92,6.6],[0.72,7.05],[0.4,7.3],[0.01,7.4]],[236,172,44],{n:30,spec:.5});
+  lathe([[0.01,5.95],[0.92,5.95]],DARK,{n:30,two:true});
+}
+function platform(){
+  box([-10.6,6.55,-1.2],[4.9,0,0],[0,0.38,0],[0,0,3.0],[134,126,116]);
+  for(const x of[-14,-10.5,-7])for(const z of[-3.4,1.0])box([x,-0.2,z],[0.36,0,0],[0,6.4,0],[0,0,0.36],[100,96,92],{bias:1});
+  box([-10.6,3.0,1.0],[3.6,0,0],[0,0.16,0],[0,0,0.14],[100,96,92],{bias:1});
+}
+function truck(t){
+  const Y=[232,166,30],gy=6.93;
+  const wheel=(x,z,r)=>{cyl([x,gy+r,z-0.34],[x,gy+r,z+0.34],r,[30,30,34],{n:22,spec:.05});cyl([x,gy+r,z+0.35],[x,gy+r,z+0.4],r*0.5,[200,145,40],{n:14});cyl([x,gy+r,z+0.4],[x,gy+r,z+0.46],r*0.2,DARK,{n:10})};
+  for(const z of[TRUCK.hz-1.55,TRUCK.hz+1.55]){wheel(-7.0,z,1.0);wheel(-10.7,z,0.95)}
+  box([-8.8,8.35,-0.6],[2.9,0,0],[0,0.3,0],[0,0,1.1],DARK,{bias:.3});
+  box([-11.3,8.9,-0.6],[0.75,0,0],[0,0.75,0],[0,0,1.6],Y);                       // hood/engine
+  box([-10.75,10.15,0.25],[0.65,0,0],[0,0.55,0],[0,0,0.65],Y);                    // cab
+  box([-10.75,10.22,0.92],[0.52,0,0],[0,0.36,0],[0,0,0.02],[90,150,190],{bias:-.3,spec:.8});
+  for(let i=0;i<5;i++)box([-12.07,8.45+i*0.2,-0.6],[0.03,0,0],[0,0.05,0],[0,0,1.0],DARK,{bias:-.2});
+  // dump bed, hinged at rear (right side)
+  const th=bedAngle(t),ux=[Math.cos(th),-Math.sin(th),0],uy=[Math.sin(th),Math.cos(th),0];
+  const P=(l,h,z)=>[TRUCK.hx-ux[0]*l+uy[0]*h, TRUCK.hy+1.55-ux[1]*l+uy[1]*h, TRUCK.hz+z];
+  const slab=(l0,l1,h0,h1,z0,z1,col)=>{box(P((l0+l1)/2,(h0+h1)/2,(z0+z1)/2),vmul(ux,(l1-l0)/2),vmul(uy,(h1-h0)/2),[0,0,(z1-z0)/2],col,{spec:.3})};
+  slab(0,4.6,-0.22,0,-1.75,1.75,[190,132,24]);
+  slab(0,4.6,0,1.25,-1.85,-1.65,Y);slab(0,4.6,0,1.25,1.65,1.85,Y);
+  slab(4.45,4.65,0,1.7,-1.85,1.85,Y);slab(4.6,5.7,1.5,1.7,-1.85,1.85,Y);
+  for(let l=0.6;l<4.4;l+=0.95)slab(l,l+0.14,0.05,1.2,1.86,1.92,[196,136,22]);
+  // hoist cylinders
+  const a=[-8.3,8.5,-0.6+1.3],b=P(2.3,-0.2,1.3),m=[lerp(a[0],b[0],.55),lerp(a[1],b[1],.55),a[2]];
+  cyl(a,m,0.2,DARK,{n:10});cyl(m,b,0.12,[210,216,224],{n:10,spec:.9});
+  // remaining load sliding down
+  const left=clamp(1-t/2.4);const r=rng(77);
+  for(let i=0;i<22;i++){const l=r()*3.6,z=(r()-.5)*2.7,s=0.38+r()*0.35,sh=r()*14|0,col=RCOL[r()*6|0];
+    if(i/22>left)continue;const l2=l*left;drawRock(P(l2+0.15,s*0.6,z),s,sh,i+ (1-left)*3,col,{spec:.05,bias:-.4});}
+}
+
+/* ---------- dust, overlays ---------- */
+function puff(p,rad,a){const q=proj(p);if(q[2]<1)return;const R=rad*CAM.F/q[2];
+  const g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],R);g.addColorStop(0,`rgba(214,188,156,${a})`);g.addColorStop(1,'rgba(214,188,156,0)');
+  ctx.fillStyle=g;ctx.fillRect(q[0]-R,q[1]-R,2*R,2*R);}
+function dust(t){
+  for(const o of ROCKS){const u=t-o.land;if(o.truck&&u>0&&u<0.9&&o.j>0.45){const a=o.th;puff([3.2*Math.sin(a),5.2+u*1.6,3.2*Math.cos(a)],0.7+u*2.2,0.34*(1-u/0.9));}
+    for(const tc of[o.t1,o.t2]){const v=t-tc;if(v>=0&&v<0.35&&o.j>0.5){const y=tc==o.t1?3.3:1.4,p=chamberPos(o.th,y,0.3,t);puff(p,0.35+v*2.2,0.38*(1-v/0.35));
+      if(tc==o.t1){ctx.save();ctx.globalCompositeOperation='lighter';const q=proj(p);ctx.strokeStyle=`rgba(255,214,140,${0.8*(1-v/0.35)})`;ctx.lineWidth=3;
+        for(let k=0;k<7;k++){const an=k*0.9+o.j*6,r0=14+v*190,r1=r0+22;ctx.beginPath();ctx.moveTo(q[0]+Math.cos(an)*r0,q[1]+Math.sin(an)*r0);ctx.lineTo(q[0]+Math.cos(an)*r1,q[1]+Math.sin(an)*r1);ctx.stroke()}ctx.restore()}}}
+  }
+}
+function rrect(x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r)}
+// label box: anchor in world, box position on screen
+function label(t,t0,t1,title,sub,anchor,bx,by){
+  if(t<t0||t>t1)return;
+  const a=Math.min(seg(t,t0,t0+0.35),1-seg(t,t1-0.25,t1));
+  const q=proj(anchor);
+  ctx.save();ctx.globalAlpha=a;
+  ctx.font='800 36px Inter';const w1=ctx.measureText(title).width;ctx.font='600 24px Inter';const w2=ctx.measureText(sub).width;
+  const w=Math.max(w1,w2)+40,h=96,x=clamp(bx,40,940-w);
+  const ex=clamp(q[0],x+20,x+w-20),ey=q[1]<by?by:by+h,d=ease(seg(t,t0,t0+0.3));
+  ctx.strokeStyle='#38BDF8';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(q[0],q[1]);ctx.lineTo(lerp(q[0],ex,d),lerp(q[1],ey,d));ctx.stroke();
+  ctx.fillStyle='#38BDF8';ctx.beginPath();ctx.arc(q[0],q[1],8,0,TAU);ctx.fill();
+  ctx.strokeStyle='rgba(56,189,248,.55)';ctx.lineWidth=2;ctx.beginPath();ctx.arc(q[0],q[1],14+4*Math.sin(t*7),0,TAU);ctx.stroke();
+  rrect(x,by,w,h,12);ctx.fillStyle='rgba(5,11,24,.82)';ctx.fill();ctx.strokeStyle='#38BDF8';ctx.lineWidth=2;ctx.stroke();
+  ctx.fillStyle='#fff';ctx.font='800 36px Inter';ctx.textBaseline='alphabetic';ctx.fillText(title,x+20,by+47);
+  ctx.fillStyle='#7DD3FC';ctx.font='600 24px Inter';ctx.fillText(sub,x+20,by+78);
+  ctx.restore();
+}
+function sizeCard(t){ // 3-7s: car-size -> fist-size
+  const a=Math.min(seg(t,3.25,3.7),1-seg(t,7.3,7.7));if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;ctx.translate(0,(1-ease(a))*-30);
+  rrect(90,230,850,270,28);ctx.fillStyle='rgba(5,11,24,.8)';ctx.fill();ctx.strokeStyle='rgba(56,189,248,.7)';ctx.lineWidth=2;ctx.stroke();
+  const rock=(x,y,s,seed)=>{const r=rng(seed);ctx.beginPath();for(let i=0;i<9;i++){const an=i/9*TAU,q=s*(0.75+r()*0.35);ctx[i?'lineTo':'moveTo'](x+Math.cos(an)*q,y+Math.sin(an)*q*0.8)}ctx.closePath();const g=ctx.createLinearGradient(x-s,y-s,x+s,y+s);g.addColorStop(0,'#c5ab8c');g.addColorStop(1,'#5f5045');ctx.fillStyle=g;ctx.fill()};
+  rock(270,345,96,3);
+  // car silhouette for scale
+  ctx.strokeStyle='#7DD3FC';ctx.lineWidth=5;ctx.lineJoin='round';ctx.beginPath();
+  ctx.moveTo(168,392);ctx.lineTo(172,358);ctx.lineTo(212,348);ctx.lineTo(240,312);ctx.lineTo(315,312);ctx.lineTo(346,348);ctx.lineTo(374,358);ctx.lineTo(376,392);ctx.closePath();ctx.stroke();
+  for(const x of[214,330]){ctx.beginPath();ctx.arc(x,392,19,0,TAU);ctx.fillStyle='#0b1628';ctx.fill();ctx.stroke()}
+  const p=ease(seg(t,3.8,4.8));
+  ctx.strokeStyle='#38BDF8';ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(440,345);ctx.lineTo(440+150*p,345);ctx.stroke();
+  if(p>0){ctx.beginPath();ctx.moveTo(440+150*p+30,345);ctx.lineTo(440+150*p-8,318);ctx.lineTo(440+150*p-8,372);ctx.closePath();ctx.fillStyle='#38BDF8';ctx.fill()}
+  if(t>4.6){const r=rng(8);for(let i=0;i<11;i++){const k=seg(t,4.6+i*0.06,4.95+i*0.06);if(k>0)rock(700+(i%4)*48+r()*14,310+(i/4|0)*42+r()*10,24*ease(k),i+9)}}
+  ctx.textAlign='center';ctx.font='800 34px Inter';ctx.fillStyle='#fff';ctx.fillText('CAR-SIZE',270,462);ctx.fillText('FIST-SIZE',770,462);
+  ctx.font='700 26px Inter';ctx.fillStyle='#7DD3FC';ctx.fillText('IN SECONDS',515,420);ctx.restore();
+}
+function orbitInset(t){ // top view: cone circles without spinning
+  const a=Math.min(seg(t,16.0,16.5),1-seg(t,19.1,19.5));if(a<=0)return;
+  ctx.save();ctx.globalAlpha=a;const x=215,y=390,p=phase(t);
+  rrect(60,235,310,370,24);ctx.fillStyle='rgba(5,11,24,.82)';ctx.fill();ctx.strokeStyle='#38BDF8';ctx.lineWidth=2;ctx.stroke();
+  ctx.lineWidth=16;ctx.strokeStyle='#94704f';ctx.beginPath();ctx.arc(x,y,122,0,TAU);ctx.stroke();
+  const ox=Math.sin(p)*26,oy=Math.cos(p)*26;
+  const g=ctx.createRadialGradient(x+ox-30,y+oy-30,10,x+ox,y+oy,92);g.addColorStop(0,'#e4ebf3');g.addColorStop(1,'#606c7e');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x+ox,y+oy,88,0,TAU);ctx.fill();
+  ctx.fillStyle='#fcc428';ctx.fillRect(x+ox-8,y+oy+40,16,46);
+  ctx.setLineDash([7,7]);ctx.strokeStyle='#38BDF8';ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y,26,0,TAU);ctx.stroke();ctx.setLineDash([]);
+  ctx.fillStyle='#38BDF8';ctx.beginPath();ctx.arc(x+ox,y+oy,9,0,TAU);ctx.fill();
+  ctx.fillStyle='#fff';ctx.textAlign='center';ctx.font='800 30px Inter';ctx.fillText('WOBBLE, NOT SPIN',x,560);
+  ctx.fillStyle='#7DD3FC';ctx.font='600 22px Inter';ctx.fillText('TOP VIEW',x,590);ctx.restore();
+}
+let WORDS=[],GROUPS=[];
+function setWords(w){WORDS=w;GROUPS=[];let g=[];
+  const sh=w.find(x=>/^shatter/i.test(x.text));if(sh){HBREAK=sh.start+0.05;EV.push({t:HBREAK,type:'crack',g:-3});for(let k=Math.ceil((OM*19.9-HTH)/TAU);(HTH+k*TAU)/OM<HBREAK-0.2;k++)EV.push({t:(HTH+k*TAU)/OM,type:'metal_scrape',dur:0.35,g:-10});}
+  w.forEach((x,i)=>{g.push(x);const len=g.map(k=>k.text).join(' ').length;const n=w[i+1];
+    if(!n||/[.,!?]$/.test(x.text)||g.length>=4||(g.length>=2&&len+n.text.length>22)){GROUPS.push(g);g=[]}});
+  GROUPS.forEach((g,i)=>{g.t0=g[0].start-0.06;g.t1=GROUPS[i+1]?GROUPS[i+1][0].start-0.06:g[g.length-1].end+0.6});}
+function captions(t){
+  const g=GROUPS.find(g=>t>=g.t0&&t<g.t1);if(!g)return;
+  ctx.save();ctx.font='900 70px Inter';ctx.textBaseline='middle';ctx.textAlign='left';
+  const sp=ctx.measureText(' ').width+4,lines=[[]];let wsum=0;
+  for(const w of g){const m=ctx.measureText(w.text).width;if(wsum+m>820&&lines.at(-1).length){lines.push([]);wsum=0}lines.at(-1).push({w,m});wsum+=m+sp}
+  const lh=88,cy=1390,widths=lines.map(l=>l.reduce((s,k)=>s+k.m,0)+sp*(l.length-1)),bw=Math.max(...widths)+70,bh=lines.length*lh+32;
+  rrect(540-bw/2,cy-bh/2,bw,bh,22);ctx.fillStyle='rgba(0,0,0,.66)';ctx.fill();
+  ctx.shadowColor='rgba(0,0,0,.6)';ctx.shadowBlur=8;ctx.shadowOffsetY=2;
+  let active=-1;WORDS.forEach((w,i)=>{if(t>=w.start-0.02)active=i});
+  lines.forEach((l,i)=>{let x=540-widths[i]/2;const y=cy-bh/2+16+lh*(i+.5);
+    for(const {w,m} of l){const on=WORDS[active]===w;ctx.fillStyle=on?'#38BDF8':'#fff';
+      if(on){const s=1+0.06*seg(t,w.start,w.start+0.1);ctx.save();ctx.translate(x+m/2,y);ctx.scale(s,s);ctx.fillText(w.text,-m/2,0);ctx.restore()}else ctx.fillText(w.text,x,y);x+=m+sp}});
+  ctx.restore();
+}
+
+/* ---------- frame ---------- */
+window.render=function(t){
+  setCam(t);
+  if(t<0.9){const k=Math.exp(-Math.abs(t-0.75)*9);CAM.cy+=Math.sin(t*90)*9*k}
+  XR=t<8.0?99:scanY(t);
+  ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=1;
+  background(t);
+  // back layer: supports, platform, conveyor
+  foundations();flush();
+  platform();flush();
+  truck(t);flush();
+  conveyor(t);gravelFlow(t);flush();
+  // machine (global depth sort)
+  lowerFrame(t);
+  if(XR<6.5){drive(t)}
+  mantle(t);concaves(t);outerShell(t);rocks(t);hero(t);
+  flush();
+  spider(t);flush();
+  // rocks still in the air pass in front of the spider during the dump
+  if(t<3.3){for(const o of ROCKS){if(o.truck&&t>=o.spawn&&t<o.spawn+o.fall*0.82){const u=(t-o.spawn)/o.fall,end=chamberPos(o.th,4.55+o.j*0.5,o.size,o.land),st=o.start;
+      drawRock([lerp(st[0],end[0],u),lerp(st[1],end[1],u*u)+Math.sin(u*Math.PI)*1.1,lerp(st[2],end[2],u)],o.size,o.shape,o.spin*t,o.col);}}flush();}
+  dust(t);
+  if(t>19.8&&t<22.3)heroFx(t);
+  // x-ray scan ring
+  if(t>7.9&&t<9.45){const y=scanY(t),r=y>0?Rc(Math.min(y,5.2))+0.8:4.3,a=Math.min(seg(t,7.9,8.05),1-seg(t,9.2,9.45));
+    ctx.save();ctx.globalCompositeOperation='lighter';
+    for(const [lw,al] of[[30,.12],[12,.28],[4,.95]]){ctx.strokeStyle=`rgba(56,189,248,${al*a})`;ctx.lineWidth=lw;ctx.beginPath();
+      for(let i=0;i<=64;i++){const an=i/64*TAU,q=proj([r*Math.sin(an),y,r*Math.cos(an)]);ctx[i?'lineTo':'moveTo'](q[0],q[1])}ctx.stroke()}ctx.restore();}
+  // eccentric orbit trace
+  if(t>13.2&&t<19.5){ctx.save();ctx.strokeStyle='rgba(56,189,248,.95)';ctx.lineWidth=5;ctx.setLineDash([14,10]);ctx.beginPath();
+    for(let i=0;i<=48;i++){const an=i/48*TAU,q=proj([0.62*Math.sin(an),-0.6,0.62*Math.cos(an)+0]);ctx[i?'lineTo':'moveTo'](q[0],q[1])}ctx.stroke();ctx.restore();}
+  // vignette
+  const v=ctx.createRadialGradient(540,900,500,540,900,1350);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  // labels
+  label(t,1.6,3.2,'SPIDER CAP','HOLDS THE TOP OF THE SHAFT',[0,7.3,0],380,260);
+  label(t,5.8,7.8,'CRUSHED ORE','OUT THE BOTTOM',[0.6,-4.9,4.5],560,1130);
+  label(t,8.7,10.4,'X-RAY VIEW','ARMORED STEEL SHELL',[-3.2,3.6,2.4],80,300);
+  label(t,10.3,13.1,'ELECTRIC MOTOR','DRIVES THE PINION SHAFT',[7.3,-2.0,0.8],520,430);
+  label(t,11.2,13.1,'PINION + GEAR','TURNS THE DRIVE',[1.8,-2.5,0.4],90,1130);
+  label(t,12.6,15.6,'ECCENTRIC SLEEVE','OFF-CENTER BUSHING',[0.95,-1.3,0.5],470,330);
+  label(t,15.9,19.4,'MANTLE','HEAVY STEEL CONE',[1.3,2.6,1.4],560,360);
+  label(t,19.9,21.9,'CONCAVES','ARMORED WALL LINERS',[-3.0,2.6,1.7],90,330);
+  label(t,20.4,22.2,'CRUSHING GAP','ROCK SHATTERS HERE',[-2.6,1.3,1.4],330,1130);
+  sizeCard(t);orbitInset(t);captions(t);
+};
+window.EVENTS=EV;window.setWords=setWords;
+</script></body></html>

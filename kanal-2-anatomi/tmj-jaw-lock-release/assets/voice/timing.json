@@ -1,0 +1,360 @@
+{
+ "duration": 22.2667,
+ "words": [
+  {
+   "text": "A",
+   "start": 0.2,
+   "end": 0.329
+  },
+  {
+   "text": "locked",
+   "start": 0.34,
+   "end": 0.585
+  },
+  {
+   "text": "jaw",
+   "start": 0.597,
+   "end": 0.807
+  },
+  {
+   "text": "happens",
+   "start": 0.819,
+   "end": 1.205
+  },
+  {
+   "text": "when",
+   "start": 1.216,
+   "end": 1.31
+  },
+  {
+   "text": "the",
+   "start": 1.322,
+   "end": 1.38
+  },
+  {
+   "text": "small",
+   "start": 1.392,
+   "end": 1.707
+  },
+  {
+   "text": "cartilage",
+   "start": 1.719,
+   "end": 2.174
+  },
+  {
+   "text": "disc",
+   "start": 2.186,
+   "end": 2.49
+  },
+  {
+   "text": "inside",
+   "start": 2.536,
+   "end": 2.934
+  },
+  {
+   "text": "your",
+   "start": 2.945,
+   "end": 3.027
+  },
+  {
+   "text": "jaw",
+   "start": 3.039,
+   "end": 3.307
+  },
+  {
+   "text": "joint",
+   "start": 3.319,
+   "end": 3.635
+  },
+  {
+   "text": "slips",
+   "start": 3.646,
+   "end": 3.927
+  },
+  {
+   "text": "forward",
+   "start": 3.938,
+   "end": 4.324
+  },
+  {
+   "text": "out",
+   "start": 4.336,
+   "end": 4.464
+  },
+  {
+   "text": "of",
+   "start": 4.476,
+   "end": 4.557
+  },
+  {
+   "text": "place.",
+   "start": 4.569,
+   "end": 5.048
+  },
+  {
+   "text": "Instead",
+   "start": 5.384,
+   "end": 5.804
+  },
+  {
+   "text": "of",
+   "start": 5.816,
+   "end": 5.898
+  },
+  {
+   "text": "cushioning",
+   "start": 5.909,
+   "end": 6.283
+  },
+  {
+   "text": "the",
+   "start": 6.295,
+   "end": 6.377
+  },
+  {
+   "text": "bone,",
+   "start": 6.388,
+   "end": 6.692
+  },
+  {
+   "text": "the",
+   "start": 6.867,
+   "end": 6.949
+  },
+  {
+   "text": "folded",
+   "start": 6.961,
+   "end": 7.335
+  },
+  {
+   "text": "disc",
+   "start": 7.346,
+   "end": 7.592
+  },
+  {
+   "text": "blocks",
+   "start": 7.603,
+   "end": 7.93
+  },
+  {
+   "text": "movement,",
+   "start": 7.942,
+   "end": 8.339
+  },
+  {
+   "text": "causing",
+   "start": 8.666,
+   "end": 9.04
+  },
+  {
+   "text": "a",
+   "start": 9.052,
+   "end": 9.11
+  },
+  {
+   "text": "painful",
+   "start": 9.122,
+   "end": 9.519
+  },
+  {
+   "text": "click",
+   "start": 9.531,
+   "end": 9.881
+  },
+  {
+   "text": "or",
+   "start": 9.986,
+   "end": 10.068
+  },
+  {
+   "text": "stopping",
+   "start": 10.08,
+   "end": 10.477
+  },
+  {
+   "text": "your",
+   "start": 10.489,
+   "end": 10.582
+  },
+  {
+   "text": "mouth",
+   "start": 10.594,
+   "end": 10.886
+  },
+  {
+   "text": "from",
+   "start": 10.898,
+   "end": 11.05
+  },
+  {
+   "text": "opening.",
+   "start": 11.061,
+   "end": 11.435
+  },
+  {
+   "text": "Doctors",
+   "start": 11.774,
+   "end": 12.276
+  },
+  {
+   "text": "treat",
+   "start": 12.288,
+   "end": 12.545
+  },
+  {
+   "text": "this",
+   "start": 12.557,
+   "end": 12.743
+  },
+  {
+   "text": "by",
+   "start": 12.755,
+   "end": 12.895
+  },
+  {
+   "text": "flushing",
+   "start": 12.907,
+   "end": 13.316
+  },
+  {
+   "text": "the",
+   "start": 13.328,
+   "end": 13.398
+  },
+  {
+   "text": "tiny",
+   "start": 13.409,
+   "end": 13.725
+  },
+  {
+   "text": "joint",
+   "start": 13.736,
+   "end": 14.04
+  },
+  {
+   "text": "space",
+   "start": 14.052,
+   "end": 14.426
+  },
+  {
+   "text": "with",
+   "start": 14.437,
+   "end": 14.566
+  },
+  {
+   "text": "sterile",
+   "start": 14.578,
+   "end": 14.963
+  },
+  {
+   "text": "fluid",
+   "start": 14.975,
+   "end": 15.372
+  },
+  {
+   "text": "through",
+   "start": 15.384,
+   "end": 15.571
+  },
+  {
+   "text": "two",
+   "start": 15.582,
+   "end": 15.804
+  },
+  {
+   "text": "thin",
+   "start": 15.816,
+   "end": 16.061
+  },
+  {
+   "text": "needles.",
+   "start": 16.073,
+   "end": 16.564
+  },
+  {
+   "text": "This",
+   "start": 16.902,
+   "end": 17.136
+  },
+  {
+   "text": "clears",
+   "start": 17.148,
+   "end": 17.451
+  },
+  {
+   "text": "inflammation",
+   "start": 17.463,
+   "end": 18.094
+  },
+  {
+   "text": "and",
+   "start": 18.106,
+   "end": 18.199
+  },
+  {
+   "text": "suctions",
+   "start": 18.211,
+   "end": 18.655
+  },
+  {
+   "text": "the",
+   "start": 18.666,
+   "end": 18.772
+  },
+  {
+   "text": "disc",
+   "start": 18.783,
+   "end": 19.052
+  },
+  {
+   "text": "back",
+   "start": 19.064,
+   "end": 19.285
+  },
+  {
+   "text": "onto",
+   "start": 19.297,
+   "end": 19.496
+  },
+  {
+   "text": "the",
+   "start": 19.507,
+   "end": 19.601
+  },
+  {
+   "text": "bone",
+   "start": 19.613,
+   "end": 19.94
+  },
+  {
+   "text": "so",
+   "start": 20.08,
+   "end": 20.208
+  },
+  {
+   "text": "your",
+   "start": 20.22,
+   "end": 20.337
+  },
+  {
+   "text": "jaw",
+   "start": 20.349,
+   "end": 20.582
+  },
+  {
+   "text": "glides",
+   "start": 20.594,
+   "end": 20.956
+  },
+  {
+   "text": "smoothly",
+   "start": 20.968,
+   "end": 21.388
+  },
+  {
+   "text": "again.",
+   "start": 21.4,
+   "end": 21.774
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+[
+ {
+  "t": 0,
+  "type": "liquid",
+  "dur": 1.6,
+  "gain_db": -16,
+  "ambience": "studio"
+ },
+ {
+  "t": 0.55,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -14
+ },
+ {
+  "t": 1.55,
+  "type": "thump",
+  "dur": 0.5,
+  "gain_db": -7
+ },
+ {
+  "t": 2.05,
+  "type": "thump",
+  "dur": 0.5,
+  "gain_db": -9
+ },
+ {
+  "t": 2.55,
+  "type": "thump",
+  "dur": 0.5,
+  "gain_db": -10
+ },
+ {
+  "t": 3,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -12
+ },
+ {
+  "t": 3.75,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -4
+ },
+ {
+  "t": 5.35,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -4
+ },
+ {
+  "t": 7.15,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -4
+ },
+ {
+  "t": 9.43,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -4
+ },
+ {
+  "t": 7.85,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -8
+ },
+ {
+  "t": 11.45,
+  "type": "puncture",
+  "dur": 0.25,
+  "gain_db": -9
+ },
+ {
+  "t": 11.9,
+  "type": "puncture",
+  "dur": 0.25,
+  "gain_db": -10
+ },
+ {
+  "t": 12.8,
+  "type": "liquid",
+  "dur": 4.4,
+  "gain_db": -10
+ },
+ {
+  "t": 16.9,
+  "type": "suction",
+  "dur": 1.5,
+  "gain_db": -10
+ },
+ {
+  "t": 19.35,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -7
+ },
+ {
+  "t": 19.35,
+  "type": "thump",
+  "dur": 0.5,
+  "gain_db": -10
+ },
+ {
+  "t": 19.75,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -12
+ },
+ {
+  "t": 20.25,
+  "type": "liquid",
+  "dur": 1.6,
+  "gain_db": -20
+ }
+]
