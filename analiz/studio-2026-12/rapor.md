@@ -32,3 +32,23 @@ yeni bir merak yerine arka plan bilgisiyle başlıyor.
 
 İlk kare: ikisi de uzak/orta plan ve 0.0'da alt yazı yok. %70,8 geçme oranının olası sebebi budur,
 ancak eğri bunu tek başına göstermez.
+
+## Ek: "Why Jet Engine Blades Don't Melt at 3,000°F" (jet-turbine-cooling)
+
+Kullanıcıya göre bu videonun istatistikleri grafikle hemen hemen aynı (kendi grafiği görülmedi).
+Video `claude/relaxed-pasteur-lzclxi` dalında; yeni kurallardan önce, Three.js ile üretilmiş.
+
+- **Ses 3,3 s'de başlıyor** (final.mp4 ile vo.mp3 karşılaştırmasından ölçüldü). 0.0'da kapalı gri
+  gövde, sonra "1,700 °C" başlık kartı.
+- 4–6 s (en sert düşüş, ~33 puan): "a jet engine burns hotter than the melting"; kamera neredeyse
+  sabit, "COMBUSTION FLAME" kutusu.
+- Başlıktaki sorunun karşılığı ("Yet they never melt") ancak ~8,7 s'de geliyor.
+- 55 kelime (kural 72–78). "Never melt" abartılı: soğutma bozulursa kanatçık hasar görür.
+
+### Yeniden üretim için taslak metin (73 kelime)
+
+This jet engine blade should be melting. It isn't. The gas hitting it can be hotter than the
+melting point of its metal. So what saves it? Air. Cooler air, bled from the compressor, flows
+through tiny channels inside the blade. Then it escapes through small holes and spreads a thin
+film over the surface. A ceramic coating adds another heat barrier. Block those holes, and the
+blade can quickly overheat and fail.

@@ -456,4 +456,9 @@ gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lo
 5. **No dead ending.** Action keeps moving to the last frame and leads back into frame 0 (loop).
 6. **Extra inspection frames:** 3.0, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
    framing widens or nothing new has happened.
+7. **No silent intro.** The first spoken word and its caption come at ≤ 0.3 s; no title card or
+   establishing shot before the voice. State the tension ("should melt, but doesn't") by 3 s.
+   Check on the final file that the voice really starts there (`words.json` times are not enough:
+   the composition can add an offset). Source: jet-turbine-cooling, voice starts at 3.3 s; the
+   user reports nearly the same curve, with the steepest loss in seconds 4–6.
 
