@@ -3,3 +3,5 @@
 - Tıbbi videolarda komuttaki (dış ses metni veya sahne akışı) bilgi tıbben yanlış ya da yanıltıcıysa
   sormadan kendin düzelt: metni ve animasyonu birlikte güncelle, videoyu üret, sonunda neyi
   değiştirdiğini kısaca yaz. Bu kural "metni birebir kullan" talimatından da önce gelir.
+- `analiz/` altında raporu (`rapor.md`) olmayan ya da rapordan yeni bir `retention.csv` görürsen,
+  videonun kanalına ait Shorts skill'indeki "Retention feedback loop" adımlarını uygula.

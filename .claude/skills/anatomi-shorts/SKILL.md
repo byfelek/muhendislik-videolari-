@@ -180,3 +180,34 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 - [ ] Last 1.5 s shows "Educational animation — not medical advice." without overlapping captions
 - [ ] Verified with `ffprobe` (size, fps, duration, audio stream)
 - [ ] Self-inspection frames (0.6) all looked at and approved
+
+## Retention feedback loop (analiz/)
+
+> Kullanıcı analiz/ klasörüne YouTube Studio'dan indirdiği retention.csv dosyasını koyduğunda,
+> ilgili videonun senaryosuyla saniye saniye eşleştir, izleyicinin en çok kaçtığı anı tespit et ve
+> SKILL.md kurallarını bu hatayı tekrarlamayacak şekilde otomatik güncelle.
+
+This skill handles videos under `kanal-2-anatomi/`. Steps:
+
+1. Find `analiz/<video-name>/retention.csv` with no `rapor.md` beside it, or a CSV newer than
+   its report. A bare `analiz/retention.csv` does not name its video: ask which one it is.
+2. Run `python tools/retention.py analiz/<video-name>/retention.csv kanal-2-anatomi/<video-name>` and read
+   `assets/script.txt`.
+3. Extract the frames around the biggest drop from `final.mp4` and look at them, so the cause
+   covers picture and sound, not only the words. A drop in seconds 0–3 is a hook / first-frame
+   problem.
+4. Write `analiz/<video-name>/rapor.md` in Turkish: the table, the worst moment, the likely cause
+   and the rule added. Say that the cause is an inference from one curve.
+5. Add one concrete, testable rule under **Learned retention rules** below, with date, video name,
+   second and points lost. Merge with an existing lesson instead of duplicating it.
+6. A lesson never deletes or weakens section 0 or the user's other fixed rules. If the data points
+   against one of them, leave it and tell the user.
+7. Commit the report and this file to the session's branch, push, and tell the user what changed.
+
+If the CSV cannot be read, or has no retention curve (a views table, for example), say so and
+change no rule.
+
+### Learned retention rules
+
+_None yet._
+
