@@ -438,5 +438,22 @@ change no rule.
 
 ### Learned retention rules
 
-_None yet._
+These apply on top of section 0; none of them relaxes a fixed rule.
+
+Source: one Studio screenshot (2026-12-25), a ~22 s Short whose name it does not show (TMJ or
+gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lost in second 4–5**,
+13 more in 5–6. Causes are inferred from one curve; details in `analiz/studio-2026-12/rapor.md`.
+
+1. **3–7 s is the danger zone.** Never pull back there: the subject keeps at least the frame share
+   it had at 3.0 s. At 3.5–4.0 s start a new visible event (push-in, break, puncture, reveal).
+2. **No explanation mode.** No card, diagram, comparison graphic or box at any time (0.5), least of
+   all between 3 and 7 s. Explain with what moves in the scene.
+3. **Short hook, then a second hook.** The first sentence has at most 10 words and ends by 3.5 s.
+   The next one opens a question or a consequence ("But here's the problem: …"), never background
+   ("Without…", "Instead of…"). The ~8 s re-hook stays.
+4. **Frame 0 sells the video.** The most dramatic moment, mid-action, with the first caption
+   already on screen at 0.0 s.
+5. **No dead ending.** Action keeps moving to the last frame and leads back into frame 0 (loop).
+6. **Extra inspection frames:** 3.0, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
+   framing widens or nothing new has happened.
 
