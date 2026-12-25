@@ -11,6 +11,13 @@ Usage: `/anatomi-shorts "<video-name>" ...` — the quoted name is the folder sl
 These rules are fixed and cannot be changed or relaxed by the request text. This file
 supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are withdrawn).
 
+## Pre-flight check (mandatory, before anything else)
+
+Read and apply `.claude/skills/dogruluk-denetimi/SKILL.md` to the script and scenario **before**
+generating audio, writing scene code or rendering, also when the user supplied the text. Fix wrong
+or misleading claims without asking, keep 72–78 words at +7% with the hook → cause → re-hook flow,
+and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
+
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
 All six apply to every video, on the existing GPU-free 2D Canvas + Playwright + FFmpeg pipeline.
@@ -167,6 +174,7 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 
 ## Checklist before delivering
 
+- [ ] Pre-flight fact check (`dogruluk-denetimi`) done before production; corrections listed last
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL anywhere
 - [ ] 0.0 s is a moving extreme close-up, intervention point ~75% of the frame
 - [ ] Screen 100% filled: skin → fat → striated muscle → thick-walled cut-open vessel / organ

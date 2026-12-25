@@ -9,6 +9,13 @@ Every video made with this skill follows ALL of the rules below. They are not su
 If a rule cannot be met (a tool fails, a network host is blocked), stop and report the exact
 error to the user; do not silently swap in another voice, size or style.
 
+## Pre-flight check (mandatory, before anything else)
+
+Read and apply `.claude/skills/dogruluk-denetimi/SKILL.md` to the script and scenario **before**
+generating audio, writing scene code or rendering, also when the user supplied the text. Fix wrong
+or misleading claims without asking, keep 72–78 words at +7% with the hook → cause → re-hook flow,
+and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
+
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
 All six apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
@@ -113,7 +120,7 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.
-- YouTube Shorts: keep the video **under 60 seconds** (aim for 20–45 s).
+- YouTube Shorts: keep the video **under 60 seconds** (aim for 21–24 s).
 - Video codec H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`.
 
@@ -167,7 +174,7 @@ Rules for both:
 
 - Always use the free **`edge-tts`** Python library with voice **`en-US-AndrewNeural`**
   (deep, authoritative male). No other TTS engine or voice.
-- Script language: English. Short, punchy sentences. Rate default or `+5%`…`+10%`.
+- Script language: English. Short, punchy sentences. 72–78 words, rate `+7%` (pre-flight check).
 - Install: `pip install edge-tts`. Needs internet access to `speech.platform.bing.com`.
 - Generate the audio AND word timings with this script (save as `tools/vo_edge.py` in the project):
 
@@ -176,7 +183,7 @@ Rules for both:
 import asyncio, json, sys, pathlib, edge_tts
 
 VOICE = "en-US-AndrewNeural"
-RATE = "+5%"
+RATE = "+7%"
 
 async def main(script_path, out_dir):
     text = pathlib.Path(script_path).read_text(encoding="utf-8").strip()
@@ -386,6 +393,7 @@ after every frame is approved give the user that file.
 
 ## Checklist before delivering
 
+- [ ] Pre-flight fact check (`dogruluk-denetimi`) done before production; corrections listed last
 - [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
 - [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL
