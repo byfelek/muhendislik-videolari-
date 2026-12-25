@@ -1,6 +1,6 @@
 ---
 name: anatomi-shorts
-description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a clean vector anatomical-section illustration style on a high-contrast dark clinical background, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
+description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a macro 2.5D anatomical-section illustration style with full-screen layered tissue, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
 ---
 
 # Anatomi Shorts — kanal-2-anatomi house rules
@@ -10,6 +10,67 @@ Usage: `/anatomi-shorts "<video-name>" ...` — the quoted name is the folder sl
 
 These rules are fixed and cannot be changed or relaxed by the request text. This file
 supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are withdrawn).
+
+## 0. Mandatory quality, retention and self-check rules (override everything below)
+
+All six apply to every video, on the existing GPU-free 2D Canvas + Playwright + FFmpeg pipeline.
+
+### 0.1 Macro hook at 0.0 s — wide shots are forbidden
+
+Never open on the whole body or a distant view. Frame 0.0 is an **extreme macro close-up** of the
+intervention point, filling **~75% of the screen**, already **in active motion** (instrument
+moving, tissue reacting, fluid flowing). No fade-in from black, no title card.
+
+### 0.2 Full-screen layered background — no empty space
+
+No flat single-colour area anywhere, in any frame. From outside to inside the screen is filled
+**100%** with: a skin-toned skin strip → honey-yellow fat globules → striated, fibrous muscle
+layers → in the foreground, the cut-open vessel / organ with visibly thick walls. Add anatomy
+the region needs (bone, nerves); keep the layers filling the frame at every camera position
+(draw them larger than the canvas so pan/zoom never exposes an edge).
+
+### 0.3 2.5D cylindrical volume and particle physics
+
+Flat 2D drawing is forbidden. Every vessel, bone and surgical instrument gets cylindrical volume
+from **multi-stop linear / radial gradients**: a bright wet or metallic specular highlight plus a
+deep shadow side. The scene always has **continuously moving micro-particles** that fit the
+procedure (flowing red blood cells, clot formation, pressurised irrigation, debris). Particles
+are a pure function of time with a seeded generator.
+
+### 0.4 Dynamic virtual camera
+
+A static camera is forbidden. The camera (canvas `scale` + `translate` interpolation) moves
+**continuously** and follows the current focal point, using **spring** and **easeInOut** curves,
+never linear. Keep a gentle drift between the larger moves.
+
+### 0.5 X-ray dissolve and a clean screen
+
+**No callout labels, info boxes or leader lines.** To connect outside and inside, at a suitable
+moment the outer surface (skin with its bruise / swelling) **fades to opaque and back to
+transparent**. The only text is the caption (section 4) and the legal line.
+
+### 0.6 Mandatory visual self-inspection loop
+
+After every full render (on the final muxed file), extract frames and LOOK at each PNG with the
+Read tool. A successful render or `ffprobe` is not an approval.
+
+```bash
+mkdir -p qa
+for t in 0.0 0.5 2.0 5.0 9.0 15.0; do
+  ffmpeg -y -v error -ss $t -i kanal-2-anatomi/<video-name>/final.mp4 -frames:v 1 qa/t_$t.png
+done
+```
+
+Reject a frame if ANY of these is true:
+- text overlaps other text (captions, legal line, anything else) or is cut off;
+- the frame looks empty, or any area is a flat single colour;
+- tissue / material depth is weak (flat shapes, no layering, no volume);
+- at 0.0 or 0.5 s: the framing is a wide shot, or the intervention point covers less than ~75%
+  of the frame, or nothing is moving (compare the two frames);
+- a callout box or leader line is visible.
+
+On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
+deliver until every frame is approved.
 
 ## 1. Render architecture — fast 2D Canvas, Three.js / WebGL is FORBIDDEN
 
@@ -24,22 +85,22 @@ supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are wit
 - Keep motion deterministic (no `Date.now()`, no unseeded `Math.random()`).
 - Look at several snapshot frames before the full render.
 
-## 2. Look — clean vector anatomical illustration
+## 2. Look — 2.5D vector anatomical illustration
 
-- No plastic-looking low-poly 3D models. Draw **clean vector anatomical cross-sections**: crisp
-  outlines, layered tissue shapes (skin, fat, muscle, bone, vessels, nerves, organs) with soft
-  gradients and glow, sharp micro-surgical instruments (catheter, snare, forceps, endoscope,
-  wire mesh) with clear highlights, and a **high-contrast dark clinical background** (near black,
-  subtle vignette and haze).
+- No plastic-looking low-poly 3D models. Draw **clean vector anatomical cross-sections** with
+  2.5D volume (0.3): crisp outlines, layered tissue (skin, fat, muscle, bone, vessels, nerves,
+  organs), sharp micro-surgical instruments (catheter, snare, forceps, endoscope, wire mesh).
+- **High contrast** comes from the layered tissue background (0.2): darkened, shadowed deep
+  layers and vignette behind a brightly lit foreground. No near-black empty backdrop.
 - No hollow blue glass silhouette of a human. The body part is a solid, skin-toned section
   with the treated region opened as a cut-away showing the layers beneath.
-- Slow zooms/pans, a camera-style push-in at the re-hook, label boxes with leader lines.
+- Camera per 0.4, with a push-in at the re-hook.
 
 ## 3. Colour palette
 
 - No monochrome blue anywhere. Palette: warm skin tone, ivory bone, coral-red muscle and
   organs, ruby arteries, sapphire veins, gold nerves, blue nitrile glove if a hand appears.
-- UI accents (label boxes, caption highlight) may use `#38BDF8`, never as the scene colour.
+- The caption highlight uses `#38BDF8`; it is never the scene colour.
 
 ## 4. Format, script, audio, captions, legal line
 
@@ -52,10 +113,11 @@ supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are wit
   sentences run back to back with NO gaps (one continuous take), and the video ends 0.5 s after
   the last spoken word ends. Take caption timings from the edge-tts `WordBoundary` events (see
   `muhendislik-shorts` section 4; point certifi at the proxy CA bundle, never disable TLS verification).
-- **Captions:** middle-lower part of the screen (block centred around y ≈ 1300–1450), bold
-  white sans-serif (Inter 800–900, ~64–76 px, 2–4 words per group, max 2 lines), the word
-  being spoken in `#38BDF8`, soft dark strip behind (`rgba(0,0,0,0.55)`, rounded), subtle text
-  shadow. Keep clear of the top ~220 px, bottom ~380 px and right ~140 px.
+- **Captions:** horizontally centred, middle-lower (block around y ≈ 1300–1450), bold white
+  sans-serif (Inter 800–900, ~64–76 px, 2–4 words per group, max 2 lines) with a **thick black
+  outline** (`strokeText`, ~10–14 px, `lineJoin: "round"`, drawn under the fill), the word being
+  spoken in `#38BDF8`. No background strip or box. Keep clear of the top ~220 px, bottom ~380 px
+  and right ~140 px.
 - **Legal line:** during the last 1.5 seconds, a small subtitle reads exactly:
   `Educational animation — not medical advice.`
 - **Mix:** Foley + ambience + voice per `muhendislik-shorts` section 5 (voice ducks the bed,
@@ -66,10 +128,15 @@ supersedes every earlier version (the Three.js / HyperFrames-WebGL rules are wit
 ## Checklist before delivering
 
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL anywhere
-- [ ] Clean vector anatomical section, dark high-contrast clinical background, no blue glass silhouette
+- [ ] 0.0 s is a moving extreme close-up, intervention point ~75% of the frame
+- [ ] Screen 100% filled: skin → fat → striated muscle → thick-walled cut-open vessel / organ
+- [ ] Vessels, bones, instruments have gradient volume; micro-particles always moving
+- [ ] Camera moves continuously with spring / easeInOut
+- [ ] No callout boxes or leader lines; X-ray dissolve of the outer surface is in the video
 - [ ] Palette: warm skin, ivory bone, coral muscle/organs, ruby arteries, sapphire veins, gold nerves
 - [ ] 1080x1920, 60 fps, 21–24 s, 72–78 words, saved as `kanal-2-anatomi/<video-name>/final.mp4`
 - [ ] en-US-AndrewNeural +7%, voice starts at 0.2 s, no gaps, video ends 0.5 s after the voice
-- [ ] Captions middle-lower, bold white, active word `#38BDF8`, dark strip
-- [ ] Last 1.5 s shows "Educational animation — not medical advice."
+- [ ] Captions centred middle-lower, bold white, thick black outline, active word `#38BDF8`
+- [ ] Last 1.5 s shows "Educational animation — not medical advice." without overlapping captions
 - [ ] Verified with `ffprobe` (size, fps, duration, audio stream)
+- [ ] Self-inspection frames (0.6) all looked at and approved

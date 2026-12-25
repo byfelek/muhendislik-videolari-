@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), the 3D cross-section look with a topic-based background (dark studio for chips/quantum/space, realistic site/sky/skyline for construction and field machines), the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a macro 2.5D X-ray cross-section look on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -8,6 +8,67 @@ description: House style for this channel's engineering YouTube Shorts. Use when
 Every video made with this skill follows ALL of the rules below. They are not suggestions.
 If a rule cannot be met (a tool fails, a network host is blocked), stop and report the exact
 error to the user; do not silently swap in another voice, size or style.
+
+## 0. Mandatory quality, retention and self-check rules (override everything below)
+
+All six apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
+pipeline. Three.js, WebGL and software-GL 3D are not used (the sandbox has no GPU).
+
+### 0.1 Macro hook at 0.0 s — wide shots are forbidden
+
+Never open on the whole machine or a distant view. Frame 0.0 is an **extreme macro close-up** of
+the point of action (tooth biting rock, piston stroking, gear meshing), filling **~75% of the
+screen**, already **in active motion**. No fade-in from black, no title card.
+
+### 0.2 Full-screen layered background and X-ray machine — no empty space
+
+No flat single-colour area anywhere, in any frame. Ground, rock, snow, wood or metal blocks fill
+the screen with **layered texture gradients** (draw them larger than the canvas so pan/zoom never
+exposes an edge). The machine's outer steel armour opens **semi-transparent / X-ray**, showing
+inner gears, hydraulic pistons and bearings **in depth** (back-to-front layers, shading).
+
+### 0.3 2.5D cylindrical volume and particle physics
+
+Flat 2D drawing is forbidden. Every steel shaft, gear, pipe, piston and tool gets cylindrical
+volume from **multi-stop linear / radial gradients**: a bright metallic or wet specular highlight
+plus a deep shadow side. The scene always has **continuously moving micro-particles** that fit
+the action (sparks, flying chips / rock fragments, pressurised fluid flow). Particles are a pure
+function of time with a seeded generator.
+
+### 0.4 Dynamic virtual camera
+
+A static camera is forbidden. The camera (canvas `scale` + `translate` interpolation) moves
+**continuously** and follows the current focal point, using **spring** and **easeInOut** curves,
+never linear. Keep a gentle drift between the larger moves.
+
+### 0.5 X-ray dissolve and a clean screen
+
+**No callout labels, info boxes or leader lines.** To connect outside and inside, at a suitable
+moment the machine's outer steel body **fades to opaque and back to transparent**. The only text
+is the caption (section 3).
+
+### 0.6 Mandatory visual self-inspection loop
+
+After every full render (on the final muxed file), extract frames and LOOK at each PNG with the
+Read tool. A successful render or `ffprobe` is not an approval.
+
+```bash
+mkdir -p qa
+for t in 0.0 0.5 2.0 5.0 9.0 15.0; do
+  ffmpeg -y -v error -ss $t -i out/<topic>.mp4 -frames:v 1 qa/t_$t.png
+done
+```
+
+Reject a frame if ANY of these is true:
+- text overlaps other text (captions, legal line, anything else) or is cut off;
+- the frame looks empty, or any area is a flat single colour;
+- tissue / material depth is weak (flat shapes, no layering, no volume);
+- at 0.0 or 0.5 s: the framing is a wide shot, or the intervention point covers less than ~75%
+  of the frame, or nothing is moving (compare the two frames);
+- a callout box or leader line is visible.
+
+On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
+deliver until every frame is approved.
 
 ## 1. Format
 
@@ -24,45 +85,41 @@ Classify the topic before building anything and state the choice in one line in 
 
 | Topic type | Examples | Background |
 |---|---|---|
-| **Studio** (micro / abstract / space) | microchip, transistor, CPU/GPU, quantum computer, laser, battery cell, satellite, rocket engine, space telescope | Dark navy / near-black atmospheric studio: `#050B18` → `#0B1628` gradient, subtle vignette, faint blueprint grid or soft volumetric glow, rim light on the model. |
+| **Studio** (micro / abstract / space) | microchip, transistor, CPU/GPU, quantum computer, laser, battery cell, satellite, rocket engine, space telescope | Dark navy / near-black atmospheric studio: `#050B18` → `#0B1628` gradient, subtle vignette, plus layered material that fills the frame (PCB / silicon layers, metal blocks, nebula and planet limb), soft volumetric glow, rim light on the model. |
 | **Field / construction** (real-world site) | excavator bucket piston, hydraulic cylinder, crane, dam, bridge, tunnel, wind turbine, oil rig, road works | Realistic environment: terrain/soil, sky with depth and haze, construction site (scaffolding, barriers, machines) or a city skyline — matching the subject (dam → valley + reservoir, bridge → river + city, crane → site + skyline, excavator → dirt site). |
 
 Rules for both:
 - Mixed or unclear topic: choose by **where the object really works** (a chip inside a crane's
   controller → studio; a crane's hydraulic system → field).
-- Field backgrounds are built in code (layered SVG/CSS/Three.js: gradient sky, distant
+- Field backgrounds are built in code (layered 2D Canvas: gradient sky, distant
   silhouettes, mid-ground terrain, foreground props, light haze for depth) or from free licensed
   stock images; keep them **slightly darkened / desaturated and softly blurred behind the model**
-  (parallax is welcome) so the cross-section and labels stay the focus.
+  (parallax is welcome) so the cross-section stays the focus. Ground and material layers per 0.2.
 - Never a flat white or flat single-colour background.
 
 ### 2b. Main visual (same for every topic)
 
-- **Main visual:** a **3D technical cross-section** (cut-away) of the subject — show the inside:
-  layers, channels, moving parts, flows (arrows/particles for fluid, heat, current, force).
-  Build it in HTML/CSS/SVG/Three.js with deterministic, seekable animation (GSAP timeline).
-- **Camera:** smooth, eased **zoom-ins and pans** to the part currently being explained
-  (`power2.inOut` / `power3.inOut`, 0.8–1.5 s moves). No hard jump cuts on the main model.
-- **Technical label boxes:** thin-bordered callout boxes (1–2 px `#38BDF8` or white @60%,
-  dark translucent fill `rgba(5,11,24,0.75)`, small caps / monospace sub-label) connected to the
-  part by a leader line; they animate in (draw line → fade/slide box) when that part is named
-  in the voiceover. Values with units (e.g. `100 kW`, `45 °C`) where relevant.
+- **Main visual:** a **2.5D technical cross-section** (X-ray cut-away) of the subject — show the
+  inside: layers, channels, moving parts, flows (particles for fluid, heat, current, force).
+  Draw it on an HTML5 2D Canvas with deterministic, seekable animation.
+- **Camera:** per 0.4; moves to the part being explained take 0.8–1.5 s. No hard jump cuts on the
+  main model.
+- **No label boxes** (0.5): the voiceover and captions name the parts; the camera and lighting
+  point to them.
 - Keep all important content inside the Shorts safe zone: avoid the top ~220 px and the bottom
-  ~380 px for labels (the YouTube UI covers them), and the right ~140 px (action buttons).
+  ~380 px for text (the YouTube UI covers them), and the right ~140 px (action buttons).
 
 ## 3. Captions (subtitles) — fixed, identical on every background
 
 - The caption style below **never changes** with the topic or background.
-- Position: **middle-lower part of the screen** (caption block centred around y ≈ 1300–1450 px,
-  above the bottom UI zone).
+- Position: horizontally centred, **middle-lower part of the screen** (block around
+  y ≈ 1300–1450 px, above the bottom UI zone).
 - Font: **bold white sans-serif** (e.g. Inter / Montserrat / Arial Black, weight 800–900),
   ~64–76 px, 2–4 words per caption group, max 2 lines.
+- **Thick black outline** (`strokeText`, ~10–14 px, `lineJoin: "round"`, drawn under the fill).
+  No background strip or box. Check readability on bright backgrounds (snow, sky).
 - **Active word highlight:** the word currently being spoken turns **bright light blue `#38BDF8`**
   (optionally a slight scale 1.0 → 1.08); other words stay white.
-- Behind the text: a **soft dark readability strip** — `rgba(0,0,0,0.55)` (raise to `0.65–0.7`
-  on bright field backgrounds such as sky or sunlit terrain), rounded corners, padding
-  ~12 px 24 px, plus a subtle text shadow `0 2px 8px rgba(0,0,0,0.6)`. No heavy outlines.
-  Captions must stay clearly readable on light backgrounds — check this in the snapshots.
 - Word timings come from edge-tts `WordBoundary` events (section 4) — captions must be in sync
   with the voice, not estimated.
 
@@ -261,15 +318,17 @@ every word must stay clearly intelligible. If not, lower that cue's `gain_db` an
 Every run ends with ONE downloadable `.mp4` that already contains **animation + voice + Foley/
 ambience mix + captions** (captions burned in). Never stop at an HTML preview, separate audio file or SRT.
 
-Preferred pipeline (this repository already uses HyperFrames — read the `/hyperframes` skill first):
+Pipeline (2D Canvas + Playwright + FFmpeg):
 
-1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 composition.
-2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`; add vo.mp3 as an `<audio>` clip.
-3. Build the cross-section stage, label boxes and caption composition per sections 2–3.
+1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 canvas page.
+2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`.
+3. Draw the cross-section scene, camera and captions per sections 0, 2 and 3, driven by a
+   seekable time function (no `Date.now()`, no unseeded `Math.random()`).
 4. Foley: write `cues.json` from the timeline's action times → `tools/sfx_synth.py` →
    mix with the 5c command into `assets/audio/mix.wav` (section 5).
-5. `npx hyperframes check`, then `npx hyperframes snapshot --at ...` and look at the frames.
-6. Render at 60 fps (Playwright-driven headless Chromium capture + FFmpeg encode).
+5. Seek to several times, screenshot and look at the frames before the full render.
+6. Render at 60 fps: Playwright `page.screenshot` per frame after seeking, PNGs piped to FFmpeg
+   (`render.mp4`).
 7. Final pass with FFmpeg to guarantee the spec, using the finished mix as the only audio:
 
 ```bash
@@ -281,21 +340,24 @@ ffmpeg -y -i render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
 
 (Always replace any audio the render carries with `mix.wav`, so voice and effects are never doubled.)
 
-Fallback without HyperFrames: render the HTML page frame-by-frame with Playwright
-(`page.screenshot` per frame at 60 fps after seeking the GSAP timeline), pipe the PNGs to FFmpeg
-(`-framerate 60 -i frame_%05d.png`), and mux `mix.wav` with the command above.
-
 8. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
-   duration < 60 s. Then save to `out/<topic>.mp4` and give the user that file.
+   duration < 60 s. Save to `out/<topic>.mp4`, run the self-inspection loop (0.6), and only
+after every frame is approved give the user that file.
 
 ## Checklist before delivering
 
 - [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
 - [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
-- [ ] 3D cross-section, smooth zooms, label boxes
-- [ ] Bold white captions, middle-lower, active word `#38BDF8`, dark strip behind, readable on light backgrounds
+- [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL
+- [ ] 0.0 s is a moving extreme close-up, point of action ~75% of the frame
+- [ ] Screen 100% filled with layered material; machine armour X-ray with inner parts in depth
+- [ ] Shafts, gears, pistons, tools have gradient volume; micro-particles always moving
+- [ ] Camera moves continuously with spring / easeInOut
+- [ ] No callout boxes or leader lines; X-ray dissolve of the outer body is in the video
+- [ ] Bold white captions, middle-lower, thick black outline, active word `#38BDF8`, readable on light backgrounds
 - [ ] Voice is edge-tts `en-US-AndrewNeural`, captions in sync with it
 - [ ] Every on-screen physical action has a Foley cue at its exact frame; transitions have whooshes; ambience matches the background
 - [ ] SFX are synthesized (seeded) or CC0 with sources in `assets/sfx/CREDITS.txt`
 - [ ] Mix: voice ducks the bed, every word intelligible, −14 LUFS / ≤ −1.5 dBTP
 - [ ] Single finished `.mp4` in `out/`, verified with ffprobe
+- [ ] Self-inspection frames (0.6) all looked at and approved
