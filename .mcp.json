@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "vidlens": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "vidlens-mcp@1.5.3",
+        "serve"
+      ]
+    },
+    "youtube-muhendislik": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "${CLAUDE_PROJECT_DIR:-.}/tools/youtube_insights.py",
+        "muhendislik",
+        "mcp"
+      ]
+    },
+    "youtube-medsection": {
+      "command": "uv",
+      "args": [
+        "run",
+        "--quiet",
+        "${CLAUDE_PROJECT_DIR:-.}/tools/youtube_insights.py",
+        "medsection",
+        "mcp"
+      ]
+    }
+  }
+}

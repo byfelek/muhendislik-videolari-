@@ -70,6 +70,46 @@ Reject a frame if ANY of these is true:
 On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
 deliver until every frame is approved.
 
+Also reject when any of these shows up (frame inspection rules from the same source):
+- an element visible before its entrance or after its exit (missing clamp);
+- wrong layer order (grade or grain over captions, particles over text);
+- weak contrast, or more than one glowing element;
+- text in the platform UI zones or touching a frame edge.
+
+Check motion too: extract 6 consecutive frames around the biggest camera move
+(`ffmpeg -ss <t> -i <video> -frames:v 6 qa/m_%d.png`) and confirm the step size eases in and out.
+Delete `qa/` before each new pass so a stale frame is never inspected.
+
+### 0.7 Motion-design craft (adapted from haidrrrry/claude-remotion-skill, MIT)
+
+Ported to our Canvas pipeline; Remotion itself is not used. Where 0.1–0.6 say otherwise, they win
+(e.g. the camera never fully stops; true peak stays ≤ −1.5 dBTP).
+
+- **No linear motion.** Every camera, object and opacity move goes through an easing or spring,
+  clamped at both ends. Deterministic helpers (p = progress 0..1, s = seconds since start):
+
+```js
+const clamp01 = p => Math.min(1, Math.max(0, p));
+const easeInOut = p => (p = clamp01(p), p < .5 ? 4*p*p*p : 1 - Math.pow(-2*p + 2, 3) / 2);
+const easeOut = p => 1 - Math.pow(1 - clamp01(p), 3);
+// under-damped spring 0 -> 1; zeta .7 camera, .5 snappy hit
+const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * Math.sqrt(1 - zeta*zeta);
+  return 1 - Math.exp(-zeta*w*s) * (Math.cos(wd*s) + (zeta*w/wd) * Math.sin(wd*s)); };
+```
+
+- **Camera curves:** push-in / re-hook = `spring`; travel between focal points = `easeInOut`;
+  idle drift = slow sine (scale ±1.5%, a few px). Alternate zoom-in and zoom-out between beats.
+- **Entrances** change 2–3 properties together (opacity + offset + scale), staggered 3–6 frames.
+  Exits exist and are faster (~10 frames against ~20).
+- **Layer order**, bottom to top: background layers → subject → particles → colour grade →
+  vignette + faint grain (≤5%) → captions.
+- **Rhythm:** hit → short hold of the action → build → hit; something new at least every 1.5 s.
+- **Parallax:** back, middle and front layers move at different rates (about 0.3 / 0.6 / 1.0).
+- **Fast elements** (>30 px per frame) get a motion trail.
+- **One glowing element per frame**, to steer the eye.
+- **Loudness:** run `loudnorm` in two passes (measure with `print_format=json`, then apply the
+  `measured_*` values) and confirm with `ebur128=peak=true`.
+
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.

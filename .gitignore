@@ -7,3 +7,7 @@ kanal-*/*/assets/part*.mp4
 kanal-*/*/assets/sfx/*.wav
 kanal-*/*/assets/audio/*.wav
 kanal-*/*/assets/voice/vo.wav
+
+# YouTube API key, OAuth client and channel tokens: never commit
+secrets/
+.env
