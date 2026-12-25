@@ -410,6 +410,28 @@ after every frame is approved give the user that file.
 - [ ] Single finished `.mp4` in `out/`, verified with ffprobe
 - [ ] Self-inspection frames (0.6) all looked at and approved
 
+## Competitor rules — cutaway Shorts (analysed 2026-12-25)
+
+Sources: Jared Owen "Inside of Big Ben" (`unQjxm7DGAk`, 2.4M views, 59 s) and AiTelly "Storm Shadow
+Cruise Missiles Engineering" (`aNS87IwX1WM`, 3.3M views, 44 s). Method: storyboard frames (one per
+~1 s, 50x90 px) plus auto-caption word times; the videos and audio could not be downloaded, so
+timings are ±1 s and no sound design was analysed. Two videos show a practice, not why it worked.
+Section 0 and the learned retention rules win over anything here.
+
+1. **0–3 s camera:** one continuous push toward the same point of action, no cut and no pull-back.
+   Scale 1.0 at 0.0 s → 1.15–1.35 at 3.0 s. (The competitors barely zoom here, Big Ben ≈1.0–1.1x;
+   the number is our choice on top of 0.1.)
+2. **X-ray timing:** at 0.0 s the shell is already partly see-through (0.2); it starts opening
+   further at ~1.0 s and the inner parts are fully readable by 3.0 s (about a 2 s dissolve). Both
+   sources do this: Big Ben's wall dissolves ~1–4 s, Storm Shadow's casing opens ~1–3 s.
+3. **Name it as it shows:** a part appears or starts moving between 0.5 s before and 0.3 s after
+   the word that names it. Put a cut or large camera move on a number or step word (Big Ben cuts to
+   the stair interior on "334 steps").
+4. **Tempo:** a new focal area every 4–7 s, with a smaller new event at least every 1.5 s (0.7).
+   Never copy the 4 s static holds both sources have (Storm Shadow 4–8 s): that is our danger zone.
+5. **Do not copy:** opening on the whole tower or missile, title cards, "STEP n" and part-label
+   boxes, blurred letterbox bars.
+
 ## Retention feedback loop (analiz/)
 
 > Kullanıcı analiz/ klasörüne YouTube Studio'dan indirdiği retention.csv dosyasını koyduğunda,

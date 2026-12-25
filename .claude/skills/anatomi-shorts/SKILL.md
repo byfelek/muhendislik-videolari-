@@ -189,6 +189,31 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 - [ ] Verified with `ffprobe` (size, fps, duration, audio stream)
 - [ ] Self-inspection frames (0.6) all looked at and approved
 
+## Competitor rules — anatomy Shorts (analysed 2026-12-25)
+
+Sources: Zack D. Films "How Stitches Work" (`ttuKeS5k4Uo`, 256M views, 31 s) and "How Splinters Get
+Unstuck" (`yGw0nhlUtkQ`, 217M views, 30 s). Method: storyboard frames (one per ~1 s, 50x90 px),
+the first frame at 270x480 and auto-caption word times; the videos and audio could not be
+downloaded, so timings are ±1 s and no sound design was analysed. Two videos show a practice, not
+why it worked. Section 0 and the learned retention rules win over anything here.
+
+1. **0.0 s action entry:** the cause is already touching the tissue on frame 0 (needle through the
+   wound, finger on the splintery wood). The voice opens on the viewer's own situation ("When you
+   get stitches…", "If you get a splinter…"), with no greeting or topic announcement.
+2. **0–4 s camera:** one smooth push onto the contact point that about doubles its on-screen size
+   (stitches: ≈2x in 4 s, no cut). We start macro (0.1), so use scale 1.0 → 1.5 by 3.5 s.
+3. **Go inside in one move:** by 4.5–6 s go from the surface to the cut-away of the same spot
+   (splinter: surface → skin section at ~5 s). At the ~8 s re-hook push deeper into the layers.
+4. **Picture leads the word:** a tissue change (redness, swelling, pus, collagen, new vessels) or
+   an instrument entrance starts 0.3–1.0 s before the word that names it. Its Foley cue stays on
+   the contact frame.
+5. **One visible state change per sentence:** show progress through the tissue's own colour and
+   shape (red inflammation → yellow collagen → new vessels → healed), never through a graphic.
+6. **Loop ending:** pull back only in the last 3 s, to the exact framing of frame 0, with the
+   result visible (stitches ends on the same leg shot it opened on).
+7. **Do not copy:** the medium-distance leg shot at 0.0 s (our macro rule stays), the plain blue
+   backdrop, small white captions without word highlight.
+
 ## Retention feedback loop (analiz/)
 
 > Kullanıcı analiz/ klasörüne YouTube Studio'dan indirdiği retention.csv dosyasını koyduğunda,
