@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a macro 2.5D X-ray cross-section look on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a macro 3/4 isometric / perspective CAD look with a semi-transparent X-ray housing on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -16,7 +16,55 @@ generating audio, writing scene code or rendering, also when the user supplied t
 or misleading claims without asking, keep 72–78 words at +7% with the hook → cause → re-hook flow,
 and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
 
-## 0. Mandatory quality, retention and self-check rules (override everything below)
+## 0P. Mandatory 3/4 perspective CAD look (user rule, 2026-12-25; wins over anything below)
+
+Target quality: a depth-rich isometric / perspective CAD illustration (Jared Owen / AiTelly level).
+Still drawn on the 2D Canvas; the depth comes from projecting every part, not from Three.js / WebGL.
+Where an older line in this file (0.1–0.7, 2b, competitor rules) disagrees, these four rules win.
+
+### P1. Flat front or side views are forbidden — 3/4 isometric / perspective only
+
+Machines, rails, gears and pistons are never drawn straight from the front or the side (the 2D
+platform-game look). Every scene, inserts and macro shots included, uses a **30-degree 3/4 view**
+in which each part shows its **top, side and front faces at the same time**. Cylinders, shafts and
+gears have elliptical end faces and visible thickness. Build scenes from 3D coordinates through one
+projection helper, so all parts share the same angle:
+
+```js
+// x = length, y = up, z = depth (world units) -> screen; 30-degree isometric
+const C30 = Math.cos(Math.PI/6), S30 = 0.5;
+const iso = (x, y, z) => [(x - z) * C30, (x + z) * S30 - y];
+// optional perspective: multiply both by f / (f + d), d = distance along the view axis, f ≈ 2500
+```
+
+Draw faces back to front (sort by depth), each face with its own shade: top lightest, one side
+mid, the other darkest. A skewed edge on a flat drawing does not count.
+
+### P2. Semi-transparent X-ray housing — flat grey covers are forbidden
+
+The outer shell never closes into a flat grey rectangle or an opaque lid, not even for one frame.
+The steel housing is **always in perspective and semi-transparent** (glass / X-ray: faint faces,
+bright edges, rim highlights). The copper windings, hydraulic cylinders, bearings and gears inside
+stay visible, drawn with depth and cast shadows. The old "fade to opaque and back" of 0.5 is
+withdrawn: the X-ray beat is now a change of shell transparency (e.g. 45% → 10%), never to opaque.
+
+### P3. Small-scale realistic texture and spark physics
+
+No large crude shapes. Every metal surface gets fine **brushed-steel** streaks that follow the
+face's perspective; joints get real **bolts, nuts and washers** (hex heads with their own side
+faces); castings get deep soft shadows and contact shadows. Sparks and smoke are **microscopic,
+physics-based particles**: many, thin (about 1–4 px at 1080 wide), with gravity, drag, cooling
+colour, short motion trails and bounces; smoke is soft, faint and rising. Seeded and a pure
+function of time.
+
+### P4. The virtual camera never stops
+
+No frozen holds, including between scene cuts and at the start and end of each shot: the camera is
+always **panning and zooming smoothly towards the current focal point** (spring / easeInOut, 0.4),
+with a slow push of at least about 2% of scale per second between the larger moves. A drift that
+only oscillates in place does not count.
+
+## 0. Mandatory quality, retention and self-check rules (override everything below except 0P)
 
 All six apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
 pipeline. Three.js, WebGL and software-GL 3D are not used (the sandbox has no GPU).
@@ -48,10 +96,10 @@ A static camera is forbidden. The camera (canvas `scale` + `translate` interpola
 **continuously** and follows the current focal point, using **spring** and **easeInOut** curves,
 never linear. Keep a gentle drift between the larger moves.
 
-### 0.5 X-ray dissolve and a clean screen
+### 0.5 X-ray shell and a clean screen
 
-**No callout labels, info boxes or leader lines.** To connect outside and inside, at a suitable
-moment the machine's outer steel body **fades to opaque and back to transparent**. The only text
+**No callout labels, info boxes or leader lines.** To connect outside and inside, the see-through
+outer body changes its transparency at a suitable moment (P2: it never turns opaque). The only text
 is the caption (section 3).
 
 ### 0.6 Mandatory visual self-inspection loop
@@ -72,7 +120,12 @@ Reject a frame if ANY of these is true:
 - tissue / material depth is weak (flat shapes, no layering, no volume);
 - at 0.0 or 0.5 s: the framing is a wide shot, or the intervention point covers less than ~75%
   of the frame, or nothing is moving (compare the two frames);
-- a callout box or leader line is visible.
+- a callout box or leader line is visible;
+- any part is seen flat from the front or side, or does not show top, side and front faces (P1);
+- a housing is opaque or reads as a flat grey rectangle (P2);
+- metal is a smooth plain gradient with no brushed texture or bolt detail, or sparks are big
+  blobs or lines (P3);
+- two frames 0.5 s apart, anywhere in the video, show the same framing (P4).
 
 On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
 deliver until every frame is approved.
@@ -146,7 +199,7 @@ Rules for both:
 
 ### 2b. Main visual (same for every topic)
 
-- **Main visual:** a **2.5D technical cross-section** (X-ray cut-away) of the subject — show the
+- **Main visual:** a **3/4 isometric / perspective cut-away** (0P) of the subject — show the
   inside: layers, channels, moving parts, flows (particles for fluid, heat, current, force).
   Draw it on an HTML5 2D Canvas with deterministic, seekable animation.
 - **Camera:** per 0.4; moves to the part being explained take 0.8–1.5 s. No hard jump cuts on the
@@ -401,7 +454,11 @@ after every frame is approved give the user that file.
 - [ ] Screen 100% filled with layered material; machine armour X-ray with inner parts in depth
 - [ ] Shafts, gears, pistons, tools have gradient volume; micro-particles always moving
 - [ ] Camera moves continuously with spring / easeInOut
-- [ ] No callout boxes or leader lines; X-ray dissolve of the outer body is in the video
+- [ ] No callout boxes or leader lines
+- [ ] 30-degree 3/4 isometric / perspective everywhere; no flat front or side view (P1)
+- [ ] Housing always semi-transparent, never an opaque grey cover; inner parts in depth (P2)
+- [ ] Brushed steel, real bolts and nuts, cast shadows, microscopic sparks and smoke (P3)
+- [ ] Camera pans and zooms towards the focus at all times, no frozen holds (P4)
 - [ ] Bold white captions, middle-lower, thick black outline, active word `#38BDF8`, readable on light backgrounds
 - [ ] Voice is edge-tts `en-US-AndrewNeural`, captions in sync with it
 - [ ] Every on-screen physical action has a Foley cue at its exact frame; transitions have whooshes; ambience matches the background
