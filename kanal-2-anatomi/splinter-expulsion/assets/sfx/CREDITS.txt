@@ -1,0 +1,1 @@
+All effects and ambience are synthesized locally by tools/sfx_synth.py (seeded); no third-party audio.

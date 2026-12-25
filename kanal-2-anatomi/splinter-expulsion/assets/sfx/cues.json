@@ -1,0 +1,171 @@
+[
+ {
+  "t": 0.0,
+  "type": "crack",
+  "dur": 0.5,
+  "gain_db": -5,
+  "ambience": "studio"
+ },
+ {
+  "t": 0.0,
+  "type": "squish",
+  "dur": 0.6,
+  "gain_db": -8
+ },
+ {
+  "t": 0.42,
+  "type": "impact",
+  "dur": 0.45,
+  "gain_db": -7
+ },
+ {
+  "t": 0.45,
+  "type": "squish",
+  "dur": 0.8,
+  "gain_db": -10
+ },
+ {
+  "t": 1.0,
+  "type": "arc",
+  "dur": 0.5,
+  "gain_db": -19
+ },
+ {
+  "t": 1.8,
+  "type": "arc",
+  "dur": 0.4,
+  "gain_db": -20
+ },
+ {
+  "t": 2.6,
+  "type": "arc",
+  "dur": 0.4,
+  "gain_db": -21
+ },
+ {
+  "t": 1.5,
+  "type": "heartbeat",
+  "dur": 17.0,
+  "gain_db": -13
+ },
+ {
+  "t": 3.5,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -11
+ },
+ {
+  "t": 4.6,
+  "type": "liquid",
+  "dur": 2.0,
+  "gain_db": -14
+ },
+ {
+  "t": 6.2,
+  "type": "squish",
+  "dur": 0.5,
+  "gain_db": -13
+ },
+ {
+  "t": 6.9,
+  "type": "squish",
+  "dur": 0.5,
+  "gain_db": -14
+ },
+ {
+  "t": 7.6,
+  "type": "squish",
+  "dur": 0.5,
+  "gain_db": -14
+ },
+ {
+  "t": 7.75,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -9
+ },
+ {
+  "t": 8.85,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -13
+ },
+ {
+  "t": 9.6,
+  "type": "liquid",
+  "dur": 2.2,
+  "gain_db": -13
+ },
+ {
+  "t": 11.0,
+  "type": "squish",
+  "dur": 0.7,
+  "gain_db": -11
+ },
+ {
+  "t": 11.9,
+  "type": "rumble",
+  "dur": 5.2,
+  "gain_db": -13
+ },
+ {
+  "t": 13.2,
+  "type": "squish",
+  "dur": 1.0,
+  "gain_db": -10
+ },
+ {
+  "t": 14.6,
+  "type": "squish",
+  "dur": 0.8,
+  "gain_db": -10
+ },
+ {
+  "t": 15.9,
+  "type": "squish",
+  "dur": 0.8,
+  "gain_db": -9
+ },
+ {
+  "t": 17.15,
+  "type": "crack",
+  "dur": 0.4,
+  "gain_db": -5
+ },
+ {
+  "t": 17.17,
+  "type": "squish",
+  "dur": 0.9,
+  "gain_db": -5
+ },
+ {
+  "t": 17.3,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -10
+ },
+ {
+  "t": 17.9,
+  "type": "liquid",
+  "dur": 1.2,
+  "gain_db": -16
+ },
+ {
+  "t": 20.1,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -17
+ },
+ {
+  "t": 21.05,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 21.65,
+  "type": "crack",
+  "dur": 0.12,
+  "gain_db": -11
+ }
+]
