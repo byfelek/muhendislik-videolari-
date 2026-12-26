@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a macro 2.5D X-ray cross-section look on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a recognisable-object danger hook at 0.0 s, a 3/4 isometric CAD X-ray cut-away look on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -18,14 +18,42 @@ and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final re
 
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
-All six apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
+All of them apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
 pipeline. Three.js, WebGL and software-GL 3D are not used (the sandbox has no GPU).
 
-### 0.1 Macro hook at 0.0 s — wide shots are forbidden
+### 0.0 The four retention gates (highest priority)
 
-Never open on the whole machine or a distant view. Frame 0.0 is an **extreme macro close-up** of
-the point of action (tooth biting rock, piston stroking, gear meshing), filling **~75% of the
-screen**, already **in active motion**. No fade-in from black, no title card.
+Goal: lift retention from the ~20% band to **50%+**. This is a target to measure in Studio, not a
+promise. Where anything below conflicts with these four, these win.
+
+**Banned: abstract part explanation.** Never open on, or narrate, an isolated part with no visible
+object, force and consequence ("this is a rotor, it spins"). Every part shown is tied to the thing
+it hits, holds, crushes or protects.
+
+1. **Instantly recognisable object at 0.0 s (no abstract close-up).** The first second is never
+   only sparks or an unclear metal surface. A viewer must know what they are looking at within
+   **0.3 s**: a ship's bow hitting thick ice, ice or a bird entering a jet engine, a giant dam gate,
+   an everyday object crushed under a hydraulic press. The object's silhouette is readable, with the
+   thing it acts on in the same frame.
+2. **"What if this failed?" story.** The script is never a technical definition ("this machine does
+   X"). Seconds 0–3 open on an extreme physical danger, collision or destruction scenario
+   ("What happens when…", "Without this…", "If this fails…"). The scenario must be physically true
+   (`dogruluk-denetimi`), and the picture shows that same danger.
+3. **High contrast, clean framing.** Keep the 3/4 isometric CAD view and the semi-transparent X-ray
+   cut-away. The moving main object contrasts strongly with the background in colour and light
+   (e.g. warm lit part on a cool dark backdrop), so the viewer sees at one glance which part moves.
+   Background detail stays dimmer, less saturated and softer than the subject.
+4. **Payoff and countdown rhythm.** The threat or giant force set up at the start keeps closing in
+   through the video (distance, pressure, load or time visibly running out, shown in the scene,
+   not with a counter box). Seconds **16–22** resolve it in one visual climax: the explosion is
+   prevented, the ice splits, the pressure releases.
+
+### 0.1 Close, recognisable hook at 0.0 s — distant and abstract shots are forbidden
+
+Never open on a distant view, and never on a close-up so tight that the object cannot be named.
+Frame 0.0 is a **close shot of the collision or point of action** (0.0 rule 1): the recognisable
+object and what it acts on fill **~75% of the screen**, already **in active motion**. No fade-in
+from black, no title card.
 
 ### 0.2 Full-screen layered background and X-ray machine — no empty space
 
@@ -61,7 +89,7 @@ Read tool. A successful render or `ffprobe` is not an approval.
 
 ```bash
 mkdir -p qa
-for t in 0.0 0.5 2.0 5.0 9.0 15.0; do
+for t in 0.0 0.5 2.0 3.0 4.0 5.0 6.0 9.0 15.0 16.0 18.0 20.0; do
   ffmpeg -y -v error -ss $t -i out/<topic>.mp4 -frames:v 1 qa/t_$t.png
 done
 ```
@@ -70,8 +98,14 @@ Reject a frame if ANY of these is true:
 - text overlaps other text (captions, legal line, anything else) or is cut off;
 - the frame looks empty, or any area is a flat single colour;
 - tissue / material depth is weak (flat shapes, no layering, no volume);
-- at 0.0 or 0.5 s: the framing is a wide shot, or the intervention point covers less than ~75%
-  of the frame, or nothing is moving (compare the two frames);
+- at 0.0 or 0.5 s: the framing is a wide shot, or the object plus the point of action covers less
+  than ~75% of the frame, or nothing is moving (compare the two frames);
+- at 0.0 s: the object cannot be named at a glance. Test on a thumbnail-size copy
+  (`ffmpeg -y -v error -ss 0 -i out/<topic>.mp4 -frames:v 1 -vf scale=270:-1 qa/thumb_0.png`):
+  only sparks, a metal surface or an unexplained part means reject;
+- the moving main object does not stand out from the background in colour and light;
+- between 16 and 22 s there is no visible resolution of the opening danger (also extract
+  16.0, 18.0, 20.0 and 22.0 s, as far as the video length allows);
 - a callout box or leader line is visible.
 
 On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
@@ -146,7 +180,8 @@ Rules for both:
 
 ### 2b. Main visual (same for every topic)
 
-- **Main visual:** a **2.5D technical cross-section** (X-ray cut-away) of the subject — show the
+- **Main visual:** a **3/4 isometric CAD-style technical cross-section** (semi-transparent X-ray
+  cut-away, projected on the 2D canvas with volume from gradients) of the subject — show the
   inside: layers, channels, moving parts, flows (particles for fluid, heat, current, force).
   Draw it on an HTML5 2D Canvas with deterministic, seekable animation.
 - **Camera:** per 0.4; moves to the part being explained take 0.8–1.5 s. No hard jump cuts on the
@@ -397,7 +432,10 @@ after every frame is approved give the user that file.
 - [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
 - [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL
-- [ ] 0.0 s is a moving extreme close-up, point of action ~75% of the frame
+- [ ] 0.0 s is a moving close shot of an object recognisable within 0.3 s, ~75% of the frame; not only sparks or metal
+- [ ] 0–3 s opens on a true danger / failure scenario, not a technical definition; no abstract part explanation
+- [ ] 3/4 isometric X-ray view; the moving object contrasts strongly with the background
+- [ ] The threat builds and is resolved by a visual climax in seconds 16–22
 - [ ] Screen 100% filled with layered material; machine armour X-ray with inner parts in depth
 - [ ] Shafts, gears, pistons, tools have gradient volume; micro-particles always moving
 - [ ] Camera moves continuously with spring / easeInOut
@@ -448,12 +486,14 @@ gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lo
    it had at 3.0 s. At 3.5–4.0 s start a new visible event (push-in, break, puncture, reveal).
 2. **No explanation mode.** No card, diagram, comparison graphic or box at any time (0.5), least of
    all between 3 and 7 s. Explain with what moves in the scene.
-3. **Short hook, then a second hook.** The first sentence has at most 10 words and ends by 3.5 s.
-   The next one opens a question or a consequence ("But here's the problem: …"), never background
-   ("Without…", "Instead of…"). The ~8 s re-hook stays.
+3. **Short hook, then a second hook.** The first sentence is the danger scenario (0.0 rule 2), has
+   at most 10 words and ends by 3.5 s. The next one raises the stakes with a question or a
+   consequence ("But here's the problem: …"), never calm background or a definition. The ~8 s
+   re-hook stays.
 4. **Frame 0 sells the video.** The most dramatic moment, mid-action, with the first caption
    already on screen at 0.0 s.
-5. **No dead ending.** Action keeps moving to the last frame and leads back into frame 0 (loop).
+5. **No dead ending.** After the 16–22 s climax, action keeps moving to the last frame and leads
+   back into frame 0 (loop).
 6. **Extra inspection frames:** 3.0, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
    framing widens or nothing new has happened.
 7. **No silent intro.** The first spoken word and its caption come at ≤ 0.3 s; no title card or
