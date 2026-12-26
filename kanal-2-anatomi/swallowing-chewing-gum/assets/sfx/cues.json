@@ -2,50 +2,68 @@
  {
   "t": 0,
   "type": "liquid",
-  "dur": 2.6,
-  "gain_db": -12,
+  "dur": 0.7,
+  "gain_db": -14,
   "ambience": "studio"
  },
  {
-  "t": 0,
-  "type": "whoosh",
-  "dur": 0.7,
-  "gain_db": -12
+  "t": 0.35,
+  "type": "suction",
+  "dur": 0.45,
+  "gain_db": -14
  },
  {
-  "t": 2.4,
-  "type": "whoosh",
-  "dur": 0.55,
+  "t": 0.93,
+  "type": "puncture",
+  "dur": 0.25,
+  "gain_db": -6
+ },
+ {
+  "t": 1.55,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -6
+ },
+ {
+  "t": 1.6,
+  "type": "liquid",
+  "dur": 0.6,
   "gain_db": -9
  },
  {
-  "t": 2.92,
-  "type": "impact",
-  "dur": 0.5,
-  "gain_db": -7
- },
- {
-  "t": 2.93,
-  "type": "liquid",
-  "dur": 1,
+  "t": 2.5,
+  "type": "whoosh",
+  "dur": 0.9,
   "gain_db": -7
  },
  {
   "t": 3.55,
   "type": "whoosh",
-  "dur": 0.5,
-  "gain_db": -13
+  "dur": 0.55,
+  "gain_db": -10
  },
  {
-  "t": 3.7,
+  "t": 4.1,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -7
+ },
+ {
+  "t": 4.11,
+  "type": "liquid",
+  "dur": 1,
+  "gain_db": -7
+ },
+ {
+  "t": 4.7,
   "type": "suction",
-  "dur": 1.6,
+  "dur": 1.4,
   "gain_db": -14
  },
  {
-  "t": 4.3,
+  "t": 5.3,
   "type": "liquid",
-  "dur": 3.3,
+  "dur": 2.4,
   "gain_db": -13
  },
  {
@@ -157,15 +175,15 @@
   "gain_db": -13
  },
  {
-  "t": 19.3,
+  "t": 19.6,
   "type": "whoosh",
   "dur": 1,
-  "gain_db": -10
+  "gain_db": -8
  },
  {
-  "t": 20.6,
-  "type": "liquid",
-  "dur": 1.4,
-  "gain_db": -16
+  "t": 20.5,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -10
  }
 ]

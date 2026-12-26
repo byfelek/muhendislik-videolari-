@@ -32,7 +32,7 @@ function baseR(s){for(let i=0;i<RK.length-1;i++)if(s<RK[i+1][0])return lerp(RK[i
 /* ---------- gum path ---------- */
 const sg=(x,y)=>near(x,y);
 // free motion inside the oesophagus and stomach: [t,x,y]
-const FREE=[[0,0,-520],[1.0,0,-90],[1.9,5,380],[2.45,30,760],[2.95,200,1330],[3.35,285,1600],[4.2,300,1500],[5.2,350,1545],[6.4,300,1490],[7.3,330,1540],[8.1,260,1760],[8.65,430,1915],[9.4,640,1965],[10.2,880,1890],[10.6,980,1875]];
+const FREE=[[2.5,0,-560],[3.2,0,-90],[3.7,30,760],[4.15,200,1330],[4.55,285,1600],[5.1,310,1505],[5.7,350,1545],[6.4,300,1490],[7.3,330,1540],[8.1,260,1760],[8.65,430,1915],[9.4,640,1965],[10.2,880,1890],[10.6,980,1875]];
 function catmull(k,t){let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;const p1=k[i],p2=k[i+1],p0=k[Math.max(0,i-1)],p3=k[Math.min(k.length-1,i+2)],h=p2[0]-p1[0],u=clamp((t-p1[0])/h),u2=u*u,u3=u2*u;
   return[1,2].map(d=>{const m1=(p2[d]-p0[d])/Math.max(.001,p2[0]-p0[0])*h,m2=(p3[d]-p1[d])/Math.max(.001,p3[0]-p1[0])*h;return(2*u3-3*u2+1)*p1[d]+(u3-2*u2+u)*m1+(-2*u3+3*u2)*p2[d]+(u3-u2)*m2})}
 // inside the intestine: [t, s] — each contraction gives a surge
@@ -42,12 +42,12 @@ function sAt(t){const k=sKeys();let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;con
 function gumPos(t){if(t<10.6){const q=catmull(FREE,t);return{x:q[0],y:q[1],s:near(q[0],q[1]),in:false}}const s=sAt(t),p=at(s);return{x:p.x,y:p.y,s,in:true,tx:p.tx,ty:p.ty}}
 
 /* ---------- camera ---------- */
-const ZK=[[0,2.35],[1.0,2.25],[2.2,2.15],[2.9,2.0],[3.5,1.95],[3.75,2.3],[5.6,2.35],[6.5,2.6],[7.4,1.6],[8.0,1.5],[8.9,1.75],[9.85,1.5],[10.7,2.05],[11.6,1.55],[12.3,1.75],[13.2,1.95],[14.2,1.5],[15.6,1.85],[17.2,1.65],[18.6,1.9],[19.6,1.15],[21.0,1.25],[22.1,2.0]];
+const ZK=[[0,2.35],[2.5,2.35],[3.3,2.2],[3.9,1.9],[4.4,1.85],[4.9,2.25],[5.6,2.35],[6.5,2.6],[7.4,1.6],[8.0,1.5],[8.9,1.75],[9.85,1.5],[10.7,2.05],[11.6,1.55],[12.3,1.75],[13.2,1.95],[14.2,1.5],[15.6,1.85],[17.2,1.65],[18.6,1.9],[19.6,1.4],[22.1,1.4]];
 function zoom(t){let i=0;while(i<ZK.length-2&&t>=ZK[i+1][0])i++;return lerp(ZK[i][1],ZK[i+1][1],ease(seg(t,ZK[i][0],ZK[i+1][0])))*(1+.015*Math.sin(t*2.1))}
 let CAM={x:0,y:0,z:1},G=null;
 function setCam(t){let x=0,y=0,n=0;for(let k=0;k<9;k++){const q=gumPos(Math.max(0,t-.3+k*.05)),w=1;x+=q.x*w;y+=q.y*w;n+=w}
   CAM={x:x/n+Math.sin(t*1.3)*8,y:y/n+Math.cos(t*1.7)*7,z:zoom(t)};
-  const sh=(t>2.9&&t<3.4)?Math.sin(t*70)*(3.4-t)*14:0;CAM.x+=sh;}
+  const sh=(t>4.1&&t<4.6)?Math.sin(t*70)*(4.6-t)*14:0;CAM.x+=sh;}
 const SY=820;
 const vis=(p,m)=>Math.abs(p.x-CAM.x)<540/CAM.z+m&&p.y-CAM.y>-SY/CAM.z-m&&p.y-CAM.y<(H-SY)/CAM.z+m;
 
@@ -135,7 +135,7 @@ function specks(t,L){for(const p of L){if(p.i%3)continue;const r=rng(p.i*31+1);f
     blob(x,y,q,'rgba(255,205,190,.34)');blob(x-q*.3,y-q*.3,q*.35,'rgba(255,255,255,.6)')}}}
 
 /* ---------- stomach acid ---------- */
-function level(x,t){const amp=10+40*Math.exp(-Math.max(0,t-2.95)*1.6)*(t>2.95?1:0);return 1430+Math.sin(x/90+t*3.4)*amp*.7+Math.sin(x/47-t*5)*amp*.35}
+function level(x,t){const amp=10+40*Math.exp(-Math.max(0,t-4.12)*1.6)*(t>4.12?1:0);return 1430+Math.sin(x/90+t*3.4)*amp*.7+Math.sin(x/47-t*5)*amp*.35}
 function clipLumen(L){ctx.beginPath();for(const p of L){if(p.s<S_CARDIA+100||p.s>S_PYL)continue;const q=Math.max(4,p.r-22);ctx.moveTo(p.x+q,p.y);ctx.arc(p.x,p.y,q,0,TAU)}ctx.clip()}
 const off=document.createElement('canvas');off.width=W;off.height=H;const octx=off.getContext('2d');
 function acid(t,L,front){
@@ -161,7 +161,7 @@ function paintAcid(t,L,front){
 }
 /* ordinary food that the acid breaks apart while the gum stays whole */
 function food(t){
-  const items=[[95,1600,62,'#d8a355','#f3d39a',3.6],[560,1550,70,'#a9522f','#d98a60',4.1],[160,1810,52,'#5f9a3a','#a9d474',4.6],[520,1790,58,'#e0b060','#ffe3a8',5.0]];
+  const items=[[95,1600,62,'#d8a355','#f3d39a',4.6],[560,1550,70,'#a9522f','#d98a60',5.0],[160,1810,52,'#5f9a3a','#a9d474',5.4],[520,1790,58,'#e0b060','#ffe3a8',5.8]];
   items.forEach(([x,y,q,c1,c2,t0],i)=>{const d=seg(t,t0,t0+2.6),bob=Math.sin(t*2.3+i*2)*14,r=rng(90+i);
     if(d<1){const k=1-d*.88;ctx.beginPath();for(let a=0;a<14;a++){const an=a/14*TAU,m=q*k*(.8+r()*.4*(1+d));ctx[a?'lineTo':'moveTo'](x+Math.cos(an+t*.3)*m,y+bob+Math.sin(an+t*.3)*m)}ctx.closePath();
       ctx.lineJoin='round';ctx.strokeStyle='#4a2a10';ctx.lineWidth=7;ctx.stroke();ctx.fillStyle=rad(x-q*.3,y+bob-q*.3,3,q*1.4,[c2,c1,'#4a2a10']);ctx.fill()}
@@ -169,11 +169,11 @@ function food(t){
   });
 }
 /* acid attacking the gum: fizz that rises off its surface */
-function fizz(t){const f=win(t,3.45,7.8,.3);if(f<=0)return;const r=rng(55);
+function fizz(t){const f=win(t,4.45,7.8,.3);if(f<=0)return;const r=rng(55);
   for(let i=0;i<90;i++){const an=r()*TAU,ph=r(),a=(t*(1.1+r()*.8)+ph)%1,d=150+a*120,x=G.x+Math.cos(an)*d,y=G.y+Math.sin(an)*d*.95-a*110,q=(3+r()*9)*(1-a*.5);
     ctx.globalAlpha=f*(1-a);ctx.beginPath();ctx.arc(x,y,q,0,TAU);ctx.fillStyle='rgba(250,240,120,.35)';ctx.fill();ctx.strokeStyle='#fff6a8';ctx.lineWidth=2.2;ctx.stroke()}
   ctx.globalAlpha=1}
-function splash(t){const a=t-2.92;if(a<0||a>1.3)return;const r=rng(8);
+function splash(t){const a=t-4.1;if(a<0||a>1.3)return;const r=rng(8);
   for(let i=0;i<70;i++){const vx=(r()-.5)*1100,vy=-(250+r()*650),q=4+r()*11,x=200+(r()-.5)*260+vx*a,y=1420+vy*a+900*a*a;ctx.globalAlpha=clamp(1.3-a);
     blob(x,y,q,'#d9bd35');blob(x-q*.3,y-q*.3,q*.35,'#fff6b0')}
   ctx.globalAlpha=clamp(1-a*1.4);ctx.beginPath();ctx.ellipse(200,1425,60+a*520,16+a*90,0,0,TAU);ctx.strokeStyle='#fff4a0';ctx.lineWidth=10;ctx.stroke();ctx.globalAlpha=1}
@@ -183,8 +183,8 @@ function gumShape(x,y,rx,ry,ang,t){const pts=[];for(let i=0;i<36;i++){const a=i/
     const u=Math.cos(a)*rx*m,v=Math.sin(a)*ry*m,c=Math.cos(ang),s=Math.sin(ang);pts.push([x+u*c-v*s,y+u*s+v*c])}
   ctx.beginPath();for(let i=0;i<36;i++){const p=pts[i],n=pts[(i+1)%36],mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2;if(!i){const l=pts[35];ctx.moveTo((l[0]+p[0])/2,(l[1]+p[1])/2)}ctx.quadraticCurveTo(p[0],p[1],mx,my)}ctx.closePath()}
 function gumLook(t){
-  const scale=1+.14*(1-seg(t,2.3,3.0))-.1*seg(t,2.4,3)-.18*seg(t,10.2,11.2)-.02*seg(t,19,20);
-  const sq=gauss((t-10.95)/.3)*.28+gauss((t-3.0)/.18)*-.18+gauss((t-8.6)/.16)*-.2;
+  const scale=1+.14*(1-seg(t,3.4,4.2))-.1*seg(t,3.5,4.1)-.18*seg(t,10.2,11.2)-.02*seg(t,19,20);
+  const sq=gauss((t-10.95)/.3)*.28+gauss((t-4.15)/.18)*-.18+gauss((t-8.6)/.16)*-.2;
   const ang=t<10.6?Math.sin(t*1.7)*.22+t*.12*win(t,3,8,1):Math.atan2(G.ty,G.tx)-Math.PI/2+Math.sin(t*2)*.12;
   return{rx:132*scale*(1-sq*.6),ry:162*scale*(1+sq*.5),ang};
 }
@@ -218,16 +218,6 @@ function roughage(t){const a=seg(t,15.0,15.8);if(a<=0)return;const r=rng(64);
     ctx.restore()}
 }
 
-/* X-ray dissolve: the belly surface fades in over the gut and out again */
-function belly(t){const a=win(t,19.35,21.5,.8)*.66;if(a<=0)return;
-  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.globalAlpha=a;
-  const g=ctx.createRadialGradient(520,760,80,540,900,1250);g.addColorStop(0,'#f6c7a2');g.addColorStop(.55,'#d8997a');g.addColorStop(1,'#8a5240');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const r=rng(101);for(let i=0;i<2600;i++){ctx.beginPath();ctx.arc(r()*W,r()*H,1+r()*2.4,0,TAU);ctx.fillStyle=i%2?'rgba(120,60,40,.22)':'rgba(255,225,200,.3)';ctx.fill()}
-  ctx.lineCap='round';ctx.beginPath();ctx.moveTo(540,0);ctx.bezierCurveTo(525,520,555,900,540,H);ctx.strokeStyle='rgba(140,75,55,.45)';ctx.lineWidth=16;ctx.stroke();
-  const nx=540,ny=470;ctx.beginPath();ctx.ellipse(nx,ny,56,72,0,0,TAU);ctx.fillStyle=rad(nx,ny+20,6,80,['#4a2018','#9a5846','#c98a6c']);ctx.fill();
-  ctx.beginPath();ctx.ellipse(nx,ny-8,72,86,0,Math.PI*1.05,Math.PI*1.95);ctx.strokeStyle='#fbd9bd';ctx.lineWidth=14;ctx.stroke();
-  ctx.restore()}
-
 /* ---------- captions ---------- */
 let WORDS=[],GROUPS=[],DUR=22;
 function setWords(w,dur){WORDS=w;DUR=dur;GROUPS=[];let g=[];
@@ -247,7 +237,7 @@ function legal(t){if(t<DUR-1.5)return;ctx.save();ctx.globalAlpha=seg(t,DUR-1.5,D
   const s='Educational animation — not medical advice.';ctx.lineWidth=8;ctx.strokeStyle='#000';ctx.strokeText(s,540,1500);ctx.fillStyle='#fff';ctx.fillText(s,540,1500);ctx.restore()}
 
 /* ---------- frame ---------- */
-window.render=function(t){
+function renderInside(t){
   G=gumPos(t);setCam(t);
   ctx.globalAlpha=1;background(t);
   ctx.setTransform(CAM.z,0,0,CAM.z,540-CAM.x*CAM.z,SY-CAM.y*CAM.z);
@@ -259,16 +249,15 @@ window.render=function(t){
   if(sto){acid(t,L,true);splash(t)}
   fizz(t);
   ctx.setTransform(1,0,0,1,0,0);
-  belly(t);
   const v=ctx.createRadialGradient(540,820,420,540,900,1300);v.addColorStop(0,'rgba(20,0,0,0)');v.addColorStop(1,'rgba(20,0,4,.6)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
-  captions(t);legal(t);
 };
 window.EVENTS=[
- {t:0.0,type:'liquid',dur:2.6,g:-12},{t:0.0,type:'whoosh',dur:0.7,g:-12},{t:2.4,type:'whoosh',dur:0.55,g:-9},
- {t:2.92,type:'impact',dur:0.5,g:-7},{t:2.93,type:'liquid',dur:1.0,g:-7},
- {t:3.55,type:'whoosh',dur:0.5,g:-13},{t:3.7,type:'suction',dur:1.6,g:-14},{t:4.3,type:'liquid',dur:3.3,g:-13},
+ {t:0.0,type:'liquid',dur:0.7,g:-14},{t:0.35,type:'suction',dur:0.45,g:-14},{t:0.93,type:'puncture',dur:0.25,g:-6},
+ {t:1.55,type:'thump',dur:0.45,g:-6},{t:1.6,type:'liquid',dur:0.6,g:-9},{t:2.5,type:'whoosh',dur:0.9,g:-7},
+ {t:3.55,type:'whoosh',dur:0.55,g:-10},{t:4.1,type:'impact',dur:0.5,g:-7},{t:4.11,type:'liquid',dur:1.0,g:-7},
+ {t:4.7,type:'suction',dur:1.4,g:-14},{t:5.3,type:'liquid',dur:2.4,g:-13},
  {t:8.55,type:'thump',dur:0.45,g:-10},{t:9.8,type:'whoosh',dur:0.8,g:-10},{t:10.75,type:'suction',dur:0.7,g:-9},
  ...[11.3,12.5,13.7,14.9,16.1,17.3,18.5].flatMap(t=>[{t:t+.1,type:'thump',dur:0.45,g:-12},{t:t+.3,type:'liquid',dur:0.6,g:-15}]),
- {t:15.0,type:'whoosh',dur:0.7,g:-13},{t:19.3,type:'whoosh',dur:1.0,g:-10},{t:20.6,type:'liquid',dur:1.4,g:-16}];
+ {t:15.0,type:'whoosh',dur:0.7,g:-13},{t:19.6,type:'whoosh',dur:1.0,g:-8},{t:20.5,type:'click',dur:0.25,g:-10}];
 window.setWords=setWords;
-</script></body></html>
+</script><script src="character.js"></script></body></html>
