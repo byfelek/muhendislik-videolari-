@@ -1,0 +1,141 @@
+[
+ {
+  "t": 0,
+  "type": "thud",
+  "dur": 1.0,
+  "gain_db": -4,
+  "ambience": "field"
+ },
+ {
+  "t": 0,
+  "type": "liquid",
+  "dur": 2.6,
+  "gain_db": -6
+ },
+ {
+  "t": 0.02,
+  "type": "groan",
+  "dur": 2.2,
+  "gain_db": -8
+ },
+ {
+  "t": 1.0,
+  "type": "metal_scrape",
+  "dur": 0.9,
+  "gain_db": -13
+ },
+ {
+  "t": 2.45,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -11
+ },
+ {
+  "t": 2.7,
+  "type": "liquid",
+  "dur": 2.8,
+  "gain_db": -10
+ },
+ {
+  "t": 5.5,
+  "type": "groan",
+  "dur": 2.4,
+  "gain_db": -8
+ },
+ {
+  "t": 5.6,
+  "type": "metal_scrape",
+  "dur": 1.2,
+  "gain_db": -14
+ },
+ {
+  "t": 8.45,
+  "type": "crack",
+  "dur": 1.2,
+  "gain_db": -5
+ },
+ {
+  "t": 8.5,
+  "type": "groan",
+  "dur": 1.4,
+  "gain_db": -9
+ },
+ {
+  "t": 9.9,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -11
+ },
+ {
+  "t": 10.4,
+  "type": "metal_scrape",
+  "dur": 0.8,
+  "gain_db": -15
+ },
+ {
+  "t": 10.95,
+  "type": "hydraulic",
+  "dur": 2.8,
+  "gain_db": -9
+ },
+ {
+  "t": 13.95,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -11
+ },
+ {
+  "t": 15.7,
+  "type": "drill",
+  "dur": 1.9,
+  "gain_db": -9
+ },
+ {
+  "t": 17.75,
+  "type": "liquid",
+  "dur": 3.0,
+  "gain_db": -5
+ },
+ {
+  "t": 18.45,
+  "type": "liquid",
+  "dur": 2.2,
+  "gain_db": -9
+ },
+ {
+  "t": 19.9,
+  "type": "whoosh",
+  "dur": 0.95,
+  "gain_db": -12
+ },
+ {
+  "t": 20.85,
+  "type": "thud",
+  "dur": 1.6,
+  "gain_db": -4
+ },
+ {
+  "t": 20.88,
+  "type": "crack",
+  "dur": 0.9,
+  "gain_db": -11
+ },
+ {
+  "t": 22.0,
+  "type": "whoosh",
+  "dur": 1.1,
+  "gain_db": -11
+ },
+ {
+  "t": 23.0,
+  "type": "liquid",
+  "dur": 0.7,
+  "gain_db": -10
+ },
+ {
+  "t": 23.05,
+  "type": "groan",
+  "dur": 0.65,
+  "gain_db": -11
+ }
+]

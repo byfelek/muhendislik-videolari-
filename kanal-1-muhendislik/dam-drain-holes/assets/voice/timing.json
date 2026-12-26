@@ -1,0 +1,365 @@
+{
+ "duration": 23.7,
+ "words": [
+  {
+   "text": "If",
+   "start": 0.1,
+   "end": 0.264
+  },
+  {
+   "text": "this",
+   "start": 0.275,
+   "end": 0.415
+  },
+  {
+   "text": "dam",
+   "start": 0.427,
+   "end": 0.637
+  },
+  {
+   "text": "stops",
+   "start": 0.649,
+   "end": 0.976
+  },
+  {
+   "text": "leaking,",
+   "start": 0.988,
+   "end": 1.397
+  },
+  {
+   "text": "it",
+   "start": 1.478,
+   "end": 1.525
+  },
+  {
+   "text": "could",
+   "start": 1.537,
+   "end": 1.665
+  },
+  {
+   "text": "slide",
+   "start": 1.677,
+   "end": 2.004
+  },
+  {
+   "text": "away.",
+   "start": 2.016,
+   "end": 2.308
+  },
+  {
+   "text": "But",
+   "start": 2.643,
+   "end": 2.795
+  },
+  {
+   "text": "here's",
+   "start": 2.807,
+   "end": 3.017
+  },
+  {
+   "text": "the",
+   "start": 3.029,
+   "end": 3.111
+  },
+  {
+   "text": "problem:",
+   "start": 3.122,
+   "end": 3.52
+  },
+  {
+   "text": "water",
+   "start": 3.812,
+   "end": 4.045
+  },
+  {
+   "text": "is",
+   "start": 4.057,
+   "end": 4.162
+  },
+  {
+   "text": "sneaking",
+   "start": 4.174,
+   "end": 4.618
+  },
+  {
+   "text": "underneath.",
+   "start": 4.629,
+   "end": 5.132
+  },
+  {
+   "text": "It",
+   "start": 5.471,
+   "end": 5.646
+  },
+  {
+   "text": "pushes",
+   "start": 5.657,
+   "end": 6.02
+  },
+  {
+   "text": "upward,",
+   "start": 6.031,
+   "end": 6.347
+  },
+  {
+   "text": "fighting",
+   "start": 6.65,
+   "end": 6.896
+  },
+  {
+   "text": "the",
+   "start": 6.907,
+   "end": 6.989
+  },
+  {
+   "text": "dam's",
+   "start": 7.001,
+   "end": 7.305
+  },
+  {
+   "text": "own",
+   "start": 7.316,
+   "end": 7.492
+  },
+  {
+   "text": "weight.",
+   "start": 7.503,
+   "end": 7.772
+  },
+  {
+   "text": "Less",
+   "start": 8.111,
+   "end": 8.415
+  },
+  {
+   "text": "weight",
+   "start": 8.426,
+   "end": 8.613
+  },
+  {
+   "text": "on",
+   "start": 8.625,
+   "end": 8.695
+  },
+  {
+   "text": "the",
+   "start": 8.707,
+   "end": 8.788
+  },
+  {
+   "text": "rock",
+   "start": 8.8,
+   "end": 9.08
+  },
+  {
+   "text": "means",
+   "start": 9.104,
+   "end": 9.361
+  },
+  {
+   "text": "less",
+   "start": 9.372,
+   "end": 9.629
+  },
+  {
+   "text": "grip.",
+   "start": 9.641,
+   "end": 9.921
+  },
+  {
+   "text": "So",
+   "start": 10.26,
+   "end": 10.541
+  },
+  {
+   "text": "engineers",
+   "start": 10.552,
+   "end": 10.926
+  },
+  {
+   "text": "pump",
+   "start": 10.938,
+   "end": 11.207
+  },
+  {
+   "text": "grout",
+   "start": 11.218,
+   "end": 11.51
+  },
+  {
+   "text": "deep",
+   "start": 11.522,
+   "end": 11.721
+  },
+  {
+   "text": "below,",
+   "start": 11.732,
+   "end": 12.071
+  },
+  {
+   "text": "forming",
+   "start": 12.305,
+   "end": 12.597
+  },
+  {
+   "text": "a",
+   "start": 12.608,
+   "end": 12.667
+  },
+  {
+   "text": "curtain",
+   "start": 12.678,
+   "end": 12.994
+  },
+  {
+   "text": "that",
+   "start": 13.006,
+   "end": 13.111
+  },
+  {
+   "text": "slows",
+   "start": 13.122,
+   "end": 13.52
+  },
+  {
+   "text": "the",
+   "start": 13.531,
+   "end": 13.601
+  },
+  {
+   "text": "flow.",
+   "start": 13.613,
+   "end": 14.01
+  },
+  {
+   "text": "Then",
+   "start": 14.349,
+   "end": 14.629
+  },
+  {
+   "text": "comes",
+   "start": 14.641,
+   "end": 14.863
+  },
+  {
+   "text": "the",
+   "start": 14.875,
+   "end": 14.945
+  },
+  {
+   "text": "trick.",
+   "start": 14.957,
+   "end": 15.33
+  },
+  {
+   "text": "Behind",
+   "start": 15.669,
+   "end": 16.125
+  },
+  {
+   "text": "it,",
+   "start": 16.136,
+   "end": 16.23
+  },
+  {
+   "text": "they",
+   "start": 16.545,
+   "end": 16.627
+  },
+  {
+   "text": "drill",
+   "start": 16.639,
+   "end": 16.872
+  },
+  {
+   "text": "drain",
+   "start": 16.884,
+   "end": 17.141
+  },
+  {
+   "text": "holes.",
+   "start": 17.153,
+   "end": 17.585
+  },
+  {
+   "text": "Trapped",
+   "start": 17.924,
+   "end": 18.298
+  },
+  {
+   "text": "water",
+   "start": 18.309,
+   "end": 18.566
+  },
+  {
+   "text": "escapes",
+   "start": 18.578,
+   "end": 18.964
+  },
+  {
+   "text": "up",
+   "start": 18.975,
+   "end": 19.104
+  },
+  {
+   "text": "into",
+   "start": 19.115,
+   "end": 19.279
+  },
+  {
+   "text": "a",
+   "start": 19.291,
+   "end": 19.372
+  },
+  {
+   "text": "tunnel",
+   "start": 19.384,
+   "end": 19.688
+  },
+  {
+   "text": "inside",
+   "start": 19.7,
+   "end": 20.062
+  },
+  {
+   "text": "the",
+   "start": 20.073,
+   "end": 20.132
+  },
+  {
+   "text": "dam.",
+   "start": 20.143,
+   "end": 20.471
+  },
+  {
+   "text": "Pressure",
+   "start": 20.809,
+   "end": 21.183
+  },
+  {
+   "text": "drops.",
+   "start": 21.195,
+   "end": 21.662
+  },
+  {
+   "text": "The",
+   "start": 22.001,
+   "end": 22.164
+  },
+  {
+   "text": "giant",
+   "start": 22.176,
+   "end": 22.515
+  },
+  {
+   "text": "stays",
+   "start": 22.527,
+   "end": 22.83
+  },
+  {
+   "text": "put.",
+   "start": 22.842,
+   "end": 23.122
+  }
+ ]
+}

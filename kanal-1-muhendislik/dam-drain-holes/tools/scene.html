@@ -1,0 +1,343 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const seg=(t,a,b)=>clamp((t-a)/(b-a)), sm=(t,a,b)=>ease(seg(t,a,b));
+const spring=(s,w=9,z=.75)=>{if(s<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*s)*(Math.cos(wd*s)+(z*w/wd)*Math.sin(wd*s))};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=(()=>{const r=rng(11);return Array.from({length:4000},()=>r())})();
+
+/* ---------- story state (pure function of t) ---------- */
+const DUR=23.7, SLAM=20.85;
+// downstream slide and lift of the dam (exaggerated so it reads)
+function state(t){
+  let slide=.16+.10*spring(t,14,.35)+.09*sm(t,1.0,1.9)+.12*sm(t,5.6,7.6)+.22*spring(t-8.45,12,.4);
+  let lift=.10+.06*spring(t,16,.35)+.08*sm(t,5.6,7.6)+.14*spring(t-8.45,12,.4);
+  lift*=1-.22*sm(t,12.2,14)-.33*sm(t,17.9,20.4);
+  const k=sm(t,SLAM,SLAM+.14); slide*=1-k; lift*=1-k;
+  // end of video leads back into frame 0
+  const back=sm(t,23.0,DUR); slide+=.16*back; lift+=.10*back;
+  const curtain=sm(t,10.7,13.2), drill=sm(t,15.7,17.55), drain=sm(t,17.75,18.7);
+  let press=.75+.25*sm(t,5.4,9.5); press*=1-.3*curtain; press*=1-.85*sm(t,18.2,20.8);
+  press=lerp(press,.75,back);
+  const shake=imp(t,0,.9)+imp(t,8.45,1)+imp(t,SLAM,1.4)+.25*seg(t,15.7,15.9)*(1-seg(t,17.4,17.7));
+  return {t,slide,lift,curtain:curtain*(1-back),drill:drill*(1-back),drain:drain*(1-back),press,shake};
+}
+const imp=(t,a,g)=>t<a?0:g*Math.exp(-(t-a)*6);
+
+/* ---------- camera: 3/4 isometric + spring/ease moves ---------- */
+const YAW=.56,PITCH=.34,cyw=Math.cos(YAW),syw=Math.sin(YAW),cpt=Math.cos(PITCH),spt=Math.sin(PITCH);
+const iso=(x,y,z=0)=>[x*cyw - z*syw, -y*cpt + (x*syw + z*cyw)*spt];
+const KEYS=[ // t, focus x,y,z, px per unit, ease kind
+ [0.0,  1.9,3.6,-1.4, 81],
+ [2.35, 1.0,2.9,-1.0, 96],
+ [3.55,-2.2,0.0,0,  128,'s'],
+ [5.2, -1.6,-0.2,0, 134],
+ [6.4,  0.0,0.5,0,  136,'s'],
+ [8.2,  0.3,0.6,0,  140],
+ [9.9,  0.8,1.0,0,  142],
+ [10.9,-3.0,-1.4,0, 142],
+ [13.9,-3.0,-2.0,0, 156],
+ [14.9,-2.2,0.4,0,  172,'s'],
+ [15.9,-2.1,-0.4,0, 170],
+ [17.6,-2.0,-1.5,0, 174],
+ [18.6,-1.9,-0.3,0, 160],
+ [20.3,-1.6,0.1,0,  150],
+ [21.25, 0.4,1.8,-.6,106,'s'],
+ [22.0,  0.4,2.2,-.8,102],
+ [23.55,  1.9,3.6,-1.4, 81]];
+let CAM={sx:0,sy:0,s:90};
+function setCam(t,S){
+  let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;
+  const a=KEYS[i],b=KEYS[i+1];
+  const p=seg(t,a[0],b[0]); let u=b[5]==='s'?spring(p*(b[0]-a[0]),7,.8):ease(p); if(b[5]==='s')u=lerp(u,1,seg(p,.85,1));
+  const v=[1,2,3,4].map(k=>lerp(a[k],b[k],u));
+  const [sx,sy]=iso(v[0],v[1],v[2]);
+  const loop=1-seg(t,22.8,DUR);
+  CAM={sx,sy,s:v[3]*(1+.015*Math.sin(t*1.7)*loop),
+    ox:540+5*Math.sin(t*1.1)*loop+S.shake*16*Math.sin(t*93),oy:930+S.shake*19*Math.sin(t*117+1)};
+}
+function P(x,y,z=0){const [a,b]=iso(x,y,z);return [CAM.ox+(a-CAM.sx)*CAM.s, CAM.oy+(b-CAM.sy)*CAM.s]}
+function poly(pts,fill,stroke,lw){ctx.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill()} if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||2;ctx.lineJoin='round';ctx.stroke()}}
+function line(pts,color,lw,cap='round'){ctx.beginPath();pts.forEach((p,i)=>{const q=P(...p);i?ctx.lineTo(...q):ctx.moveTo(...q)});
+  ctx.strokeStyle=color;ctx.lineWidth=lw*CAM.s;ctx.lineCap=cap;ctx.lineJoin='round';ctx.stroke()}
+function grad(a,b,stops){const g=ctx.createLinearGradient(...P(...a),...P(...b));stops.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function dot(p,r,color){const q=P(...p);ctx.fillStyle=color;ctx.beginPath();ctx.arc(q[0],q[1],r*CAM.s,0,TAU);ctx.fill()}
+function glow(p,r,rgb,a){const q=P(...p),rr=r*CAM.s,g=ctx.createRadialGradient(q[0],q[1],0,q[0],q[1],rr);
+  g.addColorStop(0,`rgba(${rgb},${a})`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(q[0]-rr,q[1]-rr,2*rr,2*rr)}
+
+/* ---------- textures & background (pre-rendered once) ---------- */
+function noiseTile(seed,dots){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d'),r=rng(seed);
+  for(let i=0;i<dots;i++){const v=r()<.5?0:255;g.fillStyle=`rgba(${v},${v},${v},${.04+r()*.14})`;g.beginPath();g.arc(r()*256,r()*256,.6+r()*r()*5,0,TAU);g.fill()}return c}
+const concrete=noiseTile(3,1400), stone=noiseTile(9,900), grain=noiseTile(21,2200);
+function tex(pts,img,a,unit=2.2){const pat=ctx.createPattern(img,'repeat'),o=P(0,0,0),k=unit*CAM.s/256;
+  pat.setTransform(new DOMMatrix([k,0,0,k,o[0],o[1]]));ctx.globalAlpha=a;poly(pts,pat);ctx.globalAlpha=1}
+const BG=document.createElement('canvas');BG.width=1500;BG.height=2400;
+(()=>{const g=BG.getContext('2d'),r=rng(5);
+  let gr=g.createLinearGradient(0,0,0,2400);[[0,'#050d1c'],[.2,'#0e2340'],[.34,'#2b4a6c'],[.42,'#1a3048'],[1,'#07101d']].forEach(s=>gr.addColorStop(...s));
+  g.fillStyle=gr;g.fillRect(0,0,1500,2400);
+  for(let i=0;i<60;i++){g.fillStyle=`rgba(150,180,215,${.02+r()*.05})`;g.beginPath();g.ellipse(r()*1500,150+r()*500,80+r()*220,12+r()*34,0,0,TAU);g.fill()}
+  [[640,'#24405e',190],[760,'#19314a',230],[900,'#10243a',210],[1080,'#0b1a2c',160]].forEach(([y,c,a],n)=>{
+    const m=g.createLinearGradient(0,y-a,0,y+700);m.addColorStop(0,c);m.addColorStop(1,'#060e19');g.fillStyle=m;g.beginPath();g.moveTo(-20,2400);
+    let h=y;for(let x=-20;x<=1540;x+=42){h=clamp(h+(r()-.5)*90,y-a,y+a*.5);g.lineTo(x,h)}g.lineTo(1540,2400);g.fill();
+    for(let i=0;i<420;i++){const x=r()*1500,yy=y+r()*330,s=5+r()*11;g.fillStyle=`rgba(5,14,24,${.35+r()*.3})`;g.beginPath();g.moveTo(x,yy-s*2);g.lineTo(x-s*.7,yy);g.lineTo(x+s*.7,yy);g.fill()}
+  });
+  const c=document.createElement('canvas');c.width=1500;c.height=2400;c.getContext('2d').drawImage(BG,0,0);
+  g.filter='blur(5px)';g.drawImage(c,0,0);g.filter='none';
+})();
+function background(t){
+  const k=Math.pow(CAM.s/100,.25), x=-210-(CAM.sx*14), y=-200-(CAM.sy*12);
+  ctx.save();ctx.translate(540,850);ctx.scale(k,k);ctx.translate(-540,-850);ctx.drawImage(BG,clamp(x,-360,-60),clamp(y,-330,-60));ctx.restore();
+}
+
+/* ---------- geometry ---------- */
+const BACK=-6.5, HEEL=-4, TOE=4.6, CREST=8.6, LVL=7.8;
+const PROFILE=[[HEEL,0],[HEEL,CREST],[-2.1,CREST],[-2.1,7.6],[TOE,0]];
+const damPt=(S,x,y,z)=>[x+S.slide,y+S.lift+(x-HEEL)*-.004*S.lift,z];
+
+function rock(S){
+  const t=S.t;
+  // ground surface behind / downstream
+  poly([[-30,0,BACK],[30,0,BACK],[30,0,0],[-30,0,0]],grad([0,0,BACK],[0,0,0],[[0,'#3a3330'],[1,'#77614c']]));
+  tex([[-30,0,BACK],[30,0,BACK],[30,0,0],[-30,0,0]],stone,.8);
+  // cut face with strata
+  const cols=['#6b5443','#564236','#66503f','#453630','#58453a','#3a2e2a','#4b3b33','#2c2423','#332a28','#1d1819'];
+  const depth=[0,-.7,-1.55,-2.3,-3.3,-4.4,-5.6,-7,-9,-12,-40];
+  for(let i=0;i<10;i++){const pts=[];
+    for(let x=-30;x<=30;x+=1.5)pts.push([x,i?depth[i]+.18*Math.sin(x*1.3+i*2.1)+.09*Math.sin(x*3.7+i):0,0]);
+    for(let x=30;x>=-30;x-=1.5)pts.push([x,depth[i+1]+.18*Math.sin(x*1.3+(i+1)*2.1)+.09*Math.sin(x*3.7+i+1),0]);
+    poly(pts,grad([0,depth[i],0],[0,Math.max(depth[i+1],-13),0],[[0,cols[i]],[1,'#241d1d']]),'rgba(15,10,8,.55)',3)}
+  tex([[-30,0,0],[30,0,0],[30,-40,0],[-30,-40,0]],stone,.9,3);
+  // joints and boulders in the foundation
+  for(let i=0;i<90;i++){const x=-11+R[i]*22,y=-.3-R[i+100]*9;
+    line([[x,y,0],[x+(R[i+200]-.3)*1.1,y-(R[i+300]-.4)*.5,0],[x+(R[i+400]-.1)*1.6,y-R[i+500]*.8,0]],'rgba(14,9,8,.6)',.022+R[i+600]*.02)}
+  for(let i=0;i<130;i++){const x=-11+R[i+700]*22,y=-.25-R[i+850]*10,q=P(x,y,0),r=(.04+R[i+1000]*R[i+1100]*.2)*CAM.s;
+    const g=ctx.createRadialGradient(q[0]-r*.4,q[1]-r*.5,1,q[0],q[1],r*1.2);g.addColorStop(0,'#98806a');g.addColorStop(1,'#2e231e');
+    ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(q[0],q[1],r*1.25,r*.8,R[i+1200]*3,0,TAU);ctx.fill()}
+}
+function valleyHouses(S){
+  // village downstream: what is at stake
+  [[5.7,-.3,1.15],[7.3,-1.9,1],[6.0,-4.2,.85],[8.9,-.5,.95],[9.2,-4,.8]].forEach(([x,z,s],i)=>{
+    const w=.9*s,h=.75*s,d=.8*s;
+    poly([[x,0,z],[x+w,0,z],[x+w,h,z],[x,h,z]],grad([x,0,z],[x,h,z],[[0,'#8d8478'],[1,'#d9cdb8']]));
+    poly([[x+w,0,z],[x+w,0,z-d],[x+w,h,z-d],[x+w,h,z]],'#6d6660');
+    poly([[x-.1,h,z],[x+w/2,h+.5*s,z],[x+w/2,h+.5*s,z-d],[x-.1,h,z-d]],'#7d2f26');
+    poly([[x-.1,h,z],[x+w/2,h+.5*s,z],[x+w+.1,h,z]],grad([x,h,z],[x+w,h+.4,z],[[0,'#c75843'],[1,'#8a3426']]));
+    const on=.75+.25*Math.sin(S.t*3+i);
+    for(const dx of[.18,.58])poly([[x+dx*w,.2*h,z],[x+(dx+.22)*w,.2*h,z],[x+(dx+.22)*w,.6*h,z],[x+dx*w,.6*h,z]],`rgba(255,196,92,${on})`)});
+}
+function reservoir(S){
+  const t=S.t,face=HEEL+S.slide;
+  const top=[];for(let x=-30;x<=face+.001;x+=(face+30)/40)top.push([x,LVL+.07*Math.sin(x*2.4+t*3.1)+.04*Math.sin(x*5-t*4),0]);
+  const tb=top.map(p=>[p[0],p[1],BACK]);
+  poly([...tb,...top.slice().reverse()],grad([face,LVL,BACK],[face,LVL,0],[[0,'#1c5f86'],[1,'#4cc3e8']]));
+  poly([...top,[face,0,0],[-30,0,0]],grad([0,LVL,0],[0,0,0],[[0,'rgba(58,178,222,.96)'],[.35,'rgba(24,117,170,.95)'],[1,'rgba(6,44,82,.98)']]));
+  line(top,'rgba(215,248,255,.95)',.07);
+  for(let i=0;i<46;i++){const y=LVL-.5-R[i+40]*6.8,x=face-.4-((R[i+90]*9+t*(.18+R[i+130]*.3))%9);
+    line([[x,y,0],[x+.25+R[i]*.5,y+.02*Math.sin(t*2+i),0]],`rgba(170,235,255,${.10+.2*R[i+60]})`,.035)}
+  for(let i=0;i<90;i++){const y=(R[i+300]*7.4+t*.25)%7.5,x=face-.15-R[i+400]*8+.08*Math.sin(t*2+i);dot([x,y,0],.018+.022*R[i+500],'rgba(200,245,255,.45)')}
+  // load pushing on the dam face
+  for(let k=0;k<5;k++){const y=.8+k*1.15,len=(1-y/LVL)*1.5+.3,ph=(t*1.4+k*.2)%1,x=face-.18-len+ph*.14;
+    const a=.35*(1-.5*S.drain);line([[x,y,0],[face-.35,y,0]],`rgba(225,250,255,${a})`,.09);
+    poly([[face-.12,y,0],[face-.45,y+.19,0],[face-.45,y-.19,0]],`rgba(225,250,255,${a})`)}
+}
+function damAlpha(t){return t<2.3?.97:t<SLAM?lerp(.97,.40,sm(t,2.3,3.3)):t<22.0?lerp(.40,.98,sm(t,SLAM,SLAM+.25)):lerp(.98,.45,sm(t,22.0,22.45))+.52*sm(t,22.8,23.5)}
+function dam(S){
+  const t=S.t,a=damAlpha(t),M=(x,y,z)=>damPt(S,x,y,z);
+  // shadow under the lifted dam
+  poly([[HEEL+S.slide,0,0],[TOE+S.slide,0,0],[TOE+S.slide,0,-.5],[HEEL+S.slide,0,-.5]],'rgba(8,5,4,.55)');
+  // back cross section and floor edges (seen through the x-ray)
+  poly(PROFILE.map(p=>M(p[0],p[1],BACK)),'rgba(92,80,66,.7)');
+  // downstream sloping face
+  const face=[M(-2.1,7.6,0),M(TOE,0,0),M(TOE,0,BACK),M(-2.1,7.6,BACK)];
+  ctx.globalAlpha=lerp(1,a,.55);
+  poly(face,grad(M(-2.1,7.6,BACK),M(TOE,0,0),[[0,'#fbe9c8'],[.45,'#d8b98a'],[1,'#8d7455']]));
+  tex(face,concrete,.75*ctx.globalAlpha);ctx.globalAlpha=1;
+  // concrete lift lines + block joints
+  for(let k=1;k<10;k++){const u=k/10,x=lerp(TOE,-2.1,u),y=7.6*u;line([M(x,y,0),M(x,y,BACK)],'rgba(70,52,34,.55)',.03)}
+  for(const z of[-1.6,-3.2,-4.9])line([M(-2.1,7.6,z),M(TOE,0,z)],'rgba(70,52,34,.6)',.045);
+  // crest deck, parapet, spillway gates and piers
+  const top=[M(HEEL,CREST,0),M(-2.1,CREST,0),M(-2.1,CREST,BACK),M(HEEL,CREST,BACK)];
+  poly(top,grad(M(HEEL,CREST,0),M(-2.1,CREST,0),[[0,'#6c6359'],[1,'#a3978a']]));
+  line([M(-3.05,CREST+.02,0),M(-3.05,CREST+.02,BACK)],'rgba(255,230,150,.8)',.04);
+  poly([M(-2.1,CREST,0),M(-2.1,7.6,0),M(-2.1,7.6,BACK),M(-2.1,CREST,BACK)],'#4a3f33');
+  for(let k=0;k<4;k++){const z=-.35-k*1.6; // gates in the crest openings
+    poly([M(-2.08,7.62,z-.2),M(-2.08,7.62,z-1.25),M(-2.08,8.45,z-1.25),M(-2.08,8.45,z-.2)],grad(M(-2.1,7.6,z),M(-2.1,8.5,z),[[0,'#5d2016'],[1,'#e0603c']]),'#2a0f0a',3)}
+  for(let k=0;k<5;k++){const z=-k*1.6;
+    poly([M(-2.1,7.6,z),M(-1.65,7.1,z),M(-1.65,CREST+.35,z),M(-2.1,CREST+.35,z)],grad(M(-2.1,8,z),M(-1.6,8,z),[[0,'#fff0d2'],[1,'#a38a67']]),'rgba(60,45,30,.7)',2)}
+  for(let z=0;z>=BACK;z-=.65)line([M(HEEL+.1,CREST,z),M(HEEL+.1,CREST+.42,z)],'#d9d2c4',.05);
+  line([M(HEEL+.1,CREST+.42,0),M(HEEL+.1,CREST+.42,BACK)],'#eee8da',.06);
+  for(const z of[-1.2,-4.4]){line([M(-2.5,CREST,z),M(-2.5,CREST+1,z)],'#b9c2cc',.06);dot(M(-2.5,CREST+1.02,z),.09,'#ffe2a0');glow(M(-2.5,CREST+1.02,z),.55,'255,215,140',.35)}
+  // front cut face (x-ray concrete)
+  const fp=PROFILE.map(p=>M(p[0],p[1],0));
+  ctx.globalAlpha=a;
+  poly(fp,grad(M(HEEL,6,0),M(TOE,0,0),[[0,'#f1d7ab'],[.3,'#c9a87c'],[.65,'#a2855f'],[1,'#d3b388']]));ctx.globalAlpha=1;
+  tex(fp,concrete,.3+.6*a);
+  for(let y=1.25;y<7.6;y+=1.25){const xr=TOE-(TOE+2.1)*(y/7.6);line([M(HEEL,y,0),M(xr,y,0)],'rgba(80,58,36,.45)',.025)}
+  poly(fp,null,'#ffeccb',7);
+  line([M(HEEL+.06,.1,0),M(HEEL+.06,CREST-.1,0)],'rgba(255,255,255,.55)',.06);
+  // cracks at the heel grow while the dam slides
+  const cr=(.45+.55*sm(t,5.6,9))*(1-sm(t,SLAM,SLAM+.3));
+  if(cr>.02){[[[-3.9,.05],[-3.45,.55],[-3.55,1.05],[-3.0,1.5],[-3.15,2.1]],[[3.9,.6],[3.2,.75],[2.9,1.35],[2.2,1.45],[1.9,2.1]],[[.4,.05],[.7,.6],[.45,1.1],[.9,1.6]]].forEach(c=>{
+    const n=1+cr*(c.length-1),pts=[];for(let i=0;i<Math.floor(n);i++)pts.push(M(c[i][0],c[i][1],0));
+    const i=Math.floor(n)-1,f=n-Math.floor(n);if(i<c.length-1)pts.push(M(lerp(c[i][0],c[i+1][0],f),lerp(c[i][1],c[i+1][1],f),0));
+    line(pts,'rgba(30,12,8,.95)',.085*Math.min(1,cr*1.6));line(pts,'rgba(255,150,80,.65)',.02)})}
+}
+function steel(a,b,w){line([a,b],'#1c232c',w,'butt');line([a,b],'#66727f',w*.72,'butt');line([[a[0]-w*.13,a[1],a[2]],[b[0]-w*.13,b[1],b[2]]],'#e6eef6',w*.2,'butt')}
+function gallery(S){
+  const M=(x,y)=>damPt(S,x,y,0), a=sm(S.t,2.4,3.4)*(1-.9*sm(S.t,SLAM,SLAM+.25)*(1-sm(S.t,22,22.4)))*(1-sm(S.t,22.8,23.4));
+  if(a<.02)return;ctx.globalAlpha=a;
+  const g=[[-2.75,.45],[-2.75,1.35],[-2.55,1.72],[-2.1,1.85],[-1.35,1.85],[-.9,1.72],[-.7,1.35],[-.7,.45]].map(p=>M(...p));
+  poly(g,grad(M(-1.7,1.85),M(-1.7,.45),[[0,'#04070b'],[1,'#263340']]),'#fff0d0',6);
+  for(const x of[-2.35,-1.15]){dot(M(x,1.66),.06,'#ffe7ae');glow(M(x,1.55),.6,'255,210,130',.3)}
+  line([M(-2.75,.52),M(-.7,.52)],'#9a8a74',.08,'butt');
+  ctx.globalAlpha=1;
+}
+function uplift(S){
+  // water squeezing into the base and pushing up
+  const p=S.press*sm(S.t,0,.01),t=S.t,gap=S.lift;
+  if(gap>.015){poly([[HEEL+.02,0,0],[TOE-.1+S.slide*.3,0,0],[TOE+S.slide-.1,gap*.9,0],[HEEL+S.slide,gap,0]],
+    grad([HEEL,0,0],[TOE,0,0],[[0,'rgba(90,215,255,.95)'],[1,'rgba(40,140,200,.75)']]))}
+  const vis=Math.max(sm(t,5.35,6.1),.6*(1-sm(t,2.3,2.9)),.85*sm(t,2.6,3.2))*(1-sm(t,SLAM-.1,SLAM))+.6*sm(t,23.0,DUR);
+  for(let k=0;k<9;k++){const x=-3.55+k*.92, fall=1-.6*(k/8), drained=S.drain*(k<2?.3:1)*sm(t,18.3,20.4);
+    const len=(.35+1.55*fall*p)*(1-.75*drained), ph=(t*2.1+k*.13)%1, y1=S.lift+.06+.1*ph, y0=y1-len;
+    if(len<.2||vis<.02)continue;
+    glow([x+S.slide*.5,y1,0],.55,'255,120,40',.33*vis*p*(1-drained));
+    ctx.globalAlpha=vis*(1-.5*drained);
+    line([[x,y0,0],[x,y1-.25,0]],'#5a1c08',.27);
+    line([[x,y0,0],[x,y1-.25,0]],grad([x,y0,0],[x,y1,0],[[0,'#c2371a'],[1,'#ff9b2f']]),.19);
+    poly([[x,y1+.1,0],[x-.27,y1-.28,0],[x+.27,y1-.28,0]],'#ffb13d','#5a1c08',3);
+    line([[x-.04,y0+.05,0],[x-.04,y1-.3,0]],'rgba(255,240,200,.7)',.035);ctx.globalAlpha=1}
+}
+// streamline under the dam: down at the heel, along, up toward the toe
+const PATHS=[[[-4.6,.05],[-4.1,-.35],[-2.5,-.45],[0,-.4],[2.5,-.32],[4.3,-.12],[5.2,.1]],
+ [[-5.4,.05],[-4.4,-1.1],[-2.6,-1.35],[0,-1.25],[2.8,-1.0],[4.9,-.45],[5.9,.1]],
+ [[-6.6,.05],[-5,-2.2],[-2.8,-2.75],[0,-2.6],[3.2,-2.0],[5.6,-1.0],[7,.1]]];
+const along=(path,u)=>{const n=path.length-1,i=Math.min(n-1,Math.floor(u*n)),f=u*n-i,a=path[i],b=path[i+1];return[lerp(a[0],b[0],f),lerp(a[1],b[1],f)]};
+function seep(S){
+  const t=S.t,appear=.35+.65*sm(t,2.5,3.6),speed=.17*(1-.45*S.curtain);
+  PATHS.forEach((path,j)=>{
+    const front=Math.max(.3*(1-sm(t,2.3,2.9)),sm(t,2.25,3.9));
+    const blocked=S.curtain>.5+j*.15, cut=S.drain*sm(t,18.2,19.6);
+    const pts=[];for(let i=0;i<=60;i++){const u=i/60;if(u>front)break;const [x,y]=along(path,u);if(x>-1.9&&cut>.5)break;pts.push([x,y,0])}
+    if(pts.length>1)line(pts,`rgba(70,190,255,${.28*appear})`,.2-.04*j);
+    for(let i=0;i<70;i++){let u=(R[i+j*70+1500]+t*speed*(1+.3*R[i+1800]))%1;if(u>front)continue;
+      let [x,y]=along(path,u); y+=(R[i+j*70+2000]-.5)*.22;
+      if(x>-3.4&&blocked&&R[i+2300]<.55*S.curtain)continue;
+      if(x>-1.9&&R[i+2400]<cut)continue;
+      line([[x-.11,y+.0,0],[x,y,0]],`rgba(150,232,255,${.85*appear})`,.055);dot([x,y,0],.04,'#e8fbff')}
+  });
+}
+const GX=-3.45;
+function grout(S){
+  const t=S.t,c=S.curtain,a=sm(t,10.2,10.6)*(1-sm(t,23.0,23.5));if(a<.02)return;
+  ctx.globalAlpha=a;const depth=-4.6*sm(t,10.4,11.4);
+  // injection rig on the crest of the rock at the heel, in front of the dam
+  for(const [x,z,d] of[[GX-.55,-1.4,.85],[GX-.28,-.7,.92],[GX,0,1]]){
+    const dd=depth*d, w=.04+.34*c, bot=dd*clamp(c*1.2);
+    if(bot<-.1){const pts=[],N=24,edge=(i,side)=>x+side*w*(1+.22*Math.sin(i*1.7+x*5+side)+.12*Math.sin(i*4.1+side*2))*(i===N?.45:1);
+      for(let i=0;i<=N;i++)pts.push([edge(i,-1),bot*i/N-.08,z]);for(let i=N;i>=0;i--)pts.push([edge(i,1),bot*i/N-.08,z]);
+      poly(pts,grad([x-w,0,z],[x+w,0,z],[[0,'rgba(130,140,118,.93)'],[.35,'rgba(228,232,214,.95)'],[1,'rgba(92,100,84,.93)']]),'rgba(240,245,225,.55)',3);
+      tex(pts,concrete,.55,.8)}
+    steel([x,.1,z],[x,dd,z],.15);
+  }
+  if(t<14.2){ // grout pulses travelling down the pipe
+    for(let i=0;i<8;i++){const u=(i/8+t*.9)%1;dot([GX,.1+depth*u,0],.062,'#f4f6e8')}
+    if(t>10.9)for(let i=0;i<40;i++){const u=(R[i+2700]+t*1.3)%1,k=Math.floor(R[i+2750]*5),y=-.8-k*.85,dir=i%2?1:-1;
+      dot([GX+dir*(.1+u*.55*c),y+(R[i+2800]-.5)*.3,0],.035*(1-u),'#dfe4d0')}
+    const py=.45; // pump
+    poly([[GX-.55,.05,0],[GX+.3,.05,0],[GX+.3,py+.2,0],[GX-.55,py+.2,0]],grad([GX-.55,0,0],[GX+.3,0,0],[[0,'#ffd24a'],[1,'#9b6a0c']]),'#3b2a05',3);
+    dot([GX-.12,py-.08,0],.15,'#2a2f36');for(let k=0;k<3;k++){const an=t*9+k*TAU/3;line([[GX-.12,py-.08,0],[GX-.12+.13*Math.cos(an),py-.08+.13*Math.sin(an),0]],'#dfe7ef',.04)}
+  }
+  ctx.globalAlpha=1;
+}
+const DX=[-2.2,-1.45];
+function drains(S){
+  const t=S.t,d=S.drill,a=sm(t,14.3,14.8)*(1-sm(t,SLAM+.2,SLAM+.7)*(1-sm(t,21.9,22.3)))*(1-sm(t,23.0,23.5));if(a<.02)return;
+  ctx.globalAlpha=a;
+  const base=.5+S.lift, bottom=-3.4;
+  DX.forEach((x,i)=>{
+    const u=clamp(d*1.15-i*.12),y=lerp(base,bottom,u),x0=x+S.slide*.4;
+    if(u>0){line([[x0,base,0],[x0,y,0]],'#0a0c10',.3,'butt');line([[x0-.15,base,0],[x0-.15,y,0]],'#cbb89a',.035);line([[x0+.15,base,0],[x0+.15,y,0]],'#6e5c46',.035)}
+    // drilling rig + rotating bit
+    if(t<17.95){const tip=t<15.7?base+.05:y,off=(t*5.2)%.22;
+      steel([x0,base+1.05,0],[x0,tip+.22,0],.12);
+      for(let yy=tip+.25+off;yy<base+.9;yy+=.22)line([[x0-.09,yy,0],[x0+.09,yy+.11,0]],'#eef5fb',.035);
+      poly([[x0-.16,tip+.26,0],[x0+.16,tip+.26,0],[x0+.11,tip+.04,0],[x0,tip-.08,0],[x0-.11,tip+.04,0]],grad([x0-.16,tip,0],[x0+.16,tip,0],[[0,'#fff2b8'],[.5,'#d99a25'],[1,'#5e3b06']]),'#2c1c04',2);
+      poly([[x0-.24,base+.8,0],[x0+.24,base+.8,0],[x0+.24,base+1.18,0],[x0-.24,base+1.18,0]],grad([x0-.24,0,0],[x0+.24,0,0],[[0,'#ffd24a'],[1,'#8c5f0a']]),'#3b2a05',3);
+      if(t>15.7&&u<1)for(let k=0;k<22;k++){const ph=(R[k+i*30+2900]+t*2.6)%1,dir=R[k+3000]-.5;
+        dot([x0+dir*.9*ph,tip+.1+ph*(1.0-ph)*1.7,0],.045*(1-ph)+.012,k%3?'#c9a47a':'#fff0c0')}}
+    // trapped water rising into the gallery
+    const w=S.drain*sm(t,17.75+i*.2,18.5+i*.2);
+    if(w>0){const yt=lerp(bottom,base,w);glow([x0,base+.2,0],1.0,'90,220,255',.5*w);
+      line([[x0,bottom,0],[x0,yt,0]],grad([x0,bottom,0],[x0,base,0],[[0,'#1f86c8'],[1,'#8fe6ff']]),.21,'butt');
+      for(let k=0;k<18;k++){const ph=(k/18+t*1.6)%1;if(ph<w)dot([x0+.04*Math.sin(k*9),lerp(bottom,base,ph),0],.04,'#f0fdff')}
+      const h=(.75-.15*i)*w*(1-.65*sm(t,19.9,20.8));
+      if(w>.9){line([[x0,base,0],[x0,base+h,0]],'rgba(130,225,255,.9)',.17);
+        for(let k=0;k<44;k++){const ph=(R[k+i*50+3100]+t*1.7)%1,dir=(R[k+3200]-.5)*1.3;
+          dot([x0+dir*ph,base+h+ph*.5-ph*ph*(h+.8),0],.05*(1-.6*ph),'#dbf8ff')}}}
+  });
+  // gutter carries the water away
+  const g=S.drain*sm(t,18.5,19.4);
+  if(g>0){const x1=lerp(-2.6,-.72,g),yy=.56+S.lift,s=S.slide;line([[-2.6+s,yy,0],[x1+s,yy,0]],'#5fd2f7',.15,'butt');
+    for(let k=0;k<20;k++){const u=(k/20+t*1.1)%1;if(u<g)dot([-2.6+s+u*1.88,yy+.02*Math.sin(k+t*9),0],.035,'#effcff')}}
+  ctx.globalAlpha=1;
+}
+function effects(S){
+  const t=S.t;
+  // pressurised jet bursting at the toe while the dam is unstable
+  const j=Math.max(Math.max(1-sm(t,3.6,4.4),sm(t,8.45,8.6)*(1-sm(t,11,13)))*(1-sm(t,SLAM-.2,SLAM)),sm(t,23.0,DUR));
+  const tx=TOE+S.slide*.6;
+  if(j>.02){for(let i=0;i<420;i++){const ph=(R[i]*3+t*(1.3+R[i+260]*.6))%1,vx=.6+R[i+520]*2.6,vy=2.2+R[i+780]*4.4,z=-R[i+1040]*3.5;
+      const x=tx-.1+vx*ph,y=.1+vy*ph-4.6*ph*ph;if(y<0)continue;
+      line([[x-vx*.035,y-(vy-9.2*ph)*.035,z],[x,y,z]],`rgba(${190+R[i]*65|0},240,255,${j*(1-ph*.6)})`,.04+.05*R[i+1300])}
+    glow([tx+.4,.4,0],1.5,'190,235,255',.4*j)}
+  // concrete chips knocked loose by the lurch
+  for(const [t0,n,x0] of[[0,26,TOE],[8.45,30,HEEL+.4],[SLAM,70,0]]){const s=t-t0;if(s<0||s>1.1)continue;
+    for(let i=0;i<n;i++){const vx=(R[i+1600]-.45)*5,vy=1+R[i+1700]*3,x=x0+(t0===SLAM?(R[i+1750]-.5)*9:0)+vx*s,y=.2+vy*s-6*s*s,z=-R[i+1760]*.6;
+      if(y<-.1)continue;dot([x,Math.max(y,0),z],.03+.06*R[i+1900],i%3?'#d9bd94':'#8b7458')}}
+  // dust shock wave when the dam seats back on the rock
+  const s=t-SLAM;if(s>=0&&s<1.3){for(let i=0;i<46;i++){const x=lerp(HEEL-.5,TOE+1,R[i+2100]),dir=x<0?-1:1;
+      glow([x+dir*s*1.6*R[i+2150],.15+s*.7*R[i+2200],0],.35+s*.8,'214,188,150',.45*(1-s/1.3))}
+    const q=P(.3,0,0),g=ctx.createLinearGradient(0,q[1]-40,0,q[1]+40),al=Math.exp(-s*5);
+    g.addColorStop(0,'rgba(255,245,210,0)');g.addColorStop(.5,`rgba(255,245,210,${al})`);g.addColorStop(1,'rgba(255,245,210,0)');ctx.fillStyle=g;ctx.fillRect(0,q[1]-40,1080,80)}
+  // mist & motes, always moving
+  for(let i=0;i<70;i++){const x=((R[i+3300]*1200+t*(12+30*R[i+3400]))%1200)-60,y=(R[i+3500]*1920-t*(8+22*R[i+3600])+1920*8)%1920;
+    ctx.fillStyle=`rgba(200,225,255,${.12+.28*R[i+3700]})`;ctx.beginPath();ctx.arc(x,y,1+2.6*R[i+3800],0,TAU);ctx.fill()}
+}
+
+/* ---------- captions ---------- */
+let WORDS=[],GROUPS=[],EVENTS=[];
+function setWords(w){WORDS=w;GROUPS=[];let g=[];
+  w.forEach((x,i)=>{g.push(x);const len=g.map(o=>o.text).join(' ').length;
+    if(/[.,:!?]$/.test(x.text)||g.length>=3||(len>=13&&!/[.,:!?]$/.test((w[i+1]||{}).text||''))){GROUPS.push(g);g=[]}});
+  if(g.length)GROUPS.push(g)}
+function captions(t){
+  let gi=0;while(gi<GROUPS.length-1&&t>=GROUPS[gi+1][0].start-.04)gi++;
+  const g=GROUPS[gi];if(!g)return;
+  ctx.font="900 76px Inter";ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round';
+  const lines=[[]];let w=0;const sp=ctx.measureText(' ').width;
+  g.forEach(o=>{const m=ctx.measureText(o.text.toUpperCase()).width;if(w+m>820&&w>0){lines.push([]);w=0}lines[lines.length-1].push([o,m]);w+=m+sp});
+  const pop=gi===0?1:.9+.1*spring(t-(g[0].start-.04),22,.6);
+  ctx.save();ctx.translate(510,1365);ctx.scale(pop,pop);
+  lines.forEach((ln,li)=>{let x=-(ln.reduce((s,a)=>s+a[1],0)+sp*(ln.length-1))/2,y=(li-(lines.length-1)/2)*94;
+    ln.forEach(([o,m])=>{const i=WORDS.indexOf(o),on=t>=o.start-.03&&(i===WORDS.length-1||t<WORDS[i+1].start-.03);
+      ctx.strokeStyle='#000';ctx.lineWidth=16;ctx.strokeText(o.text.toUpperCase(),x,y);ctx.fillStyle=on?'#38BDF8':'#fff';ctx.fillText(o.text.toUpperCase(),x,y);x+=m+sp})});
+  ctx.restore();
+}
+function grade(t){
+  let g=ctx.createRadialGradient(540,860,420,540,960,1250);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(2,5,12,.62)');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const p=ctx.createPattern(grain,'repeat');p.setTransform(new DOMMatrix([1,0,0,1,(t*997)%256,(t*613)%256]));ctx.globalAlpha=.05;ctx.fillStyle=p;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1;
+}
+function render(t){
+  const S=state(t);setCam(t,S);
+  background(t);rock(S);valleyHouses(S);reservoir(S);seep(S);
+  dam(S);uplift(S);gallery(S);grout(S);drains(S);effects(S);
+  grade(t);captions(t);
+}
+</script></body></html>
