@@ -1,6 +1,6 @@
 ---
 name: anatomi-shorts
-description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a macro 2.5D anatomical-section illustration style with full-screen layered tissue, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
+description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a macro 2.5D anatomical-section illustration style with full-screen layered tissue, a Zack D. Films story structure (human character doing an everyday action at 0.0 s, continuous camera dive into the body at 2.5 s, return to the character for the last 2.5 s), a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
 ---
 
 # Anatomi Shorts — kanal-2-anatomi house rules
@@ -18,19 +18,61 @@ generating audio, writing scene code or rendering, also when the user supplied t
 or misleading claims without asking, keep 72–78 words at +7% with the hook → cause → re-hook flow,
 and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
 
+## S. Story structure (Zack D. Films) — mandatory, highest priority
+
+Every video is **human → inside the body → human**. These three rules are permanent. Where any
+other rule in this file conflicts with them (0.1–0.6, the learned retention rules), these win.
+
+### S.1 0.0–2.5 s: a human character doing something — never open without a person
+
+- Frame 0.0 shows a stylised, high-quality **human character in warm skin tones** (face profile,
+  hand, mouth, ear or arm) in the middle of an everyday action that starts the problem: chewing
+  and swallowing gum, holding a cotton swab, getting a splinter, sipping a hot drink.
+- Opening on an abstract organ, tissue section, object or graphic alone is **forbidden**.
+- Still a close shot in motion: the face / hand and the action fill **~75%** of the frame,
+  recognisable within 0.3 s. No full body, no distant view, no fade-in, no title card.
+- Quality: the same 2.5D volume as the anatomy (gradients, soft shadow, rim light), natural
+  proportions, readable expression. No stick figure, flat icon or empty silhouette.
+- Original character only, never a real person or an existing film / book / game character.
+- The background behind the character is layered and full-screen (depth, soft light), not a
+  flat colour.
+
+### S.2 At 2.5 s: continuous camera dive into the body — no hard cut
+
+- The camera zooms fast and smoothly **from the character into the body** through the natural
+  entry point: mouth → oesophagus, ear opening → ear canal, skin surface → tissue layers.
+- No cut, no cross-fade to an unrelated frame, no black frame: the entry point grows until it
+  fills the screen and its inside **is** the next scene (same position, direction and motion).
+- Start at 2.5 s, land by about 3.3 s, eased in and out, with a whoosh cue on the first frame
+  of the move. The action keeps moving through the dive (the gum, swab or splinter leads it).
+- After the dive all the anatomy rules below apply.
+
+### S.3 Last 2.5 s: back out to the character — show the result
+
+- In the final 2.5 s (about 19–22 s in a 22 s video, later in a longer one) the camera **pulls
+  back out** of the body through the same kind of continuous move to the same character.
+- The character shows the outcome of the process or procedure: relief, healing or a reaction.
+  Show only a medically true outcome (dogruluk-denetimi); if time passes (healing, "a few
+  days"), make that readable without a text card.
+- Same character, clothes, lighting and palette as the opening. The last frame stays in motion
+  and can loop back into frame 0.
+- The legal line (section 4) sits over this shot without covering the face.
+
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
-All six apply to every video, on the existing GPU-free 2D Canvas + Playwright + FFmpeg pipeline.
+All of them apply to every video, on the existing GPU-free 2D Canvas + Playwright + FFmpeg pipeline.
+Section S above takes precedence.
 
 ### 0.1 Macro hook at 0.0 s — wide shots are forbidden
 
-Never open on the whole body or a distant view. Frame 0.0 is an **extreme macro close-up** of the
-intervention point, filling **~75% of the screen**, already **in active motion** (instrument
-moving, tissue reacting, fluid flowing). No fade-in from black, no title card.
+Never open on the whole body or a distant view. Frame 0.0 is a **close-up of the human action**
+(S.1) filling **~75% of the screen**, already **in active motion**. No fade-in from black, no
+title card. The first inside-the-body frame after the dive (S.2) is in turn an **extreme macro**
+of the intervention point, filling ~75% of the screen.
 
 ### 0.2 Full-screen layered background — no empty space
 
-No flat single-colour area anywhere, in any frame. From outside to inside the screen is filled
+No flat single-colour area anywhere, in any frame. In inside-the-body shots the screen is filled
 **100%** with: a skin-toned skin strip → honey-yellow fat globules → striated, fibrous muscle
 layers → in the foreground, the cut-open vessel / organ with visibly thick walls. Add anatomy
 the region needs (bone, nerves); keep the layers filling the frame at every camera position
@@ -63,7 +105,8 @@ Read tool. A successful render or `ffprobe` is not an approval.
 
 ```bash
 mkdir -p qa
-for t in 0.0 0.5 2.0 5.0 9.0 15.0; do
+end=$(ffprobe -v error -show_entries format=duration -of csv=p=0 kanal-2-anatomi/<video-name>/final.mp4)
+for t in 0.0 0.5 2.0 2.5 2.9 3.3 4.0 5.0 6.0 9.0 15.0 $(python -c "print($end-2.0, $end-0.1)"); do
   ffmpeg -y -v error -ss $t -i kanal-2-anatomi/<video-name>/final.mp4 -frames:v 1 qa/t_$t.png
 done
 ```
@@ -72,8 +115,10 @@ Reject a frame if ANY of these is true:
 - text overlaps other text (captions, legal line, anything else) or is cut off;
 - the frame looks empty, or any area is a flat single colour;
 - tissue / material depth is weak (flat shapes, no layering, no volume);
-- at 0.0 or 0.5 s: the framing is a wide shot, or the intervention point covers less than ~75%
-  of the frame, or nothing is moving (compare the two frames);
+- at 0.0 or 0.5 s: no human character or no recognisable everyday action, the framing is a wide
+  shot, the action covers less than ~75% of the frame, or nothing is moving (compare the two);
+- 2.5–3.3 s: a hard cut, black frame or unrelated cross-fade instead of one continuous dive;
+- the last 2.5 s: the camera is not back on the same character, or no result / reaction shows;
 - a callout box or leader line is visible.
 
 On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
@@ -176,8 +221,12 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 
 - [ ] Pre-flight fact check (`dogruluk-denetimi`) done before production; corrections listed last
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL anywhere
-- [ ] 0.0 s is a moving extreme close-up, intervention point ~75% of the frame
-- [ ] Screen 100% filled: skin → fat → striated muscle → thick-walled cut-open vessel / organ
+- [ ] 0.0–2.5 s: stylised human character in warm skin tones doing an everyday action, ~75% of
+      the frame, in motion (never an organ or object alone)
+- [ ] 2.5 s: one continuous eased camera dive into the body, no hard cut
+- [ ] Last 2.5 s: back on the same character, showing a medically true result / reaction
+- [ ] First inside shot is a macro of the intervention point, ~75% of the frame
+- [ ] Inside shots 100% filled: skin → fat → striated muscle → thick-walled cut-open vessel / organ
 - [ ] Vessels, bones, instruments have gradient volume; micro-particles always moving
 - [ ] Camera moves continuously with spring / easeInOut
 - [ ] No callout boxes or leader lines; X-ray dissolve of the outer surface is in the video
@@ -217,7 +266,9 @@ change no rule.
 
 ### Learned retention rules
 
-These apply on top of section 0; none of them relaxes a fixed rule.
+These apply on top of section 0; none of them relaxes a fixed rule. Section S wins where they
+differ: rule 1 applies from the end of the dive (~3.3 s) to 7 s, rule 4 means the most dramatic
+moment of the *human* action, and rule 5's loop goes through the closing character shot.
 
 Source: one Studio screenshot (2026-12-25), a ~22 s Short whose name it does not show (TMJ or
 gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lost in second 4–5**,
@@ -233,7 +284,7 @@ gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lo
 4. **Frame 0 sells the video.** The most dramatic moment, mid-action, with the first caption
    already on screen at 0.0 s.
 5. **No dead ending.** Action keeps moving to the last frame and leads back into frame 0 (loop).
-6. **Extra inspection frames:** 3.0, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
+6. **Extra inspection frames:** 3.3, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
    framing widens or nothing new has happened.
 7. **No silent intro.** The first spoken word and its caption come at ≤ 0.3 s; no title card or
    establishing shot before the voice. State the tension ("should melt, but doesn't") by 3 s.
