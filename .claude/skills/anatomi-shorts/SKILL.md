@@ -1,6 +1,6 @@
 ---
 name: anatomi-shorts
-description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a macro 2.5D anatomical-section illustration style with full-screen layered tissue, a Zack D. Films story structure (human character doing an everyday action at 0.0 s, continuous camera dive into the body at 2.5 s, return to the character for the last 2.5 s), a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
+description: Channel 2 (anatomy / medical procedure) YouTube Shorts. Use whenever the user types /anatomi-shorts or asks for an anatomy, surgery, endoscopy or medical-procedure Short for kanal-2-anatomi. Fixes the render architecture (fast HTML5 2D Canvas + layered gradients + dynamic light/shadow + Playwright/FFmpeg, no Three.js/WebGL), a macro 2.5D anatomical-section illustration style with full-screen layered tissue, a Zack D. Films story structure (human character doing an everyday action at 0.0 s, continuous camera dive into the body at 2.5 s, return to the character for the last 2.5 s; the character is a semi-realistic 2.5D figure in 3/4 view, never a flat front-facing cartoon), a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the natural colour palette, 1080x1920, the 72-78 word script at edge-tts en-US-AndrewNeural +7%, the caption style and the legal disclaimer. Output goes to kanal-2-anatomi/<video-name>/final.mp4.
 ---
 
 # Anatomi Shorts — kanal-2-anatomi house rules
@@ -31,8 +31,17 @@ other rule in this file conflicts with them (0.1–0.6, the learned retention ru
 - Opening on an abstract organ, tissue section, object or graphic alone is **forbidden**.
 - Still a close shot in motion: the face / hand and the action fill **~75%** of the frame,
   recognisable within 0.3 s. No full body, no distant view, no fade-in, no title card.
-- Quality: the same 2.5D volume as the anatomy (gradients, soft shadow, rim light), natural
-  proportions, readable expression. No stick figure, flat icon or empty silhouette.
+- **Karakter tarzı (zorunlu, açılış ve kapanış): 2D çizgi film YASAK → 2.5D yarı-gerçekçi 3/4
+  profil.** A semi-realistic, half-3D stylised human in the Zack D. Films look:
+  - **3/4 side view.** A straight front-facing face is forbidden, and so is any cartoon or anime
+    face (oversized eyes, button or line nose, outline-only features, flat blush circles).
+  - **Realistic anatomical proportions:** eyes at mid-head height and normal size, a nose with
+    bridge, tip and nostril, lips with volume, a defined jaw and chin, an ear with inner folds,
+    a neck that joins the head correctly. The far side of the face is foreshortened.
+  - **Multi-stop warm skin gradients** (at least 4 stops) with one consistent key light and clear
+    shadows on the **nose, cheekbone, jawline and neck**, plus soft highlights and a rim light.
+    Form comes from light and shadow, not from dark outlines.
+  - Readable expression. No stick figure, flat icon or empty silhouette.
 - Original character only, never a real person or an existing film / book / game character.
 - The background behind the character is layered and full-screen (depth, soft light), not a
   flat colour.
@@ -115,6 +124,8 @@ Reject a frame if ANY of these is true:
 - text overlaps other text (captions, legal line, anything else) or is cut off;
 - the frame looks empty, or any area is a flat single colour;
 - tissue / material depth is weak (flat shapes, no layering, no volume);
+- in any character shot: a front-facing, cartoon or anime face, flat skin, or no visible nose,
+  cheekbone, jawline and neck shading;
 - at 0.0 or 0.5 s: no human character or no recognisable everyday action, the framing is a wide
   shot, the action covers less than ~75% of the frame, or nothing is moving (compare the two);
 - 2.5–3.3 s: a hard cut, black frame or unrelated cross-fade instead of one continuous dive;
@@ -223,6 +234,8 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 - [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL anywhere
 - [ ] 0.0–2.5 s: stylised human character in warm skin tones doing an everyday action, ~75% of
       the frame, in motion (never an organ or object alone)
+- [ ] Character (opening and closing): semi-realistic 2.5D **3/4 view**, realistic proportions,
+      multi-stop warm skin shading (nose, cheekbone, jawline, neck); no front-facing cartoon face
 - [ ] 2.5 s: one continuous eased camera dive into the body, no hard cut
 - [ ] Last 2.5 s: back on the same character, showing a medically true result / reaction
 - [ ] First inside shot is a macro of the intervention point, ~75% of the frame
