@@ -1,0 +1,171 @@
+[
+ {
+  "t": 0,
+  "type": "liquid",
+  "dur": 2.6,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 0,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -12
+ },
+ {
+  "t": 2.4,
+  "type": "whoosh",
+  "dur": 0.55,
+  "gain_db": -9
+ },
+ {
+  "t": 2.92,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -7
+ },
+ {
+  "t": 2.93,
+  "type": "liquid",
+  "dur": 1,
+  "gain_db": -7
+ },
+ {
+  "t": 3.55,
+  "type": "whoosh",
+  "dur": 0.5,
+  "gain_db": -13
+ },
+ {
+  "t": 3.7,
+  "type": "suction",
+  "dur": 1.6,
+  "gain_db": -14
+ },
+ {
+  "t": 4.3,
+  "type": "liquid",
+  "dur": 3.3,
+  "gain_db": -13
+ },
+ {
+  "t": 8.55,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -10
+ },
+ {
+  "t": 9.8,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -10
+ },
+ {
+  "t": 10.75,
+  "type": "suction",
+  "dur": 0.7,
+  "gain_db": -9
+ },
+ {
+  "t": 11.4,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 11.6,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 12.6,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 12.8,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 13.8,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 14,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 15,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 15.2,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 16.2,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 16.4,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 17.4,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 17.6,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 18.6,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -12
+ },
+ {
+  "t": 18.8,
+  "type": "liquid",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 15,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -13
+ },
+ {
+  "t": 19.3,
+  "type": "whoosh",
+  "dur": 1,
+  "gain_db": -10
+ },
+ {
+  "t": 20.6,
+  "type": "liquid",
+  "dur": 1.4,
+  "gain_db": -16
+ }
+]
