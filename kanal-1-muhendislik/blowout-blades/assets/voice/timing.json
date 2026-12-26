@@ -1,0 +1,355 @@
+{
+ "duration": 23.3333,
+ "words": [
+  {
+   "text": "This",
+   "start": 0.1,
+   "end": 0.357
+  },
+  {
+   "text": "oil",
+   "start": 0.38,
+   "end": 0.626
+  },
+  {
+   "text": "well",
+   "start": 0.637,
+   "end": 0.894
+  },
+  {
+   "text": "is",
+   "start": 0.918,
+   "end": 1.011
+  },
+  {
+   "text": "about",
+   "start": 1.023,
+   "end": 1.233
+  },
+  {
+   "text": "to",
+   "start": 1.245,
+   "end": 1.338
+  },
+  {
+   "text": "explode.",
+   "start": 1.35,
+   "end": 1.864
+  },
+  {
+   "text": "Two",
+   "start": 1.974,
+   "end": 2.172
+  },
+  {
+   "text": "giant",
+   "start": 2.184,
+   "end": 2.488
+  },
+  {
+   "text": "blades",
+   "start": 2.499,
+   "end": 2.815
+  },
+  {
+   "text": "are",
+   "start": 2.826,
+   "end": 2.908
+  },
+  {
+   "text": "the",
+   "start": 2.92,
+   "end": 2.99
+  },
+  {
+   "text": "last",
+   "start": 3.002,
+   "end": 3.317
+  },
+  {
+   "text": "defense.",
+   "start": 3.329,
+   "end": 3.889
+  },
+  {
+   "text": "Gas",
+   "start": 3.999,
+   "end": 4.373
+  },
+  {
+   "text": "is",
+   "start": 4.385,
+   "end": 4.49
+  },
+  {
+   "text": "racing",
+   "start": 4.502,
+   "end": 4.84
+  },
+  {
+   "text": "up",
+   "start": 4.852,
+   "end": 4.957
+  },
+  {
+   "text": "from",
+   "start": 4.969,
+   "end": 5.086
+  },
+  {
+   "text": "miles",
+   "start": 5.097,
+   "end": 5.401
+  },
+  {
+   "text": "below.",
+   "start": 5.413,
+   "end": 5.752
+  },
+  {
+   "text": "One",
+   "start": 5.862,
+   "end": 6.096
+  },
+  {
+   "text": "spark",
+   "start": 6.108,
+   "end": 6.376
+  },
+  {
+   "text": "on",
+   "start": 6.388,
+   "end": 6.458
+  },
+  {
+   "text": "the",
+   "start": 6.47,
+   "end": 6.563
+  },
+  {
+   "text": "rig,",
+   "start": 6.575,
+   "end": 6.867
+  },
+  {
+   "text": "and",
+   "start": 6.977,
+   "end": 7.082
+  },
+  {
+   "text": "everything",
+   "start": 7.094,
+   "end": 7.515
+  },
+  {
+   "text": "burns.",
+   "start": 7.526,
+   "end": 7.958
+  },
+  {
+   "text": "In 2010,",
+   "start": 8.068,
+   "end": 9.085
+  },
+  {
+   "text": "Deepwater",
+   "start": 9.195,
+   "end": 9.639
+  },
+  {
+   "text": "Horizon",
+   "start": 9.651,
+   "end": 10.141
+  },
+  {
+   "text": "lost",
+   "start": 10.153,
+   "end": 10.422
+  },
+  {
+   "text": "this",
+   "start": 10.433,
+   "end": 10.573
+  },
+  {
+   "text": "fight.",
+   "start": 10.585,
+   "end": 10.982
+  },
+  {
+   "text": "Oil",
+   "start": 11.092,
+   "end": 11.384
+  },
+  {
+   "text": "gushed",
+   "start": 11.396,
+   "end": 11.641
+  },
+  {
+   "text": "for",
+   "start": 11.653,
+   "end": 11.781
+  },
+  {
+   "text": "87 days.",
+   "start": 11.793,
+   "end": 12.646
+  },
+  {
+   "text": "First,",
+   "start": 12.756,
+   "end": 13.281
+  },
+  {
+   "text": "a",
+   "start": 13.391,
+   "end": 13.403
+  },
+  {
+   "text": "rubber",
+   "start": 13.415,
+   "end": 13.707
+  },
+  {
+   "text": "ring",
+   "start": 13.718,
+   "end": 13.917
+  },
+  {
+   "text": "squeezes",
+   "start": 13.94,
+   "end": 14.396
+  },
+  {
+   "text": "the",
+   "start": 14.408,
+   "end": 14.501
+  },
+  {
+   "text": "pipe.",
+   "start": 14.513,
+   "end": 14.875
+  },
+  {
+   "text": "If",
+   "start": 14.985,
+   "end": 15.172
+  },
+  {
+   "text": "pressure",
+   "start": 15.183,
+   "end": 15.522
+  },
+  {
+   "text": "still",
+   "start": 15.534,
+   "end": 15.803
+  },
+  {
+   "text": "wins,",
+   "start": 15.814,
+   "end": 16.13
+  },
+  {
+   "text": "hydraulic",
+   "start": 16.24,
+   "end": 16.73
+  },
+  {
+   "text": "rams",
+   "start": 16.742,
+   "end": 16.987
+  },
+  {
+   "text": "fire.",
+   "start": 16.999,
+   "end": 17.373
+  },
+  {
+   "text": "Blades",
+   "start": 17.483,
+   "end": 17.833
+  },
+  {
+   "text": "bite",
+   "start": 17.845,
+   "end": 18.032
+  },
+  {
+   "text": "thick",
+   "start": 18.043,
+   "end": 18.265
+  },
+  {
+   "text": "steel",
+   "start": 18.277,
+   "end": 18.557
+  },
+  {
+   "text": "from",
+   "start": 18.569,
+   "end": 18.709
+  },
+  {
+   "text": "both",
+   "start": 18.721,
+   "end": 18.955
+  },
+  {
+   "text": "sides.",
+   "start": 18.966,
+   "end": 19.48
+  },
+  {
+   "text": "The",
+   "start": 19.59,
+   "end": 19.754
+  },
+  {
+   "text": "pipe",
+   "start": 19.765,
+   "end": 19.999
+  },
+  {
+   "text": "snaps.",
+   "start": 20.011,
+   "end": 20.525
+  },
+  {
+   "text": "The",
+   "start": 20.635,
+   "end": 20.776
+  },
+  {
+   "text": "hole",
+   "start": 20.787,
+   "end": 21.009
+  },
+  {
+   "text": "seals.",
+   "start": 21.021,
+   "end": 21.488
+  },
+  {
+   "text": "The",
+   "start": 21.598,
+   "end": 21.75
+  },
+  {
+   "text": "monster",
+   "start": 21.762,
+   "end": 22.077
+  },
+  {
+   "text": "stays",
+   "start": 22.089,
+   "end": 22.381
+  },
+  {
+   "text": "buried.",
+   "start": 22.392,
+   "end": 22.79
+  }
+ ]
+}

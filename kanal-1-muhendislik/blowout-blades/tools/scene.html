@@ -1,0 +1,373 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+const W=1080,H=1920,cv=document.getElementById('c'),main=cv.getContext('2d',{alpha:false});
+let ctx=main;
+const TAU=Math.PI*2, clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x, lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const eout=t=>1-Math.pow(1-clamp(t),3);
+const seg=(t,a,b)=>clamp((t-a)/(b-a)), sm=(t,a,b)=>ease(seg(t,a,b));
+const spring=(s,w=12,z=.55)=>{if(s<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*s)*(Math.cos(wd*s)+(z*w/wd)*Math.sin(wd*s))};
+const imp=(t,a,g,d=6)=>t<a?0:g*Math.exp(-(t-a)*d);
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const R=(()=>{const r=rng(31);return Array.from({length:6000},()=>r())})();
+const cnv=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
+
+/* ---------- sprites & textures ---------- */
+function blob(stops,s=128){const c=cnv(s,s),g=c.getContext('2d'),gr=g.createRadialGradient(s/2,s/2,0,s/2,s/2,s/2);stops.forEach(a=>gr.addColorStop(...a));g.fillStyle=gr;g.fillRect(0,0,s,s);return c}
+const FIRE=blob([[0,'rgba(255,250,215,1)'],[.25,'rgba(255,196,60,.95)'],[.6,'rgba(232,84,20,.55)'],[1,'rgba(150,20,0,0)']]);
+const HOT=blob([[0,'rgba(255,245,210,1)'],[.3,'rgba(255,160,40,.8)'],[1,'rgba(255,80,0,0)']]);
+const COOL=blob([[0,'rgba(235,252,255,1)'],[.3,'rgba(90,200,255,.65)'],[1,'rgba(30,120,220,0)']]);
+const SMOKE=blob([[0,'rgba(20,17,18,.92)'],[.55,'rgba(28,24,26,.6)'],[1,'rgba(30,26,28,0)']]);
+function noise(seed,n,streak){const c=cnv(256,256),g=c.getContext('2d'),r=rng(seed);
+  for(let i=0;i<n;i++){const v=r()<.5?0:255;g.fillStyle=`rgba(${v},${v},${v},${.04+r()*.13})`;const x=r()*256,y=r()*256;
+    if(streak)g.fillRect(x,y,8+r()*60,1);else{g.beginPath();g.arc(x,y,.5+r()*r()*3,0,TAU);g.fill()}}return c}
+const BRUSH=noise(3,2600,true), GRIT=noise(8,2400,false);
+
+/* ---------- bloom layer ---------- */
+const EM=cnv(270,480),em=EM.getContext('2d'),EB=cnv(270,480),eb=EB.getContext('2d');
+let CAM={x:540,y:900,z:1,ox:540,oy:880};
+function world(g,k=1){g.setTransform(CAM.z*k,0,0,CAM.z*k,(CAM.ox-CAM.x*CAM.z)*k,(CAM.oy-CAM.y*CAM.z)*k)}
+function light(sprite,x,y,r,a=1,both=true){if(a<=.01||r<=0)return;a=Math.min(1,a);
+  ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=a;ctx.drawImage(sprite,x-r,y-r,2*r,2*r);ctx.restore();
+  if(both){em.save();world(em,.25);em.globalAlpha=a*.8;em.drawImage(sprite,x-r*.7,y-r*.7,1.4*r,1.4*r);em.restore()}}
+function streak(x1,y1,x2,y2,color,w){
+  for(const g of[ctx,em]){if(g===em){em.save();world(em,.25)}g.strokeStyle=color;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke();if(g===em)em.restore()}}
+
+/* ---------- shapes ---------- */
+function path(pts){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath()}
+function lg(x0,y0,x1,y1,stops){const g=ctx.createLinearGradient(x0,y0,x1,y1);stops.forEach(s=>g.addColorStop(s[0],s[1]));return g}
+function fill(pts,f,stroke,lw){path(pts);ctx.fillStyle=f;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||3;ctx.lineJoin='round';ctx.stroke()}}
+function texture(pts,img,a,s=1){ctx.save();path(pts);ctx.clip();ctx.globalAlpha=a;const p=ctx.createPattern(img,'repeat');p.setTransform(new DOMMatrix([s,0,0,s,0,0]));ctx.fillStyle=p;ctx.fillRect(-1500,-5200,4200,8400);ctx.restore()}
+const rect=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];
+function cyl(x,y,w,h,c,vertical=true){ // cylinder shading across the short axis
+  const s=[[0,c[0]],[.18,c[1]],[.34,c[2]],[.55,c[1]],[.85,c[0]],[1,c[3]||c[0]]];
+  ctx.fillStyle=vertical?lg(x,0,x+w,0,s):lg(0,y,0,y+h,s);ctx.fillRect(x,y,w,h)}
+function bolt(x,y,r){ctx.fillStyle='rgba(0,0,0,.55)';ctx.beginPath();ctx.arc(x+r*.25,y+r*.35,r*1.12,0,TAU);ctx.fill();
+  const g=ctx.createRadialGradient(x-r*.4,y-r*.5,1,x,y,r);g.addColorStop(0,'#f2f6fa');g.addColorStop(.45,'#8d9aa8');g.addColorStop(1,'#283039');
+  ctx.fillStyle=g;ctx.beginPath();for(let i=0;i<6;i++)ctx.lineTo(x+r*Math.cos(i*TAU/6+.3),y+r*Math.sin(i*TAU/6+.3));ctx.fill()}
+const STEEL=['#27313c','#8d9cab','#f4f9ff','#141a21'], CHROME=['#4b5866','#c9d6e2','#ffffff','#323c47'];
+
+/* ---------- timing (anchored on the spoken words) ---------- */
+let WORDS=[],GROUPS=[],T={},DUR=23,KEYS=[],EVENTS={};
+function setWords(w){WORDS=w;GROUPS=[];let g=[];
+  w.forEach((x,i)=>{g.push(x);const len=g.map(o=>o.text).join(' ').length,end=/[.,:!?]$/;
+    if(end.test(x.text)||g.length>=3||(len>=12&&!end.test((w[i+1]||{}).text||''))){GROUPS.push(g);g=[]}});
+  if(g.length)GROUPS.push(g);
+  const at=(s,n=0)=>w.filter(x=>x.text.replace(/[.,]/g,'').toLowerCase().startsWith(s))[n].start;
+  T={blades:at('two'),gas:at('gas'),spark:at('one'),burns:at('burns'),y2010:at('in 2010'),oil:at('gushed'),first:at('first'),
+     if:at('if'),fire:at('fire'),bite:at('blades',1),snap:at('snaps'),hole:at('hole'),monster:at('monster')};
+  DUR=Math.round((w[w.length-1].end+.55)*60)/60;
+  KEYS=[ // t, cx, cy, zoom
+    [0,540,905,1.30],[T.blades-.15,540,905,1.40],[T.blades+.45,400,890,1.85],[T.blades+1.15,415,885,1.92],[T.blades+1.75,680,925,1.92],
+    [T.gas+.1,540,960,1.12],[T.gas+1.1,540,1270,1.22],
+    [T.spark-.25,540,1180,1.24],[T.spark+.55,540,-3490,1.30],
+    [T.y2010,540,-3500,1.36],[T.oil+1.3,540,-3380,1.44],
+    [T.first-.75,540,-3340,1.44],[T.first+.15,540,520,1.22],
+    [T.if-.1,540,500,1.34],[T.if+.8,540,900,1.02],
+    [T.fire+.1,540,900,1.06],[T.bite+1.0,540,900,1.34],
+    [T.snap-.05,540,900,1.46],[T.snap+.5,540,880,1.18],
+    [T.hole+.3,540,1010,1.22],[T.monster+.4,540,960,1.10],[DUR,540,905,1.30]];
+  EVENTS=Object.assign({DUR},T);
+}
+function setCam(t){
+  let i=0;while(i<KEYS.length-2&&t>KEYS[i+1][0])i++;
+  const a=KEYS[i],b=KEYS[i+1],u=ease(seg(t,a[0],b[0]));
+  const shake=imp(t,0,1.3,2.2)+.35*(1-seg(t,T.blades-.1,T.blades+.3))+imp(t,T.blades+1.0,.8,8)+imp(t,T.blades+1.75,.7,8)+imp(t,T.gas,1.2,4)+imp(t,T.spark+.5,2.2,3)+imp(t,T.y2010,1.6,3)+imp(t,T.fire,.8)
+    +.3*sm(t,T.bite,T.bite+.2)*(1-seg(t,T.snap,T.snap+.1))+imp(t,T.snap,2.6,4.5)+imp(t,T.hole+.1,1,4);
+  CAM={x:lerp(a[1],b[1],u),y:lerp(a[2],b[2],u),z:lerp(a[3],b[3],u)*(1+.012*Math.sin(t*2.1)+imp(t,T.snap,.07,5)),
+       ox:540+shake*17*Math.sin(t*91),oy:880+shake*21*Math.sin(t*113+1),shake,
+       speed:Math.abs(b[2]-a[2])*(u>0&&u<1?(u<.5?12*u*u:12*(1-u)*(1-u)):0)/(b[0]-a[0])};
+}
+
+/* ---------- mechanism state ---------- */
+const PR=105; // pipe radius
+function state(t){
+  // g = blade edge distance from the pipe axis (PR = touching, <0 = overlapped / sealed)
+  let g;
+  if(t<T.blades-.15) g=lerp(78,52,sm(t,0,T.blades-.15))+3*Math.sin(t*46);
+  else if(t<T.fire) g=lerp(52,230,sm(t,T.blades-.1,T.blades+.45))-55*imp(t,T.blades+1.0,1,7)-45*imp(t,T.blades+1.75,1,7);
+  else if(t<T.bite) g=lerp(230,118,eout(seg(t,T.fire,T.bite)));
+  else if(t<T.snap) g=lerp(105,12,Math.pow(seg(t,T.bite,T.snap),.8))+2.5*Math.sin(t*60);
+  else g=-4+16*(1-spring(t-T.snap,26,.45));
+  const cut=seg(t,T.snap,T.snap+.12);
+  const ann=sm(t,T.first+.45,T.first+1.55)*(1-.0*t);
+  const seal=sm(t,T.hole,T.hole+.5);
+  const press=.55+.45*sm(t,T.gas,T.gas+1.2);
+  return {t,g,cut,ann:t<T.first-1?0:ann,seal,press,fire:sm(t,T.fire-.2,T.fire+.2)+(t<T.blades?1-sm(t,T.blades-.2,T.blades+.2):0)};
+}
+
+/* ---------- underwater world ---------- */
+function sea(t){
+  ctx.setTransform(1,0,0,1,0,0);
+  const depth=clamp((CAM.y+3600)/4400);
+  ctx.fillStyle=lg(0,0,0,H,[[0,depth<.3?'#1a0d14':'#0a3654'],[.5,depth<.3?'#3b1a14':'#062238'],[1,'#020a14']]);ctx.fillRect(0,0,W,H);
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<6;i++){const x=(R[i]*1400+Math.sin(t*.4+i)*70)-160;
+    ctx.fillStyle=lg(0,0,0,1500,[[0,`rgba(90,190,230,${.09*depth})`],[1,'rgba(90,190,230,0)']]);
+    fill([[x,-20],[x+70,-20],[x+330,1500],[x+120,1500]],ctx.fillStyle)}
+  ctx.restore();
+  for(let i=0;i<150;i++){const z=.3+R[i+20]*.9,x=((R[i+200]*1300+t*14*z)%1300)-100,y=((R[i+400]*2100-t*30*z-CAM.y*.3*z)%2100+2100)%2100-90;
+    ctx.fillStyle=`rgba(180,230,255,${.08+.22*R[i+600]})`;ctx.beginPath();ctx.arc(x,y,1+3*z*R[i+800],0,TAU);ctx.fill()}
+  // far seabed silhouettes
+  const by=880+(2150-CAM.y)*CAM.z*.6;
+  if(by<H){ctx.fillStyle='#04111f';ctx.beginPath();ctx.moveTo(0,H);for(let x=0;x<=1080;x+=60)ctx.lineTo(x,by-60*R[x/60+900]-40);ctx.lineTo(1080,H);ctx.fill()}
+}
+function riser(t){
+  // pipe column between the stack and the rig
+  cyl(330,-3150,420,3190,['#0c2030','#35607c','#9fc8de','#06131f']);
+  texture(rect(330,-3150,420,3190),BRUSH,.5,2);
+  for(let y=-3050;y<40;y+=330){cyl(295,y,490,66,STEEL);for(let x=325;x<780;x+=72)bolt(x,y+33,13)}
+  for(const x of[230,850]){cyl(x-22,-3150,44,3200,['#10161d','#46535f','#97a6b4']);}
+  for(let i=0;i<60;i++){const y=-((t*900+R[i+1000]*3200)%3200)+20;light(HOT,470+140*R[i+1100],y,10+16*R[i+1200],.55,i%3===0)}
+}
+
+/* ---------- blowout preventer stack ---------- */
+const BL=130,BRr=950; // body
+function body(S){
+  const t=S.t;
+  const outer=[[210,0],[870,0],[900,90],[1010,110],[1050,200],[1050,610],[1010,660],[1130,690],[1160,760],[1160,1060],[1130,1120],[1000,1150],[1060,1200],[1060,1690],[980,1760],[870,1790],[870,2120],[210,2120],[210,1790],[100,1760],[20,1690],[20,1200],[80,1150],[-50,1120],[-80,1060],[-80,760],[-50,690],[70,660],[30,610],[30,200],[70,110],[180,90]];
+  ctx.save();ctx.translate(14,20);fill(outer,'rgba(0,0,0,.5)');ctx.restore();
+  fill(outer,lg(-80,0,1160,0,[[0,'#3a1206'],[.12,'#b8450f'],[.24,'#ff9a2e'],[.42,'#c4500f'],[.7,'#8c300a'],[.9,'#d9691c'],[1,'#3a1206']]),'#ffb75a',5);
+  texture(outer,GRIT,.85,2.2);texture(outer,BRUSH,.35,2);
+  // flanges with bolts
+  for(const y of[62,640,1140,1745]){cyl(-20,y,1120,74,['#2a1006','#c8540f','#ffc06a','#1c0a04']);
+    ctx.fillStyle='rgba(0,0,0,.45)';ctx.fillRect(-20,y+74,1120,14);for(let x=25;x<1080;x+=103)bolt(x,y+37,21)}
+  // cut-away windows (x-ray)
+  const win=(pts)=>{fill(pts,lg(0,pts[0][1],0,pts[2][1],[[0,'#05080d'],[.5,'#132130'],[1,'#05080d']]));
+    ctx.save();path(pts);ctx.clip();ctx.strokeStyle='rgba(0,0,0,.75)';ctx.lineWidth=46;path(pts);ctx.stroke();ctx.restore();
+    fill(pts,'rgba(0,0,0,0)','#ffd08a',7)};
+  win([[285,150],[795,150],[960,240],[960,520],[795,600],[285,600],[120,520],[120,240]]);
+  win([[330,735],[750,735],[1100,735],[1100,1070],[750,1070],[330,1070],[-20,1070],[-20,735]]);
+  win([[320,1240],[760,1240],[990,1300],[990,1610],[760,1670],[320,1670],[90,1610],[90,1300]]);
+  // vertical bore
+  for(const[y0,y1]of[[-40,150],[600,735],[1070,1240],[1670,2120]]){
+    ctx.fillStyle=lg(330,0,750,0,[[0,'#020406'],[.5,'#162432'],[1,'#020406']]);ctx.fillRect(330,y0,420,y1-y0);
+    ctx.fillStyle='#ffd08a';ctx.fillRect(324,y0,7,y1-y0);ctx.fillRect(749,y0,7,y1-y0)}
+  // status lamps
+  for(const[x,y]of[[75,705],[1005,705],[75,1105],[1005,1105]]){const on=t>T.fire&&t<T.hole+1?(Math.sin(t*22)>0?1:.2):.5;light(HOT,x,y,44,on)}
+}
+function gasColumn(S){
+  // gas and mud racing upward through the annulus and the pipe
+  const t=S.t, sealed=S.seal;
+  for(let i=0;i<330;i++){
+    const inPipe=i%3===0, sp=(620+520*R[i+1300])*S.press;
+    let y=2150-((R[i+1400]*2200+t*sp)%2200);
+    let x=inPipe?540+(R[i+1500]-.5)*130:(i%2?345+R[i+1500]*70:665+R[i+1500]*70);
+    const squeeze=S.ann>0&&y<430&&!inPipe; if(squeeze&&S.ann>.6)continue;
+    if(y<945){ if(sealed>.5){ // trapped under the rams: boil back
+          y=955+((R[i+1400]*1700+t*sp*.35)%230); x=350+((R[i+1600]*380+Math.sin(t*9+i)*30+380)%380)} }
+    const r=7+19*R[i+1700];
+    light(HOT,x+9*Math.sin(t*11+i),y,r*1.7,.5*S.press,i%4===0);
+    if(i%5===0){ctx.strokeStyle='rgba(255,230,180,.7)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r*.55,0,TAU);ctx.stroke()}
+  }
+  const k=seg(t,T.gas-.2,T.spark);
+  if(k>0&&k<1){const y=lerp(2100,960,k);for(const x of[405,540,675]){light(HOT,x,y,200,.9);light(FIRE,x,y+40,120,.9)}
+    for(let i=0;i<60;i++){const x=345+390*R[i+5000],yy=y+260*R[i+5100]*R[i+5100];streak(x,yy,x,yy+40+90*R[i+5200],'rgba(255,190,70,.8)',4+5*R[i+5300])}}
+  for(let i=0;i<9;i++){const y=2150-((t*760+i*245)%2200); if(sealed>.5&&y<1000)continue; light(HOT,540,y,190,.2*S.press,false)}
+}
+function pipeSeg(y0,y1){cyl(540-PR,y0,2*PR,y1-y0,STEEL);texture(rect(540-PR,y0,2*PR,y1-y0),BRUSH,.55,1.4);
+  ctx.fillStyle='rgba(255,255,255,.55)';ctx.fillRect(540-PR+62,y0,9,y1-y0)}
+function pipe(S){
+  const t=S.t, lift=S.t>T.snap?215*spring(t-T.snap,14,.5):0, tilt=S.t>T.snap?.085*spring(t-T.snap,9,.4):0;
+  pipeSeg(905,2130);
+  ctx.save();ctx.translate(540,905-lift);ctx.rotate(tilt);ctx.translate(-540,-905);
+  pipeSeg(-90,906);cyl(540-PR-26,-20,2*PR+52,70,STEEL);
+  ctx.restore();
+  if(S.cut>0){const a=1-sm(t,T.snap+.3,T.snap+2.2);
+    for(const y of[905-lift,912]){ctx.fillStyle=lg(540-PR,0,540+PR,0,[[0,'#7a1c00'],[.5,a>.3?'#fff2c0':'#c0461a'],[1,'#7a1c00']]);ctx.fillRect(540-PR,y-9,2*PR,18);
+      if(y<900)light(HOT,540,y,130,a*.6)}}
+}
+function ram(S,side){ // side -1 = left, +1 = right
+  const t=S.t,g=S.g,edge=540+side*g,y=side<0?882:928,H2=138;
+  const bx=edge+side*150, far=edge+side*300; // blade base / back of the block
+  // hydraulic cylinder fixed in the body
+  const cx0=side<0?-65:895, cw=250;
+  cyl(cx0,745,cw,315,['#2b0505','#b11a12','#ff6a52','#1a0202'],false);
+  texture(rect(cx0,745,cw,315),BRUSH,.45,1.5);
+  for(const x of[cx0,cx0+cw-34]){cyl(x,728,34,349,STEEL,true);for(let k=0;k<4;k++)bolt(x+17,760+k*94,11)}
+  // window showing pressurised fluid behind the piston
+  const travel=clamp((230-g)/240), wx=cx0+46,ww=cw-92;
+  ctx.fillStyle='#06080c';ctx.fillRect(wx,838,ww,130);
+  const fw=ww*(.2+.65*travel), fx=side<0?wx:wx+ww-fw;
+  ctx.fillStyle=lg(0,838,0,968,[[0,'#0a4f7a'],[.45,'#57d8ff'],[1,'#0a4f7a']]);ctx.fillRect(fx,838,fw,130);
+  cyl(side<0?fx+fw:fx-34,832,34,142,CHROME);
+  if(S.fire>0){for(let i=0;i<14;i++){const u=(R[i+1800]+t*1.9)%1;light(COOL,side<0?wx+u*fw:wx+ww-u*fw,850+105*R[i+1850],16,S.fire*.7,false)}
+    light(COOL,fx+fw/2,903,150,.38*Math.min(1,S.fire),false)}
+  // chrome piston rod
+  const r0=side<0?cx0+cw-20:far-20, r1=side<0?far+20:cx0+20;
+  if(r1>r0){cyl(r0,y-52,r1-r0,104,CHROME,false);ctx.fillStyle='rgba(255,255,255,.7)';ctx.fillRect(r0,y-22,r1-r0,8)}
+  // ram block + blade
+  const block=[[far,y-H2],[bx+side*46,y-H2],[bx+side*46,y+H2],[far,y+H2]];
+  fill(block,lg(0,y-H2,0,y+H2,[[0,'#8f9fb0'],[.16,'#e8f1f9'],[.3,'#66768a'],[.75,'#27313f'],[1,'#0d131b']]),'#eaf4ff',4);
+  texture(block,BRUSH,.55,1.3);
+  fill([[far-side*30,y-H2],[far-side*62,y-H2],[far-side*62,y+H2],[far-side*30,y+H2]],'#ffc51c','#1a1200',3);
+  for(const dy of[-90,90]){bolt(far-side*105,y+dy,20)}
+  const top=y-H2+4, bot=y+H2-4;
+  const blade=[[bx,top],[edge,y-14],[edge,y+14],[bx,bot]];
+  fill(blade,lg(edge,y-110,bx,y+110,[[0,'#ffffff'],[.2,'#9fb0c2'],[.45,'#f7fbff'],[.7,'#66788c'],[1,'#c9d6e2']]),'#ffffff',4);
+  texture(blade,BRUSH,.5,1.2);
+  ctx.strokeStyle='#fff';ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(bx,top);ctx.lineTo(edge,y-10);ctx.lineTo(edge,y+10);ctx.stroke();
+}
+function rams(S){
+  // motion trail while the rams are slamming in
+  const moving=(S.t>T.fire&&S.t<T.bite)||(S.t>T.snap&&S.t<T.snap+.16);
+  if(moving)for(const k of[3,2,1]){ctx.globalAlpha=.16;const p=state(S.t-k*.028);ram(p,-1);ram(p,1)}
+  ctx.globalAlpha=1;ram(S,-1);ram(S,1);
+}
+function contact(S){
+  const t=S.t; const biting=(t<T.blades-.1)||(t>=T.bite&&t<T.snap+.45);
+  if(biting){
+    const k=t<T.blades?1-sm(t,T.blades-.3,T.blades-.1):1-sm(t,T.snap+.1,T.snap+.45);
+    for(const side of[-1,1]){const x=540+side*Math.max(20,Math.min(PR,S.g+4)),y=side<0?884:926;
+      light(HOT,x,y,78+22*Math.sin(t*37+side),.75*k);light(FIRE,x,y,34,k);
+      if(S.g<PR&&t<T.snap){const nx=540+side*PR,d=PR-Math.max(S.g,8);
+        fill([[nx,y-20-d*.9],[nx-side*d,y],[nx,y+20+d*.9]],'#140603','#ff9b30',8)}
+      for(let i=0;i<95;i++){const j=i+(side>0?100:0),life=.22+.4*R[j+2000],ph=((t+R[j+2100])%life),u=ph/life;
+        const an=(R[j+2200]-.5)*2.9+(side<0?Math.PI:0),v=520+1300*R[j+2300];
+        const px=x+Math.cos(an)*v*ph, py=y+Math.sin(an)*v*ph+1500*ph*ph;
+        const vx=Math.cos(an)*v, vy=Math.sin(an)*v+3000*ph;
+        streak(px-vx*.028,py-vy*.028,px,py,`rgba(255,${210-u*150|0},${90-u*90|0},${k*(1-u)})`,7*(1-u)+1)}
+      // gas screaming out of the wound
+      for(let i=0;i<22;i++){const u=(R[i+2400+(side>0?30:0)]+t*2.3)%1;
+        light(COOL,x+side*u*250,y-u*u*230-30*R[i+2500],18+60*u,.45*k*(1-u),false)}}
+  }
+  // the snap: flash, shockwave, shrapnel
+  const s=t-T.snap;
+  if(s>=0&&s<1.2){light(HOT,540,905,700,Math.exp(-s*11));light(FIRE,540,905,300,Math.exp(-s*9));
+    ctx.save();ctx.strokeStyle=`rgba(255,240,205,${Math.exp(-s*3.5)})`;ctx.lineWidth=26*Math.exp(-s*3)+2;ctx.beginPath();ctx.ellipse(540,905,80+s*1500,40+s*560,0,0,TAU);ctx.stroke();ctx.restore();
+    for(let i=0;i<150;i++){const an=R[i+2600]*TAU,v=300+1700*R[i+2700],px=540+Math.cos(an)*v*s,py=905+Math.sin(an)*v*s*.8+900*s*s;
+      streak(px-Math.cos(an)*v*.022,py-Math.sin(an)*v*.022,px,py,`rgba(255,${200+40*R[i]|0},120,${Math.max(0,1-s/1.1)})`,3+6*R[i+2800])}}
+  // sealed: pressure hammers the underside of the rams
+  if(S.seal>0&&t>T.hole){for(let i=0;i<3;i++){const u=((t-T.hole)*1.7+i/3)%1;
+    ctx.strokeStyle=`rgba(255,170,60,${(1-u)*.9})`;ctx.lineWidth=10*(1-u)+2;ctx.beginPath();ctx.ellipse(540,1085-u*20,90+u*330,14+u*70,0,0,Math.PI);ctx.stroke()}
+    light(HOT,540,1140,220,.22+.12*Math.sin(t*19),false)}
+}
+function annular(S){
+  const t=S.t,a=S.ann,gap=lerp(175,PR-6,a)+(a>=1?2*Math.sin(t*30):0);
+  for(const side of[-1,1]){
+    const e=540+side*gap, o=540+side*390;
+    const rub=[[o,205],[e+side*70,232],[e+side*8,300],[e,375],[e+side*8,450],[e+side*70,518],[o,545]];
+    fill(rub,lg(0,205,0,545,[[0,'#3b0d10'],[.22,'#c33a32'],[.38,'#ff8a6a'],[.55,'#8d1f1f'],[1,'#22070a']]),a>0?'#9ff0ff':'#ff9a80',a>0?4+4*a:3);
+    texture(rub,GRIT,.6,1.2);
+    ctx.save();path(rub);ctx.clip();
+    for(const y of[262,488]){cyl(Math.min(e+side*30,o),y-14,Math.abs(o-e-side*30),28,STEEL,false)}
+    ctx.strokeStyle='rgba(0,0,0,.45)';ctx.lineWidth=9;for(let k=1;k<4;k++){ctx.beginPath();ctx.ellipse(o,375,Math.abs(o-e)*k/4,170*k/4+20,0,0,TAU);ctx.stroke()}
+    ctx.restore();
+    cyl(side<0?90:830,545,160,40,['#0a4f7a','#57d8ff','#e6fbff'],false);
+  }
+  const s=t-(T.first+1.5); if(s>0&&s<.5)light(COOL,540,375,230,.35*(1-s*2),false);
+  if(a>.2&&a<1)for(let i=0;i<40;i++){const side=i%2?1:-1,u=(R[i+2900]+t*2)%1;
+    streak(540+side*(gap+4),300+150*R[i+3000],540+side*(gap+4)+side*u*70,300+150*R[i+3000]-u*60,`rgba(150,235,255,${(1-u)*a})`,3)}
+}
+function lowerRams(S){
+  for(const side of[-1,1]){const e=540+side*(PR+34),o=540+side*420;
+    const b=[[o,1340],[e,1340],[e-side*30,1455],[e,1570],[o,1570]];
+    fill(b,lg(0,1340,0,1570,[[0,'#dbe6f0'],[.2,'#6b7b8d'],[1,'#141b24']]),'#eaf4ff',3);texture(b,BRUSH,.5,1.3);
+    cyl(side<0?60:920,1400,100,110,CHROME,false);bolt(o-side*80,1390,18);bolt(o-side*80,1520,18)}
+}
+
+/* ---------- surface rig ---------- */
+const FL=cnv(540,960),fl=FL.getContext('2d');
+function flames(t,x,y,spread,size,k,n,seed){
+  if(k<=.01)return;
+  for(let i=0;i<n;i++){const j=seed+i,life=.55+.6*R[j],u=((t/life)+R[j+100])%1;
+    const px=x+(R[j+200]-.5)*spread*(1-u*.35), py=y-u*size*(1.5+1.1*R[j+300]), h=size*(.68-.38*u)*(.7+.6*R[j+400]), w=h*.29, sway=Math.sin(t*9+j)*w*.9;
+    const col=u<.25?'255,214,90':u<.55?'255,128,26':'190,40,8';const ctx=fl;
+    ctx.fillStyle=`rgba(${col},${k*(1-u)*.82})`;ctx.beginPath();ctx.moveTo(px+sway,py-h);
+    ctx.bezierCurveTo(px+w*.3,py-h*.45,px+w,py-h*.15,px,py+w*.7);ctx.bezierCurveTo(px-w,py-h*.15,px-w*.3,py-h*.45,px+sway,py-h);ctx.fill();
+    if(i%4===0)light(HOT,px,py,h*.5,k*(1-u)*.28)}
+}
+function smoke(t,x,y,size,k,n,seed){
+  for(let i=0;i<n;i++){const j=seed+i,u=((t*.28)+R[j])%1,px=x+(R[j+100]-.5)*260+u*u*480,py=y-u*900-60,r=90+u*260;
+    ctx.globalAlpha=k*(1-u)*.9;ctx.drawImage(SMOKE,px-r,py-r,2*r,2*r)}ctx.globalAlpha=1;
+}
+function rig(S){
+  const t=S.t; if(CAM.y>-2000)return;
+  const sea=-3050, boom=T.spark+.5, on=sm(t,boom,boom+.25), big=sm(t,T.y2010,T.y2010+.3);
+  // sky + glow + ocean
+  ctx.fillStyle=lg(0,-4700,0,sea,[[0,'#0b0b1c'],[.6,'#2b1b2e'],[1,'#7a3a24']]);ctx.fillRect(-600,-5000,2300,5000+sea);
+  light(HOT,540,-3560,900,.26*on+.1*big,false);
+  smoke(t,560,-3600,0,on*.95,34,3100);
+  // derrick (leans when the fire grows)
+  ctx.save();ctx.translate(540,-3290);ctx.rotate(.13*big*spring(t-T.y2010,4,.5)+.1*sm(t,T.oil,T.first));ctx.translate(-540,3290);
+  const top=-4120,base=-3290,xl=u=>lerp(360,505,u),xr=u=>lerp(720,575,u);
+  ctx.lineCap='round';
+  const beam=(a,b,c,d,w)=>{ctx.strokeStyle='#140d10';ctx.lineWidth=w+7;ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke();ctx.strokeStyle='#8a5a44';ctx.lineWidth=w;ctx.stroke();ctx.strokeStyle='rgba(255,196,120,.75)';ctx.lineWidth=w*.25;ctx.stroke()};
+  for(let i=0;i<8;i++){const u=i/8,v=(i+1)/8,y0=lerp(base,top,u),y1=lerp(base,top,v);
+    beam(xl(u),y0,xr(v),y1,9);beam(xr(u),y0,xl(v),y1,9);beam(xl(u),y0,xr(u),y0,11)}
+  beam(360,base,505,top,20);beam(720,base,575,top,20);beam(505,top,575,top,18);
+  ctx.restore();
+  // hull and deck
+  for(const x of[190,800]){cyl(x,-3200,95,250,['#22150f','#8b4a2a','#e79a5c','#120a06'])}
+  const deck=[[60,-3310],[1020,-3310],[970,-3170],[110,-3170]];
+  fill(deck,lg(0,-3310,0,-3170,[[0,'#d98b45'],[.15,'#7b4426'],[1,'#22110b']]),'#ffcf8a',4);texture(deck,GRIT,.8,1.6);
+  for(let x=90;x<1000;x+=62){ctx.fillStyle='#e8a764';ctx.fillRect(x,-3356,7,48)}ctx.fillRect(80,-3362,920,8);
+  for(const[x,w,h]of[[105,170,110],[790,190,140]]){ctx.fillStyle=lg(x,0,x+w,0,[[0,'#c9b7a4'],[1,'#4b3b33']]);ctx.fillRect(x,-3310-h,w,h);
+    ctx.fillStyle='rgba(255,190,80,.95)';for(let k=0;k<4;k++)ctx.fillRect(x+18+k*(w-40)/4,-3310-h+28,18,22)}
+  // fire and blast
+  fl.setTransform(1,0,0,1,0,0);fl.clearRect(0,0,540,960);world(fl,.5);
+  flames(t,540,-3320,250+260*big,210+80*big,on,170,200);
+  flames(t,880,-3440,120,125,big,42,600);flames(t,190,-3420,110,115,big,42,900);
+  if(on>.01)fireLayer(t);world(ctx);
+  for(const[t0,x,y,sz]of[[boom,540,-3520,620],[T.y2010,760,-3420,560]]){const s=t-t0;if(s<0||s>1.3)continue;
+    light(FIRE,x,y,sz*(.3+.8*eout(s*1.8)),.9*Math.exp(-s*4.5));light(HOT,x,y,sz*1.5,.8*Math.exp(-s*8));
+    for(let i=0;i<110;i++){const an=-Math.PI*R[i+3300],v=250+1100*R[i+3400],px=x+Math.cos(an)*v*s,py=y+Math.sin(an)*v*s+700*s*s;
+      streak(px-Math.cos(an)*v*.03,py-Math.sin(an)*v*.03,px,py,`rgba(255,190,90,${Math.max(0,1-s/1.2)})`,4+7*R[i+3500])}}
+  // ocean surface with the spreading oil slick
+  ctx.fillStyle=lg(0,sea,0,sea+1100,[[0,'#3a4f66'],[.08,'#14283c'],[1,'#03101e']]);ctx.beginPath();ctx.moveTo(-600,sea+1500);
+  for(let x=-600;x<=1700;x+=40)ctx.lineTo(x,sea+14*Math.sin(x*.025+t*3.4)+7*Math.sin(x*.07-t*5));ctx.lineTo(1700,sea+1500);ctx.fill();
+  for(const x of[190,800]){ctx.fillStyle=lg(0,sea,0,sea+300,[[0,'rgba(190,100,50,.6)'],[1,'rgba(20,20,30,0)']]);ctx.fillRect(x,sea,95,300)}
+  cyl(470,sea+20,140,1100,['#0a1a28','#28475e','#5e87a0','#05101a']);
+  for(let i=0;i<60;i++){const x=R[i+3600]*1500-200,y=sea+20+R[i+3700]*220;
+    ctx.fillStyle=`rgba(255,${120+80*R[i]|0},50,${on*(.2+.3*Math.abs(Math.sin(t*4+i)))})`;ctx.fillRect(x,y,30+90*R[i+3800],4)}
+  const slick=sm(t,T.oil-.3,T.first);
+  if(slick>0){ctx.fillStyle='rgba(4,3,3,.93)';ctx.beginPath();ctx.ellipse(540,sea+70,900*slick,95*slick,0,0,TAU);ctx.fill();
+    ctx.strokeStyle='rgba(255,140,60,.55)';ctx.lineWidth=5;ctx.stroke();
+    for(let i=0;i<55;i++){const u=(R[i+3900]+t*.55)%1;ctx.globalAlpha=slick*(1-u*.5);const r=30+60*u;
+      ctx.drawImage(SMOKE,540+(R[i+4000]-.5)*260*(1+u*2)-r,sea+360-u*300-r,2*r,2*r)}ctx.globalAlpha=1}
+}
+
+/* ---------- captions ---------- */
+function fireLayer(t){
+  ctx.save();ctx.setTransform(1,0,0,1,0,0);ctx.filter='blur(6px)';ctx.drawImage(FL,0,0,W,H);ctx.filter='none';
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.28;ctx.drawImage(FL,0,0,W,H);ctx.restore();
+}
+function captions(t){
+  let gi=0;while(gi<GROUPS.length-1&&t>=GROUPS[gi+1][0].start-.04)gi++;
+  const g=GROUPS[gi];ctx.setTransform(1,0,0,1,0,0);
+  ctx.font="900 82px Inter";ctx.textBaseline='middle';ctx.textAlign='left';ctx.lineJoin='round';
+  const sp=ctx.measureText(' ').width,lines=[[]];let w=0;
+  g.forEach(o=>{const m=ctx.measureText(o.text.toUpperCase()).width;if(w+m>800&&w>0){lines.push([]);w=0}lines[lines.length-1].push([o,m]);w+=m+sp});
+  const pop=gi===0?1:.82+.18*spring(t-(g[0].start-.04),24,.55);
+  ctx.save();ctx.translate(510,1400);ctx.scale(pop,pop);
+  lines.forEach((ln,li)=>{let x=-(ln.reduce((s,a)=>s+a[1],0)+sp*(ln.length-1))/2,y=(li-(lines.length-1)/2)*100;
+    ln.forEach(([o,m])=>{const i=WORDS.indexOf(o),on=t>=o.start-.03&&(i===WORDS.length-1||t<WORDS[i+1].start-.03);
+      ctx.strokeStyle='#000';ctx.lineWidth=18;ctx.strokeText(o.text.toUpperCase(),x,y);ctx.fillStyle=on?'#38BDF8':'#fff';ctx.fillText(o.text.toUpperCase(),x,y);x+=m+sp})});
+  ctx.restore();
+}
+
+function render(t){
+  const S=state(t);setCam(t,S);
+  em.setTransform(1,0,0,1,0,0);em.clearRect(0,0,270,480);
+  ctx=main;ctx.globalCompositeOperation='source-over';sea(t);
+  world(ctx);
+  riser(t);rig(S);
+  if(CAM.y>-1900){body(S);gasColumn(S);lowerRams(S);pipe(S);annular(S);rams(S);contact(S)}
+  // foreground bubbles (parallax)
+  ctx.setTransform(1,0,0,1,0,0);
+  if(CAM.y>-2400)for(let i=0;i<34;i++){const x=R[i+4100]*1080+18*Math.sin(t*3+i),y=((R[i+4200]*2100-t*(190+260*R[i+4300]))%2100+2100)%2100-90,r=4+13*R[i+4400];
+    if(Math.abs(x-540)<330&&y<1500)continue;ctx.strokeStyle='rgba(190,240,255,.55)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.stroke()}
+  // bloom
+  eb.clearRect(0,0,270,480);eb.filter='blur(7px)';eb.drawImage(EM,0,0);eb.filter='none';
+  ctx.globalCompositeOperation='lighter';ctx.globalAlpha=.75;ctx.drawImage(EB,0,0,W,H);ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';
+  // speed lines on the whip pans
+  if(CAM.speed>1500){const a=clamp((CAM.speed-1500)/5000)*.6;for(let i=0;i<60;i++){const x=R[i+4500]*1080,y=(R[i+4600]*2400+t*6000)%2400-300;
+    ctx.fillStyle=`rgba(190,230,255,${a*R[i+4700]})`;ctx.fillRect(x,y,2+3*R[i+4800],200+300*R[i+4900])}}
+  const v=ctx.createRadialGradient(540,880,480,540,960,1250);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,3,10,.68)');ctx.fillStyle=v;ctx.fillRect(0,0,W,H);
+  const fl=imp(t,T.snap,.75,14)+imp(t,T.spark+.5,.6,12);if(fl>.01){ctx.fillStyle=`rgba(255,238,205,${fl})`;ctx.fillRect(0,0,W,H)}
+  captions(t);
+}
+</script></body></html>
