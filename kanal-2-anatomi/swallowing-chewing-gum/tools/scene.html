@@ -42,7 +42,7 @@ function sAt(t){const k=sKeys();let i=0;while(i<k.length-2&&t>=k[i+1][0])i++;con
 function gumPos(t){if(t<10.6){const q=catmull(FREE,t);return{x:q[0],y:q[1],s:near(q[0],q[1]),in:false}}const s=sAt(t),p=at(s);return{x:p.x,y:p.y,s,in:true,tx:p.tx,ty:p.ty}}
 
 /* ---------- camera ---------- */
-const ZK=[[0,2.3],[1.0,2.05],[2.2,1.5],[2.9,1.55],[3.5,1.35],[3.75,1.95],[5.6,2.05],[6.5,2.4],[7.4,1.6],[8.0,1.5],[8.9,1.75],[9.85,1.5],[10.7,2.05],[11.6,1.55],[12.3,1.75],[13.2,1.95],[14.2,1.5],[15.6,1.85],[17.2,1.65],[18.6,1.9],[19.6,1.15],[21.0,1.25],[22.1,2.0]];
+const ZK=[[0,2.35],[1.0,2.25],[2.2,2.15],[2.9,2.0],[3.5,1.95],[3.75,2.3],[5.6,2.35],[6.5,2.6],[7.4,1.6],[8.0,1.5],[8.9,1.75],[9.85,1.5],[10.7,2.05],[11.6,1.55],[12.3,1.75],[13.2,1.95],[14.2,1.5],[15.6,1.85],[17.2,1.65],[18.6,1.9],[19.6,1.15],[21.0,1.25],[22.1,2.0]];
 function zoom(t){let i=0;while(i<ZK.length-2&&t>=ZK[i+1][0])i++;return lerp(ZK[i][1],ZK[i+1][1],ease(seg(t,ZK[i][0],ZK[i+1][0])))*(1+.015*Math.sin(t*2.1))}
 let CAM={x:0,y:0,z:1},G=null;
 function setCam(t){let x=0,y=0,n=0;for(let k=0;k<9;k++){const q=gumPos(Math.max(0,t-.3+k*.05)),w=1;x+=q.x*w;y+=q.y*w;n+=w}
@@ -183,7 +183,7 @@ function gumShape(x,y,rx,ry,ang,t){const pts=[];for(let i=0;i<36;i++){const a=i/
     const u=Math.cos(a)*rx*m,v=Math.sin(a)*ry*m,c=Math.cos(ang),s=Math.sin(ang);pts.push([x+u*c-v*s,y+u*s+v*c])}
   ctx.beginPath();for(let i=0;i<36;i++){const p=pts[i],n=pts[(i+1)%36],mx=(p[0]+n[0])/2,my=(p[1]+n[1])/2;if(!i){const l=pts[35];ctx.moveTo((l[0]+p[0])/2,(l[1]+p[1])/2)}ctx.quadraticCurveTo(p[0],p[1],mx,my)}ctx.closePath()}
 function gumLook(t){
-  const scale=1+.14*(1-seg(t,.8,2.2))-.1*seg(t,2.4,3)-.18*seg(t,10.2,11.2)-.02*seg(t,19,20);
+  const scale=1+.14*(1-seg(t,2.3,3.0))-.1*seg(t,2.4,3)-.18*seg(t,10.2,11.2)-.02*seg(t,19,20);
   const sq=gauss((t-10.95)/.3)*.28+gauss((t-3.0)/.18)*-.18+gauss((t-8.6)/.16)*-.2;
   const ang=t<10.6?Math.sin(t*1.7)*.22+t*.12*win(t,3,8,1):Math.atan2(G.ty,G.tx)-Math.PI/2+Math.sin(t*2)*.12;
   return{rx:132*scale*(1-sq*.6),ry:162*scale*(1+sq*.5),ang};
