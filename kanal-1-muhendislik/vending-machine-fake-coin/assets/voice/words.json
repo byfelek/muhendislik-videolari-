@@ -1,0 +1,382 @@
+[
+ {
+  "text": "Try",
+  "start": 0.1,
+  "end": 0.369
+ },
+ {
+  "text": "feeding",
+  "start": 0.38,
+  "end": 0.672
+ },
+ {
+  "text": "this",
+  "start": 0.684,
+  "end": 0.824
+ },
+ {
+  "text": "machine",
+  "start": 0.836,
+  "end": 1.14
+ },
+ {
+  "text": "a",
+  "start": 1.151,
+  "end": 1.186
+ },
+ {
+  "text": "fake",
+  "start": 1.198,
+  "end": 1.42
+ },
+ {
+  "text": "coin",
+  "start": 1.432,
+  "end": 1.771
+ },
+ {
+  "text": "It",
+  "start": 2.106,
+  "end": 2.27
+ },
+ {
+  "text": "gets",
+  "start": 2.281,
+  "end": 2.48
+ },
+ {
+  "text": "just",
+  "start": 2.492,
+  "end": 2.69
+ },
+ {
+  "text": "one",
+  "start": 2.702,
+  "end": 2.842
+ },
+ {
+  "text": "split",
+  "start": 2.854,
+  "end": 3.134
+ },
+ {
+  "text": "second",
+  "start": 3.146,
+  "end": 3.578
+ },
+ {
+  "text": "Same",
+  "start": 3.917,
+  "end": 4.256
+ },
+ {
+  "text": "size",
+  "start": 4.267,
+  "end": 4.606
+ },
+ {
+  "text": "is",
+  "start": 4.618,
+  "end": 4.723
+ },
+ {
+  "text": "not",
+  "start": 4.735,
+  "end": 4.91
+ },
+ {
+  "text": "enough",
+  "start": 4.921,
+  "end": 5.26
+ },
+ {
+  "text": "As",
+  "start": 5.599,
+  "end": 5.798
+ },
+ {
+  "text": "your",
+  "start": 5.809,
+  "end": 5.903
+ },
+ {
+  "text": "coin",
+  "start": 5.915,
+  "end": 6.218
+ },
+ {
+  "text": "rolls",
+  "start": 6.23,
+  "end": 6.499
+ },
+ {
+  "text": "down",
+  "start": 6.51,
+  "end": 6.686
+ },
+ {
+  "text": "a",
+  "start": 6.697,
+  "end": 6.744
+ },
+ {
+  "text": "sloped",
+  "start": 6.756,
+  "end": 7.071
+ },
+ {
+  "text": "track",
+  "start": 7.083,
+  "end": 7.527
+ },
+ {
+  "text": "coils",
+  "start": 7.655,
+  "end": 8.041
+ },
+ {
+  "text": "send",
+  "start": 8.064,
+  "end": 8.239
+ },
+ {
+  "text": "a",
+  "start": 8.251,
+  "end": 8.274
+ },
+ {
+  "text": "magnetic",
+  "start": 8.286,
+  "end": 8.8
+ },
+ {
+  "text": "field",
+  "start": 8.812,
+  "end": 9.092
+ },
+ {
+  "text": "straight",
+  "start": 9.104,
+  "end": 9.396
+ },
+ {
+  "text": "through",
+  "start": 9.407,
+  "end": 9.606
+ },
+ {
+  "text": "it",
+  "start": 9.618,
+  "end": 9.746
+ },
+ {
+  "text": "Different",
+  "start": 10.085,
+  "end": 10.424
+ },
+ {
+  "text": "metals",
+  "start": 10.435,
+  "end": 10.704
+ },
+ {
+  "text": "disturb",
+  "start": 10.716,
+  "end": 11.171
+ },
+ {
+  "text": "that",
+  "start": 11.183,
+  "end": 11.288
+ },
+ {
+  "text": "field",
+  "start": 11.3,
+  "end": 11.639
+ },
+ {
+  "text": "differently",
+  "start": 11.65,
+  "end": 12.106
+ },
+ {
+  "text": "Light",
+  "start": 12.445,
+  "end": 12.725
+ },
+ {
+  "text": "beams",
+  "start": 12.737,
+  "end": 12.959
+ },
+ {
+  "text": "can",
+  "start": 12.971,
+  "end": 13.076
+ },
+ {
+  "text": "check",
+  "start": 13.087,
+  "end": 13.298
+ },
+ {
+  "text": "its",
+  "start": 13.309,
+  "end": 13.426
+ },
+ {
+  "text": "width",
+  "start": 13.438,
+  "end": 13.718
+ },
+ {
+  "text": "and",
+  "start": 13.73,
+  "end": 13.823
+ },
+ {
+  "text": "speed",
+  "start": 13.835,
+  "end": 14.256
+ },
+ {
+  "text": "A",
+  "start": 14.594,
+  "end": 14.758
+ },
+ {
+  "text": "tiny",
+  "start": 14.77,
+  "end": 15.05
+ },
+ {
+  "text": "computer",
+  "start": 15.062,
+  "end": 15.517
+ },
+ {
+  "text": "compares",
+  "start": 15.529,
+  "end": 15.926
+ },
+ {
+  "text": "the",
+  "start": 15.938,
+  "end": 16.02
+ },
+ {
+  "text": "results",
+  "start": 16.031,
+  "end": 16.428
+ },
+ {
+  "text": "with",
+  "start": 16.44,
+  "end": 16.58
+ },
+ {
+  "text": "real",
+  "start": 16.592,
+  "end": 16.826
+ },
+ {
+  "text": "coins",
+  "start": 16.837,
+  "end": 17.281
+ },
+ {
+  "text": "Fail",
+  "start": 17.62,
+  "end": 18.017
+ },
+ {
+  "text": "and",
+  "start": 18.309,
+  "end": 18.368
+ },
+ {
+  "text": "it",
+  "start": 18.379,
+  "end": 18.45
+ },
+ {
+  "text": "drops",
+  "start": 18.461,
+  "end": 18.812
+ },
+ {
+  "text": "right",
+  "start": 18.823,
+  "end": 18.999
+ },
+ {
+  "text": "back",
+  "start": 19.01,
+  "end": 19.197
+ },
+ {
+  "text": "to",
+  "start": 19.209,
+  "end": 19.279
+ },
+ {
+  "text": "you",
+  "start": 19.291,
+  "end": 19.478
+ },
+ {
+  "text": "Match",
+  "start": 19.816,
+  "end": 20.284
+ },
+ {
+  "text": "and",
+  "start": 20.541,
+  "end": 20.599
+ },
+ {
+  "text": "a",
+  "start": 20.611,
+  "end": 20.657
+ },
+ {
+  "text": "gate",
+  "start": 20.669,
+  "end": 20.891
+ },
+ {
+  "text": "snaps",
+  "start": 20.903,
+  "end": 21.288
+ },
+ {
+  "text": "open",
+  "start": 21.3,
+  "end": 21.604
+ },
+ {
+  "text": "straight",
+  "start": 21.872,
+  "end": 22.129
+ },
+ {
+  "text": "into",
+  "start": 22.141,
+  "end": 22.258
+ },
+ {
+  "text": "the",
+  "start": 22.27,
+  "end": 22.34
+ },
+ {
+  "text": "cash",
+  "start": 22.351,
+  "end": 22.632
+ },
+ {
+  "text": "box",
+  "start": 22.643,
+  "end": 23.122
+ }
+]
