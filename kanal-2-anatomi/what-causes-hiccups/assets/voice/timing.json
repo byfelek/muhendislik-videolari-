@@ -1,0 +1,350 @@
+{
+ "duration": 21.5333,
+ "words": [
+  {
+   "text": "A",
+   "start": 0.2,
+   "end": 0.352
+  },
+  {
+   "text": "hiccup",
+   "start": 0.364,
+   "end": 0.644
+  },
+  {
+   "text": "starts",
+   "start": 0.656,
+   "end": 0.971
+  },
+  {
+   "text": "when",
+   "start": 0.983,
+   "end": 1.088
+  },
+  {
+   "text": "your",
+   "start": 1.1,
+   "end": 1.205
+  },
+  {
+   "text": "diaphragm",
+   "start": 1.216,
+   "end": 1.742
+  },
+  {
+   "text": "muscle",
+   "start": 1.754,
+   "end": 2.081
+  },
+  {
+   "text": "suddenly",
+   "start": 2.093,
+   "end": 2.478
+  },
+  {
+   "text": "spasms,",
+   "start": 2.49,
+   "end": 3.121
+  },
+  {
+   "text": "pulling",
+   "start": 3.354,
+   "end": 3.635
+  },
+  {
+   "text": "air",
+   "start": 3.646,
+   "end": 3.798
+  },
+  {
+   "text": "rapidly",
+   "start": 3.81,
+   "end": 4.207
+  },
+  {
+   "text": "down",
+   "start": 4.219,
+   "end": 4.464
+  },
+  {
+   "text": "into",
+   "start": 4.476,
+   "end": 4.616
+  },
+  {
+   "text": "your",
+   "start": 4.628,
+   "end": 4.768
+  },
+  {
+   "text": "lungs.",
+   "start": 4.779,
+   "end": 5.212
+  },
+  {
+   "text": "Irritated",
+   "start": 5.547,
+   "end": 6.085
+  },
+  {
+   "text": "nerves",
+   "start": 6.096,
+   "end": 6.365
+  },
+  {
+   "text": "from",
+   "start": 6.377,
+   "end": 6.517
+  },
+  {
+   "text": "eating",
+   "start": 6.54,
+   "end": 6.785
+  },
+  {
+   "text": "too",
+   "start": 6.797,
+   "end": 7.007
+  },
+  {
+   "text": "fast",
+   "start": 7.019,
+   "end": 7.51
+  },
+  {
+   "text": "or",
+   "start": 7.592,
+   "end": 7.685
+  },
+  {
+   "text": "drinking",
+   "start": 7.708,
+   "end": 8.071
+  },
+  {
+   "text": "fizzy",
+   "start": 8.082,
+   "end": 8.363
+  },
+  {
+   "text": "soda",
+   "start": 8.374,
+   "end": 8.771
+  },
+  {
+   "text": "often",
+   "start": 8.795,
+   "end": 9.099
+  },
+  {
+   "text": "trigger",
+   "start": 9.11,
+   "end": 9.449
+  },
+  {
+   "text": "this",
+   "start": 9.461,
+   "end": 9.613
+  },
+  {
+   "text": "sudden",
+   "start": 9.624,
+   "end": 9.893
+  },
+  {
+   "text": "contraction.",
+   "start": 9.905,
+   "end": 10.489
+  },
+  {
+   "text": "As",
+   "start": 10.828,
+   "end": 11.05
+  },
+  {
+   "text": "air",
+   "start": 11.061,
+   "end": 11.201
+  },
+  {
+   "text": "rushes",
+   "start": 11.213,
+   "end": 11.482
+  },
+  {
+   "text": "down",
+   "start": 11.493,
+   "end": 11.704
+  },
+  {
+   "text": "your",
+   "start": 11.715,
+   "end": 11.832
+  },
+  {
+   "text": "windpipe,",
+   "start": 11.844,
+   "end": 12.323
+  },
+  {
+   "text": "your",
+   "start": 12.592,
+   "end": 12.72
+  },
+  {
+   "text": "vocal",
+   "start": 12.732,
+   "end": 13.036
+  },
+  {
+   "text": "cords",
+   "start": 13.047,
+   "end": 13.374
+  },
+  {
+   "text": "snap",
+   "start": 13.386,
+   "end": 13.701
+  },
+  {
+   "text": "shut",
+   "start": 13.725,
+   "end": 13.97
+  },
+  {
+   "text": "in",
+   "start": 13.982,
+   "end": 14.087
+  },
+  {
+   "text": "a",
+   "start": 14.099,
+   "end": 14.145
+  },
+  {
+   "text": "fraction",
+   "start": 14.157,
+   "end": 14.613
+  },
+  {
+   "text": "of",
+   "start": 14.624,
+   "end": 14.718
+  },
+  {
+   "text": "a",
+   "start": 14.729,
+   "end": 14.776
+  },
+  {
+   "text": "second.",
+   "start": 14.788,
+   "end": 15.232
+  },
+  {
+   "text": "That",
+   "start": 15.571,
+   "end": 15.792
+  },
+  {
+   "text": "sudden",
+   "start": 15.804,
+   "end": 16.073
+  },
+  {
+   "text": "slam",
+   "start": 16.085,
+   "end": 16.388
+  },
+  {
+   "text": "traps",
+   "start": 16.4,
+   "end": 16.715
+  },
+  {
+   "text": "the",
+   "start": 16.727,
+   "end": 16.809
+  },
+  {
+   "text": "airflow",
+   "start": 16.821,
+   "end": 17.358
+  },
+  {
+   "text": "and",
+   "start": 17.393,
+   "end": 17.486
+  },
+  {
+   "text": "creates",
+   "start": 17.498,
+   "end": 17.872
+  },
+  {
+   "text": "the",
+   "start": 17.884,
+   "end": 17.965
+  },
+  {
+   "text": "sharp",
+   "start": 17.977,
+   "end": 18.304
+  },
+  {
+   "text": "hiccup",
+   "start": 18.316,
+   "end": 18.573
+  },
+  {
+   "text": "sound",
+   "start": 18.585,
+   "end": 18.935
+  },
+  {
+   "text": "until",
+   "start": 18.958,
+   "end": 19.204
+  },
+  {
+   "text": "the",
+   "start": 19.215,
+   "end": 19.285
+  },
+  {
+   "text": "nerve",
+   "start": 19.297,
+   "end": 19.578
+  },
+  {
+   "text": "signals",
+   "start": 19.589,
+   "end": 19.963
+  },
+  {
+   "text": "calm",
+   "start": 19.975,
+   "end": 20.278
+  },
+  {
+   "text": "down",
+   "start": 20.29,
+   "end": 20.559
+  },
+  {
+   "text": "on",
+   "start": 20.571,
+   "end": 20.652
+  },
+  {
+   "text": "their",
+   "start": 20.664,
+   "end": 20.781
+  },
+  {
+   "text": "own.",
+   "start": 20.793,
+   "end": 21.038
+  }
+ ]
+}

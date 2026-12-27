@@ -1,0 +1,1 @@
+All sound effects, including the hiccup, are synthesised locally by tools/sfx_synth.py and tools/hiccup.py (seeded, no third-party recordings).
