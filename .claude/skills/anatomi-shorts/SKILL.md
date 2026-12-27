@@ -73,6 +73,25 @@ Where these differ from S.1, S.3, 0.1 or 0.6, these win.
    person", and the last 2.5 s shows the result without the face (healed skin / body part or
    section). Tell the user that the fallback was used.
 
+### S.1.2 Standart karakter şablonu (CHARACTER PRESET) — zorunlu
+
+A human character is **never drawn from scratch**. Copy `templates/character.js` (next to this
+file) into the video's `tools/`, load it in `scene.html` after `common.js`, and use it:
+
+```js
+const person = characterPreset({clothes: [...], hair: [...]});       // colours only
+person.draw(t, {open: 1, gx: 0, gy: 0, brow: 0, smile: .18, o: 0},   // expression
+               {jolt: 0, tilt: 0});                                   // motion
+```
+
+- It is the approved `what-causes-hiccups` character: equal facial thirds, soft-shaded warm skin,
+  semi-3D 2.5D, gentle 3/4 view, medium shot, no hands.
+- **Only** hair colour, clothes colour, expression and head motion change per scene. Face, nose,
+  eye, ear, hair and body geometry stay as they are. A new feature (e.g. a chewing mouth) is
+  added as an expression parameter, not by redrawing the head.
+- Frame it as in S.1.1 (head ≤~45% of frame height, also while the camera moves in or out).
+- Exceptions: S.1.1 rule 3 (scenario needs no face) and rule 4 (fallback) still apply.
+
 ### S.2 At 2.5 s: continuous camera dive into the body — no hard cut
 
 - The camera zooms fast and smoothly **from the character into the body** through the natural
@@ -252,10 +271,31 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
   and right ~140 px.
 - **Legal line:** during the last 1.5 seconds, a small subtitle reads exactly:
   `Educational animation — not medical advice.`
-- **Mix:** Foley + ambience + voice per `muhendislik-shorts` section 5 (voice ducks the bed,
-  −14 LUFS, true peak ≤ −1.5 dBTP); replace any audio the render carries with `mix.wav`.
+- **Mix:** per section 5 below (voice on top, −14 LUFS, true peak ≤ −1.5 dBTP); replace any
+  audio the render carries with `mix.wav`.
 - **Hook:** optimise the 0–3 s hook and the ~8 s re-hook locally with the installed
   youtube-agent formulas (no internet scan unless asked).
+
+## 5. Zorunlu ses efektleri (SFX miksi)
+
+**Every video** has a realistic, low-to-medium level effect on **each critical action**: swallow,
+hiccup, vessel pulse, nerve electric signal, splinter / foreign body coming out, organ movement,
+and any other key action. Effects are synthesised (FFmpeg or Python, seeded) or generated; no
+third-party recordings without a licence. **They never cover the en-US-AndrewNeural voice.**
+
+1. **Body effects** — `templates/body_sfx.py` (`swallow`, `hiccup`, `pulse`, `nerve_zap`,
+   `pop_out`, `organ_move`). Write `assets/sfx/body_cues.json` with times that match the frames of
+   the action, then `python tools/body_sfx.py assets/sfx/body_cues.json <dur>
+   assets/sfx/body.wav assets/voice/vo.wav`. While the voice speaks, each effect is held at least
+   **3 dB below the voice** (RMS). A new action gets a new synth function in this file.
+2. **Foley and ambience** — `sfx_synth.py` (copy from
+   `kanal-2-anatomi/what-causes-hiccups/tools/`) writes `sfx.wav` and `amb.wav`: whoosh on camera
+   dives, liquid, suction, impact and so on. Do not repeat a body effect here.
+3. **Mix** — `bash tools/mix.sh <dur>` (`templates/mix.sh`): voice high-pass + compressor; Foley
+   and ambience side-chain ducked by the voice; body effects added after the ducker; two-pass
+   `loudnorm` I=−14, TP=−1.8.
+4. **Check** — read the sfx / voice levels printed by `body_sfx.py` and run
+   `ebur128=peak=true`. Tell the user that the audio was measured, not listened to, if so.
 
 ## Checklist before delivering
 
@@ -268,6 +308,8 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 - [ ] S.1.1: no full-screen face; equal thirds; eyes 1/5 of face width, one eye apart; soft short
       nose; joined fingers only (blue gloved hand for interventions); face out of frame when the
       scenario does not need it
+- [ ] S.1.2: human character comes from `templates/character.js` (only colours / expression adapted)
+- [ ] Section 5: every critical action has its SFX; none covers the voice (levels checked)
 - [ ] 0.5 s and 1.5 s checked for face / hand distortion; fallback applied if any
 - [ ] 2.5 s: one continuous eased camera dive into the body, no hard cut
 - [ ] Last 2.5 s: back on the same character, showing a medically true result / reaction
