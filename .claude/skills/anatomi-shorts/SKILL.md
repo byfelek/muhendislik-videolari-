@@ -46,6 +46,33 @@ other rule in this file conflicts with them (0.1–0.6, the learned retention ru
 - The background behind the character is layered and full-screen (depth, soft light), not a
   flat colour.
 
+### S.1.1 Çizim oranları — dört zorunlu matematik kuralı (uzun burun, küt parmak YASAK)
+
+Where these differ from S.1, S.3, 0.1 or 0.6, these win.
+
+1. **Yüz oranları (küçük, stilize silüet / yüz).** A face is never a full-screen close-up: use a
+   medium-close or medium shot (head and shoulders or wider; the head is at most ~45% of the
+   frame height and ~55% of its width). Set the proportions numerically in code:
+   - **Equal thirds:** hairline → brow = brow → nose base = nose base → chin (±3%).
+   - **Nose:** never long or pointed, no bridge outline. Only a short, soft-shaded tip and a
+     nostril accent, ending at the lower third line.
+   - **Eyes:** each eye is **1/5 of the face width**, with **one eye width** between them (in the
+     3/4 view apply this before foreshortening the far side).
+2. **El ve parmak (bilek + bitişik / hafif kıvrık parmaklar).** Never five separate fingers, and
+   never jointed fingers wrapped around tweezers. A hand is only wrist, back of the hand and
+   joined, gently curved finger lines (capsules or soft Bézier curves). In surgical or
+   intervention scenes the only hand allowed is a **blue nitrile gloved** tool-holding silhouette.
+3. **İnsan yerine yakın plan.** If the scenario does not need a full face (arm, leg, ear, throat),
+   keep the face completely **out of frame**: frame the arm or leg from shoulder to wrist, or the
+   area around the ear / neck / skin. This still counts as the human character of S.1 and S.3
+   (same skin, clothes and lighting at the close).
+4. **Görsel kalite kapısı (fallback).** After the render, extract the **0.5 s and 1.5 s** PNGs and
+   judge face and hand proportions. At the **slightest** distortion or artificial look: take the
+   character's face out of the frame, open directly on the **macro anatomical section**, render
+   again and re-check all frames. In that case this rule overrides S.1's "never open without a
+   person", and the last 2.5 s shows the result without the face (healed skin / body part or
+   section). Tell the user that the fallback was used.
+
 ### S.2 At 2.5 s: continuous camera dive into the body — no hard cut
 
 - The camera zooms fast and smoothly **from the character into the body** through the natural
@@ -115,7 +142,7 @@ Read tool. A successful render or `ffprobe` is not an approval.
 ```bash
 mkdir -p qa
 end=$(ffprobe -v error -show_entries format=duration -of csv=p=0 kanal-2-anatomi/<video-name>/final.mp4)
-for t in 0.0 0.5 2.0 2.5 2.9 3.3 4.0 5.0 6.0 9.0 15.0 $(python -c "print($end-2.0, $end-0.1)"); do
+for t in 0.0 0.5 1.5 2.0 2.5 2.9 3.3 4.0 5.0 6.0 9.0 15.0 $(python -c "print($end-2.0, $end-0.1)"); do
   ffmpeg -y -v error -ss $t -i kanal-2-anatomi/<video-name>/final.mp4 -frames:v 1 qa/t_$t.png
 done
 ```
@@ -126,6 +153,8 @@ Reject a frame if ANY of these is true:
 - tissue / material depth is weak (flat shapes, no layering, no volume);
 - in any character shot: a front-facing, cartoon or anime face, flat skin, or no visible nose,
   cheekbone, jawline and neck shading;
+- at 0.5 or 1.5 s: a long or pointed nose, unequal face thirds, wrong eye size or spacing, five
+  separate or stubby fingers, jointed fingers on a tool (apply the S.1.1 fallback);
 - at 0.0 or 0.5 s: no human character or no recognisable everyday action, the framing is a wide
   shot, the action covers less than ~75% of the frame, or nothing is moving (compare the two);
 - 2.5–3.3 s: a hard cut, black frame or unrelated cross-fade instead of one continuous dive;
@@ -236,6 +265,10 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
       the frame, in motion (never an organ or object alone)
 - [ ] Character (opening and closing): semi-realistic 2.5D **3/4 view**, realistic proportions,
       multi-stop warm skin shading (nose, cheekbone, jawline, neck); no front-facing cartoon face
+- [ ] S.1.1: no full-screen face; equal thirds; eyes 1/5 of face width, one eye apart; soft short
+      nose; joined fingers only (blue gloved hand for interventions); face out of frame when the
+      scenario does not need it
+- [ ] 0.5 s and 1.5 s checked for face / hand distortion; fallback applied if any
 - [ ] 2.5 s: one continuous eased camera dive into the body, no hard cut
 - [ ] Last 2.5 s: back on the same character, showing a medically true result / reaction
 - [ ] First inside shot is a macro of the intervention point, ~75% of the frame
