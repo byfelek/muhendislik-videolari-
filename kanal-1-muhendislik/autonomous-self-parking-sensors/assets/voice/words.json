@@ -1,0 +1,367 @@
+[
+ {
+  "text": "How",
+  "start": 0.1,
+  "end": 0.264
+ },
+ {
+  "text": "does",
+  "start": 0.275,
+  "end": 0.404
+ },
+ {
+  "text": "a",
+  "start": 0.415,
+  "end": 0.45
+ },
+ {
+  "text": "modern",
+  "start": 0.462,
+  "end": 0.813
+ },
+ {
+  "text": "car",
+  "start": 0.824,
+  "end": 1.058
+ },
+ {
+  "text": "parallel",
+  "start": 1.07,
+  "end": 1.49
+ },
+ {
+  "text": "park",
+  "start": 1.502,
+  "end": 1.771
+ },
+ {
+  "text": "itself",
+  "start": 1.782,
+  "end": 2.144
+ },
+ {
+  "text": "into",
+  "start": 2.156,
+  "end": 2.378
+ },
+ {
+  "text": "a",
+  "start": 2.39,
+  "end": 2.46
+ },
+ {
+  "text": "tight",
+  "start": 2.471,
+  "end": 2.728
+ },
+ {
+  "text": "space",
+  "start": 2.74,
+  "end": 3.067
+ },
+ {
+  "text": "without",
+  "start": 3.079,
+  "end": 3.359
+ },
+ {
+  "text": "hitting",
+  "start": 3.371,
+  "end": 3.616
+ },
+ {
+  "text": "anything",
+  "start": 3.628,
+  "end": 4.002
+ },
+ {
+  "text": "Even",
+  "start": 4.337,
+  "end": 4.618
+ },
+ {
+  "text": "experienced",
+  "start": 4.629,
+  "end": 5.249
+ },
+ {
+  "text": "drivers",
+  "start": 5.26,
+  "end": 5.669
+ },
+ {
+  "text": "struggle",
+  "start": 5.681,
+  "end": 6.09
+ },
+ {
+  "text": "with",
+  "start": 6.113,
+  "end": 6.242
+ },
+ {
+  "text": "blind",
+  "start": 6.253,
+  "end": 6.627
+ },
+ {
+  "text": "spots",
+  "start": 6.639,
+  "end": 7.001
+ },
+ {
+  "text": "and",
+  "start": 7.013,
+  "end": 7.106
+ },
+ {
+  "text": "narrow",
+  "start": 7.118,
+  "end": 7.375
+ },
+ {
+  "text": "gaps",
+  "start": 7.386,
+  "end": 7.819
+ },
+ {
+  "text": "Hidden",
+  "start": 8.157,
+  "end": 8.438
+ },
+ {
+  "text": "in",
+  "start": 8.45,
+  "end": 8.508
+ },
+ {
+  "text": "the",
+  "start": 8.52,
+  "end": 8.601
+ },
+ {
+  "text": "bumpers",
+  "start": 8.613,
+  "end": 9.092
+ },
+ {
+  "text": "ultrasonic",
+  "start": 9.326,
+  "end": 9.898
+ },
+ {
+  "text": "sensors",
+  "start": 9.91,
+  "end": 10.377
+ },
+ {
+  "text": "send",
+  "start": 10.447,
+  "end": 10.716
+ },
+ {
+  "text": "out",
+  "start": 10.728,
+  "end": 10.879
+ },
+ {
+  "text": "high-frequency",
+  "start": 10.891,
+  "end": 11.604
+ },
+ {
+  "text": "sound",
+  "start": 11.615,
+  "end": 11.907
+ },
+ {
+  "text": "waves",
+  "start": 11.919,
+  "end": 12.176
+ },
+ {
+  "text": "while",
+  "start": 12.188,
+  "end": 12.34
+ },
+ {
+  "text": "cameras",
+  "start": 12.351,
+  "end": 12.737
+ },
+ {
+  "text": "around",
+  "start": 12.749,
+  "end": 13.029
+ },
+ {
+  "text": "the",
+  "start": 13.041,
+  "end": 13.099
+ },
+ {
+  "text": "body",
+  "start": 13.111,
+  "end": 13.426
+ },
+ {
+  "text": "watch",
+  "start": 13.438,
+  "end": 13.671
+ },
+ {
+  "text": "the",
+  "start": 13.683,
+  "end": 13.777
+ },
+ {
+  "text": "curb",
+  "start": 13.788,
+  "end": 14.127
+ },
+ {
+  "text": "and",
+  "start": 14.162,
+  "end": 14.291
+ },
+ {
+  "text": "lines",
+  "start": 14.302,
+  "end": 14.77
+ },
+ {
+  "text": "The",
+  "start": 15.108,
+  "end": 15.33
+ },
+ {
+  "text": "onboard",
+  "start": 15.342,
+  "end": 15.751
+ },
+ {
+  "text": "computer",
+  "start": 15.763,
+  "end": 16.183
+ },
+ {
+  "text": "checks",
+  "start": 16.195,
+  "end": 16.487
+ },
+ {
+  "text": "those",
+  "start": 16.499,
+  "end": 16.709
+ },
+ {
+  "text": "echoes",
+  "start": 16.721,
+  "end": 17.048
+ },
+ {
+  "text": "and",
+  "start": 17.059,
+  "end": 17.153
+ },
+ {
+  "text": "images",
+  "start": 17.165,
+  "end": 17.515
+ },
+ {
+  "text": "many",
+  "start": 17.527,
+  "end": 17.924
+ },
+ {
+  "text": "times",
+  "start": 17.936,
+  "end": 18.309
+ },
+ {
+  "text": "every",
+  "start": 18.321,
+  "end": 18.52
+ },
+ {
+  "text": "second",
+  "start": 18.531,
+  "end": 18.975
+ },
+ {
+  "text": "building",
+  "start": 19.337,
+  "end": 19.641
+ },
+ {
+  "text": "a",
+  "start": 19.653,
+  "end": 19.699
+ },
+ {
+  "text": "live",
+  "start": 19.711,
+  "end": 20.038
+ },
+ {
+  "text": "map",
+  "start": 20.05,
+  "end": 20.342
+ },
+ {
+  "text": "that",
+  "start": 20.354,
+  "end": 20.482
+ },
+ {
+  "text": "guides",
+  "start": 20.494,
+  "end": 20.833
+ },
+ {
+  "text": "the",
+  "start": 20.844,
+  "end": 20.914
+ },
+ {
+  "text": "electric",
+  "start": 20.926,
+  "end": 21.382
+ },
+ {
+  "text": "steering",
+  "start": 21.393,
+  "end": 21.756
+ },
+ {
+  "text": "motor",
+  "start": 21.767,
+  "end": 22.129
+ },
+ {
+  "text": "and",
+  "start": 22.246,
+  "end": 22.328
+ },
+ {
+  "text": "brakes",
+  "start": 22.351,
+  "end": 22.702
+ },
+ {
+  "text": "with",
+  "start": 22.714,
+  "end": 22.83
+ },
+ {
+  "text": "centimeter",
+  "start": 22.842,
+  "end": 23.321
+ },
+ {
+  "text": "precision",
+  "start": 23.333,
+  "end": 23.812
+ }
+]
