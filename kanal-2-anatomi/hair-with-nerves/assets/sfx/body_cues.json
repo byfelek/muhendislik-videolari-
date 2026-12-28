@@ -1,0 +1,2 @@
+[{"t":0.05,"type":"nerve_zap","peak_db":-9},{"t":1.57,"type":"nerve_zap","peak_db":-10},{"t":3.75,"type":"nerve_zap","peak_db":-12},{"t":4.08,"type":"nerve_zap","peak_db":-9},
+ {"t":6.0,"type":"pulse","peak_db":-9},{"t":7.15,"type":"nerve_zap","peak_db":-10},{"t":17.45,"type":"organ_move","peak_db":-12},{"t":19.25,"type":"pop_out","peak_db":-9},{"t":20.3,"type":"nerve_zap","peak_db":-9},{"t":22.6,"type":"pulse","peak_db":-10}]

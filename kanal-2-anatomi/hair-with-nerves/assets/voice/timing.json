@@ -1,0 +1,385 @@
+{
+ "duration": 23.6833,
+ "words": [
+  {
+   "text": "Imagine",
+   "start": 0.2,
+   "end": 0.702
+  },
+  {
+   "text": "your",
+   "start": 0.714,
+   "end": 0.819
+  },
+  {
+   "text": "hair",
+   "start": 0.831,
+   "end": 1.018
+  },
+  {
+   "text": "had",
+   "start": 1.029,
+   "end": 1.17
+  },
+  {
+   "text": "nerves.",
+   "start": 1.181,
+   "end": 1.625
+  },
+  {
+   "text": "One",
+   "start": 1.961,
+   "end": 2.171
+  },
+  {
+   "text": "haircut",
+   "start": 2.183,
+   "end": 2.51
+  },
+  {
+   "text": "would",
+   "start": 2.521,
+   "end": 2.592
+  },
+  {
+   "text": "be",
+   "start": 2.603,
+   "end": 2.72
+  },
+  {
+   "text": "pure",
+   "start": 2.732,
+   "end": 2.989
+  },
+  {
+   "text": "agony.",
+   "start": 3.0,
+   "end": 3.386
+  },
+  {
+   "text": "Every",
+   "start": 3.725,
+   "end": 4.017
+  },
+  {
+   "text": "snip",
+   "start": 4.029,
+   "end": 4.321
+  },
+  {
+   "text": "would",
+   "start": 4.332,
+   "end": 4.426
+  },
+  {
+   "text": "fire",
+   "start": 4.437,
+   "end": 4.753
+  },
+  {
+   "text": "pain",
+   "start": 4.765,
+   "end": 5.01
+  },
+  {
+   "text": "signals",
+   "start": 5.021,
+   "end": 5.419
+  },
+  {
+   "text": "straight",
+   "start": 5.43,
+   "end": 5.746
+  },
+  {
+   "text": "to",
+   "start": 5.757,
+   "end": 5.851
+  },
+  {
+   "text": "your",
+   "start": 5.863,
+   "end": 5.956
+  },
+  {
+   "text": "brain.",
+   "start": 5.968,
+   "end": 6.271
+  },
+  {
+   "text": "Brushing",
+   "start": 6.61,
+   "end": 7.007
+  },
+  {
+   "text": "would",
+   "start": 7.019,
+   "end": 7.124
+  },
+  {
+   "text": "sting,",
+   "start": 7.136,
+   "end": 7.51
+  },
+  {
+   "text": "and",
+   "start": 7.825,
+   "end": 7.93
+  },
+  {
+   "text": "wind",
+   "start": 7.942,
+   "end": 8.152
+  },
+  {
+   "text": "might",
+   "start": 8.164,
+   "end": 8.339
+  },
+  {
+   "text": "hurt.",
+   "start": 8.351,
+   "end": 8.655
+  },
+  {
+   "text": "Luckily,",
+   "start": 8.993,
+   "end": 9.496
+  },
+  {
+   "text": "the",
+   "start": 9.554,
+   "end": 9.648
+  },
+  {
+   "text": "strand",
+   "start": 9.659,
+   "end": 9.986
+  },
+  {
+   "text": "you",
+   "start": 9.998,
+   "end": 10.068
+  },
+  {
+   "text": "see",
+   "start": 10.08,
+   "end": 10.302
+  },
+  {
+   "text": "is",
+   "start": 10.314,
+   "end": 10.442
+  },
+  {
+   "text": "dead",
+   "start": 10.454,
+   "end": 10.687
+  },
+  {
+   "text": "keratin,",
+   "start": 10.699,
+   "end": 11.155
+  },
+  {
+   "text": "so",
+   "start": 11.493,
+   "end": 11.622
+  },
+  {
+   "text": "cutting",
+   "start": 11.634,
+   "end": 11.937
+  },
+  {
+   "text": "it",
+   "start": 11.949,
+   "end": 12.019
+  },
+  {
+   "text": "doesn't",
+   "start": 12.031,
+   "end": 12.276
+  },
+  {
+   "text": "hurt.",
+   "start": 12.288,
+   "end": 12.603
+  },
+  {
+   "text": "But",
+   "start": 12.942,
+   "end": 13.117
+  },
+  {
+   "text": "here's",
+   "start": 13.129,
+   "end": 13.328
+  },
+  {
+   "text": "the",
+   "start": 13.339,
+   "end": 13.421
+  },
+  {
+   "text": "twist.",
+   "start": 13.433,
+   "end": 13.865
+  },
+  {
+   "text": "At",
+   "start": 14.204,
+   "end": 14.367
+  },
+  {
+   "text": "the",
+   "start": 14.379,
+   "end": 14.461
+  },
+  {
+   "text": "root,",
+   "start": 14.472,
+   "end": 14.718
+  },
+  {
+   "text": "living",
+   "start": 15.033,
+   "end": 15.255
+  },
+  {
+   "text": "nerve",
+   "start": 15.267,
+   "end": 15.477
+  },
+  {
+   "text": "endings",
+   "start": 15.559,
+   "end": 15.839
+  },
+  {
+   "text": "wrap",
+   "start": 15.851,
+   "end": 16.108
+  },
+  {
+   "text": "around",
+   "start": 16.12,
+   "end": 16.377
+  },
+  {
+   "text": "each",
+   "start": 16.423,
+   "end": 16.587
+  },
+  {
+   "text": "follicle.",
+   "start": 16.599,
+   "end": 17.089
+  },
+  {
+   "text": "That's",
+   "start": 17.428,
+   "end": 17.627
+  },
+  {
+   "text": "why",
+   "start": 17.638,
+   "end": 17.767
+  },
+  {
+   "text": "a",
+   "start": 17.778,
+   "end": 17.837
+  },
+  {
+   "text": "light",
+   "start": 17.849,
+   "end": 18.164
+  },
+  {
+   "text": "breeze",
+   "start": 18.176,
+   "end": 18.409
+  },
+  {
+   "text": "can",
+   "start": 18.421,
+   "end": 18.538
+  },
+  {
+   "text": "tickle,",
+   "start": 18.55,
+   "end": 18.912
+  },
+  {
+   "text": "and",
+   "start": 19.134,
+   "end": 19.215
+  },
+  {
+   "text": "yanking",
+   "start": 19.227,
+   "end": 19.624
+  },
+  {
+   "text": "one",
+   "start": 19.636,
+   "end": 19.753
+  },
+  {
+   "text": "hair",
+   "start": 19.765,
+   "end": 19.998
+  },
+  {
+   "text": "really",
+   "start": 20.01,
+   "end": 20.255
+  },
+  {
+   "text": "stings.",
+   "start": 20.267,
+   "end": 20.769
+  },
+  {
+   "text": "Your",
+   "start": 21.108,
+   "end": 21.295
+  },
+  {
+   "text": "hair",
+   "start": 21.307,
+   "end": 21.482
+  },
+  {
+   "text": "can't",
+   "start": 21.493,
+   "end": 21.727
+  },
+  {
+   "text": "feel,",
+   "start": 21.739,
+   "end": 22.066
+  },
+  {
+   "text": "but",
+   "start": 22.358,
+   "end": 22.463
+  },
+  {
+   "text": "its",
+   "start": 22.475,
+   "end": 22.592
+  },
+  {
+   "text": "roots",
+   "start": 22.603,
+   "end": 22.86
+  },
+  {
+   "text": "can.",
+   "start": 22.872,
+   "end": 23.176
+  }
+ ]
+}
