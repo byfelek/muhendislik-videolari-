@@ -1,0 +1,380 @@
+{
+ "duration": 22.5167,
+ "words": [
+  {
+   "text": "Your",
+   "start": 0.2,
+   "end": 0.399
+  },
+  {
+   "text": "jet",
+   "start": 0.41,
+   "end": 0.586
+  },
+  {
+   "text": "is",
+   "start": 0.597,
+   "end": 0.667
+  },
+  {
+   "text": "going",
+   "start": 0.679,
+   "end": 0.901
+  },
+  {
+   "text": "down.",
+   "start": 0.913,
+   "end": 1.24
+  },
+  {
+   "text": "This",
+   "start": 1.44,
+   "end": 1.662
+  },
+  {
+   "text": "seat",
+   "start": 1.674,
+   "end": 1.861
+  },
+  {
+   "text": "fires",
+   "start": 1.872,
+   "end": 2.258
+  },
+  {
+   "text": "you",
+   "start": 2.27,
+   "end": 2.386
+  },
+  {
+   "text": "out.",
+   "start": 2.398,
+   "end": 2.667
+  },
+  {
+   "text": "But",
+   "start": 2.867,
+   "end": 3.03
+  },
+  {
+   "text": "the",
+   "start": 3.042,
+   "end": 3.124
+  },
+  {
+   "text": "canopy",
+   "start": 3.135,
+   "end": 3.556
+  },
+  {
+   "text": "is",
+   "start": 3.568,
+   "end": 3.673
+  },
+  {
+   "text": "still",
+   "start": 3.684,
+   "end": 3.93
+  },
+  {
+   "text": "closed.",
+   "start": 3.941,
+   "end": 4.42
+  },
+  {
+   "text": "So",
+   "start": 4.62,
+   "end": 4.854
+  },
+  {
+   "text": "in",
+   "start": 4.865,
+   "end": 4.947
+  },
+  {
+   "text": "many",
+   "start": 4.959,
+   "end": 5.158
+  },
+  {
+   "text": "jets,",
+   "start": 5.169,
+   "end": 5.566
+  },
+  {
+   "text": "explosive",
+   "start": 5.718,
+   "end": 6.221
+  },
+  {
+   "text": "cord",
+   "start": 6.232,
+   "end": 6.466
+  },
+  {
+   "text": "shatters",
+   "start": 6.478,
+   "end": 6.898
+  },
+  {
+   "text": "it.",
+   "start": 6.91,
+   "end": 7.038
+  },
+  {
+   "text": "Then",
+   "start": 7.238,
+   "end": 7.437
+  },
+  {
+   "text": "a",
+   "start": 7.448,
+   "end": 7.519
+  },
+  {
+   "text": "gas",
+   "start": 7.53,
+   "end": 7.811
+  },
+  {
+   "text": "charge",
+   "start": 7.822,
+   "end": 8.126
+  },
+  {
+   "text": "drives",
+   "start": 8.138,
+   "end": 8.441
+  },
+  {
+   "text": "the",
+   "start": 8.453,
+   "end": 8.535
+  },
+  {
+   "text": "seat",
+   "start": 8.547,
+   "end": 8.804
+  },
+  {
+   "text": "up",
+   "start": 8.815,
+   "end": 8.92
+  },
+  {
+   "text": "its",
+   "start": 8.932,
+   "end": 9.072
+  },
+  {
+   "text": "rails,",
+   "start": 9.084,
+   "end": 9.528
+  },
+  {
+   "text": "and",
+   "start": 9.715,
+   "end": 9.832
+  },
+  {
+   "text": "a",
+   "start": 9.843,
+   "end": 9.89
+  },
+  {
+   "text": "rocket",
+   "start": 9.902,
+   "end": 10.241
+  },
+  {
+   "text": "takes",
+   "start": 10.252,
+   "end": 10.498
+  },
+  {
+   "text": "over.",
+   "start": 10.509,
+   "end": 10.836
+  },
+  {
+   "text": "Straps",
+   "start": 11.036,
+   "end": 11.492
+  },
+  {
+   "text": "yank",
+   "start": 11.503,
+   "end": 11.667
+  },
+  {
+   "text": "your",
+   "start": 11.679,
+   "end": 11.76
+  },
+  {
+   "text": "legs",
+   "start": 11.772,
+   "end": 12.029
+  },
+  {
+   "text": "in,",
+   "start": 12.041,
+   "end": 12.274
+  },
+  {
+   "text": "protecting",
+   "start": 12.473,
+   "end": 12.894
+  },
+  {
+   "text": "them.",
+   "start": 12.905,
+   "end": 13.057
+  },
+  {
+   "text": "You",
+   "start": 13.257,
+   "end": 13.444
+  },
+  {
+   "text": "feel",
+   "start": 13.455,
+   "end": 13.654
+  },
+  {
+   "text": "about",
+   "start": 13.666,
+   "end": 13.876
+  },
+  {
+   "text": "fifteen",
+   "start": 13.888,
+   "end": 14.32
+  },
+  {
+   "text": "times",
+   "start": 14.332,
+   "end": 14.612
+  },
+  {
+   "text": "gravity.",
+   "start": 14.624,
+   "end": 15.068
+  },
+  {
+   "text": "A",
+   "start": 15.268,
+   "end": 15.42
+  },
+  {
+   "text": "small",
+   "start": 15.432,
+   "end": 15.759
+  },
+  {
+   "text": "chute",
+   "start": 15.771,
+   "end": 16.028
+  },
+  {
+   "text": "steadies",
+   "start": 16.039,
+   "end": 16.378
+  },
+  {
+   "text": "the",
+   "start": 16.39,
+   "end": 16.472
+  },
+  {
+   "text": "seat.",
+   "start": 16.483,
+   "end": 16.857
+  },
+  {
+   "text": "Then",
+   "start": 17.057,
+   "end": 17.267
+  },
+  {
+   "text": "the",
+   "start": 17.279,
+   "end": 17.337
+  },
+  {
+   "text": "main",
+   "start": 17.349,
+   "end": 17.583
+  },
+  {
+   "text": "parachute",
+   "start": 17.594,
+   "end": 18.12
+  },
+  {
+   "text": "snaps",
+   "start": 18.132,
+   "end": 18.506
+  },
+  {
+   "text": "open,",
+   "start": 18.517,
+   "end": 18.821
+  },
+  {
+   "text": "and",
+   "start": 19.125,
+   "end": 19.171
+  },
+  {
+   "text": "the",
+   "start": 19.183,
+   "end": 19.242
+  },
+  {
+   "text": "chair",
+   "start": 19.253,
+   "end": 19.499
+  },
+  {
+   "text": "falls",
+   "start": 19.51,
+   "end": 19.721
+  },
+  {
+   "text": "away.",
+   "start": 19.732,
+   "end": 20.013
+  },
+  {
+   "text": "Near",
+   "start": 20.213,
+   "end": 20.435
+  },
+  {
+   "text": "the",
+   "start": 20.447,
+   "end": 20.505
+  },
+  {
+   "text": "ground,",
+   "start": 20.517,
+   "end": 20.879
+  },
+  {
+   "text": "about",
+   "start": 21.008,
+   "end": 21.218
+  },
+  {
+   "text": "three",
+   "start": 21.23,
+   "end": 21.475
+  },
+  {
+   "text": "seconds.",
+   "start": 21.487,
+   "end": 22.024
+  }
+ ]
+}

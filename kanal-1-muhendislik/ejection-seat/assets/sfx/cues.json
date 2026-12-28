@@ -1,0 +1,123 @@
+[
+ {
+  "t": 0.0,
+  "type": "jet",
+  "dur": 22.5167,
+  "gain_db": -18,
+  "ambience": "field"
+ },
+ {
+  "t": 0,
+  "type": "rocket",
+  "dur": 2.2,
+  "gain_db": -5
+ },
+ {
+  "t": 2.717,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -9
+ },
+ {
+  "t": 3.467,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -10
+ },
+ {
+  "t": 5.718,
+  "type": "spark",
+  "dur": 0.81,
+  "gain_db": -11
+ },
+ {
+  "t": 6.528,
+  "type": "boom",
+  "dur": 1.1,
+  "gain_db": -4
+ },
+ {
+  "t": 7.53,
+  "type": "boom",
+  "dur": 0.7,
+  "gain_db": -8
+ },
+ {
+  "t": 7.58,
+  "type": "hydraulic",
+  "dur": 2.372,
+  "gain_db": -9
+ },
+ {
+  "t": 9.902,
+  "type": "rocket",
+  "dur": 1.6,
+  "gain_db": -6
+ },
+ {
+  "t": 10.886,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -12
+ },
+ {
+  "t": 11.772,
+  "type": "metal_scrape",
+  "dur": 0.35,
+  "gain_db": -12
+ },
+ {
+  "t": 12.052,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -8
+ },
+ {
+  "t": 13.107,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -12
+ },
+ {
+  "t": 13.888,
+  "type": "rumble",
+  "dur": 1.4,
+  "gain_db": -10
+ },
+ {
+  "t": 15.771,
+  "type": "snap",
+  "dur": 0.6,
+  "gain_db": -8
+ },
+ {
+  "t": 16.857,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -12
+ },
+ {
+  "t": 17.594,
+  "type": "whoosh",
+  "dur": 0.923,
+  "gain_db": -9
+ },
+ {
+  "t": 18.517,
+  "type": "snap",
+  "dur": 1,
+  "gain_db": -4
+ },
+ {
+  "t": 19.253,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -9
+ },
+ {
+  "t": 21.997,
+  "type": "rocket",
+  "dur": 0.52,
+  "gain_db": -9
+ }
+]
