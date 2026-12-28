@@ -1,0 +1,123 @@
+[
+ {
+  "t": 0,
+  "type": "buzz",
+  "dur": 2.5,
+  "gain_db": -14,
+  "ambience": "studio"
+ },
+ {
+  "t": 1.24,
+  "type": "puncture",
+  "dur": 0.3,
+  "gain_db": -9
+ },
+ {
+  "t": 2.45,
+  "type": "whoosh",
+  "dur": 0.95,
+  "gain_db": -9
+ },
+ {
+  "t": 2.533,
+  "type": "scrape",
+  "dur": 1,
+  "gain_db": -13
+ },
+ {
+  "t": 3.036,
+  "type": "puncture",
+  "dur": 0.25,
+  "gain_db": -10
+ },
+ {
+  "t": 3.748,
+  "type": "click",
+  "dur": 0.25,
+  "gain_db": -13
+ },
+ {
+  "t": 5.641,
+  "type": "scrape",
+  "dur": 0.6,
+  "gain_db": -15
+ },
+ {
+  "t": 6.318,
+  "type": "puncture",
+  "dur": 0.3,
+  "gain_db": -9
+ },
+ {
+  "t": 8.83,
+  "type": "liquid",
+  "dur": 1.2,
+  "gain_db": -12
+ },
+ {
+  "t": 9.274,
+  "type": "suction",
+  "dur": 1.6,
+  "gain_db": -11
+ },
+ {
+  "t": 11.061,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -13
+ },
+ {
+  "t": 13.035,
+  "type": "impact",
+  "dur": 0.45,
+  "gain_db": -11
+ },
+ {
+  "t": 14,
+  "type": "buzz",
+  "dur": 0.9,
+  "gain_db": -16
+ },
+ {
+  "t": 14.998,
+  "type": "liquid",
+  "dur": 1.2,
+  "gain_db": -12
+ },
+ {
+  "t": 16.786,
+  "type": "thump",
+  "dur": 0.45,
+  "gain_db": -11
+ },
+ {
+  "t": 17.989,
+  "type": "scrape",
+  "dur": 0.8,
+  "gain_db": -9
+ },
+ {
+  "t": 18.839,
+  "type": "scrape",
+  "dur": 0.8,
+  "gain_db": -10
+ },
+ {
+  "t": 19.215,
+  "type": "scrape",
+  "dur": 0.7,
+  "gain_db": -10
+ },
+ {
+  "t": 20.35,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -10
+ },
+ {
+  "t": 22.85,
+  "type": "buzz",
+  "dur": 0.7,
+  "gain_db": -15
+ }
+]
