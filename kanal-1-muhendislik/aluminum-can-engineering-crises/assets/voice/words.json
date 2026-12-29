@@ -1,0 +1,382 @@
+[
+ {
+  "text": "Simple",
+  "start": 0.1,
+  "end": 0.497
+ },
+ {
+  "text": "soda",
+  "start": 0.509,
+  "end": 0.801
+ },
+ {
+  "text": "can",
+  "start": 0.813,
+  "end": 1.093
+ },
+ {
+  "text": "Try",
+  "start": 1.429,
+  "end": 1.697
+ },
+ {
+  "text": "stretching",
+  "start": 1.709,
+  "end": 2.118
+ },
+ {
+  "text": "it",
+  "start": 2.129,
+  "end": 2.188
+ },
+ {
+  "text": "without",
+  "start": 2.2,
+  "end": 2.492
+ },
+ {
+  "text": "tearing",
+  "start": 2.503,
+  "end": 2.877
+ },
+ {
+  "text": "Steel",
+  "start": 3.216,
+  "end": 3.613
+ },
+ {
+  "text": "rings",
+  "start": 3.625,
+  "end": 3.882
+ },
+ {
+  "text": "iron",
+  "start": 3.893,
+  "end": 4.115
+ },
+ {
+  "text": "its",
+  "start": 4.127,
+  "end": 4.232
+ },
+ {
+  "text": "wall",
+  "start": 4.244,
+  "end": 4.489
+ },
+ {
+  "text": "hair-thin",
+  "start": 4.501,
+  "end": 4.945
+ },
+ {
+  "text": "but",
+  "start": 5.26,
+  "end": 5.377
+ },
+ {
+  "text": "friction",
+  "start": 5.389,
+  "end": 5.798
+ },
+ {
+  "text": "rips",
+  "start": 5.809,
+  "end": 6.02
+ },
+ {
+  "text": "it",
+  "start": 6.031,
+  "end": 6.183
+ },
+ {
+  "text": "Coolant",
+  "start": 6.522,
+  "end": 6.872
+ },
+ {
+  "text": "fixes",
+  "start": 6.884,
+  "end": 7.246
+ },
+ {
+  "text": "that",
+  "start": 7.258,
+  "end": 7.515
+ },
+ {
+  "text": "Then",
+  "start": 7.854,
+  "end": 8.111
+ },
+ {
+  "text": "gas",
+  "start": 8.122,
+  "end": 8.403
+ },
+ {
+  "text": "pressure",
+  "start": 8.415,
+  "end": 8.788
+ },
+ {
+  "text": "bulges",
+  "start": 8.8,
+  "end": 9.139
+ },
+ {
+  "text": "a",
+  "start": 9.15,
+  "end": 9.209
+ },
+ {
+  "text": "flat",
+  "start": 9.221,
+  "end": 9.513
+ },
+ {
+  "text": "base",
+  "start": 9.524,
+  "end": 9.921
+ },
+ {
+  "text": "So",
+  "start": 10.26,
+  "end": 10.506
+ },
+ {
+  "text": "it's",
+  "start": 10.517,
+  "end": 10.646
+ },
+ {
+  "text": "domed",
+  "start": 10.657,
+  "end": 10.891
+ },
+ {
+  "text": "like",
+  "start": 10.903,
+  "end": 11.031
+ },
+ {
+  "text": "an",
+  "start": 11.043,
+  "end": 11.125
+ },
+ {
+  "text": "arch.",
+  "start": 11.136,
+  "end": 11.51
+ },
+ {
+  "text": "The",
+  "start": 11.849,
+  "end": 11.989
+ },
+ {
+  "text": "mouth",
+  "start": 12.001,
+  "end": 12.281
+ },
+ {
+  "text": "gets",
+  "start": 12.293,
+  "end": 12.48
+ },
+ {
+  "text": "necked",
+  "start": 12.492,
+  "end": 12.69
+ },
+ {
+  "text": "for",
+  "start": 12.702,
+  "end": 12.819
+ },
+ {
+  "text": "a",
+  "start": 12.83,
+  "end": 12.877
+ },
+ {
+  "text": "smaller",
+  "start": 12.889,
+  "end": 13.274
+ },
+ {
+  "text": "lid",
+  "start": 13.286,
+  "end": 13.566
+ },
+ {
+  "text": "But",
+  "start": 13.905,
+  "end": 14.069
+ },
+ {
+  "text": "that",
+  "start": 14.08,
+  "end": 14.232
+ },
+ {
+  "text": "lid",
+  "start": 14.244,
+  "end": 14.396
+ },
+ {
+  "text": "could",
+  "start": 14.407,
+  "end": 14.583
+ },
+ {
+  "text": "leak",
+  "start": 14.594,
+  "end": 14.933
+ },
+ {
+  "text": "So",
+  "start": 15.272,
+  "end": 15.517
+ },
+ {
+  "text": "rollers",
+  "start": 15.529,
+  "end": 15.891
+ },
+ {
+  "text": "fold",
+  "start": 15.903,
+  "end": 16.148
+ },
+ {
+  "text": "lid",
+  "start": 16.16,
+  "end": 16.428
+ },
+ {
+  "text": "and",
+  "start": 16.487,
+  "end": 16.569
+ },
+ {
+  "text": "body",
+  "start": 16.58,
+  "end": 16.978
+ },
+ {
+  "text": "together",
+  "start": 16.989,
+  "end": 17.375
+ },
+ {
+  "text": "five",
+  "start": 17.678,
+  "end": 17.971
+ },
+ {
+  "text": "layers",
+  "start": 17.982,
+  "end": 18.286
+ },
+ {
+  "text": "deep",
+  "start": 18.298,
+  "end": 18.566
+ },
+ {
+  "text": "around",
+  "start": 18.917,
+  "end": 19.174
+ },
+ {
+  "text": "a",
+  "start": 19.186,
+  "end": 19.221
+ },
+ {
+  "text": "sealant",
+  "start": 19.232,
+  "end": 19.676
+ },
+ {
+  "text": "That",
+  "start": 20.015,
+  "end": 20.202
+ },
+ {
+  "text": "hidden",
+  "start": 20.214,
+  "end": 20.471
+ },
+ {
+  "text": "double",
+  "start": 20.482,
+  "end": 20.728
+ },
+ {
+  "text": "seam",
+  "start": 20.739,
+  "end": 20.985
+ },
+ {
+  "text": "is",
+  "start": 21.008,
+  "end": 21.113
+ },
+ {
+  "text": "how",
+  "start": 21.125,
+  "end": 21.253
+ },
+ {
+  "text": "hundreds",
+  "start": 21.265,
+  "end": 21.65
+ },
+ {
+  "text": "of",
+  "start": 21.662,
+  "end": 21.767
+ },
+ {
+  "text": "billions",
+  "start": 21.779,
+  "end": 22.164
+ },
+ {
+  "text": "of",
+  "start": 22.176,
+  "end": 22.258
+ },
+ {
+  "text": "cans",
+  "start": 22.27,
+  "end": 22.597
+ },
+ {
+  "text": "a",
+  "start": 22.608,
+  "end": 22.632
+ },
+ {
+  "text": "year",
+  "start": 22.643,
+  "end": 22.924
+ },
+ {
+  "text": "keep",
+  "start": 22.936,
+  "end": 23.134
+ },
+ {
+  "text": "their",
+  "start": 23.146,
+  "end": 23.251
+ },
+ {
+  "text": "fizz",
+  "start": 23.263,
+  "end": 23.707
+ }
+]

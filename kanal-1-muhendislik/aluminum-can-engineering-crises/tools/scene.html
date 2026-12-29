@@ -1,0 +1,434 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B1120}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas>
+<script>
+"use strict";
+// Layout units 1080x1920, 2x backing store. 30-degree 3/4 view: every circle projects to an ellipse with ry = rx*K.
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+ctx.imageSmoothingQuality='high';
+const TAU=Math.PI*2,PI=Math.PI,D=PI/180,K=.5,DUR=24.35;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,t)=>a+(b-a)*t;
+const ease=t=>{t=clamp(t);return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2};
+const seg=(t,a,b)=>clamp((t-a)/(b-a)),es=(t,a,b)=>ease(seg(t,a,b));
+const spring=(s,w=10,z=.6)=>{if(s<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*s)*(Math.cos(wd*s)+(z*w/wd)*Math.sin(wd*s))};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+/* ---------- primitives ---------- */
+function lg(x0,y0,x1,y1,st){const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach((c,i)=>Array.isArray(c)?g.addColorStop(c[0],c[1]):g.addColorStop(i/(st.length-1),c));return g}
+function rg(x,y,r0,r1,st){const g=ctx.createRadialGradient(x,y,r0,x,y,r1);st.forEach((c,i)=>g.addColorStop(i/(st.length-1),c));return g}
+function fill(s){ctx.fillStyle=s;ctx.fill()}
+function line(s,w){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+function path(pts,close){ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));if(close)ctx.closePath()}
+function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,r,0,TAU)}
+function ell(x,y,r){ctx.beginPath();ctx.ellipse(x,y,r,r*K,0,0,TAU)}
+function glow(x,y,r,a,col='249,115,22'){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';circ(x,y,r);fill(rg(x,y,0,r,[`rgba(${col},${a})`,`rgba(${col},${a*.35})`,`rgba(${col},0)`]));ctx.restore()}
+
+/* ---------- materials: lit cylinder gradients ---------- */
+const MAT={
+ alu:[[0,'#3b4858'],[.07,'#8796a8'],[.17,'#e9f0f7'],[.23,'#ffffff'],[.3,'#c3cfdb'],[.46,'#8a99ab'],[.62,'#5a687a'],[.74,'#a9b7c7'],[.81,'#eef4fa'],[.87,'#8b99aa'],[1,'#222c39']],
+ aluIn:[[0,'#1a2330'],[.2,'#4c5a6c'],[.45,'#78879a'],[.68,'#c9d4df'],[.82,'#8a99ab'],[1,'#2a3442']],
+ steel:[[0,'#0e1520'],[.1,'#334155'],[.24,'#cbd5e1'],[.29,'#f1f5f9'],[.4,'#64748b'],[.62,'#2b3647'],[.79,'#94a3b8'],[.86,'#475569'],[1,'#0b111b']],
+ carb:[[0,'#05080d'],[.14,'#1e293b'],[.26,'#8593a8'],[.33,'#475569'],[.6,'#151e2c'],[.82,'#56657b'],[1,'#05080d']]
+};
+const mg=(m,x0,x1)=>lg(x0,0,x1,0,MAT[m]);
+
+/* ---------- lathe: a revolved section drawn in 3/4 view ----------
+   prof: [[y,r],...] top->bottom of the OUTER surface; th: wall (number or per-point array)
+   cut: [a,b] front sector (radians) removed to show the section                               */
+const P=(x,y,r,a)=>[x+r*Math.cos(a),y+r*Math.sin(a)*K];
+function wall(x,y,prof,a0,a1){ // surface strip between two azimuths
+  ctx.beginPath();const f=prof[0],l=prof[prof.length-1];
+  ctx.ellipse(x,y+f[0],f[1],f[1]*K,0,a0,a1);
+  for(const p of prof)ctx.lineTo(...P(x,y+p[0],p[1],a1));
+  ctx.ellipse(x,y+l[0],l[1],l[1]*K,0,a1,a0,true);
+  for(let i=prof.length-1;i>=0;i--)ctx.lineTo(...P(x,y+prof[i][0],prof[i][1],a0));
+  ctx.closePath();
+}
+const thk=(th,i)=>Array.isArray(th)?th[i]:th;
+const inner=(prof,th)=>prof.map((p,i)=>[p[0],Math.max(0,p[1]-thk(th,i))]);
+function brush(x,y,prof,a0,a1,spin,seed,alpha){ // brushed streaks that follow the surface
+  const r=rng(seed);
+  for(let i=0;i<90;i++){let a=((r()*TAU+spin)%TAU+TAU)%TAU;const u=r(),len=.15+r()*.6,light=r()>.5;
+    if(a<a0||a>a1)continue;const n=prof.length-1,pts=[];
+    for(let k=0;k<=8;k++){const s=clamp(u*(1-len)+len*k/8)*n,j=Math.min(n-1,s|0),f=s-j;
+      pts.push(P(x,y+lerp(prof[j][0],prof[j+1][0],f),lerp(prof[j][1],prof[j+1][1],f),a))}
+    path(pts);line(light?`rgba(255,255,255,${alpha})`:`rgba(8,15,28,${alpha*1.4})`,1.3)}
+}
+function lathe(x,y,prof,th,o={}){
+  const m=o.mat||'alu',R=Math.max(...prof.map(p=>p[1])),part=o.part||'all',cut=o.cut;
+  const inn=inner(prof,th),top=prof[0],bot=prof[prof.length-1];
+  const fr=cut?[[0,cut[0]],[cut[1],PI]]:[[0,PI]];
+  ctx.save();ctx.globalAlpha=o.alpha??1;
+  if(part!=='front'){ // far inner wall
+    if(inn[0][1]>2){wall(x,y,inn,PI,TAU);fill(mg(m==='alu'?'aluIn':m,x-R,x+R));
+      brush(x,y,inn,PI,TAU,o.spin||0,31,.16);
+      wall(x,y,inn,PI,TAU);fill(lg(0,y+top[0]-R*K,0,y+bot[0],['rgba(3,7,18,.05)','rgba(3,7,18,.42)']));}
+    if(cut&&inn[0][1]>2){wall(x,y,inn,0,cut[0]);fill(mg(m==='alu'?'aluIn':m,x-R,x+R));wall(x,y,inn,cut[1],PI);fill(mg(m==='alu'?'aluIn':m,x-R,x+R))}
+  }
+  if(part!=='back'){
+    ctx.globalAlpha=(o.alpha??1)*(o.front??1);
+    for(const[a,b]of fr){wall(x,y,prof,a,b);fill(mg(m,x-R,x+R));brush(x,y,prof,a,b,o.spin||0,7,.3);
+      wall(x,y,prof,a,b);fill(lg(0,y+top[0],0,y+bot[0]+R*K,[[0,'rgba(255,255,255,.14)'],[.25,'rgba(255,255,255,0)'],[.8,'rgba(2,6,23,0)'],[1,'rgba(2,6,23,.45)']]));
+      for(const p of[top,bot]){ctx.beginPath();ctx.ellipse(x,y+p[0],p[1],p[1]*K,0,a,b);line('rgba(230,242,255,.8)',2.2)}
+      for(const e of[a,b]){path(prof.map(p=>P(x,y+p[0],p[1],e)));line('rgba(230,242,255,.55)',1.6)}}
+    ctx.globalAlpha=o.alpha??1;
+  }
+  // top rim (annulus)
+  const rims=part==='back'?[[PI,TAU]]:part==='front'?fr:[[PI,TAU],...fr];
+  for(const[a,b]of rims){if(top[1]-inn[0][1]<.5)continue;ctx.beginPath();ctx.ellipse(x,y+top[0],top[1],top[1]*K,0,a,b);ctx.ellipse(x,y+top[0],inn[0][1],inn[0][1]*K,0,b,a,true);ctx.closePath();
+    fill(lg(x-R,y-R*K,x+R,y+R*K,m==='carb'?['#64748b','#1e293b','#475569']:['#f8fafc','#94a3b8','#dbe4ee','#64748b']));line('rgba(255,255,255,.6)',1.4)}
+  // section faces
+  if(cut&&part!=='back')for(const e of cut){const poly=[...prof.map(p=>P(x,y+p[0],p[1],e)),...inn.map(p=>P(x,y+p[0],p[1],e)).reverse()];
+    path(poly,true);fill(o.cutFill||(m==='alu'?'#dfe8f2':'#8b9bb0'));
+    ctx.save();path(poly,true);ctx.clip();ctx.beginPath();const bx=x-R-40,by=y+top[0]-R;
+    for(let k=0;k<(bot[0]-top[0]+2*R+2*R)/16;k++){ctx.moveTo(bx,by+k*16);ctx.lineTo(bx+2*R+80,by+k*16-(2*R+80)*.7)}
+    line(m==='alu'?'rgba(51,65,85,.45)':'rgba(15,23,42,.55)',1.6);ctx.restore();path(poly,true);line('#f8fafc',2)}
+  ctx.restore();
+}
+function bolt(x,y,r){ // hex head with side faces
+  const hex=dy=>[0,1,2,3,4,5].map(i=>{const a=i*PI/3+.3;return[x+r*Math.cos(a),y+dy+r*K*Math.sin(a)]});
+  ell(x+3,y+4,r*1.45);fill('rgba(2,6,23,.45)');ell(x,y,r*1.35);fill(lg(x-r,y,x+r,y,['#e2e8f0','#64748b']));
+  path(hex(0),true);fill('#1e293b');const top=hex(-r*.6);
+  for(let i=0;i<6;i++){const a=hex(0),j=(i+1)%6;path([a[i],a[j],top[j],top[i]],true);fill(i<3?['#94a3b8','#64748b','#475569'][i]:'#334155')}
+  path(top,true);fill(lg(x-r,y-r,x+r,y,['#f8fafc','#7c8ba0']));line('#f1f5f9',1);ell(x,y-r*.6,r*.42);fill('#334155')}
+// die ring in its bolted holder (back half / front half, so the work passes through it)
+function die(x,y,rin,part,heat=0){
+  const rout=rin+112,cut=[52*D,128*D],o={mat:'steel',part,cut,front:.82};
+  lathe(x,y,[[-24,rout],[34,rout]],rout-rin-30,o);
+  lathe(x,y,[[-30,rin+34],[-6,rin+34],[14,rin+34],[40,rin+34]],[26,34,34,26],{mat:'carb',part,cut});
+  if(part==='front'){for(const a of[18,155])bolt(...P(x,y-25,rout-18,a*D),13)}else for(const a of[200,245,295,340])bolt(...P(x,y-25,rout-18,a*D),13);
+  if(heat>0){ctx.save();ctx.globalAlpha=heat;for(const[a0,a1]of part==='back'?[[PI,TAU]]:[[0,52*D],[128*D,PI]]){ctx.beginPath();ctx.ellipse(x,y+4,rin,rin*K,0,a0,a1);line('#F97316',9)}ctx.restore();
+    if(part==='front')for(const a of[30,150])glow(...P(x,y+4,rin,a*D),90,.7*heat)}
+}
+// punch / ram with polished nose
+function punch(x,y,r,len,spin=0){
+  const prof=[[-len,r*.62],[-len*.55,r*.62],[-len*.55+14,r],[-24,r],[-6,r-8],[0,r-30]];
+  lathe(x,y,prof,prof.map(p=>p[1]),{mat:'steel',spin,part:'front'});
+  wall(x,y,prof,0,PI);ctx.save();ctx.globalAlpha=.35;fill(mg('carb',x-r,x+r));ctx.restore();
+  for(const f of[.9,.78,.66]){ctx.beginPath();ctx.ellipse(x,y-len*(1-f)-40,r,r*K,0,0,PI);line('rgba(2,6,23,.7)',5);ctx.beginPath();ctx.ellipse(x,y-len*(1-f)-36,r,r*K,0,0,PI);line('rgba(226,232,240,.5)',2)}
+  ell(x,y-len,r*.62);fill('#64748b');for(let i=0;i<6;i++)bolt(...P(x,y-len-2,r*.4,i*PI/3),10);
+}
+
+/* ---------- particles ---------- */
+function sparks(x,y,t,rate,seed,dir=0,pw=1){ // gravity, drag, cooling, trail; pure function of t
+  if(rate<=0)return;const r=rng(seed);ctx.save();ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<150;i++){const life=.3+r()*.5,off=r()*life,a=(r()-.5)*2.4+(dir||r()*TAU),v=(220+r()*720)*pw,age=(t+off)%life,u=age/life;
+    if(r()>rate)continue;const pos=s=>{const d=(1-Math.exp(-3*s))/3;return[x+Math.cos(a)*v*d,y+Math.sin(a)*v*d*.7+900*s*s]};
+    path([pos(Math.max(0,age-.028)),pos(age)]);line(`rgba(255,${(235-160*u)|0},${(190-180*u)|0},${1-u})`,1+2.2*(1-u))}
+  ctx.restore();
+}
+function mist(t,x0,y0,x1,y1,seed,a){ // coolant jet: saturated blue, no bloom
+  if(a<=0)return;const r=rng(seed),dx=x1-x0,dy=y1-y0,L=Math.hypot(dx,dy),nx=-dy/L,ny=dx/L;
+  ctx.save();ctx.globalAlpha=a;
+  for(let i=0;i<110;i++){const u=(r()+t*(2.2+r()))%1,s=(r()-.5)*(8+60*u),px=x0+dx*u+nx*s,py=y0+dy*u+ny*s+60*u*u;
+    path([[px,py],[px-dx/L*(14+18*r()),py-dy/L*(14+18*r())]]);line(r()>.3?'#38BDF8':'#bae6fd',1.5+r()*2.5)}
+  ctx.restore();
+}
+function nozzle(x,y,tx,ty){const a=Math.atan2(ty-y,tx-x);ctx.save();ctx.translate(x,y);ctx.rotate(a);
+  path([[-110,-24],[-26,-24],[0,-11],[0,11],[-26,24],[-110,24]],true);fill(lg(0,-24,0,24,['#e2e8f0','#64748b','#0f172a']));line('#cbd5e1',2);
+  for(const k of[-92,-74,-46]){path([[k,-24],[k,24]]);line('#1e293b',5)}ctx.restore()}
+function arrow(x,y,a,len,al){ctx.save();ctx.translate(x,y);ctx.rotate(a);ctx.globalAlpha=al;
+  path([[0,-9],[len-30,-9],[len-30,-24],[len,0],[len-30,24],[len-30,9],[0,9]],true);fill(lg(0,0,len,0,['rgba(249,115,22,0)','#F97316','#FFD7A8']));ctx.restore()}
+function gas(t,x,y,r,y0,y1,a){ // pressurised gas: rising bubbles inside the can
+  if(a<=0)return;const R=rng(91);ctx.save();ctx.globalAlpha=a;
+  for(let i=0;i<120;i++){const an=R()*TAU,rr=Math.sqrt(R())*r,v=.2+R()*.45,u=(R()+t*v)%1,px=x+Math.cos(an)*rr+Math.sin(t*7+i)*5,py=y+lerp(y1,y0,u)+Math.sin(an)*rr*K*.6;
+    circ(px,py,3+R()*7);fill('rgba(249,115,22,.28)');line('rgba(255,200,140,.9)',1.6)}
+  ctx.restore();
+}
+
+/* ---------- station A: drawing and ironing (crisis 1) ---------- */
+const AR=205;
+function bodymakerState(t){
+  // hook stroke 0-3.0, retract and reload 3.0-3.45, second stroke (torn) then coolant
+  let y; // bottom of the cup
+  if(t<3.0)y=300+t*42;
+  else if(t<3.45)y=lerp(426,-90,es(t,3.0,3.45));
+  else if(t<6.4)y=-90+es(t,3.4,5.0)*330+seg(t,4.6,6.4)*90;
+  else if(t<6.75)y=lerp(330,-60,es(t,6.4,6.75));
+  else y=-60+es(t,6.75,7.9)*440;
+  return y;
+}
+function canOnPunch(x,y,by,spin){ // wall gets thinner each time it passes a ring
+  const rings=[-20,170,360],len=380+Math.max(0,by+20)*.55,top=by-len;
+  const stat=yy=>{let r=AR+26,th=34;for(const[i,ry]of rings.entries()){const u=clamp((yy-ry+8)/26);r-=u*8;th-=u*9}return[r,th]};
+  const prof=[],th=[],ys=[top];for(const ry of rings)for(const d of[-8,18])if(ry+d>top&&ry+d<by-16)ys.push(ry+d);ys.sort((a,b)=>a-b);ys.push(by-16,by);
+  for(const yy of ys){const[r,h]=stat(yy);prof.push([yy,yy===by?r-18:r]);th.push(h)}
+  lathe(x,y,prof,th,{part:'front',spin,cut:[62*D,118*D]});
+  return{prof,top,stat};
+}
+function tear(x,y,size,t){ // vertical rip in the thin wall, edges peeled outward
+  if(size<=0)return;const r=rng(5),n=11,h=190*size,L=[],R=[];
+  for(let i=0;i<=n;i++){const u=i/n,yy=y-h/2+h*u,w=Math.pow(Math.sin(PI*u),.8)*46*size,z=(r()-.5)*26*size+Math.sin(u*5)*12*size,fl=Math.sin(t*31+i)*1.5;
+    L.push([x+z-w*(.6+r()*.6)+fl,yy+(r()-.5)*9]);R.push([x+z+w*(.6+r()*.6)-fl,yy+(r()-.5)*9])}
+  const hole=[...L,...R.slice().reverse()];
+  path(hole,true);fill(lg(x-50*size,0,x+50*size,0,['#000309','#1a2231','#000309']));
+  for(const[E,d]of[[L,-1],[R,1]]){const out=E.map((p,i)=>[p[0]+d*Math.sin(PI*i/n)*(16+14*r())*size,p[1]+7*size]);
+    path([...E,...out.reverse()],true);fill(lg(x,0,x+d*80*size,0,['#475569','#f8fafc','#8a99ab']));line('#e8f0f8',1.2);
+    path(E);line('#F97316',5);path(E);line('#fff3e0',1.6)}
+  for(const[p,d]of[[L[0],-1],[L[n],1]]){path([p,[p[0]+7,p[1]+d*26*size],[p[0]-5,p[1]+d*52*size]]);line('#0b1220',3)}
+}
+function ghostCan(x,y0,y1,a){ // the finished can as a shell that turns X-ray and reveals the forming step
+  if(a<=0)return;const R=AR+4;ctx.save();ctx.globalAlpha=a;
+  const prof=[[y0,R-52],[y0+40,R],[y1-34,R],[y1,R-34]];
+  lathe(x,0,prof,12,{alpha:a,part:'front'});ctx.globalAlpha=a;
+  stripes(x,0,R,y0+90,y1-70,.4);wall(x,0,[[y0+90,R+1],[y1-70,R+1]],0,PI);fill(lg(x-R,0,x+R,0,[[0,'rgba(2,6,23,.55)'],[.22,'rgba(255,255,255,.35)'],[.6,'rgba(2,6,23,.25)'],[.82,'rgba(255,255,255,.2)'],[1,'rgba(2,6,23,.65)']]));
+  lid(x,y0-18,R-56,1,.5);ctx.restore();
+}
+function stationA(x,t){
+  const by=bodymakerState(t),rings=[-20,170,360],spin=0;
+  const hot=t<3.0?1:(t>=5.1&&t<6.55?es(t,5.1,5.4)*(1-es(t,6.45,6.6)):0)+(t>=6.55&&t<7.2?.5*(1-es(t,6.6,7.2)):0);
+  // press bed and guide columns
+  for(const s of[-1,1])lathe(x+s*400,0,[[-760,34],[760,34]],34,{mat:'steel',part:'front'});
+  for(const ry of rings){die(x,ry,AR+10,'back',0)}
+  const top=by-380-Math.max(0,by+20)*.55;
+  punch(x,top+60,AR*.74,520);
+  lathe(x,0,[[top,AR],[by,AR]],30,{part:'back'});
+  canOnPunch(x,0,by,spin);
+  for(const ry of rings){die(x,ry,AR+10,'front',ry===170?hot:hot*.4)}
+  ghostCan(x,top+10,by,.93*(1-es(t,.55,1.9)));
+  const tz=t<3.0?.55+.5*es(t,0,1.4)+.12*seg(t,1.4,3.0):t<5.2?0:t<6.5?spring(t-5.35,11,.5)*.85:0;
+  if(t<3.0){tear(x-70,by-95,tz,t);glow(x-70,by-95,170,.45);sparks(x-60,by-140,t,1,12,0,1);sparks(x-AR,170,t,.45,13,PI*.95,.8)}
+  else if(tz>0){tear(x-80,255,tz,t);glow(x-80,255,150,.4*Math.min(1,tz));sparks(x-80,190,t,t<6.3?1:0,14,0,.9)}
+  const cool=es(t,6.45,6.7);
+  if(cool>0){for(const[s,ry]of[[-1,10],[1,10],[-1,200],[1,200]]){const nx=x+s*430,ny=ry+40;mist(t,nx,ny,x+s*(AR+12),ry+70,s*7+ry,cool);nozzle(nx,ny,x+s*(AR+12),ry+70)}
+    for(const ry of[170,360])mist(t,x-120,ry+40,x-40,ry+200,ry,cool*.7)}
+}
+
+/* ---------- station B: base (crisis 2) ---------- */
+function baseProf(R,yb,d,n=14){ // d>0 bulges down, d<0 domes up
+  const p=[[-640,R],[yb-60,R],[yb-22,R-4]];
+  for(let i=0;i<=n;i++){const r=(R-26)*(1-i/n);p.push([yb+d*(1-Math.pow(r/(R-26),2))+(i===0?0:d<0?14*(1-clamp(i/3)):0),r])}
+  return p;
+}
+function canSection(x,y,R,yb,d,cut,spin){
+  const th=22,prof=baseProf(R,yb,d),wp=prof.slice(0,4),base=prof.slice(3);
+  lathe(x,y,wp,th,{part:'back',cut});
+  const r0=base[0][1];ell(x,y+yb,r0);fill(rg(x-r0*.3,y+yb-r0*.2,10,r0*1.2,d>0?['#1f2937','#56657a','#c4cfdb']:['#f8fafc','#94a3b8','#263244']));
+  for(let k=1;k<9;k++){const r=r0*k/9;ell(x,y+yb+d*(1-(r/r0)**2),r);line('rgba(226,232,240,.28)',1.5)}
+  lathe(x,y,wp,th,{part:'front',cut,spin});
+}
+function baseSection(x,y,R,yb,d){ // the cut base profile, always drawn on top of the tooling
+  const base=baseProf(R,yb,d).slice(3),r0=base[0][1];
+  const sec=base.map(p=>[x-p[1],y+p[0]]).concat(base.map(p=>[x+p[1],y+p[0]]).reverse());
+  path([[x-R,y+yb-60],...sec,[x+R,y+yb-60],[x+R-22,y+yb-60],...base.map(p=>[x+p[1],y+p[0]-26]),...base.map(p=>[x-p[1],y+p[0]-26]).reverse(),[x-R+22,y+yb-60]],true);
+  fill(lg(x-R,0,x+R,0,['#94a3b8','#ffffff','#a8b6c8','#f1f5f9','#7b8a9e']));line('#ffffff',2);
+}
+function domer(x,y,r,h){ // forming tool under the base: domed nose on a cylindrical body
+  lathe(x,y,[[0,r],[60,r],[80,r+30],[420,r+30]],[r,r,r+30,r+30],{mat:'steel',part:'front'});
+  ctx.beginPath();for(let i=0;i<=30;i++){const q=i/15-1;ctx[i?'lineTo':'moveTo'](x+r*q,y-h*(1-q*q))}ctx.ellipse(x,y,r,r*K,0,0,PI);ctx.closePath();
+  fill(rg(x-r*.35,y-h*.6,5,r*1.3,['#f8fafc','#8595aa','#334155','#0f172a']));line('#e2e8f0',2);
+  for(const a of[25,90,155])bolt(...P(x,y+190,r+30,a*D),14);
+}
+function stationB(x,t){
+  const R=330,yb=250,cut=[22*D,158*D];
+  const bulge=spring(t-8.8,9,.35)*105, press=es(t,10.55,11.05);
+  const d=lerp(bulge,-118,press);
+  const P0=es(t,8.1,8.8),ty=t<9.9?yb+760:t<11.55?lerp(yb+760,yb+8,es(t,10.0,10.65)):lerp(yb+8,yb+260,es(t,11.55,12.0));
+  for(const s of[-1,1])lathe(x+s*470,0,[[-760,30],[760,30]],30,{mat:'steel',part:'front'});
+  canSection(x,0,R,yb,d,cut,0);
+  gas(t,x,0,R-70,-520,yb-60,P0);
+  domer(x,ty,R-60,t<10.65?118:Math.max(0,-d));
+  baseSection(x,0,R,yb,d);
+  const push=P0*(1-.35*press),w=Math.sin(t*14)*8;
+  for(const s of[-1,0,1])arrow(x+s*120,yb-210+w+(s?0:20),PI/2,125+(s?0:30),push);
+  for(const s of[-1,1])arrow(x+s*130,-200+w,s<0?PI:0,120,push);
+  if(press>.3){const A=es(t,11.0,11.4);ctx.save();ctx.globalAlpha=A;ctx.beginPath();ctx.ellipse(x,yb+10,R-55,150,0,PI,TAU);line('#F97316',10);ctx.restore();
+    for(const s of[-1,1])arrow(x+s*150,yb-70,s<0?PI-.75:.75,120,A)}
+  if(bulge>30&&press<.2){glow(x,yb+95,250,.5*(1-press));for(const s of[-1,0,1]){path([[x+s*90-30,yb+130+w],[x+s*90,yb+165+w],[x+s*90+30,yb+130+w]]);line('#F97316',11)}}
+  sparks(x-190,yb+20,t,t>10.65&&t<11.15?1:0,21,PI,.8);sparks(x+190,yb+20,t,t>10.65&&t<11.15?1:0,22,.01,.8);
+}
+
+/* ---------- can body with neck, lid ---------- */
+function neckProf(n,yTop,yBot){const R=250,rn=R-78*n;
+  return[[yTop-6,rn+22*n],[yTop+4,rn],[yTop+44,rn],[yTop+74,lerp(R,rn+14,n)],[yTop+112,lerp(R,R-22,n)],[yTop+150,R],[yBot,R]]}
+function lid(x,y,r,tab=1,spin=0){
+  lathe(x,y,[[0,r+22],[16,r+22],[24,r+8]],26,{spin});
+  ell(x,y+14,r-4);fill(rg(x-r*.4,y-r*.1,8,r*1.25,['#ffffff','#a8b6c8','#526176']));
+  for(const f of[.82,.74,.56]){ell(x,y+15,r*f);line('rgba(30,41,59,.55)',4);ell(x,y+12,r*f);line('rgba(255,255,255,.6)',1.8)}
+  if(tab){ctx.save();ctx.translate(x,y+10);ctx.scale(1,K);ctx.rotate(spin);
+    const s=r/170;ctx.scale(s,s);
+    ctx.beginPath();ctx.ellipse(0,70,44,60,0,0,TAU);fill('#1e293b');line('#cbd5e1',4);
+    ctx.beginPath();ctx.roundRect(-36,-86,72,142,34);fill(lg(-36,0,36,0,['#64748b','#f8fafc','#94a3b8']));line('#fff',3);
+    ctx.beginPath();ctx.ellipse(0,-42,19,28,0,0,TAU);fill('#334155');circ(0,22,12);fill('#e2e8f0');line('#475569',4);ctx.restore()}
+}
+function neckDie(x,y,rin){const o={mat:'steel',cut:[45*D,135*D]};
+  lathe(x,y,[[0,330],[120,330],[150,330]],[330-rin-4,330-rin-4,330-rin-70],{...o,part:'front',front:.8});
+  for(const a of[20,160])bolt(...P(x,y-1,295,a*D),15)}
+/* station C: neck and lid (crisis 3 and 4) */
+function stationC(x,t){
+  const n=es(t,12.3,13.15),top=-240+n*30,prof=neckProf(n,top,720),R=prof[0][1];
+  for(const s of[-1,1])lathe(x+s*470,0,[[-760,30],[760,30]],30,{mat:'steel',part:'front'});
+  const dy=t<12.0?-660:t<13.05?lerp(-660,top-10,es(t,11.95,12.45)):lerp(top-10,-800,es(t,13.0,13.45));
+  if(t<13.45){ctx.save();lathe(x,dy,[[0,330],[120,330]],330-R-6,{mat:'steel',part:'back'});ctx.restore()}
+  lathe(x,0,prof,16,{part:'back'});
+  lathe(x,0,prof,16,{part:'front',cut:t<13.3?[64*D,116*D]:null});
+  if(t<13.45){neckDie(x,dy,lerp(252,172,n)+4)}
+  sparks(x-R,top+90,t,t>12.45&&t<13.1?.5:0,31,PI,.6);sparks(x+R,top+90,t,t>12.45&&t<13.1?.5:0,32,.01,.6);
+  if(t>12.9){ // the separate lid comes down on a chuck, then sits with a gap
+    const u=es(t,12.95,13.75),gap=14+8*Math.sin(t*19)*seg(t,14.1,14.4),ly=lerp(-720,top-gap-14,u),ch=t<13.8?0:es(t,13.85,14.3);
+    const cy=ly-ch*520;lathe(x,cy,[[-460,90],[-60,90],[-44,150],[6,150]],[90,90,150,150],{mat:'steel',part:'front'});if(ch<1)ell(x,cy-460,90),fill('#475569');
+    lid(x,ly,R-6,t>13.8?1:0);
+    const L=es(t,14.2,14.55);
+    if(L>0){for(const a of[10,40,140,170]){const p=P(x,top-6,R+8,a*D),ang=Math.atan2(Math.sin(a*D)*K-.35,Math.cos(a*D));
+        arrow(p[0],p[1],ang,150+40*Math.sin(t*21+a),L);
+        const r=rng(a);for(let i=0;i<22;i++){const v=(r()+t*2.3)%1,d=v*330;circ(p[0]+Math.cos(ang)*d+(r()-.5)*60*v,p[1]+Math.sin(ang)*d+(r()-.5)*60*v,2+r()*7*v);fill(`rgba(255,190,130,${(1-v)*L})`)}}
+      glow(x,top+R*K*.5,R+90,.35*L)}
+  }
+}
+
+/* ---------- station D: seaming rollers on the real can ---------- */
+function roller(x,y,r,spin,groove){
+  lathe(x,y,[[-300,44],[-70,44]],44,{mat:'steel',part:'front'});
+  const prof=[[-70,r-22],[-48,r],[-22,r],[-8,r-groove],[10,r-groove],[24,r],[50,r],[70,r-22]];
+  lathe(x,y,prof,prof.map(p=>p[1]),{mat:'steel',spin,part:'front'});
+  ell(x,y-70,r-22);fill(lg(x-r,y,x+r,y,['#e2e8f0','#475569','#94a3b8']));line('#f8fafc',2);
+  for(let i=0;i<6;i++)bolt(...P(x,y-72,r*.5,spin+i*PI/3),11);bolt(x,y-74,24);
+}
+function stationD(x,t){
+  const top=-90,prof=neckProf(1,top,760),R=prof[0][1];
+  lathe(x,0,prof,16,{spin:t*5});
+  const seam=es(t,15.75,17.2);
+  const gx=lerp(560,R+22+86,es(t,15.35,15.95));
+  roller(x-gx,top-6,100,-t*9,26);
+  lid(x,top-18+2*(1-seam),R-6,1,.5+t*.25);
+  if(seam>0){ctx.save();ctx.globalAlpha=seam;lathe(x,top-20,[[0,R+26],[10,R+32],[34,R+30],[44,R+14]],20,{part:'front',spin:t*5});ell(x,top-20,R+26);line('#fff',5);ctx.restore()}
+  roller(x+gx,top-6,100,t*9,26);
+  // ram holding the lid from above
+  const hy=lerp(-700,top-50,es(t,15.25,15.7));lathe(x,hy,[[-520,70],[-90,70],[-70,120],[20,120]],[70,70,120,120],{mat:'steel',part:'front',alpha:.5,spin:t*5});
+  for(const s of[-1,1])sparks(x+s*(R+28),top,t,t>15.9&&t<17.3?.45:0,40+s,s<0?PI:.01,.55);
+}
+
+/* ---------- station E: double-seam micro section (extruded in 3/4) ---------- */
+const BODY_O=[[0,640],[0,330],[0,170],[0,70],[26,28],[92,30],[150,44],[196,74]];
+const BODY_F=[[0,640],[0,330],[0,170],[0,40],[34,6],[82,14],[96,70],[96,230]];
+const END_O=[[-440,215],[-200,215],[-130,235],[-78,205],[-56,40],[-30,-38],[60,-66],[170,-56],[240,-6],[252,52],[232,92],[200,108]];
+const END_1=[[-440,215],[-200,215],[-130,235],[-78,205],[-58,30],[-36,-44],[60,-62],[140,-28],[150,90],[130,190],[86,170],[60,120]];
+const END_F=[[-440,215],[-200,215],[-130,235],[-78,205],[-54,0],[-30,-52],[90,-58],[144,0],[144,292],[100,330],[50,300],[48,110]];
+const mix=(a,b,u)=>a.map((p,i)=>[lerp(p[0],b[i][0],u),lerp(p[1],b[i][1],u)]);
+function ribbon(pts,w,dx,dy,front,side){
+  const smooth=()=>{ctx.beginPath();ctx.moveTo(...pts[0]);for(let i=1;i<pts.length-1;i++){const p=pts[i],q=pts[i+1];ctx.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}ctx.lineTo(...pts[pts.length-1])};
+  for(let i=40;i>0;i--){ctx.save();ctx.translate(dx*i/40,dy*i/40);smooth();line(i===40?'#e8f0f8':i%5===0?side[1]:side[0],w);ctx.restore()}
+  smooth();line('#f8fafc',w+4);smooth();line(front,w);
+  ctx.save();ctx.translate(-w*.18,-w*.18);smooth();line('rgba(255,255,255,.55)',3);ctx.restore();
+  ctx.save();ctx.translate(w*.22,w*.22);smooth();line('rgba(15,23,42,.45)',3);ctx.restore();
+}
+function stationE(x,t){
+  const u1=es(t,17.35,18.0),u2=es(t,18.05,18.65),body=mix(BODY_O,BODY_F,clamp(u1*.55+u2*.45));
+  const end=u2>0?mix(END_1,END_F,u2):mix(END_O,END_1,u1);
+  ctx.save();ctx.translate(x-20,-190);ctx.scale(1.45,1.45);
+  // gas side and contents
+  ctx.save();ctx.translate(-230,430);ctx.scale(1,1.25);circ(0,0,290);fill(rg(0,0,0,290,['rgba(249,115,22,.34)','rgba(249,115,22,.12)','rgba(249,115,22,0)']));ctx.restore();
+  {const r=rng(63);for(let i=0;i<70;i++){const bx=-60-r()*330,v=.15+r()*.3,u=(r()+t*v)%1,by=660-u*420,rad=3+r()*9;circ(bx+Math.sin(t*5+i)*5,by,rad);fill(`rgba(249,115,22,${.3*Math.sin(PI*u)})`);line(`rgba(255,205,150,${Math.sin(PI*u)})`,1.5)}}
+  ribbon(body,34,70,-48,lg(-20,0,120,0,['#8fa0b5','#eef4fa','#9fb0c4']),['#66758a','#8392a8']);
+  const S=es(t,18.75,19.25);
+  if(u2>.6){ctx.save();ctx.globalAlpha=clamp((u2-.6)/.4);const gel=[[-24,60],[-24,-16],[24,-28],[96,-26],[120,24],[120,90]];
+    for(let i=16;i>=0;i--){path(gel.map(p=>[p[0]+i*2,p[1]-i*1.4]));line(i?'#15803d':'#4ade80',22+S*4*Math.sin(t*9))}ctx.restore()}
+  ribbon(end,34,70,-48,lg(-200,-60,240,300,['#c3cedc','#64748b','#aebccd']),['#3f4d63','#53637a']);
+  ctx.restore();
+  const X=p=>[x-20+p[0]*1.45,-190+p[1]*1.45];
+  // seaming roller presses from the right
+  const press=Math.max(es(t,17.2,17.6)*(1-es(t,18.0,18.2)),es(t,18.1,18.4)*(1-es(t,19.0,19.4)));
+  const rx=lerp(600,lerp(lerp(530,470,u1),455,u2),press)+ (t>19.2?es(t,19.2,19.7)*240:0);
+  roller(x+rx,-190+110*1.45,190,t*8,press*30);
+  if(t>17.4&&t<19.0){sparks(...X(u2>0?[160,140]:[180,30]),t,.3,55,.01,.5)}
+  // gas pushes, seam holds
+  const g=es(t,18.9,19.3);for(const k of[0,1,2]){arrow(x-520+ (t*90+k*40)%80,110+k*95,0,190,g)}
+}
+
+/* ---------- station F: finished cans on the line ---------- */
+function stripes(x,y,R,y0,y1,spin){ // original two-tone sleeve that wraps and turns with the can
+  wall(x,y,[[y0,R+1],[y1,R+1]],0,PI);ctx.save();ctx.clip();ctx.globalCompositeOperation='multiply';ctx.fillStyle='#2563eb';ctx.fillRect(x-R-5,y+y0-R,2*R+10,y1-y0+2*R);
+  ctx.globalCompositeOperation='source-over';for(let k=0;k<6;k++){const a=((spin+k*TAU/6)%TAU+TAU)%TAU;if(a>PI)continue;const b=Math.max(0,a-.22);
+    path([P(x,y+y0,R+1,a),P(x,y+y0,R+1,b),P(x,y+y1,R+1,Math.min(PI,b+.6)),P(x,y+y1,R+1,Math.min(PI,a+.6))],true);fill(`rgba(226,232,240,${.35+.5*Math.sin(a)})`)}
+  ctx.restore();
+}
+function fullCan(x,y,spin,xray){
+  const R=250,prof=neckProf(1,-360,330).concat([[360,R-6],[392,R-34]]),r=prof[0][1];
+  ell(x+30,y+402,R+40);fill('rgba(2,6,23,.55)');
+  if(xray){lathe(x,y,prof,14,{part:'back'});ctx.save();ctx.translate(0,0);gas(spin*2,x,y,R-60,-280,300,.9);
+      ctx.beginPath();ctx.ellipse(x,y+372,R-50,130,0,PI,TAU);line('#F97316',9);ctx.restore();
+    lathe(x,y,prof,14,{part:'front',cut:[30*D,150*D],spin})}
+  else{lathe(x,y,prof,14,{spin});stripes(x,y,R,-200,300,spin);
+    wall(x,y,[[-200,R+1],[300,R+1]],0,PI);fill(lg(x-R,0,x+R,0,[[0,'rgba(2,6,23,.55)'],[.2,'rgba(255,255,255,.35)'],[.27,'rgba(255,255,255,.05)'],[.6,'rgba(2,6,23,.3)'],[.8,'rgba(255,255,255,.25)'],[1,'rgba(2,6,23,.65)']]))}
+  lid(x,y-378,r-4,1,.5+spin*.3);
+}
+function stationF(x,t){
+  const s=t-20,shift=es(t,21.6,23.9)*700;
+  for(let i=-1;i<=3;i++){const cx=x+i*640-shift;if(i!==0){fullCan(cx,0,t*1.3+i,false)}}
+  fullCan(x-shift,0,t*1.1,t<22.3);
+  // conveyor
+  ctx.fillStyle=lg(0,455,0,640,['#475569','#1e293b','#020617']);ctx.beginPath();ctx.roundRect(x-1000,455,3600,150,30);ctx.fill();line('#94a3b8',3);
+  for(let i=-6;i<18;i++){const cx=x+i*150-((t*260)%150);circ(cx,530,48);fill(rg(cx-14,516,4,52,['#f1f5f9','#64748b','#0f172a']));line('#cbd5e1',2);
+    for(let k=0;k<3;k++){const a=t*6+k*TAU/3;bolt(cx+Math.cos(a)*24,530+Math.sin(a)*24,7)}}
+  for(let i=-13;i<37;i++){const cx=x+i*70-((t*260)%70);path([[cx,458],[cx-22,478]]);line('#cbd5e1',4)}
+}
+
+/* ---------- camera ---------- */
+const SX=1250; // station spacing
+const FX=4*SX+2000; // finished-can line, clear of the seam section
+const KEYS=[ // t, x, y, zoom
+ [0,-20,150,1.20],[2.9,-40,185,1.38],[3.6,0,30,1.0],[5.0,-10,90,1.08],[5.6,-60,210,1.45],[6.4,-50,225,1.52],[7.2,0,110,1.04],[7.75,0,140,1.1],
+ [8.45,SX,-60,.98],[9.9,SX,100,1.14],[11.2,SX,140,1.24],[11.65,SX,60,1.12],
+ [12.2,2*SX,-160,1.0],[13.1,2*SX,-120,1.14],[13.9,2*SX,-170,1.1],[14.8,2*SX,-190,1.34],[15.05,2*SX,-190,1.37],
+ [15.6,3*SX,-20,1.02],[16.4,3*SX,-60,1.12],[17.15,3*SX+110,-90,1.6],
+ [17.6,4*SX+60,30,.95],[18.7,4*SX+55,-20,1.12],[19.85,4*SX+40,-40,1.22],
+ [20.4,FX,10,1.14],[21.6,FX,-70,1.28],[22.6,FX-60,20,.98],[24.35,FX+40,30,1.1]];
+function camera(t){
+  let i=0;while(i<KEYS.length-2&&t>=KEYS[i+1][0])i++;
+  const a=KEYS[i],b=KEYS[i+1],u=seg(t,a[0],b[0]),far=Math.abs(b[1]-a[1])>500;
+  const e=far?ease(u):lerp(u,ease(u),.55);
+  return[lerp(a[1],b[1],e)+Math.sin(t*1.7)*7,lerp(a[2],b[2],e)+Math.cos(t*1.3)*6,lerp(a[3],b[3],e)*(1+.008*Math.sin(t*2.3))];
+}
+const DUST=(()=>{const r=rng(77);return[...Array(150)].map(()=>[r()*W,r()*H,1+r()*2.2,.1+r()*.3,20+r()*60])})();
+function background(cx,cy,z,t){
+  ctx.fillStyle=lg(0,0,0,H,['#0B1120','#152033','#1E293B']);ctx.fillRect(0,0,W,H);
+  const s=1+(z-1)*.2,ox=-cx*.3,oy=-cy*.3;
+  for(const[st,a,w]of[[54,.08,1],[270,.2,2]]){const d=st*s;ctx.beginPath();
+    for(let x=((ox+540)%d+d)%d;x<W;x+=d){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+    for(let y=((oy+960)%d+d)%d;y<H;y+=d){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+    ctx.strokeStyle=`rgba(125,175,235,${a})`;ctx.lineWidth=w;ctx.stroke()}
+  circ(540,780,900);fill(rg(540,780,60,900,['rgba(96,165,250,.2)','rgba(96,165,250,0)']));
+  for(const d of DUST){circ((d[0]-cx*.5+W*40)%W,(d[1]-t*d[4]+H*40)%H,d[2]);fill(`rgba(186,230,253,${d[3]})`)}
+}
+const STATIONS=[stationA,stationB,stationC,stationD,stationE,stationF];
+function scene(t){
+  const[cx,cy,z]=camera(t);
+  background(cx,cy,z,t);
+  ctx.save();ctx.translate(540,790);ctx.scale(z,z);ctx.translate(-cx,-cy);
+  STATIONS.forEach((f,i)=>{const X=i<5?i*SX:FX;if(Math.abs(cx-X)<(i<4?SX*1.02:1500)){ctx.save();f(X,t);ctx.restore()}});
+  ctx.restore();
+}
+
+/* ---------- captions ---------- */
+let CAPS=[];
+function setWords(words){
+  const tok=window.TOK;let g=[];
+  words.forEach((w,i)=>{const x={...w,text:tok[i]||w.text};g.push(x);
+    const end=/[.?!,]$/.test(x.text);
+    if(end||g.length===3&&!(words[i+1]&&/[.?!,]$/.test(tok[i+1]))||g.length===4){CAPS.push(g);g=[]}});
+  if(g.length)CAPS.push(g);
+}
+function captions(t){
+  let i=0;for(let k=1;k<CAPS.length;k++)if(t>=CAPS[k][0].start-.04)i=k;
+  const g=CAPS[i];if(!g||t>g[g.length-1].end+.55)return;
+  ctx.save();ctx.font='900 70px Inter';ctx.textAlign='left';ctx.textBaseline='middle';
+  const words=g.map(w=>w.text.toUpperCase()),sp=22,ww=words.map(w=>ctx.measureText(w).width);
+  const lines=[[]];let cur=0;words.forEach((w,k)=>{if(cur+ww[k]>780&&lines[lines.length-1].length){lines.push([]);cur=0}lines[lines.length-1].push(k);cur+=ww[k]+sp});
+  lines.forEach((ln,li)=>{const tot=ln.reduce((a,k)=>a+ww[k],0)+sp*(ln.length-1);let x=540-tot/2;const y=1375+li*90-(lines.length-1)*45;
+    for(const k of ln){const on=t>=(i||k?g[k].start-.02:0)&&t<(g[k+1]?g[k+1].start-.02:g[k].end+.55);
+      ctx.save();ctx.translate(x+ww[k]/2,y);const s=on?1.05:1;ctx.scale(s,s);
+      ctx.lineJoin='round';ctx.strokeStyle='#000';ctx.lineWidth=14;ctx.strokeText(words[k],-ww[k]/2,0);
+      ctx.fillStyle=on?'#38BDF8':'#fff';ctx.fillText(words[k],-ww[k]/2,0);ctx.restore();x+=ww[k]+sp}});
+  ctx.restore();
+}
+const off=document.createElement('canvas');off.width=2160;off.height=3840;
+function render(t){
+  ctx.setTransform(2,0,0,2,0,0);ctx.globalAlpha=1;
+  scene(t);
+  const loop=es(t,DUR-.45,DUR); // lead back into frame 0
+  if(loop>0){off.getContext('2d').drawImage(cv,0,0);scene(0);ctx.save();ctx.globalAlpha=1-loop;ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(off,0,0);ctx.restore()}
+  ctx.setTransform(2,0,0,2,0,0);
+  circ(540,860,1300);fill(rg(540,860,540,1300,['rgba(2,6,23,0)','rgba(2,6,23,.6)']));
+  captions(t);
+}
+</script></body></html>
