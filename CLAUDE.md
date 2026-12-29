@@ -8,3 +8,5 @@
 - Yeni video konusu seçmeden önce `KONULAR.md`'ye bak; listedeki konuyu tekrar yapma. Video bitince
   konuyu listeye ekle. `claude/*` dalında kalan işi yeni sohbet görmez: kalıcı olması için `main`'e
   alınması gerekir, bunu kullanıcıya söyle.
+- Yeni video `kanal-1-muhendislik/<video-adi>/` veya `kanal-2-anatomi/<video-adi>/` altında durur,
+  final dosyası `final.mp4`. Bir kanalın dosyasını diğer kanalın klasörüne yazma.

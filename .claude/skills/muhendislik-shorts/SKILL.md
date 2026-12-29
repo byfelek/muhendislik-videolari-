@@ -41,6 +41,66 @@ pipeline. **Section 0.00 outranks everything else in this file.**
 4. **Mandatory self-audit:** section 0.6. One pixelated edge, low-poly cube or unreadable part in
    the audit frames means the render is **rejected, redrawn and rendered again**.
 
+### 0.01 3/4 perspective CAD look (user rule, 2026-12-25)
+
+Target: a depth-rich isometric / perspective CAD illustration, drawn on the 2D Canvas; the depth
+comes from projecting every part, not from Three.js / WebGL. These four rules win over 0.0–0.7,
+section 2 and the competitor rules; 0.00 wins over them.
+
+#### P1. Flat front or side views are forbidden — 3/4 isometric / perspective only
+
+Machines, rails, gears and pistons are never drawn straight from the front or the side (the 2D
+platform-game look). Every scene, inserts and macro shots included, uses a **30-degree 3/4 view**
+in which each part shows its **top, side and front faces at the same time**. Cylinders, shafts and
+gears have elliptical end faces and visible thickness. Build scenes from 3D coordinates through one
+projection helper, so all parts share the same angle:
+
+```js
+// x = length, y = up, z = depth (world units) -> screen; 30-degree isometric
+const C30 = Math.cos(Math.PI/6), S30 = 0.5;
+const iso = (x, y, z) => [(x - z) * C30, (x + z) * S30 - y];
+// optional perspective: multiply both by f / (f + d), d = distance along the view axis, f ≈ 2500
+```
+
+Draw faces back to front (sort by depth), each face with its own shade: top lightest, one side
+mid, the other darkest. A skewed edge on a flat drawing does not count.
+
+#### P2. Semi-transparent X-ray housing — flat grey covers are forbidden
+
+The outer shell never closes into a flat grey rectangle or an opaque lid, not even for one frame.
+The steel housing is **always in perspective and semi-transparent** (glass / X-ray: faint faces,
+bright edges, rim highlights). The copper windings, hydraulic cylinders, bearings and gears inside
+stay visible, drawn with depth and cast shadows. The old "fade to opaque and back" of 0.5 is
+withdrawn: the X-ray beat is now a change of shell transparency (e.g. 45% → 10%), never to opaque.
+
+#### P3. Small-scale realistic texture and spark physics
+
+No large crude shapes. Every metal surface gets fine **brushed-steel** streaks that follow the
+face's perspective; joints get real **bolts, nuts and washers** (hex heads with their own side
+faces); castings get deep soft shadows and contact shadows. Sparks and smoke are **microscopic,
+physics-based particles**: many, thin (about 1–4 px at 1080 wide), with gravity, drag, cooling
+colour, short motion trails and bounces; smoke is soft, faint and rising. Seeded and a pure
+function of time.
+
+#### P4. The virtual camera never stops
+
+No frozen holds, including between scene cuts and at the start and end of each shot: the camera is
+always **panning and zooming smoothly towards the current focal point** (spring / easeInOut, 0.4),
+with a slow push of at least about 2% of scale per second between the larger moves. A drift that
+only oscillates in place does not count.
+
+### 0.02 Mechanics with visible cause and effect (user rule, 2026-12-13 / 12-16)
+
+- **Nothing floats into place by itself.** An assembly or process step is physically performed by
+  a tool (press, clamp, welding head, robot arm; never a person or hand) that enters, acts and
+  visibly retracts.
+- **Contact effects** at every physical contact (chips, coolant mist, sparks, an expanding pressure
+  ring), deterministic and each with its Foley cue.
+- Every moving part visibly drives or is driven by its neighbour; show the energy chain end to end
+  (input → motion → work on the material). Parts may open layer by layer (housing → assembly →
+  inner part) with short eased moves.
+- The camera angle, zoom or active part changes every 2.5–3.5 s.
+
 ### 0.0 The four retention gates (highest priority)
 
 Goal: lift retention from the ~20% band to **50%+**. This is a target to measure in Studio, not a
@@ -97,10 +157,10 @@ A static camera is forbidden. The camera (canvas `scale` + `translate` interpola
 **continuously** and follows the current focal point, using **spring** and **easeInOut** curves,
 never linear. Keep a gentle drift between the larger moves.
 
-### 0.5 X-ray dissolve and a clean screen
+### 0.5 X-ray shell and a clean screen
 
-**No callout labels, info boxes or leader lines.** To connect outside and inside, at a suitable
-moment the machine's outer steel body **fades to opaque and back to transparent**. The only text
+**No callout labels, info boxes or leader lines.** To connect outside and inside, the see-through
+outer body changes its transparency at a suitable moment (P2: it never turns opaque). The only text
 is the caption (section 3).
 
 ### 0.6 Mandatory visual self-inspection loop
@@ -111,7 +171,7 @@ Read tool. A successful render or `ffprobe` is not an approval.
 ```bash
 mkdir -p qa
 for t in 0.0 0.5 2.0 3.0 4.0 5.0 6.0 9.0 15.0 16.0 18.0 20.0; do
-  ffmpeg -y -v error -ss $t -i out/<topic>.mp4 -frames:v 1 qa/t_$t.png
+  ffmpeg -y -v error -ss $t -i kanal-1-muhendislik/<topic>/final.mp4 -frames:v 1 qa/t_$t.png
 done
 ```
 
@@ -138,12 +198,16 @@ Reject a frame if ANY of these is true:
 - at 0.0 or 0.5 s: the framing is a wide shot, or the object plus the point of action covers less
   than ~75% of the frame, or nothing is moving (compare the two frames);
 - at 0.0 s: the object cannot be named at a glance. Test on a thumbnail-size copy
-  (`ffmpeg -y -v error -ss 0 -i out/<topic>.mp4 -frames:v 1 -vf scale=270:-1 qa/thumb_0.png`):
+  (`ffmpeg -y -v error -ss 0 -i kanal-1-muhendislik/<topic>/final.mp4 -frames:v 1 -vf scale=270:-1 qa/thumb_0.png`):
   only sparks, a metal surface or an unexplained part means reject;
 - the moving main object does not stand out from the background in colour and light;
 - between 16 and 22 s there is no visible resolution of the opening danger (also extract
   16.0, 18.0, 20.0 and 22.0 s, as far as the video length allows);
-- a callout box or leader line is visible.
+- a callout box or leader line is visible;
+- a part is seen flat from the front or side, or does not show top, side and front faces (P1);
+- a housing is opaque or reads as a flat grey rectangle (P2);
+- metal has no brushed texture or bolt detail, or sparks are big blobs (P3);
+- two frames 0.5 s apart, anywhere in the video, show the same framing (P4).
 
 On any rejection: fix the code, render again, extract all the frames again. Do NOT finish or
 deliver until every frame is approved.
@@ -196,7 +260,7 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
   `deviceScaleFactor: 2` and downscale to 1080x1920 with `lanczos` in the final FFmpeg pass.
   Offscreen layers and cached sprites use at least 2x the largest camera zoom, so a push-in never
   upscales a bitmap.
-- YouTube Shorts: keep the video **under 60 seconds** (aim for 21–24 s).
+- YouTube Shorts: keep the video **20–30 seconds** (aim for 21–24 s).
 - Video codec H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`.
 
@@ -447,7 +511,7 @@ ambience mix + captions** (captions burned in). Never stop at an HTML preview, s
 
 Pipeline (2D Canvas + Playwright + FFmpeg):
 
-1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 canvas page with the 2x backing store (section 1).
+1. Create the project folder `kanal-1-muhendislik/<topic>/` (e.g. `kanal-1-muhendislik/heat-pump/`), 1080x1920 canvas page with the 2x backing store (section 1).
 2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`.
 3. Draw the cross-section scene, camera and captions per sections 0, 2 and 3, driven by a
    seekable time function (no `Date.now()`, no unseeded `Math.random()`).
@@ -462,38 +526,61 @@ Pipeline (2D Canvas + Playwright + FFmpeg):
 ffmpeg -y -i render.mp4 -i assets/audio/mix.wav -map 0:v -map 1:a \
   -vf "scale=1080:1920:flags=lanczos,fps=60,format=yuv420p" \
   -c:v libx264 -preset slow -crf 18 -c:a aac -b:a 192k -ar 48000 \
-  -shortest -movflags +faststart out/<topic>.mp4
+  -shortest -movflags +faststart kanal-1-muhendislik/<topic>/final.mp4
 ```
 
 (Always replace any audio the render carries with `mix.wav`, so voice and effects are never doubled.)
 
 8. Verify with `ffprobe`: 1080x1920, 60 fps (r_frame_rate 60/1), has an audio stream,
-   duration < 60 s. Save to `out/<topic>.mp4`, run the self-inspection loop (0.6), and only
+   duration 20–30 s. Save to `kanal-1-muhendislik/<topic>/final.mp4`, run the self-inspection loop (0.6), and only
 after every frame is approved give the user that file.
 
 ## Checklist before delivering
 
 - [ ] Pre-flight fact check (`dogruluk-denetimi`) done before production; corrections listed last
-- [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
+- [ ] 1080x1920, 60 fps, 20–30 s, H.264 + AAC
 - [ ] Background is the `#0B1120` → `#1E293B` CAD grid
 - [ ] 2D Canvas + Playwright + FFmpeg at 2x supersampling; no Three.js / WebGL / low-poly shapes
 - [ ] No human figure anywhere; the focus is the machine's internal mechanism
 - [ ] Materials per 2b; frames at 0.5, 2.0, 5.0, 9.0, 15.0 s audited at full size and zoomed, zero defects
 - [ ] 0.0 s is a moving close shot of an object recognisable within 0.3 s, ~75% of the frame; not only sparks or metal
 - [ ] 0–3 s opens on a true danger / failure scenario, not a technical definition; no abstract part explanation
-- [ ] 3/4 isometric X-ray view; the moving object contrasts strongly with the background
+- [ ] 30-degree 3/4 isometric / perspective everywhere, no flat front, side or top view; the moving object contrasts strongly
+- [ ] Housing always semi-transparent; brushed steel, bolts, fine particles; camera never stops (P1–P4)
 - [ ] The threat builds and is resolved by a visual climax in seconds 16–22
 - [ ] Screen 100% filled with layered material; machine armour X-ray with inner parts in depth
 - [ ] Shafts, gears, pistons, tools have gradient volume; micro-particles always moving
 - [ ] Camera moves continuously with spring / easeInOut
-- [ ] No callout boxes or leader lines; X-ray dissolve of the outer body is in the video
+- [ ] No callout boxes or leader lines
 - [ ] Bold white captions, middle-lower, thick black outline, active word `#38BDF8`, readable on light backgrounds
 - [ ] Voice is edge-tts `en-US-AndrewNeural`, captions in sync with it
 - [ ] Every on-screen physical action has a Foley cue at its exact frame; transitions have whooshes; ambience matches the background
 - [ ] SFX are synthesized (seeded) or CC0 with sources in `assets/sfx/CREDITS.txt`
 - [ ] Mix: voice ducks the bed, every word intelligible, −14 LUFS / ≤ −1.5 dBTP
-- [ ] Single finished `.mp4` in `out/`, verified with ffprobe
+- [ ] Single finished `kanal-1-muhendislik/<topic>/final.mp4`, verified with ffprobe
 - [ ] Self-inspection frames (0.6) all looked at and approved
+
+## Competitor rules — cutaway Shorts (analysed 2026-12-25)
+
+Sources: Jared Owen "Inside of Big Ben" (`unQjxm7DGAk`, 2.4M views, 59 s) and AiTelly "Storm Shadow
+Cruise Missiles Engineering" (`aNS87IwX1WM`, 3.3M views, 44 s). Method: storyboard frames (one per
+~1 s, 50x90 px) plus auto-caption word times; the videos and audio could not be downloaded, so
+timings are ±1 s and no sound design was analysed. Two videos show a practice, not why it worked.
+Section 0 and the learned retention rules win over anything here.
+
+1. **0–3 s camera:** one continuous push toward the same point of action, no cut and no pull-back.
+   Scale 1.0 at 0.0 s → 1.15–1.35 at 3.0 s. (The competitors barely zoom here, Big Ben ≈1.0–1.1x;
+   the number is our choice on top of 0.1.)
+2. **X-ray timing:** at 0.0 s the shell is already partly see-through (0.2); it starts opening
+   further at ~1.0 s and the inner parts are fully readable by 3.0 s (about a 2 s dissolve). Both
+   sources do this: Big Ben's wall dissolves ~1–4 s, Storm Shadow's casing opens ~1–3 s.
+3. **Name it as it shows:** a part appears or starts moving between 0.5 s before and 0.3 s after
+   the word that names it. Put a cut or large camera move on a number or step word (Big Ben cuts to
+   the stair interior on "334 steps").
+4. **Tempo:** a new focal area every 4–7 s, with a smaller new event at least every 1.5 s (0.7).
+   Never copy the 4 s static holds both sources have (Storm Shadow 4–8 s): that is our danger zone.
+5. **Do not copy:** opening on the whole tower or missile, title cards, "STEP n" and part-label
+   boxes, blurred letterbox bars.
 
 ## Retention feedback loop (analiz/)
 
