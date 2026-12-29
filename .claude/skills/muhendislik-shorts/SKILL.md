@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a recognisable-object danger hook at 0.0 s, a 3/4 isometric CAD X-ray cut-away look on the 2D Canvas pipeline with full-screen layered topic-based backgrounds, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a recognisable-object danger hook at 0.0 s, a 3/4 isometric CAD X-ray cut-away look drawn only on a supersampled high-resolution 2D Canvas (no Three.js/WebGL, no human figures) over a dark navy CAD-grid background, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -19,7 +19,27 @@ and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final re
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
 All of them apply to every video, on the existing GPU-free **2D Canvas + Playwright + FFmpeg**
-pipeline. Three.js, WebGL and software-GL 3D are not used (the sandbox has no GPU).
+pipeline. **Section 0.00 outranks everything else in this file.**
+
+### 0.00 Strict visual quality rules (user's fixed rules, never relaxed)
+
+1. **Three.js and low-poly 3D are banned.** No Three.js, WebGL, software-GL or any 3D engine,
+   no box / cube / faceted models (the cloud server has no GPU and the result looked blocky and
+   amateur). Use ONLY a high-resolution **2D Canvas**: 1080x1920 layout, retina-scaled backing
+   store (section 1), smooth anti-aliased vector curves (`arc`, `ellipse`, `bezierCurveTo`,
+   `Path2D`, `lineJoin`/`lineCap` = `"round"`) and radial / linear gradient 2.5D shading.
+2. **No human figures.** No person, pilot, passenger, worker, hand, face or human silhouette,
+   in any style, in any frame, including the background. 100% of the focus is the internal
+   mechanism of the machine or device itself. Danger and scale are shown through the machine
+   and what it acts on.
+3. **Visual standard: AiTelly / Jared Owen level technical illustration.** Precise, detailed,
+   mechanically believable parts (teeth, blades, seals, bearings, windings, fasteners), never
+   placeholder blocks. This is a quality bar only: draw original art, do not copy their work.
+   - **Background:** dark navy / anthracite technical CAD grid (section 2a), so the metal parts
+     in front stand out in high contrast.
+   - **Materials:** the palette in section 2b.
+4. **Mandatory self-audit:** section 0.6. One pixelated edge, low-poly cube or unreadable part in
+   the audit frames means the render is **rejected, redrawn and rendered again**.
 
 ### 0.0 The four retention gates (highest priority)
 
@@ -55,12 +75,13 @@ Frame 0.0 is a **close shot of the collision or point of action** (0.0 rule 1): 
 object and what it acts on fill **~75% of the screen**, already **in active motion**. No fade-in
 from black, no title card.
 
-### 0.2 Full-screen layered background and X-ray machine — no empty space
+### 0.2 Full-screen layered frame and X-ray machine — no empty space
 
-No flat single-colour area anywhere, in any frame. Ground, rock, snow, wood or metal blocks fill
-the screen with **layered texture gradients** (draw them larger than the canvas so pan/zoom never
-exposes an edge). The machine's outer steel armour opens **semi-transparent / X-ray**, showing
-inner gears, hydraulic pistons and bearings **in depth** (back-to-front layers, shading).
+No flat single-colour area, in any frame: the CAD-grid gradient (2a) covers the whole canvas
+(draw it larger than the canvas so pan/zoom never exposes an edge), and the machine and the
+material it works on (rock, ice, wood, metal, fluid) fill the frame in **layered gradients**.
+The machine's outer shell opens **semi-transparent / X-ray**, showing inner gears, pistons,
+windings and bearings **in depth** (back-to-front layers, shading).
 
 ### 0.3 2.5D cylindrical volume and particle physics
 
@@ -94,9 +115,25 @@ for t in 0.0 0.5 2.0 3.0 4.0 5.0 6.0 9.0 15.0 16.0 18.0 20.0; do
 done
 ```
 
+**Zero-tolerance audit at 0.5, 2.0, 5.0, 9.0 and 15.0 s** (always in the loop above). Look at each
+of these PNGs at full size, and also crop the busiest mechanism area to check edges:
+
+```bash
+for t in 0.5 2.0 5.0 9.0 15.0; do
+  ffmpeg -y -v error -i qa/t_$t.png -vf "crop=540:960:270:480,scale=1080:1920:flags=neighbor" qa/zoom_$t.png
+done
+```
+
+Move the crop onto the mechanism if it is not in the centre. **A single** jagged / pixelated
+corner, low-poly or cube-like shape, unreadable or unidentifiable part, or human figure = the
+render is rejected: redraw, render again, audit again.
+
 Reject a frame if ANY of these is true:
+- a jagged or pixelated edge, a low-poly / boxy shape, a part that cannot be made out, or any
+  human figure (0.00);
+- the background is not the dark CAD grid of 2a;
 - text overlaps other text (captions, legal line, anything else) or is cut off;
-- the frame looks empty, or any area is a flat single colour;
+- the frame looks empty, or any area is a flat single colour (the gradient CAD grid is not flat);
 - tissue / material depth is weak (flat shapes, no layering, no volume);
 - at 0.0 or 0.5 s: the framing is a wide shot, or the object plus the point of action covers less
   than ~75% of the frame, or nothing is moving (compare the two frames);
@@ -147,47 +184,55 @@ const spring = (s, w = 12, zeta = .7) => { if (s <= 0) return 0; const wd = w * 
 - **Rhythm:** hit → short hold of the action → build → hit; something new at least every 1.5 s.
 - **Parallax:** back, middle and front layers move at different rates (about 0.3 / 0.6 / 1.0).
 - **Fast elements** (>30 px per frame) get a motion trail.
-- **One glowing element per frame**, to steer the eye.
+- **One glowing region per frame** (the `#F97316` pressure / heat zone), to steer the eye.
 - **Loudness:** run `loudnorm` in two passes (measure with `print_format=json`, then apply the
   `measured_*` values) and confirm with `ebur128=peak=true`.
 
 ## 1. Format
 
 - Resolution **1080x1920** (vertical, 9:16), **60 fps**.
+- **Retina supersampling (mandatory):** backing store 2160x3840, CSS size 1080x1920,
+  `ctx.scale(2, 2)`, `imageSmoothingQuality = "high"`; capture with Playwright
+  `deviceScaleFactor: 2` and downscale to 1080x1920 with `lanczos` in the final FFmpeg pass.
+  Offscreen layers and cached sprites use at least 2x the largest camera zoom, so a push-in never
+  upscales a bitmap.
 - YouTube Shorts: keep the video **under 60 seconds** (aim for 21–24 s).
 - Video codec H.264 (`libx264`, `yuv420p`, `-crf 18`, `-preset slow`), audio AAC 48 kHz 192 kbps,
   `-movflags +faststart`.
 
-## 2. Visual style and topic-based background
+## 2. Visual style, background and materials
 
-### 2a. Pick the background from the topic (do this first, automatically)
+### 2a. Background — the same for every topic
 
-Classify the topic before building anything and state the choice in one line in your plan.
+- **Dark navy / anthracite technical CAD grid:** vertical gradient `#0B1120` → `#1E293B`, thin
+  anti-aliased grid lines (fine grid plus a slightly stronger major grid, low opacity), subtle
+  vignette and soft light behind the mechanism.
+- No sky, landscape, city or construction-site scenery, and never a flat or white background.
+- Only the material the machine physically acts on (rock, ice, water, soil, workpiece) is drawn,
+  as a detailed layered cross-section in the foreground, never as scenery.
+- The grid moves with the camera at a slower parallax rate (0.3) and stays dimmer than the subject.
 
-| Topic type | Examples | Background |
-|---|---|---|
-| **Studio** (micro / abstract / space) | microchip, transistor, CPU/GPU, quantum computer, laser, battery cell, satellite, rocket engine, space telescope | Dark navy / near-black atmospheric studio: `#050B18` → `#0B1628` gradient, subtle vignette, plus layered material that fills the frame (PCB / silicon layers, metal blocks, nebula and planet limb), soft volumetric glow, rim light on the model. |
-| **Field / construction** (real-world site) | excavator bucket piston, hydraulic cylinder, crane, dam, bridge, tunnel, wind turbine, oil rig, road works | Realistic environment: terrain/soil, sky with depth and haze, construction site (scaffolding, barriers, machines) or a city skyline — matching the subject (dam → valley + reservoir, bridge → river + city, crane → site + skyline, excavator → dirt site). |
-
-Rules for both:
-- Mixed or unclear topic: choose by **where the object really works** (a chip inside a crane's
-  controller → studio; a crane's hydraulic system → field).
-- Field backgrounds are built in code (layered 2D Canvas: gradient sky, distant
-  silhouettes, mid-ground terrain, foreground props, light haze for depth) or from free licensed
-  stock images; keep them **slightly darkened / desaturated and softly blurred behind the model**
-  (parallax is welcome) so the cross-section stays the focus. Ground and material layers per 0.2.
-- Never a flat white or flat single-colour background.
-
-### 2b. Main visual (same for every topic)
+### 2b. Main visual and materials
 
 - **Main visual:** a **3/4 isometric CAD-style technical cross-section** (semi-transparent X-ray
   cut-away, projected on the 2D canvas with volume from gradients) of the subject — show the
-  inside: layers, channels, moving parts, flows (particles for fluid, heat, current, force).
-  Draw it on an HTML5 2D Canvas with deterministic, seekable animation.
+  inside: layers, channels, moving parts, flows. Draw it on an HTML5 2D Canvas with
+  deterministic, seekable animation.
+- **Materials** (multi-stop gradients around these base colours):
+
+| Material / element | Look |
+|---|---|
+| Brushed steel | grey (`#475569` → `#94A3B8` → `#E2E8F0`) with fine brush streaks and a specular band |
+| Copper windings | `#D97706`, each turn drawn as its own rounded wire |
+| Gold contacts | `#FACC15` with a sharp highlight |
+| Outer shell | semi-transparent X-ray, crisp rim-lit outline |
+| High pressure / heat | neon orange-red glow `#F97316` |
+| Flows (fluid, heat, current, force) | smooth animated flow arrows and particles along the real path |
+
 - **Camera:** per 0.4; moves to the part being explained take 0.8–1.5 s. No hard jump cuts on the
   main model.
 - **No label boxes** (0.5): the voiceover and captions name the parts; the camera and lighting
-  point to them.
+  point to them. Flow arrows show motion only and carry no text.
 - Keep all important content inside the Shorts safe zone: avoid the top ~220 px and the bottom
   ~380 px for text (the YouTube UI covers them), and the right ~140 px (action buttons).
 
@@ -253,8 +298,8 @@ asyncio.run(main(sys.argv[1], sys.argv[2]))
 - Every **physical action on screen gets its own sound, synced to the frame**: hydraulic piston
   pressure/stroke, metal friction/grinding, rock or concrete breaking, jet/turbine roar, liquid
   flow, gears, impacts, electrical arcs, etc. Plus a light **whoosh on transitions / big camera
-  moves** and a continuous **background ambience** that matches the background type from 2a
-  (studio → low room tone/hum; field → wind, distant site, city).
+  moves** and a continuous **background ambience** that matches where the machine really works
+  (`studio` → low room tone/hum for chips, lab and space; `field` → wind, distant site).
 - **Timing is millisecond-exact.** Build a cue list from the animation timeline (GSAP label /
   tween start times), never by ear: `{"t": <seconds, 3 decimals>, "type": ..., "dur": ..., "gain_db": ...}`.
   Put `t` on the frame where the action **starts or makes contact** (at 60 fps one frame = 16.7 ms).
@@ -402,7 +447,7 @@ ambience mix + captions** (captions burned in). Never stop at an HTML preview, s
 
 Pipeline (2D Canvas + Playwright + FFmpeg):
 
-1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 canvas page.
+1. Create a project folder named after the topic (e.g. `heat-pump/`), 1080x1920 canvas page with the 2x backing store (section 1).
 2. Voice: `tools/vo_edge.py` → `assets/voice/vo.mp3` + `words.json`.
 3. Draw the cross-section scene, camera and captions per sections 0, 2 and 3, driven by a
    seekable time function (no `Date.now()`, no unseeded `Math.random()`).
@@ -430,8 +475,10 @@ after every frame is approved give the user that file.
 
 - [ ] Pre-flight fact check (`dogruluk-denetimi`) done before production; corrections listed last
 - [ ] 1080x1920, 60 fps, < 60 s, H.264 + AAC
-- [ ] Background matches the topic (studio for chip/quantum/space, realistic site/sky/skyline for field/construction)
-- [ ] 2D Canvas + Playwright + FFmpeg; no Three.js / WebGL
+- [ ] Background is the `#0B1120` → `#1E293B` CAD grid
+- [ ] 2D Canvas + Playwright + FFmpeg at 2x supersampling; no Three.js / WebGL / low-poly shapes
+- [ ] No human figure anywhere; the focus is the machine's internal mechanism
+- [ ] Materials per 2b; frames at 0.5, 2.0, 5.0, 9.0, 15.0 s audited at full size and zoomed, zero defects
 - [ ] 0.0 s is a moving close shot of an object recognisable within 0.3 s, ~75% of the frame; not only sparks or metal
 - [ ] 0–3 s opens on a true danger / failure scenario, not a technical definition; no abstract part explanation
 - [ ] 3/4 isometric X-ray view; the moving object contrasts strongly with the background
