@@ -1,6 +1,6 @@
 ---
 name: muhendislik-shorts
-description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a recognisable-object danger hook at 0.0 s, a 3/4 isometric CAD X-ray cut-away look drawn only on a supersampled high-resolution 2D Canvas (no Three.js/WebGL, no human figures) over a dark navy CAD-grid background, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
+description: House style for this channel's engineering YouTube Shorts. Use whenever the user asks for a new engineering/technical Shorts video, a "muhendislik shorts", a vertical explainer of how a machine, system or technology works, or any short for the channel. Fixes the format (1080x1920, 9:16, 60fps), a chained-engineering-crisis story (four physical crises in making a simple everyday object, hook at 0.0 s), macro high-contrast industrial metal with X-ray half-sections, a 3/4 isometric CAD X-ray cut-away look drawn only on a supersampled high-resolution 2D Canvas (no Three.js/WebGL, no human figures) over a dark navy CAD-grid background, a continuous virtual camera, no callout boxes, a mandatory frame self-inspection, the word-highlight caption style, the edge-tts en-US-AndrewNeural voiceover, frame-synced physical Foley SFX with a voice-first cinematic mix, and always delivers a finished downloadable .mp4.
 ---
 
 # Mühendislik Shorts — channel house style
@@ -13,8 +13,8 @@ error to the user; do not silently swap in another voice, size or style.
 
 Read and apply `.claude/skills/dogruluk-denetimi/SKILL.md` to the script and scenario **before**
 generating audio, writing scene code or rendering, also when the user supplied the text. Fix wrong
-or misleading claims without asking, keep 72–78 words at +7% with the hook → cause → re-hook flow,
-and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
+or misleading claims without asking, keep 72–78 words at +7% with the chain of 0.03 (hook →
+crisis → fix → next crisis → re-hook → payoff), and put the `Doğruluk Düzeltmesi: …` line at the very bottom of the final report.
 
 ## 0. Mandatory quality, retention and self-check rules (override everything below)
 
@@ -40,6 +40,42 @@ pipeline. **Section 0.00 outranks everything else in this file.**
    - **Materials:** the palette in section 2b.
 4. **Mandatory self-audit:** section 0.6. One pixelated edge, low-poly cube or unreadable part in
    the audit frames means the render is **rejected, redrawn and rendered again**.
+
+### 0.03 Story formula: chained engineering crisis (user rule, 2026-12-29)
+
+**Classic encyclopaedic narration is banned** ("a can is made of aluminium", "this machine does X",
+a list of parts or process steps). Every video takes a simple-looking everyday object (bucket lid,
+cola can, ballpoint pen tip, screw, …) and shows **4 chained physical crises** in manufacturing it.
+Each fix causes the next failure (overflow / flash, burning, shrinkage, jamming, tearing,
+wrinkling, …), and the failure is **shown happening**, not only said.
+
+Script: **72–78 words**, rate `+7%`.
+
+| Time | Beat | On screen and in the voice |
+|---|---|---|
+| 0.0–2.5 s | **Hook** | The simple-looking object and **crisis 1** burst in mid-action. Pattern: "Simple aluminum can? Try shaping it without tearing." |
+| 2.5–8.0 s | **Fix → crisis 2** | The fix to crisis 1 works, then visibly creates a new physical fault. |
+| 8.0–16.0 s | **Inner section + re-hook** | The metal / machine is **cut half open** in X-ray section: micro-channels, pressure or cooling physics in close-up. **Crises 3 and 4** happen and are solved here. A re-hook line lands at ~8 s. |
+| 16.0 s–end | **Payoff** | The flawless finished product arrives on screen, moving, and is tied to the invisible engineering behind it. Ends in a loop back to frame 0. |
+
+- The voice runs about 3.1–3.3 words/s at `+7%` (measured on the gyratory-crusher and ABS
+  videos), so 72–78 words last about 22–25 s. The payoff starts at 16.0 s and runs to the end of
+  the voice. The hook sentence has about 8–9 words.
+- Every crisis and fix must be physically true for the real manufacturing process
+  (`dogruluk-denetimi`). Never invent a fault to fill a beat: if an object does not have four real,
+  linked ones, pick another object.
+- Plan it before scene code: a four-row list, `crisis → physical cause → fix → side effect that
+  starts the next crisis`.
+
+### 0.04 Visual quality lock (user rule, 2026-12-29)
+
+- **Banned outright:** pixelated or low-poly cube people and amateur Three.js models (also 0.00).
+- **Macro first:** the tool-to-material contact fills the frame. **High-contrast industrial metal**:
+  dark deep shadows, hard bright specular edges, brushed and machined texture.
+- **Section flows** inside the cut: **orange** = heat / molten plastic (`#F97316`), **blue** =
+  coolant (`#38BDF8`), **spark particles** where metal really is struck, cut or ground (P3). Flows
+  follow the real channels and direction. Only the orange zone glows (0.7); coolant is a saturated
+  flow without bloom.
 
 ### 0.01 3/4 perspective CAD look (user rule, 2026-12-25)
 
@@ -115,18 +151,16 @@ it hits, holds, crushes or protects.
    **0.3 s**: a ship's bow hitting thick ice, ice or a bird entering a jet engine, a giant dam gate,
    an everyday object crushed under a hydraulic press. The object's silhouette is readable, with the
    thing it acts on in the same frame.
-2. **"What if this failed?" story.** The script is never a technical definition ("this machine does
-   X"). Seconds 0–3 open on an extreme physical danger, collision or destruction scenario
-   ("What happens when…", "Without this…", "If this fails…"). The scenario must be physically true
-   (`dogruluk-denetimi`), and the picture shows that same danger.
+2. **Chained-crisis story (0.03).** The script is never a technical definition. Seconds 0–2.5
+   open on the object and its first physical failure (tearing, burning, jamming…). The failure must
+   be physically true (`dogruluk-denetimi`), and the picture shows that same failure.
 3. **High contrast, clean framing.** Keep the 3/4 isometric CAD view and the semi-transparent X-ray
    cut-away. The moving main object contrasts strongly with the background in colour and light
    (e.g. warm lit part on a cool dark backdrop), so the viewer sees at one glance which part moves.
    Background detail stays dimmer, less saturated and softer than the subject.
-4. **Payoff and countdown rhythm.** The threat or giant force set up at the start keeps closing in
-   through the video (distance, pressure, load or time visibly running out, shown in the scene,
-   not with a counter box). Seconds **16–22** resolve it in one visual climax: the explosion is
-   prevented, the ice splits, the pressure releases.
+4. **Chain and payoff rhythm.** Each fix opens the next crisis, so one threat is always
+   unsolved until the last one falls (shown in the scene, not with a counter box). From **16.0 s**
+   the flawless product resolves the chain in one visual climax.
 
 ### 0.1 Close, recognisable hook at 0.0 s — distant and abstract shots are forbidden
 
@@ -201,8 +235,10 @@ Reject a frame if ANY of these is true:
   (`ffmpeg -y -v error -ss 0 -i kanal-1-muhendislik/<topic>/final.mp4 -frames:v 1 -vf scale=270:-1 qa/thumb_0.png`):
   only sparks, a metal surface or an unexplained part means reject;
 - the moving main object does not stand out from the background in colour and light;
-- between 16 and 22 s there is no visible resolution of the opening danger (also extract
+- from 16.0 s the flawless finished product does not appear, or the chain of crises is not resolved (also extract
   16.0, 18.0, 20.0 and 22.0 s, as far as the video length allows);
+- one of the four crises is not visible on screen, or there is no half-open X-ray section between
+  8.0 and 16.0 s (also extract 8.0, 10.0, 12.0 and 14.0 s) (0.03);
 - a callout box or leader line is visible;
 - a part is seen flat from the front or side, or does not show top, side and front faces (P1);
 - a housing is opaque or reads as a flat grey rectangle (P2);
@@ -544,10 +580,12 @@ after every frame is approved give the user that file.
 - [ ] No human figure anywhere; the focus is the machine's internal mechanism
 - [ ] Materials per 2b; frames at 0.5, 2.0, 5.0, 9.0, 15.0 s audited at full size and zoomed, zero defects
 - [ ] 0.0 s is a moving close shot of an object recognisable within 0.3 s, ~75% of the frame; not only sparks or metal
-- [ ] 0–3 s opens on a true danger / failure scenario, not a technical definition; no abstract part explanation
+- [ ] 0–2.5 s opens on the everyday object failing, not a technical definition; no abstract part explanation
+- [ ] Four real, chained crises (each fix causes the next), all visible; no encyclopaedic narration (0.03)
+- [ ] 8–16 s half-open X-ray section with channels / pressure / cooling; orange heat, blue coolant, real sparks (0.04)
 - [ ] 30-degree 3/4 isometric / perspective everywhere, no flat front, side or top view; the moving object contrasts strongly
 - [ ] Housing always semi-transparent; brushed steel, bolts, fine particles; camera never stops (P1–P4)
-- [ ] The threat builds and is resolved by a visual climax in seconds 16–22
+- [ ] From 16.0 s the flawless product resolves the chain and links it to the hidden engineering
 - [ ] Screen 100% filled with layered material; machine armour X-ray with inner parts in depth
 - [ ] Shafts, gears, pistons, tools have gradient volume; micro-particles always moving
 - [ ] Camera moves continuously with spring / easeInOut
@@ -620,13 +658,12 @@ gyratory crusher): 70.8% swiped away, 131% → 111% over 0–3 s, **19 points lo
    it had at 3.0 s. At 3.5–4.0 s start a new visible event (push-in, break, puncture, reveal).
 2. **No explanation mode.** No card, diagram, comparison graphic or box at any time (0.5), least of
    all between 3 and 7 s. Explain with what moves in the scene.
-3. **Short hook, then a second hook.** The first sentence is the danger scenario (0.0 rule 2), has
-   at most 10 words and ends by 3.5 s. The next one raises the stakes with a question or a
-   consequence ("But here's the problem: …"), never calm background or a definition. The ~8 s
-   re-hook stays.
+3. **Short hook, then a second hook.** The hook is the object plus its first crisis (0.03), has at
+   most 10 words and is over by about 2.8 s. The next line raises the stakes with the fix and what
+   it breaks ("But now …"), never calm background or a definition. The ~8 s re-hook stays.
 4. **Frame 0 sells the video.** The most dramatic moment, mid-action, with the first caption
    already on screen at 0.0 s.
-5. **No dead ending.** After the 16–22 s climax, action keeps moving to the last frame and leads
+5. **No dead ending.** After the 16.0 s payoff, action keeps moving to the last frame and leads
    back into frame 0 (loop).
 6. **Extra inspection frames:** 3.0, 4.0, 5.0 and 6.0 s, compared side by side. Reject if the
    framing widens or nothing new has happened.
