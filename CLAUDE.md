@@ -5,3 +5,6 @@
   değiştirdiğini kısaca yaz. Bu kural "metni birebir kullan" talimatından da önce gelir.
 - `analiz/` altında raporu (`rapor.md`) olmayan ya da rapordan yeni bir `retention.csv` görürsen,
   videonun kanalına ait Shorts skill'indeki "Retention feedback loop" adımlarını uygula.
+- Yeni video konusu seçmeden önce `KONULAR.md`'ye bak; listedeki konuyu tekrar yapma. Video bitince
+  konuyu listeye ekle. `claude/*` dalında kalan işi yeni sohbet görmez: kalıcı olması için `main`'e
+  alınması gerekir, bunu kullanıcıya söyle.
