@@ -1,0 +1,1 @@
+All sound effects are synthesized (seeded) by tools/sfx_synth.py and tools/body_sfx.py. No third-party recordings.

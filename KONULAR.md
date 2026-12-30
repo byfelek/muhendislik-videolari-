@@ -15,4 +15,4 @@ otomat sahte para algılama, alüminyum içecek kutusu üretimi
 Koroner stent, lazer taş kırma, diz protezi, diş implantı, vertebroplasti, TAVR kalp kapağı,
 3D kafatası implantı, köprücük kemiği plağı, kulak kiri mikro-aspirasyon, DVT pıhtı çıkarma,
 endoskopik cisim çıkarma, lazer disk fıtığı, batık tırnak, uyku apnesi implantı, kıymık atılması,
-sivrisinek kaşıntısı, sinirli saç, sakız yutma, kene başı, hıçkırık, TMJ çene kilitlenmesi, beyin donması (brain freeze)
+sivrisinek kaşıntısı, sinirli saç, sakız yutma, kene başı, hıçkırık, TMJ çene kilitlenmesi, beyin donması (brain freeze), parmak çıtlatma

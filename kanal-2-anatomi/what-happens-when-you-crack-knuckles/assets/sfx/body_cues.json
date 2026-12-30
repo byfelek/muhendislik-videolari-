@@ -1,0 +1,6 @@
+[{"t":0.02,"type":"tension_short","peak_db":-9},
+{"t":1.1,"type":"joint_pop","peak_db":-3},
+{"t":8.26,"type":"tension","peak_db":-7},
+{"t":14.86,"type":"joint_pop","peak_db":-2},
+{"t":18.45,"type":"joint_pop","peak_db":-9},
+{"t":22.35,"type":"organ_move","peak_db":-18}]
