@@ -1,0 +1,13 @@
+[{"t":0.02,"type":"pressure_thump","peak_db":-6},
+{"t":1.88,"type":"pressure_thump","peak_db":-3},
+{"t":2.95,"type":"ear_ring","peak_db":-24},
+{"t":4.35,"type":"pressure_thump","peak_db":-6},
+{"t":8.65,"type":"pressure_thump","peak_db":-8},
+{"t":10.3,"type":"organ_move","peak_db":-14},
+{"t":12.22,"type":"pressure_thump","peak_db":-4},
+{"t":12.3,"type":"ear_ring","peak_db":-17},
+{"t":13.3,"type":"organ_move","peak_db":-15},
+{"t":14.9,"type":"pop_out","peak_db":-12},
+{"t":17.25,"type":"pulse","peak_db":-9},
+{"t":18.95,"type":"rustle","peak_db":-13},
+{"t":20.22,"type":"sneeze","peak_db":-5}]

@@ -1,0 +1,370 @@
+{
+ "duration": 21.15,
+ "words": [
+  {
+   "text": "You",
+   "start": 0.2,
+   "end": 0.364
+  },
+  {
+   "text": "pinch",
+   "start": 0.375,
+   "end": 0.586
+  },
+  {
+   "text": "your",
+   "start": 0.597,
+   "end": 0.679
+  },
+  {
+   "text": "nose",
+   "start": 0.691,
+   "end": 1.018
+  },
+  {
+   "text": "and",
+   "start": 1.029,
+   "end": 1.135
+  },
+  {
+   "text": "clamp",
+   "start": 1.146,
+   "end": 1.45
+  },
+  {
+   "text": "your",
+   "start": 1.462,
+   "end": 1.555
+  },
+  {
+   "text": "mouth",
+   "start": 1.567,
+   "end": 1.871
+  },
+  {
+   "text": "shut",
+   "start": 1.882,
+   "end": 2.069
+  },
+  {
+   "text": "to",
+   "start": 2.081,
+   "end": 2.139
+  },
+  {
+   "text": "hold",
+   "start": 2.151,
+   "end": 2.42
+  },
+  {
+   "text": "in",
+   "start": 2.431,
+   "end": 2.501
+  },
+  {
+   "text": "a",
+   "start": 2.513,
+   "end": 2.56
+  },
+  {
+   "text": "sneeze.",
+   "start": 2.571,
+   "end": 3.109
+  },
+  {
+   "text": "Suddenly,",
+   "start": 3.249,
+   "end": 3.81
+  },
+  {
+   "text": "trapped",
+   "start": 3.88,
+   "end": 4.219
+  },
+  {
+   "text": "air",
+   "start": 4.231,
+   "end": 4.324
+  },
+  {
+   "text": "pressure",
+   "start": 4.336,
+   "end": 4.675
+  },
+  {
+   "text": "spikes",
+   "start": 4.686,
+   "end": 5.048
+  },
+  {
+   "text": "dramatically",
+   "start": 5.06,
+   "end": 5.656
+  },
+  {
+   "text": "inside",
+   "start": 5.668,
+   "end": 6.065
+  },
+  {
+   "text": "your",
+   "start": 6.076,
+   "end": 6.182
+  },
+  {
+   "text": "airways.",
+   "start": 6.193,
+   "end": 6.731
+  },
+  {
+   "text": "With",
+   "start": 6.871,
+   "end": 7.081
+  },
+  {
+   "text": "nowhere",
+   "start": 7.092,
+   "end": 7.373
+  },
+  {
+   "text": "to",
+   "start": 7.384,
+   "end": 7.466
+  },
+  {
+   "text": "escape,",
+   "start": 7.478,
+   "end": 7.969
+  },
+  {
+   "text": "that",
+   "start": 8.167,
+   "end": 8.284
+  },
+  {
+   "text": "pressure",
+   "start": 8.296,
+   "end": 8.634
+  },
+  {
+   "text": "pushes",
+   "start": 8.646,
+   "end": 8.927
+  },
+  {
+   "text": "back",
+   "start": 8.938,
+   "end": 9.219
+  },
+  {
+   "text": "into",
+   "start": 9.23,
+   "end": 9.359
+  },
+  {
+   "text": "your",
+   "start": 9.371,
+   "end": 9.476
+  },
+  {
+   "text": "sinuses",
+   "start": 9.487,
+   "end": 10.095
+  },
+  {
+   "text": "and",
+   "start": 10.106,
+   "end": 10.2
+  },
+  {
+   "text": "up",
+   "start": 10.212,
+   "end": 10.317
+  },
+  {
+   "text": "your",
+   "start": 10.328,
+   "end": 10.434
+  },
+  {
+   "text": "Eustachian",
+   "start": 10.445,
+   "end": 10.924
+  },
+  {
+   "text": "tubes.",
+   "start": 10.936,
+   "end": 11.368
+  },
+  {
+   "text": "It",
+   "start": 11.508,
+   "end": 11.683
+  },
+  {
+   "text": "can",
+   "start": 11.695,
+   "end": 11.8
+  },
+  {
+   "text": "strain",
+   "start": 11.812,
+   "end": 12.115
+  },
+  {
+   "text": "your",
+   "start": 12.127,
+   "end": 12.221
+  },
+  {
+   "text": "delicate",
+   "start": 12.232,
+   "end": 12.594
+  },
+  {
+   "text": "eardrums",
+   "start": 12.606,
+   "end": 13.097
+  },
+  {
+   "text": "and",
+   "start": 13.108,
+   "end": 13.202
+  },
+  {
+   "text": "throat",
+   "start": 13.214,
+   "end": 13.506
+  },
+  {
+   "text": "tissues.",
+   "start": 13.517,
+   "end": 13.985
+  },
+  {
+   "text": "Rarely,",
+   "start": 14.125,
+   "end": 14.593
+  },
+  {
+   "text": "it",
+   "start": 14.768,
+   "end": 14.826
+  },
+  {
+   "text": "can",
+   "start": 14.838,
+   "end": 14.931
+  },
+  {
+   "text": "even",
+   "start": 14.943,
+   "end": 15.153
+  },
+  {
+   "text": "injure",
+   "start": 15.165,
+   "end": 15.41
+  },
+  {
+   "text": "them,",
+   "start": 15.422,
+   "end": 15.609
+  },
+  {
+   "text": "or",
+   "start": 16.041,
+   "end": 16.111
+  },
+  {
+   "text": "burst",
+   "start": 16.17,
+   "end": 16.474
+  },
+  {
+   "text": "tiny",
+   "start": 16.485,
+   "end": 16.766
+  },
+  {
+   "text": "blood",
+   "start": 16.777,
+   "end": 17.023
+  },
+  {
+   "text": "vessels",
+   "start": 17.034,
+   "end": 17.361
+  },
+  {
+   "text": "in",
+   "start": 17.373,
+   "end": 17.431
+  },
+  {
+   "text": "your",
+   "start": 17.443,
+   "end": 17.572
+  },
+  {
+   "text": "eyes",
+   "start": 17.583,
+   "end": 17.829
+  },
+  {
+   "text": "or",
+   "start": 17.84,
+   "end": 17.899
+  },
+  {
+   "text": "nose.",
+   "start": 17.91,
+   "end": 18.308
+  },
+  {
+   "text": "Next",
+   "start": 18.448,
+   "end": 18.74
+  },
+  {
+   "text": "time,",
+   "start": 18.752,
+   "end": 19.044
+  },
+  {
+   "text": "grab",
+   "start": 19.325,
+   "end": 19.535
+  },
+  {
+   "text": "a",
+   "start": 19.547,
+   "end": 19.617
+  },
+  {
+   "text": "tissue",
+   "start": 19.628,
+   "end": 19.967
+  },
+  {
+   "text": "and",
+   "start": 20.107,
+   "end": 20.201
+  },
+  {
+   "text": "let",
+   "start": 20.212,
+   "end": 20.306
+  },
+  {
+   "text": "it",
+   "start": 20.318,
+   "end": 20.388
+  },
+  {
+   "text": "out.",
+   "start": 20.399,
+   "end": 20.645
+  }
+ ]
+}
