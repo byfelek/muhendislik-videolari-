@@ -1,0 +1,12 @@
+[{"t":0.05,"type":"static_tingle","peak_db":-16},
+{"t":1.9,"type":"nerve_zap","peak_db":-11},
+{"t":4.6,"type":"organ_move","peak_db":-13},
+{"t":7.6,"type":"organ_move","peak_db":-8},
+{"t":7.9,"type":"muffled_hum","peak_db":-8},
+{"t":11.0,"type":"muffled_hum","peak_db":-10},
+{"t":15.1,"type":"organ_move","peak_db":-11},
+{"t":15.9,"type":"pulse","peak_db":-8},
+{"t":16.6,"type":"pulse","peak_db":-9},
+{"t":17.25,"type":"static_tingle","peak_db":-1},
+{"t":18.0,"type":"nerve_zap","peak_db":-12},
+{"t":19.15,"type":"nerve_zap","peak_db":-13}]

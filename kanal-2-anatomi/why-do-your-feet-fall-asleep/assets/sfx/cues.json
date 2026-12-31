@@ -1,0 +1,4 @@
+[{"t":2.5,"type":"whoosh","dur":0.95,"gain_db":-10,"ambience":"studio"},
+{"t":9.7,"type":"whoosh","dur":0.6,"gain_db":-13},
+{"t":15.6,"type":"liquid","dur":2.4,"gain_db":-18},
+{"t":21.2,"type":"whoosh","dur":0.8,"gain_db":-12}]
