@@ -58,10 +58,14 @@ Where these differ from S.1, S.3, 0.1 or 0.6, these win.
      nostril accent, ending at the lower third line.
    - **Eyes:** each eye is **1/5 of the face width**, with **one eye width** between them (in the
      3/4 view apply this before foreshortening the far side).
-2. **El ve parmak (bilek + bitişik / hafif kıvrık parmaklar).** Never five separate fingers, and
-   never jointed fingers wrapped around tweezers. A hand is only wrist, back of the hand and
-   joined, gently curved finger lines (capsules or soft Bézier curves). In surgical or
-   intervention scenes the only hand allowed is a **blue nitrile gloved** tool-holding silhouette.
+2. **El ve parmak (parmaklar tek tek seçilir).** (2026-12-31, kullanıcı isteği; eski "bitişik
+   parmak" kuralının yerine geçer.) A hand is wrist, palm / back of hand and **clearly separate,
+   readable fingers**: each visible finger is its own tapered filled form with rounded tip, joint
+   creases, a nail where its back faces the camera, and a **shadowed gap or dark edge** against
+   its neighbour. Mitten shapes, webbed blocks with only crease lines, and uniform tube strokes
+   are rejected. Natural proportions (index/middle/ring of similar length, thumb shorter and
+   thicker). In surgical or intervention scenes the only hand allowed is a **blue nitrile
+   gloved** tool-holding silhouette.
 3. **İnsan yerine yakın plan.** If the scenario does not need a full face (arm, leg, ear, throat),
    keep the face completely **out of frame**: frame the arm or leg from shoulder to wrist, or the
    area around the ear / neck / skin. This still counts as the human character of S.1 and S.3
@@ -172,8 +176,8 @@ Reject a frame if ANY of these is true:
 - tissue / material depth is weak (flat shapes, no layering, no volume);
 - in any character shot: a front-facing, cartoon or anime face, flat skin, or no visible nose,
   cheekbone, jawline and neck shading;
-- at 0.5 or 1.5 s: a long or pointed nose, unequal face thirds, wrong eye size or spacing, five
-  separate or stubby fingers, jointed fingers on a tool (apply the S.1.1 fallback);
+- at 0.5 or 1.5 s: a long or pointed nose, unequal face thirds, wrong eye size or spacing, fingers
+  that merge into a mitten, stubby or tube-like fingers (apply the S.1.1 fallback);
 - at 0.0 or 0.5 s: no human character or no recognisable everyday action, the framing is a wide
   shot, the action covers less than ~75% of the frame, or nothing is moving (compare the two);
 - 2.5–3.3 s: a hard cut, black frame or unrelated cross-fade instead of one continuous dive;
@@ -306,7 +310,7 @@ third-party recordings without a licence. **They never cover the en-US-AndrewNeu
 - [ ] Character (opening and closing): semi-realistic 2.5D **3/4 view**, realistic proportions,
       multi-stop warm skin shading (nose, cheekbone, jawline, neck); no front-facing cartoon face
 - [ ] S.1.1: no full-screen face; equal thirds; eyes 1/5 of face width, one eye apart; soft short
-      nose; joined fingers only (blue gloved hand for interventions); face out of frame when the
+      nose; clearly separate fingers with gaps and nails (blue gloved hand for interventions); face out of frame when the
       scenario does not need it
 - [ ] S.1.2: human character comes from `templates/character.js` (only colours / expression adapted)
 - [ ] Section 5: every critical action has its SFX; none covers the voice (levels checked)

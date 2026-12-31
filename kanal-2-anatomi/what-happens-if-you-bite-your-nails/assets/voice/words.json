@@ -1,0 +1,377 @@
+[
+ {
+  "text": "You",
+  "start": 0.1,
+  "end": 0.264
+ },
+ {
+  "text": "bite",
+  "start": 0.275,
+  "end": 0.462
+ },
+ {
+  "text": "your",
+  "start": 0.474,
+  "end": 0.567
+ },
+ {
+  "text": "nail",
+  "start": 0.579,
+  "end": 0.778
+ },
+ {
+  "text": "down",
+  "start": 0.789,
+  "end": 0.988
+ },
+ {
+  "text": "too",
+  "start": 1.0,
+  "end": 1.186
+ },
+ {
+  "text": "far",
+  "start": 1.198,
+  "end": 1.572
+ },
+ {
+  "text": "tearing",
+  "start": 1.817,
+  "end": 2.098
+ },
+ {
+  "text": "a",
+  "start": 2.109,
+  "end": 2.168
+ },
+ {
+  "text": "tiny",
+  "start": 2.179,
+  "end": 2.483
+ },
+ {
+  "text": "strip",
+  "start": 2.495,
+  "end": 2.728
+ },
+ {
+  "text": "of",
+  "start": 2.74,
+  "end": 2.81
+ },
+ {
+  "text": "skin",
+  "start": 2.822,
+  "end": 3.172
+ },
+ {
+  "text": "That",
+  "start": 3.508,
+  "end": 3.718
+ },
+ {
+  "text": "small",
+  "start": 3.73,
+  "end": 4.045
+ },
+ {
+  "text": "opening",
+  "start": 4.069,
+  "end": 4.384
+ },
+ {
+  "text": "breaks",
+  "start": 4.407,
+  "end": 4.711
+ },
+ {
+  "text": "your",
+  "start": 4.723,
+  "end": 4.805
+ },
+ {
+  "text": "protective",
+  "start": 4.816,
+  "end": 5.249
+ },
+ {
+  "text": "barrier",
+  "start": 5.26,
+  "end": 5.693
+ },
+ {
+  "text": "letting",
+  "start": 6.008,
+  "end": 6.148
+ },
+ {
+  "text": "bacteria",
+  "start": 6.16,
+  "end": 6.756
+ },
+ {
+  "text": "from",
+  "start": 6.767,
+  "end": 6.896
+ },
+ {
+  "text": "your",
+  "start": 6.907,
+  "end": 7.001
+ },
+ {
+  "text": "nails",
+  "start": 7.013,
+  "end": 7.375
+ },
+ {
+  "text": "and",
+  "start": 7.386,
+  "end": 7.445
+ },
+ {
+  "text": "mouth",
+  "start": 7.457,
+  "end": 7.714
+ },
+ {
+  "text": "slip",
+  "start": 7.725,
+  "end": 8.017
+ },
+ {
+  "text": "into",
+  "start": 8.029,
+  "end": 8.181
+ },
+ {
+  "text": "living",
+  "start": 8.193,
+  "end": 8.403
+ },
+ {
+  "text": "tissue",
+  "start": 8.415,
+  "end": 8.847
+ },
+ {
+  "text": "Blood",
+  "start": 9.185,
+  "end": 9.478
+ },
+ {
+  "text": "vessels",
+  "start": 9.489,
+  "end": 9.828
+ },
+ {
+  "text": "widen",
+  "start": 9.84,
+  "end": 10.272
+ },
+ {
+  "text": "bringing",
+  "start": 10.576,
+  "end": 10.879
+ },
+ {
+  "text": "warmth",
+  "start": 10.891,
+  "end": 11.358
+ },
+ {
+  "text": "redness",
+  "start": 11.685,
+  "end": 12.141
+ },
+ {
+  "text": "and",
+  "start": 12.293,
+  "end": 12.386
+ },
+ {
+  "text": "throbbing",
+  "start": 12.398,
+  "end": 12.749
+ },
+ {
+  "text": "pain",
+  "start": 12.76,
+  "end": 13.052
+ },
+ {
+  "text": "White",
+  "start": 13.391,
+  "end": 13.671
+ },
+ {
+  "text": "blood",
+  "start": 13.683,
+  "end": 13.917
+ },
+ {
+  "text": "cells",
+  "start": 13.928,
+  "end": 14.197
+ },
+ {
+  "text": "swarm",
+  "start": 14.209,
+  "end": 14.524
+ },
+ {
+  "text": "in",
+  "start": 14.536,
+  "end": 14.641
+ },
+ {
+  "text": "to",
+  "start": 14.653,
+  "end": 14.758
+ },
+ {
+  "text": "engulf",
+  "start": 14.77,
+  "end": 15.167
+ },
+ {
+  "text": "the",
+  "start": 15.178,
+  "end": 15.249
+ },
+ {
+  "text": "invaders",
+  "start": 15.26,
+  "end": 15.891
+ },
+ {
+  "text": "and",
+  "start": 16.09,
+  "end": 16.195
+ },
+ {
+  "text": "pus",
+  "start": 16.207,
+  "end": 16.428
+ },
+ {
+  "text": "can",
+  "start": 16.44,
+  "end": 16.569
+ },
+ {
+  "text": "collect",
+  "start": 16.58,
+  "end": 17.024
+ },
+ {
+  "text": "This",
+  "start": 17.363,
+  "end": 17.632
+ },
+ {
+  "text": "nail",
+  "start": 17.643,
+  "end": 17.819
+ },
+ {
+  "text": "fold",
+  "start": 17.83,
+  "end": 18.064
+ },
+ {
+  "text": "infection",
+  "start": 18.076,
+  "end": 18.613
+ },
+ {
+  "text": "is",
+  "start": 18.625,
+  "end": 18.73
+ },
+ {
+  "text": "called",
+  "start": 18.742,
+  "end": 19.08
+ },
+ {
+  "text": "paronychia",
+  "start": 19.092,
+  "end": 19.781
+ },
+ {
+  "text": "Mild",
+  "start": 20.12,
+  "end": 20.494
+ },
+ {
+  "text": "cases",
+  "start": 20.506,
+  "end": 20.938
+ },
+ {
+  "text": "often",
+  "start": 20.95,
+  "end": 21.3
+ },
+ {
+  "text": "calm",
+  "start": 21.312,
+  "end": 21.58
+ },
+ {
+  "text": "with",
+  "start": 21.592,
+  "end": 21.697
+ },
+ {
+  "text": "warm",
+  "start": 21.709,
+  "end": 21.978
+ },
+ {
+  "text": "soaks",
+  "start": 21.989,
+  "end": 22.457
+ },
+ {
+  "text": "but",
+  "start": 22.655,
+  "end": 22.807
+ },
+ {
+  "text": "pus",
+  "start": 22.819,
+  "end": 23.169
+ },
+ {
+  "text": "or",
+  "start": 23.193,
+  "end": 23.309
+ },
+ {
+  "text": "spreading",
+  "start": 23.321,
+  "end": 23.683
+ },
+ {
+  "text": "redness",
+  "start": 23.695,
+  "end": 24.01
+ },
+ {
+  "text": "needs",
+  "start": 24.022,
+  "end": 24.267
+ },
+ {
+  "text": "a",
+  "start": 24.279,
+  "end": 24.337
+ },
+ {
+  "text": "doctor",
+  "start": 24.349,
+  "end": 24.793
+ }
+]
