@@ -14,15 +14,11 @@ const world=c=>ctx.setTransform(c.z,0,0,c.z,540-c.x*c.z,800-c.y*c.z);
 function room(cam){const z=1+(cam.z-1)*.3;ctx.setTransform(z,0,0,z,540-(540+(cam.x-540)*.3)*z,800-(800+(cam.y-800)*.3)*z);put(ROOM)}
 function onHead(t,m,fn){const j=m.jolt||0,br=Math.sin(t*2.4)*5;ctx.save();ctx.translate(540,1150);ctx.rotate(j*.045+(m.tilt||0));ctx.translate(-540,-1150-j*78+br);ctx.translate(540,630);ctx.scale(1.7,1.7);fn();ctx.restore()}
 /* hand pose: m 0 = thumb between the teeth, 1 = thumb held up to look at */
-const TIP=[-24,140],BITE={x:-25,y:138,s:1},SHOW={x:-112,y:168,s:1.18};
+const TIP=HAND_TIP,BITE={x:-25,y:138,s:1},SHOW={x:-112,y:168,s:1.18};
 const pose=(m,tug=0)=>({x:lerp(BITE.x,SHOW.x,m)+tug*6,y:lerp(BITE.y,SHOW.y,m)+tug*10,s:lerp(BITE.s,SHOW.s,m)});
 const poseXf=p=>{ctx.translate(p.x,p.y);ctx.scale(p.s,p.s);ctx.translate(-TIP[0],-TIP[1])};
 /* world position of the thumb's nail fold in a pose */
 const foldWorld=p=>{const g=fingerGeo(...INDEX,...IW,.76),x=p.x+(g.p[0]-TIP[0])*p.s,y=p.y+(g.p[1]-TIP[1])*p.s;return[540+x*1.7,630+y*1.7]};
-/* upper teeth and lip closing over the thumb tip */
-function bite(a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const mx=-26,my=134;
-  ctx.beginPath();ctx.roundRect(mx-30,my-8,60,13,5);fill(lg(mx,my-8,mx,my+5,['#d8cfc8','#fffaf6','#e6dcd2']));for(const x of[-12,2,16]){path([[mx+x-2,my-6],[mx+x-2,my+4]],false);stroke('rgba(150,120,110,.5)',1)}
-  path([[mx-46,my-2],[mx-25,my-16,mx-10,my-20,mx-4,my-14],[mx+1,my-12,mx+3,my-12,mx+8,my-16],[mx+22,my-21,mx+32,my-14,mx+46,my-2],[mx+24,my-5,mx-24,my-5,mx-46,my-2]]);fill(lg(mx,my-20,mx,my-3,['#cf6f74','#a94a52']));ctx.restore()}
 function nailBit(t,t0){const u=t-t0;if(u<0||u>.8)return;ctx.save();ctx.translate(-55-u*150,128-u*190+u*u*330);ctx.rotate(-u*14);
   path([[-17,0],[0,-15,17,0],[0,-7,-17,0]]);fill('#f6e2da');stroke('#a9726a',1.6);ctx.restore();
   if(u<.3){const k=u/.3;for(let i=0;i<7;i++){const a=i*TAU/7;path([[-30+Math.cos(a)*(14+k*30),134+Math.sin(a)*(14+k*30)],[-30+Math.cos(a)*(26+k*44),134+Math.sin(a)*(26+k*44)]],false);stroke(`rgba(255,245,200,${1-k})`,4)}}}
@@ -33,7 +29,7 @@ function bowl(t,a){if(a<=0)return;const x=215,y=1600;ctx.save();ctx.globalAlpha=
   E(x,y,190,52);fill('#eef3f6');E(x,y+4,166,40);fill(lg(x,y-36,x,y+44,['#7fc4d8','#bfe8ee']));for(let i=0;i<3;i++){const k=(t*.5+i/3)%1;E(x,y+4,30+k*130,8+k*31);stroke(`rgba(255,255,255,${(1-k)*.8})`,3)}
   for(let i=0;i<9;i++){const k=(t*.35+i*.137)%1;soft(x-110+i*28+Math.sin(t*2+i)*24,y-20-k*260,26+k*30,40+k*40,'255,255,255',.3*Math.sin(Math.PI*k))}ctx.restore()}
 function scene(t,cam,expr,motion,o){room(cam);world(cam);person.draw(t,expr,motion);
-  onHead(t,motion,()=>{ctx.save();poseXf(o.p);handShape(o);ctx.restore();bite(o.bite||0);throb(t,o.p,o.throb||0);if(o.snap)nailBit(t,o.snap)});
+  onHead(t,motion,()=>{ctx.save();poseXf(o.p);handShape({...o,sleeve:SHIRT});ctx.restore();mouthBite(o.bite||0);throb(t,o.p,o.throb||0);if(o.snap)nailBit(t,o.snap)});
   world(cam);bowl(t,o.bowl||0);grade()}
 
 const ins=document.createElement('canvas');ins.width=W;ins.height=H;const ictx=ins.getContext('2d');

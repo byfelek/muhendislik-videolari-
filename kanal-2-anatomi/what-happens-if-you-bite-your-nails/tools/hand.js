@@ -1,7 +1,16 @@
 "use strict";
-/* Hands with clearly separate fingers (S.1.1 rule 2). Head units. Each finger is a tapered filled form
-   with knuckle swellings, joint creases, a dark edge and a cast shadow on its neighbour. */
+/* STANDARD HAND (S.1.1 rule 2), approved by the user on 2026-12-31. Load after common.js and character.js.
+   Never draw a hand from scratch: reuse these forms. Head units, same transform as the character's head.
+   Approved pose handShape(): left hand with its BACK to the viewer, index finger up to the mouth,
+   middle/ring/little curled, thumb at the side, wrist entering a sleeve.
+     handShape({sleeve:[4 stops of the shirt], hurt:0..1})   hurt = red, torn nail fold on the index finger
+     mouthBite(alpha)                                       upper teeth + lip closing over the fingertip
+     HAND_TIP = index fingertip (scale / move the hand around it)
+   Other poses: compose fingerF(base, control, tip, baseWidth, tipWidth, nail) - one call per finger,
+   never a mitten, a tube stroke, or a thumb that reads as coming straight out of the arm. */
+/* Each finger: tapered filled form with knuckle swellings, joint creases, dark edge, cast shadow. */
 const SKING=(x0,y0,x1,y1)=>lg(x0,y0,x1,y1,['#ffd2b2','#f3b491','#db8f70','#ae654f']);
+function handShadow(d,g,a=.45){ctx.save();ctx.shadowColor=`rgba(50,10,12,${a})`;ctx.shadowBlur=22;ctx.shadowOffsetY=8;d();fill(g);ctx.restore()}
 const qp=(a,c,b,u)=>[0,1].map(i=>(1-u)*(1-u)*a[i]+2*u*(1-u)*c[i]+u*u*b[i]);
 function fingerGeo(a,c,b,w0,w1,u){const p=qp(a,c,b,u),q=qp(a,c,b,Math.min(1,u+.02)),r=qp(a,c,b,Math.max(0,u-.02)),dx=q[0]-r[0],dy=q[1]-r[1],l=Math.hypot(dx,dy)||1;
   return{p,t:[dx/l,dy/l],n:[-dy/l,dx/l],w:lerp(w0,w1,u)*(1+.1*gauss((u-.42)/.09)+.06*gauss((u-.72)/.07))/2}}
@@ -22,6 +31,7 @@ function fingerF(a,c,b,w0,w1,nail){
     if(h>0){path([[-g.w*1.02,-g.w*.55],[-g.w*1.3,0,-g.w*1.02,g.w*.55]],false);stroke(`rgba(214,30,36,${h})`,5);path([[-g.w*.9,g.w*.6],[-g.w*1.25,g.w*.95],[-g.w*.65,g.w*.75]],false);stroke('#f7c9b0',4)}ctx.restore()}
 }
 /* left hand, BACK of the hand to the viewer: index finger in the mouth, middle/ring/little curled, thumb at the side */
+const HAND_TIP=[-24,140];
 const INDEX=[[56,340],[2,238],[-24,140]],IW=[64,44];
 function handShape(o){
   /* curled fingers: only the first segment shows, ending in a bent knuckle */
@@ -40,5 +50,9 @@ function handShape(o){
   path([[104,330],[94,292,56,270,24,292]],false);stroke('rgba(128,52,38,.3)',2);
   path([[-48,446],[-84,420,-100,398,-88,380]],false);stroke('rgba(128,52,38,.55)',2);
   const sl=()=>path([[104,540],[272,444],[380,600,450,780,500,1060],[250,1090],[232,830,180,660,104,540]]);
-  shadowFill(sl,lg(150,480,400,620,SHIRT));ctx.save();sl();ctx.clip();path([[108,562],[282,462]],false);stroke('rgba(12,50,40,.6)',8);ctx.restore();
+  handShadow(sl,lg(150,480,400,620,o.sleeve));ctx.save();sl();ctx.clip();path([[108,562],[282,462]],false);stroke('rgba(12,50,40,.6)',8);ctx.restore();
 }
+/* upper teeth and lip closing over the thumb tip */
+function mouthBite(a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const mx=-26,my=134;
+  ctx.beginPath();ctx.roundRect(mx-30,my-8,60,13,5);fill(lg(mx,my-8,mx,my+5,['#d8cfc8','#fffaf6','#e6dcd2']));for(const x of[-12,2,16]){path([[mx+x-2,my-6],[mx+x-2,my+4]],false);stroke('rgba(150,120,110,.5)',1)}
+  path([[mx-46,my-2],[mx-25,my-16,mx-10,my-20,mx-4,my-14],[mx+1,my-12,mx+3,my-12,mx+8,my-16],[mx+22,my-21,mx+32,my-14,mx+46,my-2],[mx+24,my-5,mx-24,my-5,mx-46,my-2]]);fill(lg(mx,my-20,mx,my-3,['#cf6f74','#a94a52']));ctx.restore()}

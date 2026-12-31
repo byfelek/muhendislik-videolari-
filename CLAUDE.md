@@ -10,3 +10,6 @@
   alınması gerekir, bunu kullanıcıya söyle.
 - Yeni video `kanal-1-muhendislik/<video-adi>/` veya `kanal-2-anatomi/<video-adi>/` altında durur,
   final dosyası `final.mp4`. Bir kanalın dosyasını diğer kanalın klasörüne yazma.
+- Anatomi videolarında insan eli her zaman `.claude/skills/anatomi-shorts/templates/hand.js`
+  şablonundan gelir (örnek: aynı klasörde `hand-ornek.jpg`): elin sırtı karşıya bakar, parmaklar tek tek
+  seçilir, bitişik/eldiven gibi el çizilmez.

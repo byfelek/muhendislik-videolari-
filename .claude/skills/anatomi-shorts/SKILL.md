@@ -66,6 +66,14 @@ Where these differ from S.1, S.3, 0.1 or 0.6, these win.
    are rejected. Natural proportions (index/middle/ring of similar length, thumb shorter and
    thicker). In surgical or intervention scenes the only hand allowed is a **blue nitrile
    gloved** tool-holding silhouette.
+   **Standart el şablonu (zorunlu).** A hand is **never drawn from scratch**: copy
+   `templates/hand.js` (next to this file) into the video's `tools/`, load it in `scene.html`
+   after `character.js`, and use `handShape`, `mouthBite` and `fingerF`. The approved look
+   (user, 2026-12-31) is in `templates/hand-ornek.jpg`: **the back of the hand faces the viewer**,
+   the working finger (e.g. the one in the mouth) is one of the fingers, the others curl beside
+   it, the thumb sits at the side, and the wrist enters a sleeve. The hand must never read as
+   a finger or thumb growing straight out of the arm. For a new pose, reuse these forms and
+   compare the frame with the example image.
 3. **İnsan yerine yakın plan.** If the scenario does not need a full face (arm, leg, ear, throat),
    keep the face completely **out of frame**: frame the arm or leg from shoulder to wrist, or the
    area around the ear / neck / skin. This still counts as the human character of S.1 and S.3
