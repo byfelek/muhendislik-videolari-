@@ -21,22 +21,24 @@ function fingerF(a,c,b,w0,w1,nail){
     nl();fill(lg(0,-g.w*.6,0,g.w*.6,['#ffe6e2','#eeb0a8','#c9807a']));stroke('rgba(150,66,60,.85)',2.2);E(-g.w*.56,0,g.w*.26,g.w*.42);fill('rgba(255,240,236,.75)');path([[-g.w*.5,-g.w*.3],[g.w*.4,-g.w*.34]],false);stroke('rgba(255,255,255,.85)',3);
     if(h>0){path([[-g.w*1.02,-g.w*.55],[-g.w*1.3,0,-g.w*1.02,g.w*.55]],false);stroke(`rgba(214,30,36,${h})`,5);path([[-g.w*.9,g.w*.6],[-g.w*1.25,g.w*.95],[-g.w*.65,g.w*.75]],false);stroke('#f7c9b0',4)}ctx.restore()}
 }
-const THUMB=[[214,520],[-8,306],[-24,140]];
-/* loose fist: four separate curled fingers, palm, wrist and the thumb reaching up */
+/* left hand, BACK of the hand to the viewer: index finger in the mouth, middle/ring/little curled, thumb at the side */
+const INDEX=[[56,340],[2,238],[-24,140]],IW=[64,44];
 function handShape(o){
-  const palm=()=>path([[60,208],[110,178,178,196,204,262],[222,310,214,352,232,400],[280,500],[150,556],[128,470,96,420,60,400],[20,380,30,250,60,208]]);
-  shadowFill(palm,SKING(50,190,260,480),.4);
-  ctx.save();palm();ctx.clip();soft(150,260,70,60,'255,222,200',.75);ctx.restore();
-  fingerF([140,392],[60,412],[-6,378],46,32);
-  fingerF([158,352],[56,378],[-40,336],52,35);
-  fingerF([166,310],[58,330],[-54,292],55,37);
-  fingerF([168,264],[60,268],[-42,240],57,38);
-  /* back of the hand: smooth, with four soft knuckles over the finger roots */
-  const back=()=>path([[128,228],[168,212,204,240,212,290],[224,340,214,362,234,404],[282,500],[150,556],[140,490,130,450,120,420],[112,404,110,390,122,378],[112,362,113,346,126,332],[115,316,116,300,130,286],[118,266,116,244,128,228]]);
-  ctx.save();ctx.shadowColor='rgba(70,16,12,.4)';ctx.shadowBlur=14;ctx.shadowOffsetX=-4;back();fill(SKING(70,190,290,480));ctx.restore();
-  ctx.save();back();ctx.clip();soft(170,290,60,80,'255,222,200',.75);for(const y of[256,308,354,398])soft(132,y,30,17,'255,222,198',.6);
-  for(const y of[284,331,377])soft(140,y,34,7,'140,60,46',.3);ctx.restore();
-  fingerF(...THUMB,92,48,{hurt:o.hurt||0});
-  const sl=()=>path([[138,500],[292,438],[380,600,440,760,480,1000],[240,1020],[220,760,180,620,138,500]]);
-  shadowFill(sl,lg(150,480,380,620,SHIRT));ctx.save();sl();ctx.clip();path([[140,520],[292,458]],false);stroke('rgba(12,50,40,.6)',8);ctx.restore();
+  /* curled fingers: only the first segment shows, ending in a bent knuckle */
+  for(const[a,c,b,w0,w1]of[[[-62,392],[-104,366],[-122,316],42,36],[[-30,374],[-76,336],[-94,276],50,43],[[8,356],[-32,306],[-50,238],56,47]]){
+    fingerF(a,c,b,w0,w1,null);const g=fingerGeo(a,c,b,w0,w1,.9);soft(g.p[0],g.p[1],w1*.4,w1*.34,'255,224,204',.8);
+    for(const d of[-8,5]){const h=fingerGeo(a,c,b,w0,w1,.78),k=h.w*.55;path([[h.p[0]+h.n[0]*k+h.t[0]*d,h.p[1]+h.n[1]*k+h.t[1]*d],[h.p[0]+h.t[0]*(d+7),h.p[1]+h.t[1]*(d+7),h.p[0]-h.n[0]*k+h.t[0]*d,h.p[1]-h.n[1]*k+h.t[1]*d]],false);stroke('rgba(140,58,44,.55)',2)}}
+  fingerF([150,452],[150,348],[92,272],70,42,null);
+  {const g=fingerGeo([150,452],[150,348],[92,272],70,42,.9),an=Math.atan2(g.t[1],g.t[0]);ctx.save();ctx.translate(g.p[0]+g.n[0]*5,g.p[1]+g.n[1]*5);ctx.rotate(an);E(0,0,19,11);fill(lg(0,-11,0,11,['#ffe2de','#e4a49c']));stroke('rgba(150,66,60,.8)',2);ctx.restore()}
+  fingerF(...INDEX,...IW,{hurt:o.hurt||0});
+  /* back of the hand and wrist */
+  const back=()=>path([[24,292],[56,270,94,292,104,330],[126,366,142,386,168,402],[206,422,238,446,262,470],[150,560],[92,520,4,480,-48,446],[-84,420,-100,398,-88,380],[-72,362,-52,372,-42,362],[-42,340,-18,340,-6,344],[-4,316,6,300,24,292]]);
+  ctx.save();ctx.shadowColor='rgba(70,16,12,.45)';ctx.shadowBlur=14;back();fill(SKING(-20,300,190,520));ctx.restore();
+  ctx.save();back();ctx.clip();soft(70,390,100,80,'255,222,200',.7);
+  for(const[x,y]of[[50,306],[6,348],[-32,372],[-68,398]]){soft(x,y,27,22,'255,226,208',.5);soft(x+10,y+28,26,13,'150,66,50',.28)}
+  blurred(8,()=>{for(const[x,y]of[[50,320],[6,360],[-32,384],[-66,406]]){path([[x+8,y+14],[x+60,y+70,150,500]],false);stroke('rgba(255,228,210,.2)',9);path([[x+18,y+10],[x+74,y+64,168,490]],false);stroke('rgba(150,70,54,.13)',8)}});ctx.restore();
+  path([[104,330],[94,292,56,270,24,292]],false);stroke('rgba(128,52,38,.3)',2);
+  path([[-48,446],[-84,420,-100,398,-88,380]],false);stroke('rgba(128,52,38,.55)',2);
+  const sl=()=>path([[104,540],[272,444],[380,600,450,780,500,1060],[250,1090],[232,830,180,660,104,540]]);
+  shadowFill(sl,lg(150,480,400,620,SHIRT));ctx.save();sl();ctx.clip();path([[108,562],[282,462]],false);stroke('rgba(12,50,40,.6)',8);ctx.restore();
 }

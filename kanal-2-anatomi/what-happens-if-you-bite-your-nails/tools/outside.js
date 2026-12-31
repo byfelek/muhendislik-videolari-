@@ -18,7 +18,7 @@ const TIP=[-24,140],BITE={x:-25,y:138,s:1},SHOW={x:-112,y:168,s:1.18};
 const pose=(m,tug=0)=>({x:lerp(BITE.x,SHOW.x,m)+tug*6,y:lerp(BITE.y,SHOW.y,m)+tug*10,s:lerp(BITE.s,SHOW.s,m)});
 const poseXf=p=>{ctx.translate(p.x,p.y);ctx.scale(p.s,p.s);ctx.translate(-TIP[0],-TIP[1])};
 /* world position of the thumb's nail fold in a pose */
-const foldWorld=p=>{const g=fingerGeo(...THUMB,92,48,.76),x=p.x+(g.p[0]-TIP[0])*p.s,y=p.y+(g.p[1]-TIP[1])*p.s;return[540+x*1.7,630+y*1.7]};
+const foldWorld=p=>{const g=fingerGeo(...INDEX,...IW,.76),x=p.x+(g.p[0]-TIP[0])*p.s,y=p.y+(g.p[1]-TIP[1])*p.s;return[540+x*1.7,630+y*1.7]};
 /* upper teeth and lip closing over the thumb tip */
 function bite(a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const mx=-26,my=134;
   ctx.beginPath();ctx.roundRect(mx-30,my-8,60,13,5);fill(lg(mx,my-8,mx,my+5,['#d8cfc8','#fffaf6','#e6dcd2']));for(const x of[-12,2,16]){path([[mx+x-2,my-6],[mx+x-2,my+4]],false);stroke('rgba(150,120,110,.5)',1)}
@@ -26,7 +26,7 @@ function bite(a){if(a<=0)return;ctx.save();ctx.globalAlpha=a;const mx=-26,my=134
 function nailBit(t,t0){const u=t-t0;if(u<0||u>.8)return;ctx.save();ctx.translate(-55-u*150,128-u*190+u*u*330);ctx.rotate(-u*14);
   path([[-17,0],[0,-15,17,0],[0,-7,-17,0]]);fill('#f6e2da');stroke('#a9726a',1.6);ctx.restore();
   if(u<.3){const k=u/.3;for(let i=0;i<7;i++){const a=i*TAU/7;path([[-30+Math.cos(a)*(14+k*30),134+Math.sin(a)*(14+k*30)],[-30+Math.cos(a)*(26+k*44),134+Math.sin(a)*(26+k*44)]],false);stroke(`rgba(255,245,200,${1-k})`,4)}}}
-function throb(t,p,a){if(a<=0)return;const g=fingerGeo(...THUMB,92,48,.76),x=p.x+(g.p[0]-TIP[0])*p.s,y=p.y+(g.p[1]-TIP[1])*p.s;ctx.save();ctx.globalCompositeOperation='lighter';
+function throb(t,p,a){if(a<=0)return;const g=fingerGeo(...INDEX,...IW,.76),x=p.x+(g.p[0]-TIP[0])*p.s,y=p.y+(g.p[1]-TIP[1])*p.s;ctx.save();ctx.globalCompositeOperation='lighter';
   soft(x,y,54,54,'255,40,30',.45*a*(.7+.3*Math.sin(t*11)));for(let i=0;i<2;i++){const k=(t*1.7+i/2)%1;E(x,y,30+k*62,30+k*62);stroke(`rgba(255,${80+i*40},50,${(1-k)*a})`,7*(1-k)+2)}ctx.restore()}
 function bowl(t,a){if(a<=0)return;const x=215,y=1600;ctx.save();ctx.globalAlpha=a;ctx.fillStyle=lg(0,1700,0,2400,['#8a5034','#4c2618']);ctx.fillRect(-400,1740,1900,700);ctx.fillStyle='rgba(255,214,170,.45)';ctx.fillRect(-400,1740,1900,10);
   soft(x,y+175,230,44,'40,10,4',.6);path([[x-190,y],[x-176,y+130,x-90,y+180,x,y+180],[x+90,y+180,x+176,y+130,x+190,y]]);fill(lg(x-190,y,x+190,y+180,['#ffffff','#dfe6ec','#9fb0bd','#6c7c8c']));
