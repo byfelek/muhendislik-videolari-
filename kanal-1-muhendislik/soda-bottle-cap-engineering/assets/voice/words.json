@@ -1,0 +1,382 @@
+[
+ {
+  "text": "A",
+  "start": 0.2,
+  "end": 0.34
+ },
+ {
+  "text": "plastic",
+  "start": 0.352,
+  "end": 0.772
+ },
+ {
+  "text": "bottle",
+  "start": 0.784,
+  "end": 1.076
+ },
+ {
+  "text": "cap",
+  "start": 1.088,
+  "end": 1.345
+ },
+ {
+  "text": "looks",
+  "start": 1.357,
+  "end": 1.532
+ },
+ {
+  "text": "effortless",
+  "start": 1.555,
+  "end": 2.069
+ },
+ {
+  "text": "Try",
+  "start": 2.405,
+  "end": 2.697
+ },
+ {
+  "text": "holding",
+  "start": 2.708,
+  "end": 3.0
+ },
+ {
+  "text": "up",
+  "start": 3.012,
+  "end": 3.106
+ },
+ {
+  "text": "to",
+  "start": 3.117,
+  "end": 3.176
+ },
+ {
+  "text": "sixty",
+  "start": 3.187,
+  "end": 3.585
+ },
+ {
+  "text": "PSI",
+  "start": 3.596,
+  "end": 4.029
+ },
+ {
+  "text": "of",
+  "start": 4.04,
+  "end": 4.11
+ },
+ {
+  "text": "carbonation",
+  "start": 4.122,
+  "end": 4.741
+ },
+ {
+  "text": "without",
+  "start": 4.753,
+  "end": 5.092
+ },
+ {
+  "text": "blowing",
+  "start": 5.103,
+  "end": 5.43
+ },
+ {
+  "text": "off",
+  "start": 5.442,
+  "end": 5.781
+ },
+ {
+  "text": "Shallow",
+  "start": 6.12,
+  "end": 6.552
+ },
+ {
+  "text": "threads",
+  "start": 6.564,
+  "end": 6.856
+ },
+ {
+  "text": "can",
+  "start": 6.867,
+  "end": 7.007
+ },
+ {
+  "text": "strip",
+  "start": 7.019,
+  "end": 7.335
+ },
+ {
+  "text": "under",
+  "start": 7.346,
+  "end": 7.486
+ },
+ {
+  "text": "that",
+  "start": 7.498,
+  "end": 7.627
+ },
+ {
+  "text": "pressure",
+  "start": 7.638,
+  "end": 8.059
+ },
+ {
+  "text": "so",
+  "start": 8.374,
+  "end": 8.514
+ },
+ {
+  "text": "engineers",
+  "start": 8.526,
+  "end": 8.982
+ },
+ {
+  "text": "deepen",
+  "start": 8.993,
+  "end": 9.297
+ },
+ {
+  "text": "the",
+  "start": 9.309,
+  "end": 9.367
+ },
+ {
+  "text": "helical",
+  "start": 9.379,
+  "end": 9.764
+ },
+ {
+  "text": "ridges",
+  "start": 9.776,
+  "end": 10.185
+ },
+ {
+  "text": "Next",
+  "start": 10.524,
+  "end": 10.991
+ },
+ {
+  "text": "gas",
+  "start": 11.12,
+  "end": 11.365
+ },
+ {
+  "text": "slips",
+  "start": 11.377,
+  "end": 11.634
+ },
+ {
+  "text": "past",
+  "start": 11.645,
+  "end": 11.949
+ },
+ {
+  "text": "the",
+  "start": 11.961,
+  "end": 12.031
+ },
+ {
+  "text": "top",
+  "start": 12.043,
+  "end": 12.288
+ },
+ {
+  "text": "rim",
+  "start": 12.3,
+  "end": 12.521
+ },
+ {
+  "text": "stopped",
+  "start": 12.802,
+  "end": 13.071
+ },
+ {
+  "text": "by",
+  "start": 13.082,
+  "end": 13.199
+ },
+ {
+  "text": "a",
+  "start": 13.211,
+  "end": 13.269
+ },
+ {
+  "text": "flexible",
+  "start": 13.281,
+  "end": 13.807
+ },
+ {
+  "text": "inner",
+  "start": 13.818,
+  "end": 14.005
+ },
+ {
+  "text": "seal",
+  "start": 14.017,
+  "end": 14.239
+ },
+ {
+  "text": "gripping",
+  "start": 14.25,
+  "end": 14.519
+ },
+ {
+  "text": "the",
+  "start": 14.531,
+  "end": 14.589
+ },
+ {
+  "text": "neck",
+  "start": 14.601,
+  "end": 14.905
+ },
+ {
+  "text": "But",
+  "start": 15.243,
+  "end": 15.43
+ },
+ {
+  "text": "twisting",
+  "start": 15.442,
+  "end": 15.909
+ },
+ {
+  "text": "it",
+  "start": 15.921,
+  "end": 15.991
+ },
+ {
+  "text": "open",
+  "start": 16.015,
+  "end": 16.272
+ },
+ {
+  "text": "could",
+  "start": 16.283,
+  "end": 16.458
+ },
+ {
+  "text": "launch",
+  "start": 16.47,
+  "end": 16.739
+ },
+ {
+  "text": "it",
+  "start": 16.75,
+  "end": 16.821
+ },
+ {
+  "text": "like",
+  "start": 16.832,
+  "end": 16.972
+ },
+ {
+  "text": "a",
+  "start": 16.984,
+  "end": 17.019
+ },
+ {
+  "text": "rocket",
+  "start": 17.031,
+  "end": 17.451
+ },
+ {
+  "text": "So",
+  "start": 17.79,
+  "end": 18.0
+ },
+ {
+  "text": "vertical",
+  "start": 18.012,
+  "end": 18.444
+ },
+ {
+  "text": "vent",
+  "start": 18.456,
+  "end": 18.643
+ },
+ {
+  "text": "slots",
+  "start": 18.655,
+  "end": 19.017
+ },
+ {
+  "text": "cut",
+  "start": 19.028,
+  "end": 19.18
+ },
+ {
+  "text": "across",
+  "start": 19.192,
+  "end": 19.507
+ },
+ {
+  "text": "the",
+  "start": 19.519,
+  "end": 19.613
+ },
+ {
+  "text": "threads",
+  "start": 19.624,
+  "end": 20.057
+ },
+ {
+  "text": "letting",
+  "start": 20.243,
+  "end": 20.43
+ },
+ {
+  "text": "pressure",
+  "start": 20.442,
+  "end": 20.769
+ },
+ {
+  "text": "hiss",
+  "start": 20.781,
+  "end": 20.944
+ },
+ {
+  "text": "out",
+  "start": 20.956,
+  "end": 21.131
+ },
+ {
+  "text": "while",
+  "start": 21.143,
+  "end": 21.307
+ },
+ {
+  "text": "those",
+  "start": 21.318,
+  "end": 21.564
+ },
+ {
+  "text": "threads",
+  "start": 21.575,
+  "end": 21.821
+ },
+ {
+  "text": "still",
+  "start": 21.832,
+  "end": 22.054
+ },
+ {
+  "text": "hold",
+  "start": 22.066,
+  "end": 22.264
+ },
+ {
+  "text": "the",
+  "start": 22.276,
+  "end": 22.335
+ },
+ {
+  "text": "cap",
+  "start": 22.346,
+  "end": 22.592
+ },
+ {
+  "text": "on",
+  "start": 22.603,
+  "end": 22.837
+ }
+]

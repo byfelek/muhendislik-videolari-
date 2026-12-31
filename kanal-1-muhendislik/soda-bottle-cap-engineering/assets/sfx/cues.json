@@ -1,0 +1,170 @@
+[
+ {
+  "t": 0.0,
+  "type": "pop",
+  "dur": 0.8,
+  "gain_db": -3,
+  "ambience": "studio"
+ },
+ {
+  "t": 0.02,
+  "type": "psst",
+  "dur": 2.0,
+  "gain_db": -8,
+  "ambience": "studio"
+ },
+ {
+  "t": 2.15,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 2.9,
+  "type": "impact",
+  "dur": 0.4,
+  "gain_db": -9,
+  "ambience": "studio"
+ },
+ {
+  "t": 3.1,
+  "type": "rumble",
+  "dur": 2.9,
+  "gain_db": -13,
+  "ambience": "studio"
+ },
+ {
+  "t": 6.45,
+  "type": "crack",
+  "dur": 0.35,
+  "gain_db": -8,
+  "ambience": "studio"
+ },
+ {
+  "t": 6.95,
+  "type": "crack",
+  "dur": 0.35,
+  "gain_db": -8,
+  "ambience": "studio"
+ },
+ {
+  "t": 7.35,
+  "type": "crack",
+  "dur": 0.45,
+  "gain_db": -6,
+  "ambience": "studio"
+ },
+ {
+  "t": 8.3,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 8.5,
+  "type": "motor",
+  "dur": 1.3,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 9.9,
+  "type": "impact",
+  "dur": 0.5,
+  "gain_db": -6,
+  "ambience": "studio"
+ },
+ {
+  "t": 10.45,
+  "type": "psst",
+  "dur": 3.1,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 12.75,
+  "type": "hydraulic",
+  "dur": 0.85,
+  "gain_db": -13,
+  "ambience": "studio"
+ },
+ {
+  "t": 13.55,
+  "type": "click",
+  "dur": 0.09,
+  "gain_db": -5,
+  "ambience": "studio"
+ },
+ {
+  "t": 13.6,
+  "type": "impact",
+  "dur": 0.3,
+  "gain_db": -12,
+  "ambience": "studio"
+ },
+ {
+  "t": 15.15,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -11,
+  "ambience": "studio"
+ },
+ {
+  "t": 15.35,
+  "type": "rumble",
+  "dur": 2.1,
+  "gain_db": -11,
+  "ambience": "studio"
+ },
+ {
+  "t": 16.1,
+  "type": "whoosh",
+  "dur": 0.9,
+  "gain_db": -8,
+  "ambience": "studio"
+ },
+ {
+  "t": 17.9,
+  "type": "metal_scrape",
+  "dur": 1.6,
+  "gain_db": -13,
+  "ambience": "studio"
+ },
+ {
+  "t": 20.15,
+  "type": "psst",
+  "dur": 2.4,
+  "gain_db": -4,
+  "ambience": "studio"
+ },
+ {
+  "t": 20.5,
+  "type": "click",
+  "dur": 0.09,
+  "gain_db": -4,
+  "ambience": "studio"
+ },
+ {
+  "t": 20.56,
+  "type": "click",
+  "dur": 0.09,
+  "gain_db": -6,
+  "ambience": "studio"
+ },
+ {
+  "t": 21.7,
+  "type": "click",
+  "dur": 0.08,
+  "gain_db": -10,
+  "ambience": "studio"
+ },
+ {
+  "t": 22.3,
+  "type": "whoosh",
+  "dur": 0.8,
+  "gain_db": -11,
+  "ambience": "studio"
+ }
+]
