@@ -1,0 +1,372 @@
+[
+ {
+  "text": "One",
+  "start": 0.1,
+  "end": 0.357
+ },
+ {
+  "text": "tiny",
+  "start": 0.369,
+  "end": 0.684
+ },
+ {
+  "text": "glass",
+  "start": 0.696,
+  "end": 1.046
+ },
+ {
+  "text": "bulb",
+  "start": 1.058,
+  "end": 1.327
+ },
+ {
+  "text": "holds",
+  "start": 1.338,
+  "end": 1.642
+ },
+ {
+  "text": "back",
+  "start": 1.654,
+  "end": 1.911
+ },
+ {
+  "text": "water",
+  "start": 1.922,
+  "end": 2.238
+ },
+ {
+  "text": "until",
+  "start": 2.25,
+  "end": 2.507
+ },
+ {
+  "text": "fire",
+  "start": 2.518,
+  "end": 2.834
+ },
+ {
+  "text": "strikes",
+  "start": 2.845,
+  "end": 3.324
+ },
+ {
+  "text": "Metal",
+  "start": 3.66,
+  "end": 3.964
+ },
+ {
+  "text": "triggers",
+  "start": 3.975,
+  "end": 4.349
+ },
+ {
+  "text": "can",
+  "start": 4.361,
+  "end": 4.501
+ },
+ {
+  "text": "corrode",
+  "start": 4.513,
+  "end": 5.015
+ },
+ {
+  "text": "or",
+  "start": 5.05,
+  "end": 5.167
+ },
+ {
+  "text": "creep",
+  "start": 5.178,
+  "end": 5.471
+ },
+ {
+  "text": "over",
+  "start": 5.482,
+  "end": 5.657
+ },
+ {
+  "text": "decades",
+  "start": 5.669,
+  "end": 6.218
+ },
+ {
+  "text": "so",
+  "start": 6.534,
+  "end": 6.627
+ },
+ {
+  "text": "many",
+  "start": 6.639,
+  "end": 6.872
+ },
+ {
+  "text": "sprinklers",
+  "start": 6.884,
+  "end": 7.398
+ },
+ {
+  "text": "seal",
+  "start": 7.41,
+  "end": 7.655
+ },
+ {
+  "text": "expanding",
+  "start": 7.667,
+  "end": 8.157
+ },
+ {
+  "text": "liquid",
+  "start": 8.169,
+  "end": 8.426
+ },
+ {
+  "text": "inside",
+  "start": 8.438,
+  "end": 8.835
+ },
+ {
+  "text": "glass",
+  "start": 8.847,
+  "end": 9.314
+ },
+ {
+  "text": "Fill",
+  "start": 9.653,
+  "end": 9.875
+ },
+ {
+  "text": "it",
+  "start": 9.886,
+  "end": 9.957
+ },
+ {
+  "text": "completely",
+  "start": 9.968,
+  "end": 10.564
+ },
+ {
+  "text": "and",
+  "start": 10.809,
+  "end": 10.926
+ },
+ {
+  "text": "a",
+  "start": 10.938,
+  "end": 10.985
+ },
+ {
+  "text": "warm",
+  "start": 10.996,
+  "end": 11.347
+ },
+ {
+  "text": "room",
+  "start": 11.358,
+  "end": 11.592
+ },
+ {
+  "text": "could",
+  "start": 11.627,
+  "end": 11.779
+ },
+ {
+  "text": "crack",
+  "start": 11.791,
+  "end": 12.106
+ },
+ {
+  "text": "it",
+  "start": 12.118,
+  "end": 12.211
+ },
+ {
+  "text": "early",
+  "start": 12.235,
+  "end": 12.55
+ },
+ {
+  "text": "But",
+  "start": 12.889,
+  "end": 13.052
+ },
+ {
+  "text": "a",
+  "start": 13.064,
+  "end": 13.111
+ },
+ {
+  "text": "tiny",
+  "start": 13.122,
+  "end": 13.449
+ },
+ {
+  "text": "trapped",
+  "start": 13.461,
+  "end": 13.788
+ },
+ {
+  "text": "bubble",
+  "start": 13.8,
+  "end": 14.069
+ },
+ {
+  "text": "absorbs",
+  "start": 14.08,
+  "end": 14.478
+ },
+ {
+  "text": "harmless",
+  "start": 14.489,
+  "end": 14.945
+ },
+ {
+  "text": "heat",
+  "start": 14.957,
+  "end": 15.143
+ },
+ {
+  "text": "swings",
+  "start": 15.155,
+  "end": 15.611
+ },
+ {
+  "text": "until",
+  "start": 15.844,
+  "end": 16.113
+ },
+ {
+  "text": "near",
+  "start": 16.125,
+  "end": 16.277
+ },
+ {
+  "text": "sixty-eight",
+  "start": 16.288,
+  "end": 16.837
+ },
+ {
+  "text": "degrees",
+  "start": 16.849,
+  "end": 17.235
+ },
+ {
+  "text": "Celsius",
+  "start": 17.246,
+  "end": 17.865
+ },
+ {
+  "text": "the",
+  "start": 18.064,
+  "end": 18.157
+ },
+ {
+  "text": "liquid",
+  "start": 18.169,
+  "end": 18.414
+ },
+ {
+  "text": "swallows",
+  "start": 18.426,
+  "end": 18.917
+ },
+ {
+  "text": "that",
+  "start": 18.928,
+  "end": 19.115
+ },
+ {
+  "text": "bubble",
+  "start": 19.139,
+  "end": 19.501
+ },
+ {
+  "text": "pressure",
+  "start": 19.688,
+  "end": 20.015
+ },
+ {
+  "text": "spikes",
+  "start": 20.027,
+  "end": 20.482
+ },
+ {
+  "text": "and",
+  "start": 20.634,
+  "end": 20.739
+ },
+ {
+  "text": "the",
+  "start": 20.751,
+  "end": 20.821
+ },
+ {
+  "text": "glass",
+  "start": 20.833,
+  "end": 21.148
+ },
+ {
+  "text": "bursts",
+  "start": 21.16,
+  "end": 21.662
+ },
+ {
+  "text": "Then",
+  "start": 22.001,
+  "end": 22.223
+ },
+ {
+  "text": "pressurized",
+  "start": 22.235,
+  "end": 22.807
+ },
+ {
+  "text": "water",
+  "start": 22.819,
+  "end": 23.122
+ },
+ {
+  "text": "slams",
+  "start": 23.134,
+  "end": 23.508
+ },
+ {
+  "text": "onto",
+  "start": 23.52,
+  "end": 23.8
+ },
+ {
+  "text": "a",
+  "start": 23.812,
+  "end": 23.847
+ },
+ {
+  "text": "notched",
+  "start": 23.858,
+  "end": 24.244
+ },
+ {
+  "text": "deflector",
+  "start": 24.256,
+  "end": 24.688
+ },
+ {
+  "text": "plate",
+  "start": 24.7,
+  "end": 24.98
+ },
+ {
+  "text": "which",
+  "start": 25.319,
+  "end": 25.436
+ },
+ {
+  "text": "is",
+  "start": 25.447,
+  "end": 25.529
+ },
+ {
+  "text": "why",
+  "start": 25.541,
+  "end": 25.821
+ }
+]

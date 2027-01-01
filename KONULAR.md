@@ -9,7 +9,7 @@ CFA kazık makinesi, CNC/soğuk freze (cold planer), baraj drenaj delikleri, blo
 fırlatma koltuğu, flash-butt ray kaynağı, orman mulcher, jiratuar kaya kırıcı, hidrolik kırıcı,
 hidrolik pres, jet motoru kanat soğutma, M1A2 Abrams tankı, M3 amfibi köprü, boru hattı pigi,
 rotary kar küreme treni, kendi kendine park sensörleri, sıvı soğutma, kuantum bilgisayar soğutma,
-otomat sahte para algılama, alüminyum içecek kutusu üretimi, tükenmez kalem ucu (bilye yuvası, mürekkep kanalları, hava deliği)
+otomat sahte para algılama, alüminyum içecek kutusu üretimi, tükenmez kalem ucu (bilye yuvası, mürekkep kanalları, hava deliği), yangın sprinkleri cam ampulü
 
 ## Kanal 2 (anatomi)
 Koroner stent, lazer taş kırma, diz protezi, diş implantı, vertebroplasti, TAVR kalp kapağı,

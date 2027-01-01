@@ -1,0 +1,201 @@
+[
+ {
+  "t": 0,
+  "type": "glass",
+  "dur": 1.2,
+  "gain_db": -6,
+  "ambience": "studio"
+ },
+ {
+  "t": 0,
+  "type": "burst",
+  "dur": 1.6,
+  "gain_db": -7
+ },
+ {
+  "t": 0.383,
+  "type": "impact",
+  "dur": 0.6,
+  "gain_db": -6
+ },
+ {
+  "t": 0.4,
+  "type": "spray",
+  "dur": 3.0,
+  "gain_db": -11
+ },
+ {
+  "t": 3.25,
+  "type": "whoosh",
+  "dur": 0.6,
+  "gain_db": -10
+ },
+ {
+  "t": 3.9,
+  "type": "metal_scrape",
+  "dur": 1.9,
+  "gain_db": -15
+ },
+ {
+  "t": 4.7,
+  "type": "fire",
+  "dur": 1.7,
+  "gain_db": -14
+ },
+ {
+  "t": 6.35,
+  "type": "click",
+  "dur": 0.15,
+  "gain_db": -8
+ },
+ {
+  "t": 6.5,
+  "type": "impact",
+  "dur": 0.4,
+  "gain_db": -13
+ },
+ {
+  "t": 6.75,
+  "type": "motor",
+  "dur": 0.9,
+  "gain_db": -15
+ },
+ {
+  "t": 7.75,
+  "type": "air",
+  "dur": 0.9,
+  "gain_db": -12
+ },
+ {
+  "t": 8.55,
+  "type": "motor",
+  "dur": 0.8,
+  "gain_db": -18
+ },
+ {
+  "t": 9.4,
+  "type": "whoosh",
+  "dur": 0.5,
+  "gain_db": -12
+ },
+ {
+  "t": 10.6,
+  "type": "fire",
+  "dur": 2.0,
+  "gain_db": -16
+ },
+ {
+  "t": 11.7,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -6
+ },
+ {
+  "t": 11.85,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -8
+ },
+ {
+  "t": 12.0,
+  "type": "crack",
+  "dur": 0.3,
+  "gain_db": -14
+ },
+ {
+  "t": 12.75,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -10
+ },
+ {
+  "t": 13.2,
+  "type": "liquid",
+  "dur": 2.5,
+  "gain_db": -19
+ },
+ {
+  "t": 15.9,
+  "type": "fire",
+  "dur": 4.6,
+  "gain_db": -13
+ },
+ {
+  "t": 18.15,
+  "type": "liquid",
+  "dur": 1.4,
+  "gain_db": -13
+ },
+ {
+  "t": 19.75,
+  "type": "hydraulic",
+  "dur": 1.2,
+  "gain_db": -13
+ },
+ {
+  "t": 19.8,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -7
+ },
+ {
+  "t": 20.25,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -6
+ },
+ {
+  "t": 20.65,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -5
+ },
+ {
+  "t": 21.05,
+  "type": "glass",
+  "dur": 1.1,
+  "gain_db": -5
+ },
+ {
+  "t": 21.05,
+  "type": "burst",
+  "dur": 1.6,
+  "gain_db": -7
+ },
+ {
+  "t": 21.75,
+  "type": "impact",
+  "dur": 0.6,
+  "gain_db": -6
+ },
+ {
+  "t": 21.8,
+  "type": "spray",
+  "dur": 3.5,
+  "gain_db": -10
+ },
+ {
+  "t": 24.75,
+  "type": "whoosh",
+  "dur": 0.7,
+  "gain_db": -9
+ },
+ {
+  "t": 25.0,
+  "type": "fire",
+  "dur": 1.4,
+  "gain_db": -13
+ },
+ {
+  "t": 25.85,
+  "type": "click",
+  "dur": 0.12,
+  "gain_db": -6
+ },
+ {
+  "t": 26.1,
+  "type": "click",
+  "dur": 0.1,
+  "gain_db": -6
+ }
+]
