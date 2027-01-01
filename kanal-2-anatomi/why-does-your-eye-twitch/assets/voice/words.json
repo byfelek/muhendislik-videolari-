@@ -1,0 +1,362 @@
+[
+ {
+  "text": "Your",
+  "start": 0.1,
+  "end": 0.299
+ },
+ {
+  "text": "eyelid",
+  "start": 0.31,
+  "end": 0.591
+ },
+ {
+  "text": "suddenly",
+  "start": 0.602,
+  "end": 1.011
+ },
+ {
+  "text": "starts",
+  "start": 1.023,
+  "end": 1.35
+ },
+ {
+  "text": "jumping",
+  "start": 1.362,
+  "end": 1.642
+ },
+ {
+  "text": "on",
+  "start": 1.654,
+  "end": 1.736
+ },
+ {
+  "text": "its",
+  "start": 1.747,
+  "end": 1.887
+ },
+ {
+  "text": "own",
+  "start": 1.899,
+  "end": 2.156
+ },
+ {
+  "text": "and",
+  "start": 2.507,
+  "end": 2.588
+ },
+ {
+  "text": "you",
+  "start": 2.6,
+  "end": 2.67
+ },
+ {
+  "text": "cannot",
+  "start": 2.682,
+  "end": 2.962
+ },
+ {
+  "text": "simply",
+  "start": 2.974,
+  "end": 3.301
+ },
+ {
+  "text": "make",
+  "start": 3.313,
+  "end": 3.488
+ },
+ {
+  "text": "it",
+  "start": 3.5,
+  "end": 3.558
+ },
+ {
+  "text": "stop",
+  "start": 3.57,
+  "end": 3.943
+ },
+ {
+  "text": "Beneath",
+  "start": 4.279,
+  "end": 4.653
+ },
+ {
+  "text": "that",
+  "start": 4.665,
+  "end": 4.793
+ },
+ {
+  "text": "paper-thin",
+  "start": 4.805,
+  "end": 5.354
+ },
+ {
+  "text": "skin",
+  "start": 5.365,
+  "end": 5.692
+ },
+ {
+  "text": "lies",
+  "start": 5.704,
+  "end": 5.903
+ },
+ {
+  "text": "a",
+  "start": 5.915,
+  "end": 5.961
+ },
+ {
+  "text": "flat",
+  "start": 5.973,
+  "end": 6.37
+ },
+ {
+  "text": "ring",
+  "start": 6.382,
+  "end": 6.58
+ },
+ {
+  "text": "of",
+  "start": 6.592,
+  "end": 6.697
+ },
+ {
+  "text": "tiny",
+  "start": 6.709,
+  "end": 7.059
+ },
+ {
+  "text": "muscle",
+  "start": 7.071,
+  "end": 7.351
+ },
+ {
+  "text": "fibers",
+  "start": 7.363,
+  "end": 7.807
+ },
+ {
+  "text": "wired",
+  "start": 7.83,
+  "end": 8.146
+ },
+ {
+  "text": "to",
+  "start": 8.157,
+  "end": 8.216
+ },
+ {
+  "text": "branches",
+  "start": 8.228,
+  "end": 8.671
+ },
+ {
+  "text": "of",
+  "start": 8.683,
+  "end": 8.753
+ },
+ {
+  "text": "your",
+  "start": 8.765,
+  "end": 8.858
+ },
+ {
+  "text": "facial",
+  "start": 8.87,
+  "end": 9.232
+ },
+ {
+  "text": "nerve",
+  "start": 9.244,
+  "end": 9.583
+ },
+ {
+  "text": "When",
+  "start": 9.921,
+  "end": 10.108
+ },
+ {
+  "text": "stress",
+  "start": 10.12,
+  "end": 10.646
+ },
+ {
+  "text": "fatigue",
+  "start": 10.833,
+  "end": 11.265
+ },
+ {
+  "text": "or",
+  "start": 11.522,
+  "end": 11.615
+ },
+ {
+  "text": "extra",
+  "start": 11.627,
+  "end": 11.942
+ },
+ {
+  "text": "caffeine",
+  "start": 11.954,
+  "end": 12.48
+ },
+ {
+  "text": "makes",
+  "start": 12.492,
+  "end": 12.749
+ },
+ {
+  "text": "those",
+  "start": 12.76,
+  "end": 12.959
+ },
+ {
+  "text": "nerves",
+  "start": 12.971,
+  "end": 13.263
+ },
+ {
+  "text": "irritable",
+  "start": 13.274,
+  "end": 13.73
+ },
+ {
+  "text": "they",
+  "start": 13.975,
+  "end": 14.034
+ },
+ {
+  "text": "can",
+  "start": 14.045,
+  "end": 14.162
+ },
+ {
+  "text": "fire",
+  "start": 14.174,
+  "end": 14.548
+ },
+ {
+  "text": "rapid",
+  "start": 14.559,
+  "end": 14.898
+ },
+ {
+  "text": "stray",
+  "start": 15.295,
+  "end": 15.552
+ },
+ {
+  "text": "electrical",
+  "start": 15.564,
+  "end": 16.043
+ },
+ {
+  "text": "bursts",
+  "start": 16.055,
+  "end": 16.522
+ },
+ {
+  "text": "Each",
+  "start": 16.861,
+  "end": 17.129
+ },
+ {
+  "text": "tiny",
+  "start": 17.141,
+  "end": 17.386
+ },
+ {
+  "text": "signal",
+  "start": 17.398,
+  "end": 17.784
+ },
+ {
+  "text": "makes",
+  "start": 17.795,
+  "end": 18.006
+ },
+ {
+  "text": "a",
+  "start": 18.017,
+  "end": 18.064
+ },
+ {
+  "text": "few",
+  "start": 18.076,
+  "end": 18.368
+ },
+ {
+  "text": "muscle",
+  "start": 18.379,
+  "end": 18.683
+ },
+ {
+  "text": "fibers",
+  "start": 18.695,
+  "end": 19.127
+ },
+ {
+  "text": "twitch",
+  "start": 19.139,
+  "end": 19.407
+ },
+ {
+  "text": "for",
+  "start": 19.419,
+  "end": 19.606
+ },
+ {
+  "text": "only",
+  "start": 19.618,
+  "end": 19.851
+ },
+ {
+  "text": "a",
+  "start": 19.863,
+  "end": 19.921
+ },
+ {
+  "text": "split",
+  "start": 19.933,
+  "end": 20.26
+ },
+ {
+  "text": "second",
+  "start": 20.272,
+  "end": 20.716
+ },
+ {
+  "text": "then",
+  "start": 21.008,
+  "end": 21.101
+ },
+ {
+  "text": "another",
+  "start": 21.113,
+  "end": 21.452
+ },
+ {
+  "text": "signal",
+  "start": 21.464,
+  "end": 21.756
+ },
+ {
+  "text": "follows",
+  "start": 21.767,
+  "end": 22.258
+ },
+ {
+  "text": "which",
+  "start": 22.503,
+  "end": 22.632
+ },
+ {
+  "text": "is",
+  "start": 22.643,
+  "end": 22.725
+ },
+ {
+  "text": "why",
+  "start": 22.737,
+  "end": 23.006
+ }
+]
