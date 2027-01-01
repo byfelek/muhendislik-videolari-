@@ -1,0 +1,362 @@
+[
+ {
+  "text": "Tiny",
+  "start": 0.1,
+  "end": 0.439
+ },
+ {
+  "text": "bumps",
+  "start": 0.45,
+  "end": 0.707
+ },
+ {
+  "text": "suddenly",
+  "start": 0.719,
+  "end": 1.093
+ },
+ {
+  "text": "erupt",
+  "start": 1.105,
+  "end": 1.42
+ },
+ {
+  "text": "across",
+  "start": 1.432,
+  "end": 1.759
+ },
+ {
+  "text": "your",
+  "start": 1.771,
+  "end": 1.864
+ },
+ {
+  "text": "skin",
+  "start": 1.876,
+  "end": 2.285
+ },
+ {
+  "text": "and",
+  "start": 2.658,
+  "end": 2.717
+ },
+ {
+  "text": "the",
+  "start": 2.728,
+  "end": 2.787
+ },
+ {
+  "text": "fine",
+  "start": 2.799,
+  "end": 3.126
+ },
+ {
+  "text": "hairs",
+  "start": 3.137,
+  "end": 3.383
+ },
+ {
+  "text": "rise",
+  "start": 3.394,
+  "end": 3.686
+ },
+ {
+  "text": "upright",
+  "start": 3.698,
+  "end": 4.119
+ },
+ {
+  "text": "Beside",
+  "start": 4.454,
+  "end": 4.863
+ },
+ {
+  "text": "most",
+  "start": 4.875,
+  "end": 5.143
+ },
+ {
+  "text": "follicles",
+  "start": 5.155,
+  "end": 5.622
+ },
+ {
+  "text": "sits",
+  "start": 5.634,
+  "end": 5.821
+ },
+ {
+  "text": "a",
+  "start": 5.833,
+  "end": 5.891
+ },
+ {
+  "text": "tiny",
+  "start": 5.903,
+  "end": 6.23
+ },
+ {
+  "text": "strip",
+  "start": 6.242,
+  "end": 6.499
+ },
+ {
+  "text": "of",
+  "start": 6.51,
+  "end": 6.58
+ },
+ {
+  "text": "muscle",
+  "start": 6.592,
+  "end": 6.907
+ },
+ {
+  "text": "called",
+  "start": 6.919,
+  "end": 7.176
+ },
+ {
+  "text": "the",
+  "start": 7.188,
+  "end": 7.27
+ },
+ {
+  "text": "arrector",
+  "start": 7.281,
+  "end": 7.632
+ },
+ {
+  "text": "pili",
+  "start": 7.643,
+  "end": 8.111
+ },
+ {
+  "text": "When",
+  "start": 8.45,
+  "end": 8.648
+ },
+ {
+  "text": "cold",
+  "start": 8.66,
+  "end": 8.905
+ },
+ {
+  "text": "hits",
+  "start": 8.917,
+  "end": 9.08
+ },
+ {
+  "text": "your",
+  "start": 9.092,
+  "end": 9.174
+ },
+ {
+  "text": "skin",
+  "start": 9.185,
+  "end": 9.466
+ },
+ {
+  "text": "sensors",
+  "start": 9.478,
+  "end": 9.98
+ },
+ {
+  "text": "your",
+  "start": 10.132,
+  "end": 10.225
+ },
+ {
+  "text": "nervous",
+  "start": 10.237,
+  "end": 10.564
+ },
+ {
+  "text": "system",
+  "start": 10.576,
+  "end": 10.868
+ },
+ {
+  "text": "sends",
+  "start": 10.879,
+  "end": 11.113
+ },
+ {
+  "text": "a",
+  "start": 11.125,
+  "end": 11.16
+ },
+ {
+  "text": "reflex",
+  "start": 11.171,
+  "end": 11.685
+ },
+ {
+  "text": "signal",
+  "start": 11.697,
+  "end": 12.048
+ },
+ {
+  "text": "along",
+  "start": 12.059,
+  "end": 12.398
+ },
+ {
+  "text": "sympathetic",
+  "start": 12.41,
+  "end": 12.982
+ },
+ {
+  "text": "nerves",
+  "start": 12.994,
+  "end": 13.403
+ },
+ {
+  "text": "Each",
+  "start": 13.742,
+  "end": 14.01
+ },
+ {
+  "text": "muscle",
+  "start": 14.022,
+  "end": 14.267
+ },
+ {
+  "text": "contracts",
+  "start": 14.279,
+  "end": 14.91
+ },
+ {
+  "text": "tugging",
+  "start": 15.027,
+  "end": 15.26
+ },
+ {
+  "text": "its",
+  "start": 15.272,
+  "end": 15.4
+ },
+ {
+  "text": "hair",
+  "start": 15.412,
+  "end": 15.599
+ },
+ {
+  "text": "upright",
+  "start": 15.611,
+  "end": 15.985
+ },
+ {
+  "text": "and",
+  "start": 16.031,
+  "end": 16.207
+ },
+ {
+  "text": "raising",
+  "start": 16.218,
+  "end": 16.522
+ },
+ {
+  "text": "a",
+  "start": 16.534,
+  "end": 16.58
+ },
+ {
+  "text": "small",
+  "start": 16.592,
+  "end": 16.942
+ },
+ {
+  "text": "bump",
+  "start": 16.954,
+  "end": 17.235
+ },
+ {
+  "text": "In",
+  "start": 17.573,
+  "end": 17.749
+ },
+ {
+  "text": "furry",
+  "start": 17.76,
+  "end": 18.064
+ },
+ {
+  "text": "animals",
+  "start": 18.076,
+  "end": 18.555
+ },
+ {
+  "text": "that",
+  "start": 18.718,
+  "end": 18.835
+ },
+ {
+  "text": "traps",
+  "start": 18.847,
+  "end": 19.197
+ },
+ {
+  "text": "heat",
+  "start": 19.209,
+  "end": 19.489
+ },
+ {
+  "text": "On",
+  "start": 19.828,
+  "end": 20.073
+ },
+ {
+  "text": "you",
+  "start": 20.085,
+  "end": 20.295
+ },
+ {
+  "text": "it",
+  "start": 20.436,
+  "end": 20.529
+ },
+ {
+  "text": "barely",
+  "start": 20.541,
+  "end": 20.844
+ },
+ {
+  "text": "helps",
+  "start": 20.856,
+  "end": 21.265
+ },
+ {
+  "text": "but",
+  "start": 21.405,
+  "end": 21.51
+ },
+ {
+  "text": "the",
+  "start": 21.522,
+  "end": 21.615
+ },
+ {
+  "text": "reflex",
+  "start": 21.627,
+  "end": 22.083
+ },
+ {
+  "text": "remains",
+  "start": 22.094,
+  "end": 22.608
+ },
+ {
+  "text": "which",
+  "start": 22.784,
+  "end": 22.9
+ },
+ {
+  "text": "is",
+  "start": 22.912,
+  "end": 22.994
+ },
+ {
+  "text": "why",
+  "start": 23.006,
+  "end": 23.298
+ }
+]
