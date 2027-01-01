@@ -1,0 +1,328 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#0B1120}canvas{display:block;width:1080px;height:1920px}</style></head>
+<body><canvas id="c" width="2160" height="3840"></canvas>
+<script>
+"use strict";
+// One world model of a ballpoint pen, origin = ball centre, pen axis tilted TH, paper plane under the ball.
+const W=1080,H=1920,cv=document.getElementById('c'),ctx=cv.getContext('2d',{alpha:false});
+ctx.imageSmoothingQuality='high';
+const PI=Math.PI,TAU=PI*2,DUR=24.25,R=150,TH=20*PI/180,K=.38;
+const clamp=(x,a=0,b=1)=>x<a?a:x>b?b:x,lerp=(a,b,u)=>a+(b-a)*u;
+const ease=u=>{u=clamp(u);return u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2};
+const es=(t,a,b)=>ease((t-a)/(b-a)),seg=(t,a,b)=>clamp((t-a)/(b-a));
+const spring=(s,w=11,z=.55)=>{if(s<=0)return 0;const wd=w*Math.sqrt(1-z*z);return 1-Math.exp(-z*w*s)*(Math.cos(wd*s)+(z*w/wd)*Math.sin(wd*s))};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const per=(t,n,ph=0)=>Math.sin(TAU*n*t/DUR+ph); // loop-periodic oscillator
+const frac=x=>x-Math.floor(x);
+
+function lg(x0,y0,x1,y1,st){const g=ctx.createLinearGradient(x0,y0,x1,y1);st.forEach((c,i)=>Array.isArray(c)?g.addColorStop(c[0],c[1]):g.addColorStop(i/(st.length-1),c));return g}
+function rg(x,y,r0,x1,y1,r1,st){const g=ctx.createRadialGradient(x,y,r0,x1,y1,r1);st.forEach((c,i)=>Array.isArray(c)?g.addColorStop(c[0],c[1]):g.addColorStop(i/(st.length-1),c));return g}
+function fill(s){ctx.fillStyle=s;ctx.fill()}
+function line(s,w){ctx.strokeStyle=s;ctx.lineWidth=w;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke()}
+function poly(p,close=true){ctx.beginPath();p.forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));if(close)ctx.closePath()}
+function ell(x,y,rx,ry=rx*K,a0=0,a1=TAU){ctx.beginPath();ctx.ellipse(x,y,Math.max(0,rx),Math.max(0,ry),0,a0,a1)}
+function circ(x,y,r){ctx.beginPath();ctx.arc(x,y,Math.max(0,r),0,TAU)}
+function glow(x,y,r,a,col){if(a<=0)return;ctx.save();ctx.globalCompositeOperation='lighter';circ(x,y,r);fill(rg(x,y,0,x,y,r,[`rgba(${col},${a})`,`rgba(${col},${a*.35})`,`rgba(${col},0)`]));ctx.restore()}
+
+/* ---------- surfaces of revolution (profile [[y,r]] top->bottom) ---------- */
+function band(prof,a0,a1){ctx.beginPath();const f=prof[0],l=prof[prof.length-1];
+  ctx.ellipse(0,f[0],f[1],f[1]*K,0,a0,a1);
+  for(const p of prof)ctx.lineTo(p[1]*Math.cos(a1),p[0]+p[1]*K*Math.sin(a1));
+  ctx.ellipse(0,l[0],l[1],l[1]*K,0,a1,a0,true);
+  for(let i=prof.length-1;i>=0;i--)ctx.lineTo(prof[i][1]*Math.cos(a0),prof[i][0]+prof[i][1]*K*Math.sin(a0));
+  ctx.closePath()}
+const radAt=(prof,y)=>{for(let i=1;i<prof.length;i++)if(y<=prof[i][0]){const[a,b]=[prof[i-1],prof[i]];return lerp(a[1],b[1],clamp((y-a[0])/(b[0]-a[0]||1)))}return prof[prof.length-1][1]};
+function rings(prof,step,a0,a1,alpha){ // turned finish: marks run around the part, never along it
+  const r=rng(9),y0=prof[0][0],y1=prof[prof.length-1][0];
+  for(let y=y0+step;y<y1;y+=step*(.6+r()*.8)){const rr=radAt(prof,y),s=r();ell(0,y,rr,rr*K,lerp(a0,a1,s*.35),lerp(a1,a0,(1-s)*.35));
+    line(r()>.5?`rgba(255,244,214,${alpha})`:`rgba(40,22,4,${alpha*1.2})`,1.2)}}
+const BRASS=['#3d2708','#8a6114','#d6a93f','#fff0b8','#dcae45','#9a6f1c','#c99b38','#4a300b'];
+const BRASSIN=['#1c1204','#4d350c','#8f691c','#b8902f','#6d4d12','#251804'];
+const STEEL=['#0f172a','#475569','#cbd5e1','#f8fafc','#94a3b8','#475569','#8796ab','#101826'];
+const hg=(cols,r)=>lg(-r,0,r,0,cols);
+function bolt(x,y,r){const hex=dy=>[0,1,2,3,4,5].map(i=>{const a=i*PI/3+.35;return[x+r*Math.cos(a),y+dy+r*.5*Math.sin(a)]});
+  ell(x+3,y+4,r*1.4,r*.75);fill('rgba(2,6,23,.45)');const b=hex(0),tp=hex(-r*.6);poly(b);fill('#334155');
+  for(let i=0;i<6;i++){const j=(i+1)%6;poly([b[i],b[j],tp[j],tp[i]]);fill(['#94a3b8','#64748b','#475569','#334155','#475569','#64748b'][i])}
+  poly(tp);fill(lg(x-r,y-r,x+r,y,['#f8fafc','#7c8ba0']));line('#f1f5f9',1)}
+
+/* ---------- timeline (video time; voice words are offset +0.1 s) ---------- */
+const T={asm:3.35,loose:7.35,tight:9.8,seat:12.4,vac:16.15,air:19.75,back:22.7};
+function state(t){
+  const s={gapOpen:0,squeeze:0,ballY:0,ballX:0,heat:0,flow:1,trail:1,seatA:0,penA:1,barrelA:1,inkLvl:0,air:0,hole:0,roll:TAU*22*t/DUR,paper:t/DUR};
+  // assembly: socket opens, ball is pushed up, rollers crimp
+  if(t>T.asm-.2&&t<T.loose){const u=es(t,T.asm-.2,3.9);s.gapOpen=u*(1-es(t,5.6,6.6));s.ballY=1.9*R*u*(1-es(t,4.4,5.4));s.trail=1-es(t,T.asm-.2,T.asm+.2);s.flow=s.trail}
+  if(t>=T.loose&&t<T.tight){s.trail=0;s.gapOpen=es(t,T.loose,7.7);const f=t-7.9;
+    if(f>0){const fall=2.6*R; let y=1400*R/150*f*f; if(y>fall){const g=f-Math.sqrt(fall/1400);y=fall-Math.abs(Math.sin(g*8))*fall*.22*Math.exp(-g*3)}s.ballY=y;s.ballX=clamp(f-.53,0,2)*-150}
+    s.flow=.25;}
+  if(t>=T.tight&&t<T.seat+.2){s.trail=0;s.flow=0;s.squeeze=es(t,9.85,10.8);s.heat=es(t,10.6,11.3)*(1-es(t,12.1,12.6));
+    s.roll=TAU*22*10.6/DUR+(t>10.6?Math.sin(t*38)*.02:(TAU*22*(t-10.6)/DUR))}
+  if(t>=T.seat-.4&&t<T.vac+.5){s.seatA=es(t,T.seat-.3,T.seat+.35)*(1-es(t,T.vac-.15,T.vac+.4));s.penA=1-.86*s.seatA}
+  if(t>=T.seat+.2&&t<T.vac){s.trail=0;s.flow=es(t,14.1,14.8)}
+  if(t>=T.vac&&t<T.back+.9){s.flow=t<T.air?1-es(t,17.2,18.9):es(t,20.7,21.7);
+    s.trail=t<T.back?1-es(t,17.6,18.4)+es(t,21.5,22.2):1;s.air=es(t,20.15,20.6)*(1-es(t,22.2,22.9));s.hole=es(t,19.9,20.25);
+    if(t>17.2&&t<21.5)s.roll=TAU*22*17.2/DUR+(t-17.2)*1.5}
+  return s}
+
+/* ---------- camera: [t, distance up the axis (in R), dx, dy, zoom] ---------- */
+const KEYS=[[0,.9,20,70,1.24],[2.9,.6,25,85,1.42],[3.9,.7,0,190,1.02],[5.5,.8,0,80,1.22],[7.1,.6,0,60,1.34],
+ [7.9,0,-20,190,.98],[9.5,-.1,-70,200,1.06],[10.3,.8,0,30,1.34],[12.0,.7,0,40,1.52],
+ [12.9,1.75,0,0,1.16],[15.9,1.6,0,10,1.34],[16.9,11.5,0,0,.30],[18.9,12.8,0,0,.335],
+ [20.1,17.6,60,0,.50],[21.3,17,40,0,.55],[22.3,6,0,0,.40],[23.45,.9,18,66,1.2],[DUR,.9,20,70,1.24]];
+function camera(t){let i=0;while(i<KEYS.length-2&&t>=KEYS[i+1][0])i++;const a=KEYS[i],b=KEYS[i+1],u=seg(t,a[0],b[0]),e=lerp(u,ease(u),.8);
+  const z=Math.exp(lerp(Math.log(a[4]),Math.log(b[4]),e));
+  const L=lerp(a[1],b[1],e)*R,fx=L*Math.sin(TH)+lerp(a[2],b[2],e),fy=-L*Math.cos(TH)+lerp(a[3],b[3],e);
+  return{x:fx+per(t,5)*6/z,y:fy+per(t,4,1)*6/z,z:z*(1+.01*per(t,7))}}
+
+/* ---------- background ---------- */
+function background(t,c){
+  ctx.fillStyle=lg(0,0,0,H,['#0B1120','#141f34','#1E293B']);ctx.fillRect(0,0,W,H);
+  const s=Math.pow(c.z,.25),ox=-c.x*c.z*.25,oy=-c.y*c.z*.25;
+  for(const[st,a,w]of[[56,.07,1],[280,.19,2]]){const d=st*s;ctx.beginPath();
+    for(let x=((ox+540)%d+d)%d;x<W;x+=d){ctx.moveTo(x,0);ctx.lineTo(x,H)}
+    for(let y=((oy+800)%d+d)%d;y<H;y+=d){ctx.moveTo(0,y);ctx.lineTo(W,y)}
+    ctx.strokeStyle=`rgba(125,175,235,${a})`;ctx.lineWidth=w;ctx.stroke()}
+  circ(540,760,900);fill(rg(540,760,40,540,760,900,['rgba(96,165,250,.22)','rgba(96,165,250,0)']));
+  const r=rng(77);for(let i=0;i<130;i++){const x=r()*W,y=r()*H,rad=1+r()*2.2,a=.08+r()*.3,m=1+(r()*3|0);circ(x+per(t,m,i)*14,frac(y/H-m*t/DUR)*H,rad);fill(`rgba(186,230,253,${a})`)}
+}
+
+/* ---------- paper slab with fibres, scrolling under the ball ---------- */
+const PY=R, U=[-.94,.34]; // ink trail direction on the sheet (screen), ball writes towards +right
+const PER=1600;
+const FIB=(()=>{const r=rng(3),a=[];for(let i=0;i<520;i++)a.push({u:r()*PER,v:r()*2-1,l:60+r()*230,an:(r()-.5)*2.4,c:r(),w:3+r()*9,b:(r()-.5)*70});return a})();
+const sheet=(u,v)=>[U[0]*u+v*.55, PY+U[1]*u+v*.82]; // u along trail, v across
+function paper(s){
+  const X=2600,top=[sheet(-X,-330),sheet(X,-330),sheet(X,480),sheet(-X,480)];
+  poly(top.map(p=>[p[0],p[1]+150]));fill('#5f6677');
+  for(const[d,c]of[[110,'#8b8f9a'],[70,'#a7a6a6'],[35,'#c4bfb2']]){poly(top.map(p=>[p[0],p[1]+d]));fill(c)}
+  poly(top);fill(lg(0,PY-700,0,PY+750,['#b9bfca','#e9e5da','#f4f0e6','#cfc8b8']));
+  ctx.save();poly(top);ctx.clip();
+  const sh=s.paper*PER*3;
+  for(let k=-2;k<=2;k++)for(const f of FIB){const u=f.u+k*PER+(sh%PER),p=sheet(u,(f.v*420+75));if(Math.abs(p[0])>1700)continue;
+    const dx=Math.cos(f.an)*f.l/2,dy=Math.sin(f.an)*f.l*.22;
+    ctx.beginPath();ctx.moveTo(p[0]-dx,p[1]-dy);ctx.quadraticCurveTo(p[0],p[1]+f.b*.4,p[0]+dx,p[1]+dy);
+    line('rgba(90,78,60,.17)',f.w+2.5);ctx.translate(0,-2.5);line(f.c>.5?'rgba(255,253,246,.9)':'rgba(214,206,188,.75)',f.w*.7);ctx.translate(0,2.5)}
+  // contact shadow
+  ctx.save();ctx.translate(35+s.ballX,PY+6);ctx.scale(1,.28);circ(0,0,260);fill(rg(0,0,20,0,0,260,['rgba(15,23,42,.55)','rgba(15,23,42,0)']));ctx.restore();
+  ctx.restore();
+}
+function inkTrail(s,t){
+  if(s.trail<=0)return;const len=2400*clamp(s.trail);
+  ctx.save();ctx.globalAlpha=Math.min(1,s.trail*2);
+  const edge=side=>{const a=[];for(let i=0;i<=60;i++){const u=i/60*len,ph=(u-s.paper*PER*3)*TAU/PER;
+    const w=(46+7*Math.sin(ph*9)+4*Math.sin(ph*23))*Math.min(1,.35+u/160);a.push(sheet(u,side*w))}return a};
+  const L=edge(-1),Rr=edge(1),sh=[...L,...Rr.slice().reverse()];
+  poly(sh.map(p=>[p[0]+4,p[1]+9]));fill('rgba(2,20,80,.3)');
+  poly(sh);fill(lg(0,PY,-1200,PY+430,['#1d6bff','#1348c8','#0c2f8f']));line('#0a2a80',3);
+  poly(edge(-.5),false);line('rgba(190,225,255,.75)',8);poly(edge(.55),false);line('rgba(56,189,248,.5)',14);
+  for(let i=0;i<7;i++){const u=frac(i/7+s.paper*6)*len;const p=sheet(u,-12);ell(p[0],p[1],26,5);fill('rgba(255,255,255,.6)')}
+  circ(0,PY-4,0);ell(8,PY-2,74,22);fill(rg(-10,PY-8,4,8,PY,78,['#7dd3fc','#1d6bff','rgba(12,47,143,.9)']));
+  ctx.restore();
+}
+
+/* ---------- the ball ---------- */
+const SPK=(()=>{const r=rng(12),a=[];for(let i=0;i<420;i++){const z=r()*2-1,f=r()*TAU,q=Math.sqrt(1-z*z);a.push([q*Math.cos(f),q*Math.sin(f),z,r(),1.5+r()*3.5])}return a})();
+const BLOB=(()=>{const r=rng(41),a=[];for(let i=0;i<16;i++){const z=r()*1.6-.8,f=r()*TAU,q=Math.sqrt(1-z*z);a.push([q*Math.cos(f),q*Math.sin(f),z,.13+r()*.2])}return a})();
+function ball(x,y,r,roll,ink,heat){
+  circ(x,y,r);fill(rg(x-r*.36,y-r*.4,r*.04,x,y,r,[[0,'#dbe5f2'],[.12,'#78879f'],[.45,'#353f52'],[.82,'#131a27'],[1,'#05080f']]));
+  ctx.save();circ(x,y,r);ctx.clip();
+  const c=Math.cos(roll),s=Math.sin(roll),ax=[U[0],U[1]],n=[-ax[1],ax[0]]; // spin about the axis across the trail
+  const rot=p=>{const a=p[0]*ax[0]+p[1]*ax[1],b=p[0]*n[0]+p[1]*n[1],z=p[2];const a2=a*c-z*s,z2=a*s+z*c;return[a2*ax[0]+b*n[0],a2*ax[1]+b*n[1],z2]};
+  if(ink>0)for(const b of BLOB){const q=rot(b);if(q[2]<.05)continue;ctx.save();ctx.translate(x+q[0]*r,y+q[1]*r);ctx.rotate(Math.atan2(q[1],q[0]));ctx.scale(Math.max(.2,q[2]),1);circ(0,0,b[3]*r);fill(`rgba(37,110,255,${.62*ink*q[2]+.1})`);ctx.restore()}
+  for(const p of SPK){const q=rot(p);if(q[2]<.1)continue;ell(x+q[0]*r,y+q[1]*r,p[4]*r/150*(.4+q[2]),p[4]*r/150*(.4+q[2])*.8);fill(p[3]>.6?`rgba(203,213,225,${.5*q[2]})`:`rgba(2,6,23,${.55*q[2]})`)}
+  circ(x,y,r);fill(rg(x-r*.3,y-r*.35,r*.35,x,y,r*1.02,[[0,'rgba(2,6,23,0)'],[.75,'rgba(2,6,23,.15)'],[1,'rgba(2,6,23,.75)']]));
+  if(heat>0){ctx.globalCompositeOperation='lighter';circ(x,y,r);fill(rg(x,y,r*.4,x,y,r,['rgba(239,68,68,0)',`rgba(239,68,68,${.7*heat})`]))}
+  ctx.restore();
+  ell(x-r*.37,y-r*.43,r*.22,r*.13);fill('rgba(255,255,255,.85)');
+  ctx.beginPath();ctx.arc(x,y,r*.93,.15*PI,.8*PI);line('rgba(96,165,250,.75)',r*.035);
+}
+
+/* ---------- pen tip half section (local, axis up) ---------- */
+function profiles(s){
+  const o=s.gapOpen,q=s.squeeze;
+  const lip=R*lerp(1,1.24,o)-q*R*.13;
+  const outer=[[-4.9*R,2.05*R],[-3.5*R,2.05*R],[-3.3*R,1.85*R],[-1.3*R,1.4*R],[-.2*R,lerp(1.18,1.45,o)*R-q*R*.07],[.38*R,lip+R*.1],[.52*R,lip]];
+  const inn=[[-4.9*R,1.35*R],[-3.6*R,1.3*R],[-3.0*R,.36*R],[-1.13*R,.34*R],[-1.05*R,.6*R]];
+  for(let i=0;i<=8;i++){const y=lerp(-.82,.52,i/8)*R;let r=Math.sqrt(Math.max(0,(1.06*R)**2-y*y));
+    if(y>0)r=lerp(r,R*1.13,o);r-=q*R*.1*clamp(1-Math.abs(y/R-.3));inn.push([y,r])}
+  inn[inn.length-1][1]=lerp(.866*R+5,1.15*R,o)-q*R*.09;
+  return{outer,inn}
+}
+function section(prof,side){return side<0?prof.map(p=>[-p[1],p[0]]):prof.map(p=>[p[1],p[0]])}
+function inkInside(s,t,inn){ // viscous ink filling the bore and wetting the socket
+  if(s.flow<=0)return;ctx.save();ctx.globalAlpha*=Math.min(1,s.flow*1.5);
+  const sh=[...section(inn,-1),...section(inn,1).reverse()];ctx.save();poly(sh);ctx.clip();
+  const top=lerp(R*.6,-4.9*R,clamp(s.flow*1.6));
+  ctx.fillStyle=lg(-1.3*R,0,1.3*R,0,['#0a246e','#1d6bff','#38bdf8','#1d6bff','#0a246e']);ctx.fillRect(-2*R,top,4*R,R*.7-top);
+  for(let i=0;i<46;i++){const r=rng(i+5),u=frac(r()+t*(DUR>0?(2+(i%3))*6/DUR:0)),x=(r()-.5)*.55*R,y=lerp(-3.6*R,-.7*R,u);ell(x,y,3+r()*5,12+r()*14);fill('rgba(186,230,253,.35)')}
+  ctx.restore();ctx.restore();
+}
+function inkOnBall(s){if(s.flow<=0)return;ctx.save();ctx.globalAlpha=s.flow;
+  ctx.beginPath();ctx.arc(s.ballX,0,R*1.025,PI*.83,PI*2.17);line('#1d6bff',R*.06);ctx.beginPath();ctx.arc(s.ballX,0,R*1.04,PI*1.1,PI*1.75);line('#7dd3fc',R*.018);ctx.restore()}
+function tip(s,t,ballGone){
+  const{outer,inn}=profiles(s);
+  // back half: far inner wall
+  ctx.save();ctx.globalAlpha=s.penA;
+  band(outer,PI,TAU);fill(hg(['rgba(90,62,12,.85)','rgba(214,169,63,.5)','rgba(255,233,160,.55)','rgba(214,169,63,.45)','rgba(70,46,8,.85)'],1.9*R));
+  band(inn,PI,TAU);fill(hg(BRASSIN,1.35*R));rings(inn,20,PI,TAU,.22);
+  band(inn,PI,TAU);fill(lg(0,-4.9*R,0,.5*R,['rgba(2,6,23,.1)','rgba(2,6,23,.35)']));
+  inkInside(s,t,inn);
+  ctx.restore();
+  if(!ballGone){const bx=s.ballX,by=s.ballY;
+    ctx.save();if(by>0){ctx.translate(bx,0);ctx.rotate(0)}
+    const wx=by*Math.sin(TH),wy=by*Math.cos(-TH); // fall is vertical in world space
+    ctx.translate(wx,wy);ball(0,0,R,s.roll,s.flow,s.heat);ctx.restore();
+    if(by===0)inkOnBall(s)}
+  ctx.save();ctx.globalAlpha=s.penA;
+  // cut faces of the brass wall
+  for(const d of[-1,1]){const f=[...section(outer,d),...section(inn,d).reverse()];
+    poly(f);fill(lg(d*.4*R,0,d*2.05*R,0,['#fbe7a1','#d9ad45','#b48526','#e8c260','#8a6114']));
+    ctx.save();poly(f);ctx.clip();ctx.beginPath();for(let y=-5.4*R;y<1.2*R;y+=30){ctx.moveTo(-2.3*R,y+150);ctx.lineTo(2.3*R,y-150)}line('rgba(100,66,10,.24)',2);
+    if(s.heat>0){ctx.globalCompositeOperation='source-over';circ(d*R,.3*R,R*.85);fill(rg(d*R,.3*R,0,d*R,.3*R,R*.85,[`rgba(239,68,68,${s.heat})`,'rgba(239,68,68,0)']))}
+    ctx.restore();poly(f);line('#fff3c4',3)}
+  // ghosted front half (x-ray glass) with rim light
+  band(outer,0,PI);fill(hg(['rgba(255,214,110,.34)','rgba(255,240,190,.08)','rgba(255,255,255,.02)','rgba(255,240,190,.07)','rgba(255,214,110,.3)'],1.9*R));
+  rings(outer,24,0,PI,.2);
+  for(const p of[outer[0],outer[2],outer[3],outer[outer.length-1]]){ell(0,p[0],p[1],p[1]*K,0,PI);line('rgba(255,240,190,.75)',2.5)}
+  ctx.restore();
+  if(s.heat>0){for(const d of[-1,1]){glow(d*.93*R,.32*R,R*.55,.75*s.heat,'239,68,68');
+    for(let i=0;i<3;i++){const u=frac(t*1.4+i/3),x=d*(1.45*R+u*R*.5);ctx.beginPath();ctx.moveTo(x,.5*R-u*R);ctx.bezierCurveTo(x+d*30,.3*R-u*R,x-d*25,.1*R-u*R,x+d*10,-.15*R-u*R);line(`rgba(248,113,113,${s.heat*(1-u)})`,9)}}}
+}
+
+/* ---------- ink tube, barrel, air (same local frame) ---------- */
+const HOLE=-19*R;
+function refill(s,t){
+  if(s.penA<=0)return;const a=s.penA;
+  const tube=[[-21*R,1.4*R],[-4.75*R,1.4*R]],barrel=[[-23*R,3.1*R],[-7.4*R,3.1*R],[-4.4*R,2.15*R]];
+  ctx.save();ctx.globalAlpha=a;
+  band(barrel,PI,TAU);fill(hg(['rgba(90,130,175,.55)','rgba(120,170,220,.16)','rgba(190,225,255,.12)','rgba(120,170,220,.16)','rgba(70,100,140,.55)'],3.1*R));
+  // ink column
+  const lvl=-15.5*R+(1-s.flow)*-.5*R;
+  band(tube,PI,TAU);fill('rgba(148,185,225,.18)');
+  band([[lvl,1.22*R],[-4.6*R,1.22*R]],0,PI);fill(hg(['#081c58','#1551d8','#4aa8ff','#1d6bff','#0d3aa8','#061442'],1.22*R));
+  ell(0,lvl,1.22*R);fill(rg(-.3*R,lvl,0,0,lvl,1.3*R,['#93c5fd','#1d6bff','#0a246e']));line('#7dd3fc',4);
+  for(let i=0;i<34;i++){const r=rng(i+60),u=frac(r()+t*36/DUR*(s.flow>.05?1:0)),x=(r()-.5)*1.8*R,y=lerp(lvl,-4.8*R,u);ell(x,y,8+r()*14,20+r()*30);fill(`rgba(186,230,253,${.35})`)}
+  band(tube,0,PI);fill(hg(['rgba(200,225,255,.35)','rgba(255,255,255,.05)','rgba(255,255,255,0)','rgba(255,255,255,.12)','rgba(200,225,255,.3)'],1.4*R));
+  for(const y of[-21*R,-4.75*R]){ell(0,y,1.4*R);line('rgba(226,242,255,.9)',7)}
+  for(const d of[-1,1]){poly([[d*1.4*R,-21*R],[d*1.4*R,-4.75*R]],false);line('rgba(226,242,255,.85)',7)}
+  // barrel front glass
+  band(barrel,0,PI);fill(hg(['rgba(160,205,255,.32)','rgba(255,255,255,.04)','rgba(255,255,255,0)','rgba(255,255,255,.08)','rgba(160,205,255,.28)'],3.1*R));
+  for(const p of barrel){ell(0,p[0],p[1],p[1]*K,0,PI);line('rgba(200,228,255,.8)',8)}
+  for(const d of[-1,1]){poly(barrel.map(p=>[d*p[1],p[0]]),false);line('rgba(200,228,255,.85)',9)}
+  // sealed end plug
+  const plug=[[-24.1*R,3.18*R],[-22.9*R,3.18*R]];band(plug,0,PI);fill(hg(STEEL,3.18*R));rings(plug,34,0,PI,.25);ell(0,-24.1*R,3.18*R);fill(lg(-3*R,0,3*R,0,['#cbd5e1','#64748b','#94a3b8']));line('#f1f5f9',6);
+  for(const p of[-1.6,0,1.6])bolt(p*R,-24.15*R,50);
+  // breather hole in the barrel wall
+  const hx=-3.06*R;
+  if(s.hole>0){ell(hx,HOLE,.22*R*s.hole,.42*R*s.hole);fill('#020617');line('#bae6fd',10);glow(hx,HOLE,R*1.3,.5*s.hole,'56,189,248')}
+  ctx.restore();
+  // partial vacuum: ink pulled back, thin sparse air
+  const vac=es(t,17.1,17.7)*(1-es(t,20.4,21));
+  if(vac>0){ctx.save();ctx.globalAlpha=vac;for(const x of[-.75,0,.75]){const y=lvl-.4*R-frac(t*1.3+x)*1.2*R;poly([[x*R-22,y],[x*R-22,y-230],[x*R-50,y-230],[x*R,y-400],[x*R+50,y-230],[x*R+22,y-230],[x*R+22,y]]);fill('rgba(248,113,113,.85)');line('#fecaca',6)}
+    const r=rng(8);for(let i=0;i<16;i++){circ((r()-.5)*2.2*R,lerp(-20.7*R,lvl-200,r())+Math.sin(t*3+i)*25,14);line('rgba(186,230,253,.7)',5)}ctx.restore()}
+  // outside air: in through the hole, up to the open tube end, down onto the ink
+  if(s.air>0){const path=u=>{const P=[[-6*R,HOLE+.2*R],[-2.9*R,HOLE],[-2.1*R,-21.2*R],[-.7*R,-22*R],[0,-20.6*R],[0,lvl-.25*R]],n=P.length-1,k=Math.min(n-1,u*n|0),f=u*n-k;return[lerp(P[k][0],P[k+1][0],f),lerp(P[k][1],P[k+1][1],f)]};
+    ctx.save();ctx.globalAlpha=s.air;const r=rng(15);
+    for(let i=0;i<150;i++){const u=frac(r()+t*.62),p=path(u),q=path(Math.max(0,u-.035)),ox=(r()-.5)*.9*R,oy=(r()-.5)*.5*R;poly([[q[0]+ox,q[1]+oy],[p[0]+ox,p[1]+oy]],false);line(r()>.35?'rgba(125,211,252,.95)':'rgba(224,242,254,.95)',9+r()*13)}
+    ctx.restore()}
+  // piercing pin makes the hole, then retracts
+  const pin=es(t,19.55,19.95)*(1-es(t,20.15,20.6));
+  if(pin>0){const tipx=lerp(-9*R,-2.85*R,pin);poly([[tipx,HOLE],[tipx-.7*R,HOLE-.17*R],[tipx-3*R,HOLE-.17*R],[tipx-3*R,HOLE+.17*R],[tipx-.7*R,HOLE+.17*R]]);fill(lg(0,HOLE-.2*R,0,HOLE+.2*R,['#f8fafc','#94a3b8','#1e293b']));line('#e2e8f0',4);
+    const bx=[[tipx-4.4*R,HOLE-.55*R],[tipx-3*R,HOLE+.55*R]];ctx.beginPath();ctx.roundRect(bx[0][0],bx[0][1],1.4*R,1.1*R,30);fill(lg(0,HOLE-.55*R,0,HOLE+.55*R,STEEL));line('#cbd5e1',5);bolt(tipx-3.7*R,HOLE,55)}
+}
+
+/* ---------- forming tools: support punch and crimping rollers (world frame) ---------- */
+function roller(x,y,r,spin,side){
+  ctx.save();ctx.translate(x,y);
+  const prof=[[-62,r*.7],[-36,r*.9],[-6,r],[12,r],[40,r*.9],[62,r*.7]];
+  const arm=[[side*r*.3,-52],[side*(r+700),-170],[side*(r+700),-60],[side*r*.3,20]];poly(arm);fill(lg(0,-170,0,20,['#cbd5e1','#475569','#1e293b']));line('#e2e8f0',2);
+  band(prof,0,PI);fill(hg(STEEL,r));rings(prof,9,0,PI,.3);
+  for(let i=0;i<14;i++){const a=(i/14*TAU+spin)%TAU;if(a<PI&&a>0){const cx=r*Math.cos(a),cy=r*K*Math.sin(a);poly([[cx,cy-12],[cx,cy+16]],false);line('rgba(15,23,42,.55)',3)}}
+  ell(0,-62,r*.7);fill(lg(-r,0,r,0,['#f1f5f9','#64748b','#cbd5e1']));line('#fff',2);for(let i=0;i<5;i++){const a=spin+i*TAU/5;bolt(Math.cos(a)*r*.38,-64+Math.sin(a)*r*.38*K,11)}bolt(0,-66,20);
+  ctx.restore();
+}
+function tools(s,t){
+  const pun=es(t,3.45,3.9)*(1-es(t,5.6,6.1));
+  if(pun>0){const y=R+2+s.ballY+(1-pun)*600;ctx.save();ctx.translate(0,y);const prof=[[0,.55*R],[60,.62*R],[90,.95*R],[900,.95*R]];
+    band(prof,0,PI);fill(hg(STEEL,.95*R));rings(prof,16,0,PI,.28);ell(0,0,.55*R);fill(lg(-R,0,R,0,['#e2e8f0','#475569']));line('#fff',2);for(const a of[-.6,0,.6])bolt(a*R,150,18);ctx.restore()}
+  const inA=es(t,4.9,5.6)*(1-es(t,6.75,7.2)),inB=es(t,9.8,10.35)*(1-es(t,11.9,12.35));
+  const u=Math.max(inA,inB);
+  if(u>0){const press=t<8?es(t,5.6,6.4):es(t,10.35,10.9);
+    for(const d of[-1,1]){const lipx=R*(t<8?lerp(1.34,1.12,press):lerp(1.12,.98,press)),
+      lx=d*lipx,ly=.32*R,px=lx*Math.cos(TH)-ly*Math.sin(TH),py=lx*Math.sin(TH)+ly*Math.cos(TH);
+      const x=px+d*(105+(1-u)*720);roller(x,py,105,d*t*7,d);
+      if(press>.05&&press<.98){ell(px+d*6,py,30+press*55,20+press*36);line(`rgba(255,240,200,${1-press})`,6)}}}
+}
+/* ---------- the feed seat: star-shaped channels (cut out above the ball) ---------- */
+function star(cx,cy,ro,ri,k,n=5){const p=[];for(let i=0;i<n;i++){const a=i*TAU/n-PI/2+.2,w=.17;
+  for(const[aa,rr]of[[a-TAU/n/2+.03,ri],[a-w*1.35,ri*1.08],[a-w*.55,ro],[a+w*.55,ro],[a+w*1.35,ri*1.08]])p.push([cx+Math.cos(aa)*rr,cy+Math.sin(aa)*rr*k])}return p}
+function seat(s,t){
+  if(s.seatA<=0)return;const a=s.seatA,k=.58,L=1.9*R,cx=L*Math.sin(TH),cy=-L*Math.cos(TH)-310+(1-a)*90,ro=2.15*R,h=175;
+  ctx.save();ctx.globalAlpha=a;
+  const cut=es(t,12.75,13.75),flow=es(t,14.05,14.9);
+  // outer drum
+  ctx.beginPath();ctx.ellipse(cx,cy+h,ro,ro*k,0,0,PI);ctx.lineTo(cx-ro,cy);ctx.ellipse(cx,cy,ro,ro*k,0,PI,0,true);ctx.closePath();
+  fill(lg(cx-ro,0,cx+ro,0,BRASS));
+  for(let y=12;y<h;y+=14){ell(cx,cy+y,ro,ro*k,.05,PI-.05);line('rgba(60,38,4,.28)',1.4)}
+  ell(cx,cy,ro,ro*k);fill(lg(cx-ro,cy-ro*k,cx+ro,cy+ro*k,['#fff1bd','#dcb049','#a87c22','#e6c15e']));line('#fff6d0',4);
+  for(let r=.62;r<.98;r+=.045){ell(cx,cy,ro*r,ro*r*k);line('rgba(110,76,14,.3)',1.5)}
+  // bore + channels, grown as the broach cuts
+  const rin=.46*R,rout=lerp(rin*1.05,1.55*R,cut),sh=star(cx,cy,rout,rin,k);
+  ctx.save();poly(sh);ctx.clip();ctx.fillStyle='#140d02';ctx.fillRect(cx-ro,cy-ro,ro*2,ro*2);
+  poly(star(cx,cy+60,rout,rin,k));fill('#3a2806');
+  if(flow>0){ctx.globalAlpha=a*flow;poly(star(cx,cy+lerp(110,14,flow),rout,rin,k));fill(rg(cx,cy,10,cx,cy,rout,['#7dd3fc','#1d6bff','#0b2a86']));
+    for(let i=0;i<5;i++){const an=i*TAU/5-PI/2+.2;for(let j=0;j<4;j++){const u=frac(t*1.5+j/4),rr=rout*(.95-u*.9);ell(cx+Math.cos(an)*rr,cy+14+Math.sin(an)*rr*k,17-u*5,10-u*3);fill('rgba(224,242,254,.85)')}}}
+  ctx.restore();poly(sh);line('#fff3c4',5);
+  for(const an of[.5,2.65,4.7]){bolt(cx+Math.cos(an)*ro*.86,cy+Math.sin(an)*ro*k*.86,20)}
+  // chips flying off while cutting
+  const cutting=t>12.75&&t<13.75;
+  if(cutting){const r=rng(33);for(let i=0;i<70;i++){const u=frac(r()+t*1.9),an=(r()*5|0)*TAU/5-PI/2+.2,d=rout*.8+u*190;
+    const x=cx+Math.cos(an)*d+(r()-.5)*40,y=cy+Math.sin(an)*d*k-Math.sin(u*PI)*90;poly([[x,y],[x+9,y-5]],false);line(`rgba(255,226,140,${1-u})`,3.5)}}
+  // star broach: descends, cuts, retracts
+  const dn=es(t,12.5,12.8)*(1-es(t,13.7,14.1)),tooly=cy-lerp(1100,8+Math.sin(t*50)*5*(cutting?1:0),dn);
+  if(t<14.15){const rr=lerp(rin*.9,1.5*R,.85);const s0=star(cx,tooly,rr,rin*.9,k);
+    for(let i=24;i>0;i--){poly(s0.map(p=>[p[0],p[1]-i*9]));fill(i%2?'#475569':'#64748b')}poly(s0);fill('#94a3b8');line('#e2e8f0',2);
+    const sh2=[[-225,.7*R],[-225,.7*R]];ctx.save();ctx.translate(cx,tooly-225);const prof=[[-700,.7*R],[-40,.7*R],[-22,1.1*R],[0,1.1*R]];band(prof,0,PI);fill(hg(STEEL,1.1*R));rings(prof,18,0,PI,.25);ell(0,-40,.7*R);ell(0,-22,1.1*R,1.1*R*K,0,PI);line('#e2e8f0',3);ctx.restore()}
+  // ball waiting below, ink running from the channels onto it
+  const by=cy+h+430;
+  if(flow>0){for(const dx of[-1.0,-.45,.1,.6,1.05]){const x=cx+dx*R,y0=cy+h+Math.sqrt(Math.max(0,ro*ro-(dx*R)**2))*k-6,y1=lerp(y0,by-Math.sqrt(Math.max(0,R*R*1.3-(dx*R*.75)**2))*.9,flow);
+    ctx.beginPath();ctx.moveTo(x,y0);ctx.bezierCurveTo(x,y0+70,cx+dx*R*.7,y1-80,cx+dx*R*.7,y1);line('#1d6bff',24);line('rgba(147,197,253,.9)',6);
+    const u=frac(t*2+dx);ell(x+(cx+dx*R*.7-x)*u,lerp(y0,y1,u),11,19);fill('#7dd3fc')}}
+  ball(cx,by,R,t*3,flow,0);
+  ctx.restore();
+}
+
+/* ---------- captions ---------- */
+let CAPS=[];
+function setWords(words,tok){let g=[];words.forEach((w,i)=>{const x={text:tok[i]||w.text,start:w.start+.1,end:w.end+.1};g.push(x);
+  if(/[.?!,—]$/.test(x.text)||g.length===4||g.length===3&&!(words[i+2]===undefined)&&!/[.?!,—]$/.test(tok[i+1])){CAPS.push(g);g=[]}});if(g.length)CAPS.push(g)}
+function captions(t){
+  let i=0;for(let k=1;k<CAPS.length;k++)if(t>=CAPS[k][0].start-.04)i=k;const g=CAPS[i];
+  ctx.save();ctx.font='900 72px Inter';ctx.textBaseline='middle';ctx.textAlign='left';
+  const words=g.map(w=>w.text.toUpperCase()),sp=22,ww=words.map(w=>ctx.measureText(w).width);
+  const lines=[[]];let cur=0;words.forEach((w,k)=>{if(cur+ww[k]>800&&lines[lines.length-1].length){lines.push([]);cur=0}lines[lines.length-1].push(k);cur+=ww[k]+sp});
+  lines.forEach((ln,li)=>{const tot=ln.reduce((a,k)=>a+ww[k],0)+sp*(ln.length-1);let x=540-tot/2;const y=1385+li*92-(lines.length-1)*46;
+    for(const k of ln){const on=t>=(i||k?g[k].start-.02:0)&&t<(g[k+1]?g[k+1].start-.02:g[k].end+.6);
+      ctx.save();ctx.translate(x+ww[k]/2,y);const s=on?1.06:1;ctx.scale(s,s);ctx.lineJoin='round';ctx.strokeStyle='#000';ctx.lineWidth=15;ctx.strokeText(words[k],-ww[k]/2,0);
+      ctx.fillStyle=on?'#38BDF8':'#fff';ctx.fillText(words[k],-ww[k]/2,0);ctx.restore();x+=ww[k]+sp}});
+  ctx.restore();
+}
+
+function render(t){
+  ctx.setTransform(2,0,0,2,0,0);ctx.globalAlpha=1;
+  const s=state(t),c=camera(t);background(t,c);
+  ctx.save();ctx.translate(540,800);ctx.scale(c.z,c.z);ctx.translate(-c.x,-c.y);
+  // the sheet drops out of the way while the socket is on the assembly station
+  const away=Math.max(es(t,T.asm-.25,T.asm+.5)*(1-es(t,T.loose-.35,T.loose+.35)),es(t,T.tight-.15,T.tight+.55)*(t<15?1:0));
+  if(s.seatA<1){const lift=2.6*R*es(t,T.loose-.35,T.loose+.35)*(t<T.tight+.6?1:0);ctx.save();ctx.translate(0,lift+away*2600/Math.max(1,c.z));ctx.globalAlpha=1-s.seatA;paper(s);ctx.restore()}
+  ctx.save();ctx.globalAlpha=1;if(s.seatA<.9)inkTrail(s,t);ctx.restore();
+  ctx.save();ctx.rotate(TH);tip(s,t,s.seatA>.35);refill(s,t);ctx.restore();
+  tools(s,t);
+  seat(s,t);
+  // paper micro-dust kicked up at the contact point
+  if(s.trail>.3&&s.seatA<.1){const r=rng(21);for(let i=0;i<60;i++){const m=1+(r()*3|0),u=frac(r()+t*12*m/DUR),an=-.1-r()*1.2,d=u*(120+r()*260);
+    circ(40+Math.cos(an)*d,PY-6+Math.sin(an)*d*.6+u*u*70,1.5+r()*3.5);fill(i%3?`rgba(255,250,235,${(1-u)*.9})`:`rgba(56,189,248,${(1-u)})`)}}
+  ctx.restore();
+  circ(540,860,1300);fill(rg(540,860,560,540,860,1300,['rgba(2,6,23,0)','rgba(2,6,23,.6)']));
+  captions(t);
+}
+</script></body></html>

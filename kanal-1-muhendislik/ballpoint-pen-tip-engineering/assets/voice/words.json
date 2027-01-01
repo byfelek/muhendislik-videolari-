@@ -1,0 +1,372 @@
+[
+ {
+  "text": "This",
+  "start": 0.1,
+  "end": 0.357
+ },
+ {
+  "text": "tiny",
+  "start": 0.369,
+  "end": 0.661
+ },
+ {
+  "text": "sphere",
+  "start": 0.672,
+  "end": 1.046
+ },
+ {
+  "text": "writes",
+  "start": 1.058,
+  "end": 1.327
+ },
+ {
+  "text": "smoothly",
+  "start": 1.338,
+  "end": 1.782
+ },
+ {
+  "text": "without",
+  "start": 1.794,
+  "end": 2.109
+ },
+ {
+  "text": "flooding",
+  "start": 2.121,
+  "end": 2.46
+ },
+ {
+  "text": "the",
+  "start": 2.471,
+  "end": 2.542
+ },
+ {
+  "text": "page",
+  "start": 2.553,
+  "end": 2.986
+ },
+ {
+  "text": "Try",
+  "start": 3.321,
+  "end": 3.578
+ },
+ {
+  "text": "trapping",
+  "start": 3.59,
+  "end": 3.964
+ },
+ {
+  "text": "a",
+  "start": 3.975,
+  "end": 4.01
+ },
+ {
+  "text": "millimeter",
+  "start": 4.022,
+  "end": 4.594
+ },
+ {
+  "text": "tungsten",
+  "start": 4.606,
+  "end": 4.933
+ },
+ {
+  "text": "carbide",
+  "start": 4.945,
+  "end": 5.412
+ },
+ {
+  "text": "ball",
+  "start": 5.424,
+  "end": 5.622
+ },
+ {
+  "text": "in",
+  "start": 5.634,
+  "end": 5.728
+ },
+ {
+  "text": "brass",
+  "start": 5.739,
+  "end": 6.078
+ },
+ {
+  "text": "without",
+  "start": 6.09,
+  "end": 6.393
+ },
+ {
+  "text": "jamming",
+  "start": 6.405,
+  "end": 6.791
+ },
+ {
+  "text": "it",
+  "start": 6.802,
+  "end": 6.919
+ },
+ {
+  "text": "Too",
+  "start": 7.258,
+  "end": 7.492
+ },
+ {
+  "text": "loose",
+  "start": 7.503,
+  "end": 7.912
+ },
+ {
+  "text": "and",
+  "start": 8.041,
+  "end": 8.122
+ },
+ {
+  "text": "the",
+  "start": 8.134,
+  "end": 8.204
+ },
+ {
+  "text": "ball",
+  "start": 8.216,
+  "end": 8.438
+ },
+ {
+  "text": "drops",
+  "start": 8.45,
+  "end": 8.777
+ },
+ {
+  "text": "onto",
+  "start": 8.788,
+  "end": 8.952
+ },
+ {
+  "text": "paper",
+  "start": 8.964,
+  "end": 9.396
+ },
+ {
+  "text": "Crimped",
+  "start": 9.735,
+  "end": 10.038
+ },
+ {
+  "text": "too",
+  "start": 10.05,
+  "end": 10.19
+ },
+ {
+  "text": "tight",
+  "start": 10.202,
+  "end": 10.529
+ },
+ {
+  "text": "and",
+  "start": 10.774,
+  "end": 10.833
+ },
+ {
+  "text": "friction",
+  "start": 10.844,
+  "end": 11.218
+ },
+ {
+  "text": "locks",
+  "start": 11.23,
+  "end": 11.464
+ },
+ {
+  "text": "it",
+  "start": 11.475,
+  "end": 11.545
+ },
+ {
+  "text": "solid",
+  "start": 11.557,
+  "end": 11.989
+ },
+ {
+  "text": "Engineers",
+  "start": 12.328,
+  "end": 12.819
+ },
+ {
+  "text": "cut",
+  "start": 12.83,
+  "end": 13.052
+ },
+ {
+  "text": "microscopic",
+  "start": 13.064,
+  "end": 13.753
+ },
+ {
+  "text": "star-shaped",
+  "start": 13.765,
+  "end": 14.302
+ },
+ {
+  "text": "ink",
+  "start": 14.314,
+  "end": 14.443
+ },
+ {
+  "text": "channels",
+  "start": 14.454,
+  "end": 14.851
+ },
+ {
+  "text": "behind",
+  "start": 14.863,
+  "end": 15.272
+ },
+ {
+  "text": "the",
+  "start": 15.284,
+  "end": 15.33
+ },
+ {
+  "text": "socket",
+  "start": 15.342,
+  "end": 15.774
+ },
+ {
+  "text": "yet",
+  "start": 16.136,
+  "end": 16.23
+ },
+ {
+  "text": "in",
+  "start": 16.242,
+  "end": 16.312
+ },
+ {
+  "text": "a",
+  "start": 16.323,
+  "end": 16.37
+ },
+ {
+  "text": "sealed",
+  "start": 16.382,
+  "end": 16.744
+ },
+ {
+  "text": "barrel",
+  "start": 16.756,
+  "end": 17.106
+ },
+ {
+  "text": "a",
+  "start": 17.41,
+  "end": 17.445
+ },
+ {
+  "text": "partial",
+  "start": 17.457,
+  "end": 17.854
+ },
+ {
+  "text": "vacuum",
+  "start": 17.865,
+  "end": 18.263
+ },
+ {
+  "text": "can",
+  "start": 18.286,
+  "end": 18.438
+ },
+ {
+  "text": "still",
+  "start": 18.45,
+  "end": 18.695
+ },
+ {
+  "text": "stall",
+  "start": 18.707,
+  "end": 18.964
+ },
+ {
+  "text": "the",
+  "start": 18.975,
+  "end": 19.045
+ },
+ {
+  "text": "flow",
+  "start": 19.057,
+  "end": 19.442
+ },
+ {
+  "text": "until",
+  "start": 19.688,
+  "end": 19.957
+ },
+ {
+  "text": "a",
+  "start": 19.968,
+  "end": 20.027
+ },
+ {
+  "text": "tiny",
+  "start": 20.038,
+  "end": 20.377
+ },
+ {
+  "text": "breather",
+  "start": 20.389,
+  "end": 20.739
+ },
+ {
+  "text": "hole",
+  "start": 20.751,
+  "end": 21.09
+ },
+ {
+  "text": "lets",
+  "start": 21.101,
+  "end": 21.3
+ },
+ {
+  "text": "outside",
+  "start": 21.312,
+  "end": 21.802
+ },
+ {
+  "text": "air",
+  "start": 21.814,
+  "end": 21.989
+ },
+ {
+  "text": "in",
+  "start": 22.001,
+  "end": 22.083
+ },
+ {
+  "text": "behind",
+  "start": 22.094,
+  "end": 22.48
+ },
+ {
+  "text": "the",
+  "start": 22.492,
+  "end": 22.562
+ },
+ {
+  "text": "ink",
+  "start": 22.573,
+  "end": 22.784
+ },
+ {
+  "text": "which",
+  "start": 23.146,
+  "end": 23.274
+ },
+ {
+  "text": "is",
+  "start": 23.286,
+  "end": 23.368
+ },
+ {
+  "text": "why",
+  "start": 23.379,
+  "end": 23.648
+ }
+]
